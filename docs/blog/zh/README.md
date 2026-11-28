@@ -14,3 +14,7 @@
 - 2026-11-04 — [2026 年如何选择数字名片平台](./choosing-digital-business-card-platforms-in-2026.md)
 - 2026-11-03 — [如何打造高转化率的个人品牌网站](./how-to-build-a-high-converting-personal-branding-site.md)
 - 2026-11-02 — [什么是链接聚合器？2026 年单页链接指南](./what-is-a-link-aggregator-the-2026-guide-to-one-page-links.md)
+- 2026-11-01 — [构建一个数据自主掌控的潜在客户信息收集落地页](./build-a-lead-capture-landing-page-that-owns-its-data.md)
+- 2026-10-31 — [AI 自托管：隐私、性能与实施指南](./self-hosting-ai-privacy-performance-and-implementation-guide.md)
+- 2026-10-30 — [单页网站 SEO：2026 年单页排名指南](./one-page-website-seo-the-2026-guide-to-ranking-single-pages.md)
+- 2026-10-28 — [使用免费的 AI 落地页生成器，更聪明地打造网站](./build-smarter-with-a-free-ai-landing-page-generator.md)

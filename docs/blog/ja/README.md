@@ -14,3 +14,7 @@
 - 2026-11-04 — [2026年に選ぶデジタル名刺プラットフォーム](./choosing-digital-business-card-platforms-in-2026.md)
 - 2026-11-03 — [コンバージョン率の高いパーソナルブランディングサイトの作り方](./how-to-build-a-high-converting-personal-branding-site.md)
 - 2026-11-02 — [リンクアグリゲーターとは？1ページにリンクをまとめるための2026年版ガイド](./what-is-a-link-aggregator-the-2026-guide-to-one-page-links.md)
+- 2026-11-01 — [データを自分で管理できるリード獲得用ランディングページを構築する](./build-a-lead-capture-landing-page-that-owns-its-data.md)
+- 2026-10-31 — [AIのセルフホスティング：プライバシー、パフォーマンス、導入ガイド](./self-hosting-ai-privacy-performance-and-implementation-guide.md)
+- 2026-10-30 — [1ページウェブサイトのSEO：単一ページで検索順位を上げるための2026年版ガイド](./one-page-website-seo-the-2026-guide-to-ranking-single-pages.md)
+- 2026-10-28 — [無料のAIランディングページジェネレーターで、よりスマートに構築](./build-smarter-with-a-free-ai-landing-page-generator.md)

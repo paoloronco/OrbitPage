@@ -15,3 +15,6 @@
 - 2026-11-03 — [Comment créer un site de marque personnelle qui convertit efficacement](./how-to-build-a-high-converting-personal-branding-site.md)
 - 2026-11-02 — [Qu’est-ce qu’un agrégateur de liens ? Le guide 2026 des pages de liens uniques](./what-is-a-link-aggregator-the-2026-guide-to-one-page-links.md)
 - 2026-11-01 — [Créez une page de capture de prospects qui vous laisse la maîtrise de vos données](./build-a-lead-capture-landing-page-that-owns-its-data.md)
+- 2026-10-31 — [Héberger soi-même une IA : guide sur la confidentialité, les performances et la mise en œuvre](./self-hosting-ai-privacy-performance-and-implementation-guide.md)
+- 2026-10-30 — [SEO des sites web d’une seule page : le guide 2026 pour positionner les pages uniques](./one-page-website-seo-the-2026-guide-to-ranking-single-pages.md)
+- 2026-10-28 — [Créez plus intelligemment avec un générateur gratuit de pages d’atterrissage par IA](./build-smarter-with-a-free-ai-landing-page-generator.md)

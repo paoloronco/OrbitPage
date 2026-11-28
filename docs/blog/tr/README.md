@@ -14,3 +14,7 @@
 - 2026-11-04 — [2026’da Dijital Kartvizit Platformu Seçimi](./choosing-digital-business-card-platforms-in-2026.md)
 - 2026-11-03 — [Yüksek Dönüşüm Sağlayan Bir Kişisel Marka Sitesi Nasıl Oluşturulur](./how-to-build-a-high-converting-personal-branding-site.md)
 - 2026-11-02 — [Link Agregatörü Nedir? Tek Sayfalık Bağlantılar İçin 2026 Rehberi](./what-is-a-link-aggregator-the-2026-guide-to-one-page-links.md)
+- 2026-11-01 — [Verilerinin Kontrolünü Elinde Tutan Bir Potansiyel Müşteri Toplama Açılış Sayfası Oluşturun](./build-a-lead-capture-landing-page-that-owns-its-data.md)
+- 2026-10-31 — [Kendi Sunucunuzda Yapay Zekâ Barındırma: Gizlilik, Performans ve Uygulama Rehberi](./self-hosting-ai-privacy-performance-and-implementation-guide.md)
+- 2026-10-30 — [Tek Sayfalı Web Sitesi SEO’su: Tek Sayfaları Üst Sıralara Taşımak İçin 2026 Rehberi](./one-page-website-seo-the-2026-guide-to-ranking-single-pages.md)
+- 2026-10-28 — [Ücretsiz Bir Yapay Zekâ Açılış Sayfası Oluşturucuyla Daha Akıllıca Üretin](./build-smarter-with-a-free-ai-landing-page-generator.md)

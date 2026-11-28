@@ -14,3 +14,7 @@
 - 2026-11-04 — [Como escolher plataformas de cartões de visita digitais em 2026](./choosing-digital-business-card-platforms-in-2026.md)
 - 2026-11-03 — [Como criar um site de marca pessoal com alta conversão](./how-to-build-a-high-converting-personal-branding-site.md)
 - 2026-11-02 — [O que é um agregador de links? O guia de 2026 para links em uma página](./what-is-a-link-aggregator-the-2026-guide-to-one-page-links.md)
+- 2026-11-01 — [Crie uma página de captura de leads que seja dona dos próprios dados](./build-a-lead-capture-landing-page-that-owns-its-data.md)
+- 2026-10-31 — [IA auto-hospedada: guia de privacidade, desempenho e implementação](./self-hosting-ai-privacy-performance-and-implementation-guide.md)
+- 2026-10-30 — [SEO para sites de uma página: o guia de 2026 para posicionar páginas únicas](./one-page-website-seo-the-2026-guide-to-ranking-single-pages.md)
+- 2026-10-28 — [Crie de forma mais inteligente com um gerador gratuito de landing pages com IA](./build-smarter-with-a-free-ai-landing-page-generator.md)

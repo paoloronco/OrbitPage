@@ -15,3 +15,6 @@
 - 2026-11-03 — [So erstellen Sie eine Personal-Branding-Website mit hoher Conversion-Rate](./how-to-build-a-high-converting-personal-branding-site.md)
 - 2026-11-02 — [Was ist ein Link-Aggregator? Der Leitfaden für One-Page-Links 2026](./what-is-a-link-aggregator-the-2026-guide-to-one-page-links.md)
 - 2026-11-01 — [Erstellen Sie eine Landingpage zur Lead-Erfassung, über deren Daten Sie die Kontrolle haben](./build-a-lead-capture-landing-page-that-owns-its-data.md)
+- 2026-10-31 — [KI selbst hosten: Leitfaden zu Datenschutz, Leistung und Implementierung](./self-hosting-ai-privacy-performance-and-implementation-guide.md)
+- 2026-10-30 — [SEO für einseitige Websites: Der Leitfaden 2026 für bessere Rankings mit einzelnen Seiten](./one-page-website-seo-the-2026-guide-to-ranking-single-pages.md)
+- 2026-10-28 — [Intelligenter arbeiten mit einem kostenlosen KI-Landingpage-Generator](./build-smarter-with-a-free-ai-landing-page-generator.md)

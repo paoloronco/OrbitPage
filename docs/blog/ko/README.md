@@ -14,3 +14,7 @@
 - 2026-11-04 — [2026년 디지털 명함 플랫폼 선택하기](./choosing-digital-business-card-platforms-in-2026.md)
 - 2026-11-03 — [전환율이 높은 퍼스널 브랜딩 사이트 만드는 방법](./how-to-build-a-high-converting-personal-branding-site.md)
 - 2026-11-02 — [링크 애그리게이터란 무엇인가요? 2026년 원페이지 링크 가이드](./what-is-a-link-aggregator-the-2026-guide-to-one-page-links.md)
+- 2026-11-01 — [데이터를 직접 소유하는 리드 수집 랜딩 페이지 구축하기](./build-a-lead-capture-landing-page-that-owns-its-data.md)
+- 2026-10-31 — [AI 셀프 호스팅: 개인정보 보호, 성능 및 구현 가이드](./self-hosting-ai-privacy-performance-and-implementation-guide.md)
+- 2026-10-30 — [원페이지 웹사이트 SEO: 단일 페이지 순위 높이기를 위한 2026년 가이드](./one-page-website-seo-the-2026-guide-to-ranking-single-pages.md)
+- 2026-10-28 — [무료 AI 랜딩 페이지 생성기로 더 스마트하게 구축하기](./build-smarter-with-a-free-ai-landing-page-generator.md)

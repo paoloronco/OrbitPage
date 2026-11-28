@@ -15,3 +15,7 @@
 - 2026-11-03 — [Come creare un sito di personal branding ad alta conversione](./how-to-build-a-high-converting-personal-branding-site.md)
 - 2026-11-02 — [Che cos’è un aggregatore di link? La guida 2026 ai link in un’unica pagina](./what-is-a-link-aggregator-the-2026-guide-to-one-page-links.md)
 - 2026-11-01 — [Crea una landing page per acquisire contatti che mantiene il controllo dei propri dati](./build-a-lead-capture-landing-page-that-owns-its-data.md)
+- 2026-10-31 — [IA in hosting autonomo: guida a privacy, prestazioni e implementazione](./self-hosting-ai-privacy-performance-and-implementation-guide.md)
+- 2026-10-30 — [SEO per i siti web a pagina singola: la guida 2026 per posizionare pagine singole](./one-page-website-seo-the-2026-guide-to-ranking-single-pages.md)
+- 2026-10-28 — [Crea in modo più intelligente con un generatore gratuito di landing page basato sull’IA](./build-smarter-with-a-free-ai-landing-page-generator.md)
+- 2026-10-27 — [Come scegliere un creatore di biglietti da visita digitali nel 2026](./how-to-choose-a-digital-business-card-creator-in-2026.md)

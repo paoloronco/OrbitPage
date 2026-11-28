@@ -14,3 +14,7 @@
 - 2026-11-04 — [Platforms voor digitale visitekaartjes kiezen in 2026](./choosing-digital-business-card-platforms-in-2026.md)
 - 2026-11-03 — [Een personal-brandingsite bouwen die veel conversies oplevert](./how-to-build-a-high-converting-personal-branding-site.md)
 - 2026-11-02 — [Wat is een linkaggregator? De gids voor links op één pagina van 2026](./what-is-a-link-aggregator-the-2026-guide-to-one-page-links.md)
+- 2026-11-01 — [Bouw een landingspagina voor leadgeneratie die je gegevens in eigen beheer houdt](./build-a-lead-capture-landing-page-that-owns-its-data.md)
+- 2026-10-31 — [AI zelf hosten: gids voor privacy, prestaties en implementatie](./self-hosting-ai-privacy-performance-and-implementation-guide.md)
+- 2026-10-30 — [SEO voor websites van één pagina: de gids voor 2026 om hoger te scoren met pagina's met één pagina](./one-page-website-seo-the-2026-guide-to-ranking-single-pages.md)
+- 2026-10-28 — [Bouw slimmer met een gratis AI-generator voor landingspagina’s](./build-smarter-with-a-free-ai-landing-page-generator.md)

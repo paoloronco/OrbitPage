@@ -14,3 +14,7 @@
 - 2026-11-04 — [Выбор платформ цифровых визиток в 2026 году](./choosing-digital-business-card-platforms-in-2026.md)
 - 2026-11-03 — [Как создать сайт персонального бренда с высокой конверсией](./how-to-build-a-high-converting-personal-branding-site.md)
 - 2026-11-02 — [Что такое агрегатор ссылок? Руководство по одностраничным ссылкам на 2026 год](./what-is-a-link-aggregator-the-2026-guide-to-one-page-links.md)
+- 2026-11-01 — [Создайте целевую страницу для сбора заявок, данные с которой будут принадлежать вам](./build-a-lead-capture-landing-page-that-owns-its-data.md)
+- 2026-10-31 — [Самостоятельный хостинг ИИ: руководство по конфиденциальности, производительности и внедрению](./self-hosting-ai-privacy-performance-and-implementation-guide.md)
+- 2026-10-30 — [SEO одностраничных сайтов: руководство 2026 года по продвижению одной страницы](./one-page-website-seo-the-2026-guide-to-ranking-single-pages.md)
+- 2026-10-28 — [Создавайте эффективнее с бесплатным генератором целевых страниц на базе ИИ](./build-smarter-with-a-free-ai-landing-page-generator.md)

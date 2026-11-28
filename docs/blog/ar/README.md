@@ -14,3 +14,7 @@
 - 2026-11-04 — [اختيار منصات بطاقات الأعمال الرقمية في 2026](./choosing-digital-business-card-platforms-in-2026.md)
 - 2026-11-03 — [كيفية إنشاء موقع للعلامة الشخصية يحقق معدلات تحويل مرتفعة](./how-to-build-a-high-converting-personal-branding-site.md)
 - 2026-11-02 — [ما مجمّع الروابط؟ دليل 2026 للروابط في صفحة واحدة](./what-is-a-link-aggregator-the-2026-guide-to-one-page-links.md)
+- 2026-11-01 — [أنشئ صفحة هبوط لالتقاط العملاء المحتملين تمتلك بياناتها](./build-a-lead-capture-landing-page-that-owns-its-data.md)
+- 2026-10-31 — [استضافة الذكاء الاصطناعي ذاتيًا: دليل الخصوصية والأداء والتنفيذ](./self-hosting-ai-privacy-performance-and-implementation-guide.md)
+- 2026-10-30 — [تحسين محركات البحث لمواقع الصفحة الواحدة: دليل 2026 لتحسين ترتيب الصفحات المنفردة](./one-page-website-seo-the-2026-guide-to-ranking-single-pages.md)
+- 2026-10-28 — [أنشئ بذكاء أكبر باستخدام مُنشئ مجاني لصفحات الهبوط بالذكاء الاصطناعي](./build-smarter-with-a-free-ai-landing-page-generator.md)

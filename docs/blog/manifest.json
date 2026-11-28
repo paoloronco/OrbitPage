@@ -1347,6 +1347,14 @@
     },
     {
       "slug": "build-a-lead-capture-landing-page-that-owns-its-data",
+      "locale": "ar",
+      "title": "أنشئ صفحة هبوط لالتقاط العملاء المحتملين تمتلك بياناتها",
+      "published": "2026-11-01",
+      "revision": "d435c9b671951bf396d11c028f482dba85e5d00b57ddf24e11a55630c05f885d",
+      "sha256": "f0311e13a0872471a8ffc61fcf272158b7ddd60a831e51ec79fa3dadf810f00e"
+    },
+    {
+      "slug": "build-a-lead-capture-landing-page-that-owns-its-data",
       "locale": "de",
       "title": "Erstellen Sie eine Landingpage zur Lead-Erfassung, über deren Daten Sie die Kontrolle haben",
       "published": "2026-11-01",
@@ -1386,12 +1394,196 @@
       "sha256": "0536fe7bc46d82c0f3ae55c2c8d637e23457c66e8fdde26918abddec709c57b0"
     },
     {
+      "slug": "build-a-lead-capture-landing-page-that-owns-its-data",
+      "locale": "ja",
+      "title": "データを自分で管理できるリード獲得用ランディングページを構築する",
+      "published": "2026-11-01",
+      "revision": "52273e678f4d27359798551edf6eccb6775cf4a6aa0375f005dfad5f6d2dade1",
+      "sha256": "92fff61c2be09ea9417663e8a1ca631c089b703c5ecba8ccd7d35f144f73f53e"
+    },
+    {
+      "slug": "build-a-lead-capture-landing-page-that-owns-its-data",
+      "locale": "ko",
+      "title": "데이터를 직접 소유하는 리드 수집 랜딩 페이지 구축하기",
+      "published": "2026-11-01",
+      "revision": "e464598bf053c358cb6587364baaaf12ef19d9d8aa26a9847fad51fa11d49e6b",
+      "sha256": "1fcab10b23eb3c58f89a3ae52328dfdf4bfc975dc920db12e48775545eb2a235"
+    },
+    {
+      "slug": "build-a-lead-capture-landing-page-that-owns-its-data",
+      "locale": "nl",
+      "title": "Bouw een landingspagina voor leadgeneratie die je gegevens in eigen beheer houdt",
+      "published": "2026-11-01",
+      "revision": "b2a8125a8ffe371d4b65d2fefb588f5981e00ff15cedd74a22f9690cf3b948ef",
+      "sha256": "bed5dafc532996b47a2f1f6da08fd1fccb1a0a43420daf01c0856fc12bb18c45"
+    },
+    {
+      "slug": "build-a-lead-capture-landing-page-that-owns-its-data",
+      "locale": "pl",
+      "title": "Zbuduj stronę docelową do pozyskiwania leadów, która zapewnia Ci kontrolę nad danymi",
+      "published": "2026-11-01",
+      "revision": "bdb61a0677d1e30c3ff6082ddb7a3bd64f9fc3d7b045060cc13a3b950f388178",
+      "sha256": "5b21b60cd4cb2b8294e8d9957ede9dea85868df2d950409d96694ac77822f71a"
+    },
+    {
+      "slug": "build-a-lead-capture-landing-page-that-owns-its-data",
+      "locale": "pt",
+      "title": "Crie uma página de captura de leads que seja dona dos próprios dados",
+      "published": "2026-11-01",
+      "revision": "146067e1d0f2800196cba0a95e9631f8d1dedf87fe1e2e830449594697acb443",
+      "sha256": "67d32b787f3e5d30a4b7f06ce306c7c98058baf0e056134f395d7b1adebc346a"
+    },
+    {
+      "slug": "build-a-lead-capture-landing-page-that-owns-its-data",
+      "locale": "ru",
+      "title": "Создайте целевую страницу для сбора заявок, данные с которой будут принадлежать вам",
+      "published": "2026-11-01",
+      "revision": "133252c5a2886bc15873a3035ce60133f7d31328a8d21a60fe4f2c43cf055a43",
+      "sha256": "3640397627cbf7ecb7f404d87b53e4364f4bbec6a2dd0409ae7f62ffe4153662"
+    },
+    {
+      "slug": "build-a-lead-capture-landing-page-that-owns-its-data",
+      "locale": "tr",
+      "title": "Verilerinin Kontrolünü Elinde Tutan Bir Potansiyel Müşteri Toplama Açılış Sayfası Oluşturun",
+      "published": "2026-11-01",
+      "revision": "f8cc8d9cb33cdecd53c623707885633d7bea128a072bdab62e1e5638a1f2961e",
+      "sha256": "099ecc287c407c5ee6b3ee9e2cc292371b3d1fb4670fe16b6d07b2373d9eba23"
+    },
+    {
+      "slug": "build-a-lead-capture-landing-page-that-owns-its-data",
+      "locale": "zh",
+      "title": "构建一个数据自主掌控的潜在客户信息收集落地页",
+      "published": "2026-11-01",
+      "revision": "414d919793c170b701f1051adb809dbb03b1351371c9379a3d6c2e85b0e6be09",
+      "sha256": "b7659a115862fbd6d23b0665c504a34881aa8345c1ffc91ff11c25b87bc19539"
+    },
+    {
+      "slug": "self-hosting-ai-privacy-performance-and-implementation-guide",
+      "locale": "ar",
+      "title": "استضافة الذكاء الاصطناعي ذاتيًا: دليل الخصوصية والأداء والتنفيذ",
+      "published": "2026-10-31",
+      "revision": "210c33281d5a67a783c08528cbe05901d408c39b1315609cce4542efc215dff2",
+      "sha256": "c82d12ad0ea92fb86b59ddb5536bd82c4da7ddcdbab7e92a383e555f503ace12"
+    },
+    {
+      "slug": "self-hosting-ai-privacy-performance-and-implementation-guide",
+      "locale": "de",
+      "title": "KI selbst hosten: Leitfaden zu Datenschutz, Leistung und Implementierung",
+      "published": "2026-10-31",
+      "revision": "b891ac67965d92d1dfe9d08ddc6819e9a15827219c278d154229b3677d57354e",
+      "sha256": "8c62a6f03ab29a9aa5b610f80db7911700d55fac167cfa27b3af8d5cff5c8ec9"
+    },
+    {
       "slug": "self-hosting-ai-privacy-performance-and-implementation-guide",
       "locale": "en",
       "title": "Self Hosting AI: Privacy, Performance, and Implementation Guide",
       "published": "2026-10-31",
       "revision": "d5f91cbc0782dbc24135f79912c5d0c093fbcd92d3ed1dcc1138f6d16d30ebda",
       "sha256": "425c6518737f65d8fc07591df9f57324b3195ba9ad323bba1a7f0a613f0867b7"
+    },
+    {
+      "slug": "self-hosting-ai-privacy-performance-and-implementation-guide",
+      "locale": "es",
+      "title": "Alojamiento propio de IA: guía de privacidad, rendimiento e implementación",
+      "published": "2026-10-31",
+      "revision": "fbab4908f46cef11b89fc90753e0b3033905bdead4ab08f701dd9d30ee1b6629",
+      "sha256": "0ceb2683330236f91ca32c7113bcdc5f10f84a2e1508b5e5f7fb7e6b96783aa9"
+    },
+    {
+      "slug": "self-hosting-ai-privacy-performance-and-implementation-guide",
+      "locale": "fr",
+      "title": "Héberger soi-même une IA : guide sur la confidentialité, les performances et la mise en œuvre",
+      "published": "2026-10-31",
+      "revision": "ded3701138c5ae59cf4068d8317a7146c313d145d9f8f38b62ac8c28318db462",
+      "sha256": "23a62ebac2f05a6864d21e15fd9a262a1bebf10254d149939cafd970fa4ffd5f"
+    },
+    {
+      "slug": "self-hosting-ai-privacy-performance-and-implementation-guide",
+      "locale": "it",
+      "title": "IA in hosting autonomo: guida a privacy, prestazioni e implementazione",
+      "published": "2026-10-31",
+      "revision": "13488dede3b78f2c8703942ac2a44c1a774651bd4992ebc8cf486a5e6e3cbeaa",
+      "sha256": "a09e54e74eaa54c0a7a2e496b829bb196fee795e99cf44d78e5ff6005d3cd8ad"
+    },
+    {
+      "slug": "self-hosting-ai-privacy-performance-and-implementation-guide",
+      "locale": "ja",
+      "title": "AIのセルフホスティング：プライバシー、パフォーマンス、導入ガイド",
+      "published": "2026-10-31",
+      "revision": "5e61834a5d156a15d47b1efe7458a59f1ae4f8b3646a520961f4b1b58686efcd",
+      "sha256": "a9819ecbd5f272b5b614253444c6a682bfe9c9b258ea4b7bf5b5769c356083e4"
+    },
+    {
+      "slug": "self-hosting-ai-privacy-performance-and-implementation-guide",
+      "locale": "ko",
+      "title": "AI 셀프 호스팅: 개인정보 보호, 성능 및 구현 가이드",
+      "published": "2026-10-31",
+      "revision": "22d16e7b52003134de98af8f1fa8807eb5d17c112ec43011bf262bd50313b3e8",
+      "sha256": "aa781351f16843d6e292a8d263c5c3fc0df38c76a3b0e800cc125971395877b8"
+    },
+    {
+      "slug": "self-hosting-ai-privacy-performance-and-implementation-guide",
+      "locale": "nl",
+      "title": "AI zelf hosten: gids voor privacy, prestaties en implementatie",
+      "published": "2026-10-31",
+      "revision": "6a09efadf23fe45c523767582130807fd49e6d25253ecd5f69e1683738794120",
+      "sha256": "af20613f96158d9a4ad9d0564e37dac45f37d73e0bf7c0881efaf2b997e62f3b"
+    },
+    {
+      "slug": "self-hosting-ai-privacy-performance-and-implementation-guide",
+      "locale": "pl",
+      "title": "Samodzielne hostowanie AI: przewodnik po prywatności, wydajności i wdrażaniu",
+      "published": "2026-10-31",
+      "revision": "25a3c3120ad7cbadf36d748bf9b6fc8cd9b7fa943c4644f559288a1332f08a0e",
+      "sha256": "f167fd4daf0dc976845e9ed6aafc7b37c443ab0923a296cbcfede5da8343d027"
+    },
+    {
+      "slug": "self-hosting-ai-privacy-performance-and-implementation-guide",
+      "locale": "pt",
+      "title": "IA auto-hospedada: guia de privacidade, desempenho e implementação",
+      "published": "2026-10-31",
+      "revision": "e6bb4d6c76ba397b746d4dfbd0dedf7161d841a8a3503b56bfcad5433efc2839",
+      "sha256": "33cc0795c46b6cdf8da6211be75656563273c3bf8ae52f732fa4b3c6a4bb1fd1"
+    },
+    {
+      "slug": "self-hosting-ai-privacy-performance-and-implementation-guide",
+      "locale": "ru",
+      "title": "Самостоятельный хостинг ИИ: руководство по конфиденциальности, производительности и внедрению",
+      "published": "2026-10-31",
+      "revision": "30f5de0df164ed20b25ef6256abb9c71a35f0d22eb03ca7a57d5508673d7f6d0",
+      "sha256": "bf741961c0eb5c5625f18244c748bb4286260e78ec023329f69c3b485ca932c8"
+    },
+    {
+      "slug": "self-hosting-ai-privacy-performance-and-implementation-guide",
+      "locale": "tr",
+      "title": "Kendi Sunucunuzda Yapay Zekâ Barındırma: Gizlilik, Performans ve Uygulama Rehberi",
+      "published": "2026-10-31",
+      "revision": "17741b338731bdf5f9fc049292d9c58113eb8831443de8b1d72c61c8d00bc8e9",
+      "sha256": "f637852acd31ffd8d7ab9ac32876a0bc309f0ab860620bb20c8e71db25d79b41"
+    },
+    {
+      "slug": "self-hosting-ai-privacy-performance-and-implementation-guide",
+      "locale": "zh",
+      "title": "AI 自托管：隐私、性能与实施指南",
+      "published": "2026-10-31",
+      "revision": "3b307f79ea933602e6742917c165e9f172809c016f5dfd302d589102a814f9de",
+      "sha256": "085c302d7b7d175b394e7164c963bdd9d5ff6b6fc1d5ebe0930f2eb56cb60712"
+    },
+    {
+      "slug": "one-page-website-seo-the-2026-guide-to-ranking-single-pages",
+      "locale": "ar",
+      "title": "تحسين محركات البحث لمواقع الصفحة الواحدة: دليل 2026 لتحسين ترتيب الصفحات المنفردة",
+      "published": "2026-10-30",
+      "revision": "8ee17929294e175415a763572b6ffb3cc2abbbee092df4e3983a5be9766393d1",
+      "sha256": "72b679562dd5e2d55793ddd8bbd5242bc6bf6db2fc6faaf9a40633a0c843ea71"
+    },
+    {
+      "slug": "one-page-website-seo-the-2026-guide-to-ranking-single-pages",
+      "locale": "de",
+      "title": "SEO für einseitige Websites: Der Leitfaden 2026 für bessere Rankings mit einzelnen Seiten",
+      "published": "2026-10-30",
+      "revision": "0fb53d45c9d53b1aee351d33fd52ff2735b11c0175865c70e09327c3a1b7b0ba",
+      "sha256": "b241304dd9e473fe85fbf8a649dfff8e2f9222a79ab4a9ca15c39b04a692d9ae"
     },
     {
       "slug": "one-page-website-seo-the-2026-guide-to-ranking-single-pages",
@@ -1402,6 +1594,110 @@
       "sha256": "a741a0b5decc4961855d0be6b7ebb13632418148354b09a9f0ba70d3ccd3ff24"
     },
     {
+      "slug": "one-page-website-seo-the-2026-guide-to-ranking-single-pages",
+      "locale": "es",
+      "title": "SEO para sitios web de una sola página: guía de 2026 para posicionar páginas individuales",
+      "published": "2026-10-30",
+      "revision": "54c2dbbbd62b5fea4b9fce15034cc7bb69c04c494606dde3d925de7b2050b4e5",
+      "sha256": "7d4840fc6261bd34338c839abfd32e990474fd2c0a45614979d821de248cb82f"
+    },
+    {
+      "slug": "one-page-website-seo-the-2026-guide-to-ranking-single-pages",
+      "locale": "fr",
+      "title": "SEO des sites web d’une seule page : le guide 2026 pour positionner les pages uniques",
+      "published": "2026-10-30",
+      "revision": "87ac381e4bc58a20e7e8e082719173703522635f578fd5bcaa057079e398f96e",
+      "sha256": "f3221a3b1597df637e404563e3a6de531f28f856575cee639000de2c78bdd178"
+    },
+    {
+      "slug": "one-page-website-seo-the-2026-guide-to-ranking-single-pages",
+      "locale": "it",
+      "title": "SEO per i siti web a pagina singola: la guida 2026 per posizionare pagine singole",
+      "published": "2026-10-30",
+      "revision": "790183f5b435eeeb0b3dd3276d7ea38de3f7a5bddb21886a30f0d1d87b1cc54f",
+      "sha256": "347978a9332eb4bc28c8723ac1f105c7944af2592ca0cb645be433968c0738e9"
+    },
+    {
+      "slug": "one-page-website-seo-the-2026-guide-to-ranking-single-pages",
+      "locale": "ja",
+      "title": "1ページウェブサイトのSEO：単一ページで検索順位を上げるための2026年版ガイド",
+      "published": "2026-10-30",
+      "revision": "637cc7f1b6520cbb929f3c0584a3ea313b1e8df725be4b338c1c541201180ecc",
+      "sha256": "1b66ee1e842666982d46966a64b9847626323b5496bf7fe5d2ad677f03716feb"
+    },
+    {
+      "slug": "one-page-website-seo-the-2026-guide-to-ranking-single-pages",
+      "locale": "ko",
+      "title": "원페이지 웹사이트 SEO: 단일 페이지 순위 높이기를 위한 2026년 가이드",
+      "published": "2026-10-30",
+      "revision": "8592e29bc3333e2d22466c35bd39bca402ba1b45bba345a7b22cdbcc77163dd3",
+      "sha256": "b8fd6185163668b5da70bde8600fb911a837ff97ffeb5494c0a2d6f381c95e8b"
+    },
+    {
+      "slug": "one-page-website-seo-the-2026-guide-to-ranking-single-pages",
+      "locale": "nl",
+      "title": "SEO voor websites van één pagina: de gids voor 2026 om hoger te scoren met pagina's met één pagina",
+      "published": "2026-10-30",
+      "revision": "0113ab6ae3c504fff604f4d93fa478ff7bdec03bd1e9a99a6215e822d57696f4",
+      "sha256": "5ba29b50318635e79f8ea4f544c502855a1b376d106647a4f05177a97cfe4543"
+    },
+    {
+      "slug": "one-page-website-seo-the-2026-guide-to-ranking-single-pages",
+      "locale": "pl",
+      "title": "SEO witryn jednostronicowych: przewodnik na 2026 rok po pozycjonowaniu stron jednostronicowych",
+      "published": "2026-10-30",
+      "revision": "ecda8f9608600c0b21379dde493f0f620562b8f99ea41a1836b057a987baeb81",
+      "sha256": "7f1daa95279ed231a26489cf9ff5e30f21a7a3ef97181cdff5bc75c95476de40"
+    },
+    {
+      "slug": "one-page-website-seo-the-2026-guide-to-ranking-single-pages",
+      "locale": "pt",
+      "title": "SEO para sites de uma página: o guia de 2026 para posicionar páginas únicas",
+      "published": "2026-10-30",
+      "revision": "0ab474857a99c520546a6c0a717dbe35eff6af969a7a3973e5a0ad3faf1a3214",
+      "sha256": "b9f6842a07fcff2b959a6bcae37d5f4b4210c7446bb741ef4b54b5a4f9801957"
+    },
+    {
+      "slug": "one-page-website-seo-the-2026-guide-to-ranking-single-pages",
+      "locale": "ru",
+      "title": "SEO одностраничных сайтов: руководство 2026 года по продвижению одной страницы",
+      "published": "2026-10-30",
+      "revision": "22b4aca992f1734e14024fdeba0988e760adfcf5aa50e397d9534cb669731870",
+      "sha256": "136c063b23154f93a7f21ecbbaa48c844918e72f60a8d0fbca49ed05ff5413a0"
+    },
+    {
+      "slug": "one-page-website-seo-the-2026-guide-to-ranking-single-pages",
+      "locale": "tr",
+      "title": "Tek Sayfalı Web Sitesi SEO’su: Tek Sayfaları Üst Sıralara Taşımak İçin 2026 Rehberi",
+      "published": "2026-10-30",
+      "revision": "c41540f07c3eac0097e0982c3f72a45495d6d21b25652fa31d3a73af1cbf432c",
+      "sha256": "14958c6d168029d1b8ec223f39eb957272f04a7684bac35f3f63c69125f03af4"
+    },
+    {
+      "slug": "one-page-website-seo-the-2026-guide-to-ranking-single-pages",
+      "locale": "zh",
+      "title": "单页网站 SEO：2026 年单页排名指南",
+      "published": "2026-10-30",
+      "revision": "42d0754bb65170381ae804d51c967e1314e6534da2a83142c10cb0a1644e600a",
+      "sha256": "34561e38790623de5cfde42b61921012c92b857dfe0a1c13ce37fa4a71906e67"
+    },
+    {
+      "slug": "build-smarter-with-a-free-ai-landing-page-generator",
+      "locale": "ar",
+      "title": "أنشئ بذكاء أكبر باستخدام مُنشئ مجاني لصفحات الهبوط بالذكاء الاصطناعي",
+      "published": "2026-10-28",
+      "revision": "20201b9a1786a42b90f71a9689101d77f4867cec62d2415c2019fceb170bd9a5",
+      "sha256": "ba23ce423734c9c31d66d228bb9de2add0e0bf9210f5840bc5e93a8e350a8108"
+    },
+    {
+      "slug": "build-smarter-with-a-free-ai-landing-page-generator",
+      "locale": "de",
+      "title": "Intelligenter arbeiten mit einem kostenlosen KI-Landingpage-Generator",
+      "published": "2026-10-28",
+      "revision": "79df0335afd5f621a4e14206b3f2189dc38111f2b3eeaf8a859343296e2b4716",
+      "sha256": "b7d18d57138f307ebd2b7cf71732560bec84375c1bd0c0506d690d33fc136bc5"
+    },
+    {
       "slug": "build-smarter-with-a-free-ai-landing-page-generator",
       "locale": "en",
       "title": "Build Smarter with a Free AI Landing Page Generator",
@@ -1410,12 +1706,116 @@
       "sha256": "ddb1a3e3dc52013388dba15369efd33a04fa726f32dd428553905ed60e11cfed"
     },
     {
+      "slug": "build-smarter-with-a-free-ai-landing-page-generator",
+      "locale": "es",
+      "title": "Crea de forma más inteligente con un generador gratuito de páginas de destino con IA",
+      "published": "2026-10-28",
+      "revision": "af0642bfce2faec17ab9ebc4309f745cee5f3ceed73242857736a5975ebe9480",
+      "sha256": "57aa11a5d241799832060a0e25571fa97c7a9b1164a15d5d940ad3f2b277c459"
+    },
+    {
+      "slug": "build-smarter-with-a-free-ai-landing-page-generator",
+      "locale": "fr",
+      "title": "Créez plus intelligemment avec un générateur gratuit de pages d’atterrissage par IA",
+      "published": "2026-10-28",
+      "revision": "b63aba4e62b79acd10d7e8e9abcd6106793c5c65d8edb2b82b13ea43d776fc0e",
+      "sha256": "ab7db05e590f289bb71f164c03cd48b2b6b911fb979bbf2dd104ecf0c2764428"
+    },
+    {
+      "slug": "build-smarter-with-a-free-ai-landing-page-generator",
+      "locale": "it",
+      "title": "Crea in modo più intelligente con un generatore gratuito di landing page basato sull’IA",
+      "published": "2026-10-28",
+      "revision": "ec5fd61023c9f2dde2ccb958a7f0af9050bd9f786519c711551ab742cb703ac4",
+      "sha256": "3a25a1c9758ec1efe38d55fc10d38dcc30c9579fae0160f97504fe3dff08dacf"
+    },
+    {
+      "slug": "build-smarter-with-a-free-ai-landing-page-generator",
+      "locale": "ja",
+      "title": "無料のAIランディングページジェネレーターで、よりスマートに構築",
+      "published": "2026-10-28",
+      "revision": "11cd09e375d1639f39ae3d7cb4398d32aef3afc193f6ee4bafaef45c7c8a37a1",
+      "sha256": "93cd280f39d2a73dc078481351b9616672bb8cc61df94d8a115301dca728ab41"
+    },
+    {
+      "slug": "build-smarter-with-a-free-ai-landing-page-generator",
+      "locale": "ko",
+      "title": "무료 AI 랜딩 페이지 생성기로 더 스마트하게 구축하기",
+      "published": "2026-10-28",
+      "revision": "2c90d078869c133bdac4b1f5a44911b9c177880980a1b90599cb93b249955cc4",
+      "sha256": "578622596f0fed54f2e083c337b1cb94dddbb9eead9f0c9c8238c93a2bdced6b"
+    },
+    {
+      "slug": "build-smarter-with-a-free-ai-landing-page-generator",
+      "locale": "nl",
+      "title": "Bouw slimmer met een gratis AI-generator voor landingspagina’s",
+      "published": "2026-10-28",
+      "revision": "a7d9a17bc83c6c52ee6d17490703a0d9e5ac12617b655020b77aa2ff7e5fcc61",
+      "sha256": "1a2e8a9eb5bcccbe0bd25e966321e5f1174b765289cb587060c48618d24a4d09"
+    },
+    {
+      "slug": "build-smarter-with-a-free-ai-landing-page-generator",
+      "locale": "pl",
+      "title": "Twórz sprytniej dzięki darmowemu generatorowi stron docelowych opartemu na AI",
+      "published": "2026-10-28",
+      "revision": "eb5f5efd7dcdcd741f05d77324f8c143c22cb249822a54090383d6050bff91f7",
+      "sha256": "a99daa6eaec6dd7fe25b55b13ec1316f2e18cec2ec00ffe4f35e36f14f4e4582"
+    },
+    {
+      "slug": "build-smarter-with-a-free-ai-landing-page-generator",
+      "locale": "pt",
+      "title": "Crie de forma mais inteligente com um gerador gratuito de landing pages com IA",
+      "published": "2026-10-28",
+      "revision": "03d863c04992c092e7e62cfe5c9f98610f3986256deb669aa0c0412b9c29ce0e",
+      "sha256": "3995382f8fbbb841da41ba64326cd5ded62977f327e54288ed80a4599d33a512"
+    },
+    {
+      "slug": "build-smarter-with-a-free-ai-landing-page-generator",
+      "locale": "ru",
+      "title": "Создавайте эффективнее с бесплатным генератором целевых страниц на базе ИИ",
+      "published": "2026-10-28",
+      "revision": "ef05ea0e678a8ee8c3a3f2c60a9294658cb2c85857d2494a6482afaa2641eb03",
+      "sha256": "3693ee26ba8c7055cc5067adb276d7a5facdc7035037722551b4833cd44b7842"
+    },
+    {
+      "slug": "build-smarter-with-a-free-ai-landing-page-generator",
+      "locale": "tr",
+      "title": "Ücretsiz Bir Yapay Zekâ Açılış Sayfası Oluşturucuyla Daha Akıllıca Üretin",
+      "published": "2026-10-28",
+      "revision": "d598ae8c2481a0fe3e2b87dcffbb08c4d69c6460ac70a2cf9daaa52adeff8d96",
+      "sha256": "e95c9eff911bc97a1a42474a2b686dc03d5ec12b2a5f6df5d6971c5a46197267"
+    },
+    {
+      "slug": "build-smarter-with-a-free-ai-landing-page-generator",
+      "locale": "zh",
+      "title": "使用免费的 AI 落地页生成器，更聪明地打造网站",
+      "published": "2026-10-28",
+      "revision": "4e3c27e8ae15ac4344a71457d43cce05c29dda3b72c301f564294d156aec97f1",
+      "sha256": "e49e69c5f791c6d6d7b6ef035a0b3f52d0899f8d0baf9fb0750a27bf31308804"
+    },
+    {
       "slug": "how-to-choose-a-digital-business-card-creator-in-2026",
       "locale": "en",
       "title": "How to Choose a Digital Business Card Creator in 2026",
       "published": "2026-10-27",
       "revision": "c1cf86e02e37ba2d29ab782b4a8bfdddde72a562669350d04017efd51f5ce92b",
       "sha256": "bce8f7c79d7bab2f537d6794ce2316fe10e9c753759770619ccd4d19182d22ec"
+    },
+    {
+      "slug": "how-to-choose-a-digital-business-card-creator-in-2026",
+      "locale": "es",
+      "title": "Cómo elegir un creador de tarjetas de visita digitales en 2026",
+      "published": "2026-10-27",
+      "revision": "2d7bb0ccdc6d14efb58e5ffb431f23a1a5f1ec17a93d52392504d870c669b4a6",
+      "sha256": "4a8ad5a43c9a82904051e3e4089a6de004fc4d130d151c50aaa7ff3d8783e874"
+    },
+    {
+      "slug": "how-to-choose-a-digital-business-card-creator-in-2026",
+      "locale": "it",
+      "title": "Come scegliere un creatore di biglietti da visita digitali nel 2026",
+      "published": "2026-10-27",
+      "revision": "e2cee195bab1563a391857124a9aab10f1959a7fc47441b8e6f153dc211adcee",
+      "sha256": "f760da1448f981f6a3da484065226526a1cc4b784d8bd19854f65c90b3ee859a"
     },
     {
       "slug": "what-is-a-bio-site-the-guide-to-open-source-link-management",

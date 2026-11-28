@@ -15,3 +15,7 @@
 - 2026-11-03 — [Cómo crear un sitio de marca personal que genere conversiones](./how-to-build-a-high-converting-personal-branding-site.md)
 - 2026-11-02 — [¿Qué es un agregador de enlaces? Guía 2026 para reunir enlaces en una sola página](./what-is-a-link-aggregator-the-2026-guide-to-one-page-links.md)
 - 2026-11-01 — [Crea una página de destino para captar clientes potenciales que sea dueña de sus datos](./build-a-lead-capture-landing-page-that-owns-its-data.md)
+- 2026-10-31 — [Alojamiento propio de IA: guía de privacidad, rendimiento e implementación](./self-hosting-ai-privacy-performance-and-implementation-guide.md)
+- 2026-10-30 — [SEO para sitios web de una sola página: guía de 2026 para posicionar páginas individuales](./one-page-website-seo-the-2026-guide-to-ranking-single-pages.md)
+- 2026-10-28 — [Crea de forma más inteligente con un generador gratuito de páginas de destino con IA](./build-smarter-with-a-free-ai-landing-page-generator.md)
+- 2026-10-27 — [Cómo elegir un creador de tarjetas de visita digitales en 2026](./how-to-choose-a-digital-business-card-creator-in-2026.md)

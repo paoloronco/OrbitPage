@@ -14,3 +14,7 @@
 - 2026-11-04 — [Wybór platformy cyfrowych wizytówek w 2026 roku](./choosing-digital-business-card-platforms-in-2026.md)
 - 2026-11-03 — [Jak zbudować skuteczną witrynę budującą markę osobistą](./how-to-build-a-high-converting-personal-branding-site.md)
 - 2026-11-02 — [Czym jest agregator linków? Przewodnik po stronach z jednym linkiem na 2026 rok](./what-is-a-link-aggregator-the-2026-guide-to-one-page-links.md)
+- 2026-11-01 — [Zbuduj stronę docelową do pozyskiwania leadów, która zapewnia Ci kontrolę nad danymi](./build-a-lead-capture-landing-page-that-owns-its-data.md)
+- 2026-10-31 — [Samodzielne hostowanie AI: przewodnik po prywatności, wydajności i wdrażaniu](./self-hosting-ai-privacy-performance-and-implementation-guide.md)
+- 2026-10-30 — [SEO witryn jednostronicowych: przewodnik na 2026 rok po pozycjonowaniu stron jednostronicowych](./one-page-website-seo-the-2026-guide-to-ranking-single-pages.md)
+- 2026-10-28 — [Twórz sprytniej dzięki darmowemu generatorowi stron docelowych opartemu na AI](./build-smarter-with-a-free-ai-landing-page-generator.md)
