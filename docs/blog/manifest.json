@@ -2243,6 +2243,14 @@
     },
     {
       "slug": "the-best-digital-business-card-for-2026-own-your-identity",
+      "locale": "ar",
+      "title": "أفضل بطاقة أعمال رقمية لعام 2026: امتلك هويتك",
+      "published": "2026-10-23",
+      "revision": "cd5f6a78b38d409ae6acc021cf5894a18912086d1d03f0c31480efe674dedd84",
+      "sha256": "65e1e217902025ff44ef0c5eda7414d04640cb83b31f0a3d37beaa13aa69bb34"
+    },
+    {
+      "slug": "the-best-digital-business-card-for-2026-own-your-identity",
       "locale": "de",
       "title": "Die beste digitale Visitenkarte für 2026: Behalten Sie die Kontrolle über Ihre Identität",
       "published": "2026-10-23",
@@ -2283,11 +2291,83 @@
     },
     {
       "slug": "the-best-digital-business-card-for-2026-own-your-identity",
+      "locale": "ja",
+      "title": "2026年のおすすめデジタル名刺：自分のアイデンティティを自分のものに",
+      "published": "2026-10-23",
+      "revision": "237bee8059e2928a0787dd918badd94a586cc34b0f9169cbb4401b977f67e46d",
+      "sha256": "349eafa70135b9bcfa27622e16791ed6bd9659fe8d5b161bbdd67a0525b3ef6c"
+    },
+    {
+      "slug": "the-best-digital-business-card-for-2026-own-your-identity",
+      "locale": "ko",
+      "title": "2026년 최고의 디지털 명함: 나만의 정체성을 소유하세요",
+      "published": "2026-10-23",
+      "revision": "9c585ba1a9d8f6304f6d3c22fefb2d41c422ca77de096c300fbb8795ed00a5a9",
+      "sha256": "ef58e97c668117afd23e118b799ecf332983daa495364115c4041ea160c5e39b"
+    },
+    {
+      "slug": "the-best-digital-business-card-for-2026-own-your-identity",
+      "locale": "nl",
+      "title": "Het beste digitale visitekaartje voor 2026: wees eigenaar van je identiteit",
+      "published": "2026-10-23",
+      "revision": "0e35997c29503391fbeb845c66e45cd76d75b8a8a235c47ea464fca310057759",
+      "sha256": "c4ebe5765102c07605452c5340d1d7c897de3e06169a79041cfccd7337a72ccf"
+    },
+    {
+      "slug": "the-best-digital-business-card-for-2026-own-your-identity",
+      "locale": "pl",
+      "title": "Najlepsza cyfrowa wizytówka na 2026 rok: miej swoją tożsamość pod kontrolą",
+      "published": "2026-10-23",
+      "revision": "d8d87721e135cce2ff148e48a0921428d6608de6fccd1613cc27ca602e947754",
+      "sha256": "7851d8711ab30d4ecfd59732f42e511479c4f830968072dea4d8268660086d65"
+    },
+    {
+      "slug": "the-best-digital-business-card-for-2026-own-your-identity",
       "locale": "pt",
       "title": "O melhor cartão de visita digital para 2026: seja dono da sua identidade",
       "published": "2026-10-23",
       "revision": "9d7aa151ac0bcdd1aa819092e6ee95ee803d6d3027a49f1e710218517d944a02",
       "sha256": "e87443b49407eeff34d01a5054a63cf6580874102685e3c720512af67fef2d16"
+    },
+    {
+      "slug": "the-best-digital-business-card-for-2026-own-your-identity",
+      "locale": "ru",
+      "title": "Лучшая цифровая визитка 2026 года: владейте своей идентичностью",
+      "published": "2026-10-23",
+      "revision": "1fb82aa09d67500dcc450978bf71bf05ac4749537a0bf6df5795b73a4700fc37",
+      "sha256": "9837d3fce31be4843158b0bf776079ba7c7ae673351be075ffe260cf3a3dc5b9"
+    },
+    {
+      "slug": "the-best-digital-business-card-for-2026-own-your-identity",
+      "locale": "tr",
+      "title": "2026'nın En İyi Dijital Kartviziti: Kimliğinizin Sahibi Olun",
+      "published": "2026-10-23",
+      "revision": "d50d65141647e9e030598cd63368da44603db66c60424cc07f3e018dae336d1f",
+      "sha256": "3557ce7e9ef2b99fa771634430e28622ecae1ebeea9c8ea51e190f987a2dead4"
+    },
+    {
+      "slug": "the-best-digital-business-card-for-2026-own-your-identity",
+      "locale": "zh",
+      "title": "2026 年最佳数字名片：掌握自己的身份",
+      "published": "2026-10-23",
+      "revision": "aba0eb8c8f76995f66397e645cc3d2d1c648daf252b72ba09d134a6dd414fe6a",
+      "sha256": "eec8926994a8b05a6cd8448cc894954443bc7a03f9471ad98b6c6d85ec82184a"
+    },
+    {
+      "slug": "build-a-digital-art-portfolio-that-converts-in-2026",
+      "locale": "ar",
+      "title": "أنشئ معرض أعمال للفن الرقمي يحقق النتائج في 2026",
+      "published": "2026-10-22",
+      "revision": "7054b556320ea217e79b29b0722f6232143844d8e23f268a9e08d70b71be70f7",
+      "sha256": "18bb697a50bfdb74fb402ccebcae382057f6d5e49383c86404cf5409211f3236"
+    },
+    {
+      "slug": "build-a-digital-art-portfolio-that-converts-in-2026",
+      "locale": "de",
+      "title": "Ein Portfolio für digitale Kunst erstellen, das 2026 überzeugt",
+      "published": "2026-10-22",
+      "revision": "f74a6a9a6e9ccbfb9a811140c6a1e1c78375e233f266fddc553d45b23940dafd",
+      "sha256": "8c4519115493bf169e8c22fc84eaef7c7d7fb89c6fee8646ddc7377fe3bbf6f3"
     },
     {
       "slug": "build-a-digital-art-portfolio-that-converts-in-2026",
@@ -2298,12 +2378,220 @@
       "sha256": "59ce168475d18a3a76324ac8fc30216ddaf580e2d927f6076a9e67f10cac12da"
     },
     {
+      "slug": "build-a-digital-art-portfolio-that-converts-in-2026",
+      "locale": "es",
+      "title": "Crea un portafolio de arte digital que convierta en 2026",
+      "published": "2026-10-22",
+      "revision": "c3fa8a4bf9e27f46dfef63739bac332f860686c114fa06f2144669263acbb3dc",
+      "sha256": "4ec18a7ccfc83ee064dd5da9caf785d9a4f8114c427b0c057f802608d77db756"
+    },
+    {
+      "slug": "build-a-digital-art-portfolio-that-converts-in-2026",
+      "locale": "fr",
+      "title": "Créer un portfolio d’art numérique qui convertit en 2026",
+      "published": "2026-10-22",
+      "revision": "6e5d3f22fdc38c1419e8a86a79887076a95dd2df1b1fcf07dd595f6f9b27d130",
+      "sha256": "42c7a758d218bccac243ee7be859d14f19ef0e11fe6588408cc0cacc21eb72dc"
+    },
+    {
+      "slug": "build-a-digital-art-portfolio-that-converts-in-2026",
+      "locale": "it",
+      "title": "Crea un portfolio di arte digitale che converte nel 2026",
+      "published": "2026-10-22",
+      "revision": "f3872ca07ed0e15b5a2e11a399c5e881f7af745ec5ecfe8d61191d85fe730197",
+      "sha256": "59cbbf668ef50847cff95c44b8e8e45ecc384848bff3175a95b131f11d6702aa"
+    },
+    {
+      "slug": "build-a-digital-art-portfolio-that-converts-in-2026",
+      "locale": "ja",
+      "title": "2026年に成果につながるデジタルアートポートフォリオを作る",
+      "published": "2026-10-22",
+      "revision": "db7e8aa2c0d6b3c68f756c2ec7cb8bb254cd8d02d767c663ca282533e05f514f",
+      "sha256": "799ba139d99a14413a592264f87c18a7f18ce6285e43b6b9b33f1c115fbd09c8"
+    },
+    {
+      "slug": "build-a-digital-art-portfolio-that-converts-in-2026",
+      "locale": "ko",
+      "title": "2026년에 의뢰로 이어지는 디지털 아트 포트폴리오 만들기",
+      "published": "2026-10-22",
+      "revision": "53782ea20ab2761cb2aeae4499894f222e4ab506adbdf1d89c9ea94d63f4b783",
+      "sha256": "4d48d6501c0f4cef17a849747e13508af5dffa861ef50b055eb97f02207e3b71"
+    },
+    {
+      "slug": "build-a-digital-art-portfolio-that-converts-in-2026",
+      "locale": "nl",
+      "title": "Bouw in 2026 een digitaal kunstportfolio dat converteert",
+      "published": "2026-10-22",
+      "revision": "074ec12a5b9d6da394568caf09cd75bec398b3b6255e10b2d9a134b70e552883",
+      "sha256": "8bfb57d08f6c4f203fb9720fa33acb157820f0fc9b0fe81fcfbf985f37250222"
+    },
+    {
+      "slug": "build-a-digital-art-portfolio-that-converts-in-2026",
+      "locale": "pl",
+      "title": "Stwórz portfolio sztuki cyfrowej, które przynosi efekty w 2026 roku",
+      "published": "2026-10-22",
+      "revision": "6dbe4c70573459d1adcc95a837878c2fbfb0bd18a4819bf80634152356814fba",
+      "sha256": "5d9d1c6bf094b9c5b30b49414096105e67f023fca82ad15253f6a0473466b369"
+    },
+    {
+      "slug": "build-a-digital-art-portfolio-that-converts-in-2026",
+      "locale": "pt",
+      "title": "Crie um portfólio de arte digital que converte em 2026",
+      "published": "2026-10-22",
+      "revision": "d527889c53b8a8e07e3ef144d52017fe28b944696dac5dbdf4f76fc3177fef8c",
+      "sha256": "2dd597c827446b61f461c77308d371f0b609f087c3f8de7b32915eca2e814acc"
+    },
+    {
+      "slug": "build-a-digital-art-portfolio-that-converts-in-2026",
+      "locale": "ru",
+      "title": "Создайте портфолио цифрового художника, которое будет привлекать клиентов, в 2026 году",
+      "published": "2026-10-22",
+      "revision": "f2528c9dfd6470cfe57040c9d3ce9da23188dff87704d075afd756aef574fff0",
+      "sha256": "75fc6801fb727aef9d1e92f6c3166d10040a5ccc3b717e3ebefbfacfb0c2d665"
+    },
+    {
+      "slug": "build-a-digital-art-portfolio-that-converts-in-2026",
+      "locale": "tr",
+      "title": "2026’da Dönüşüm Sağlayan Bir Dijital Sanat Portföyü Oluşturun",
+      "published": "2026-10-22",
+      "revision": "1478263278e7ff621c680b3c5b5b7bc3251a457f51b62fc2180bc733718ac4c3",
+      "sha256": "230222e707e15f2ced15f8114abb427a5eea20b4df53208f9a1b23798c865462"
+    },
+    {
+      "slug": "build-a-digital-art-portfolio-that-converts-in-2026",
+      "locale": "zh",
+      "title": "打造能在 2026 年促成转化的数字艺术作品集",
+      "published": "2026-10-22",
+      "revision": "450b67bea675d40fd05596f01c9ec9ca0e65895c56acb8d44a1509b3daefd1b9",
+      "sha256": "551a289812cc45f1b904fa69c27f3cc0a89ff4760396070115742ed393d2669a"
+    },
+    {
+      "slug": "best-link-in-bio-platforms-open-source-vs-proprietary",
+      "locale": "ar",
+      "title": "أفضل منصات الروابط في النبذة التعريفية: مفتوحة المصدر مقابل مملوكة",
+      "published": "2026-10-21",
+      "revision": "cd7a53c0e895f2a05d8341da018e1d0f893671df65b65dc7032da0ccee6a80c0",
+      "sha256": "4332cae65cd3264c755cac0702e1432e5cbb563b598231d706d5358b8932db62"
+    },
+    {
+      "slug": "best-link-in-bio-platforms-open-source-vs-proprietary",
+      "locale": "de",
+      "title": "Die besten Link-in-Bio-Plattformen: Open Source vs. proprietär",
+      "published": "2026-10-21",
+      "revision": "bbdd1b7f16452fb79102164d2403dbd6113451d95eb13bce2b5eb0db8d1c97c8",
+      "sha256": "d45ad5083311c836c3f9337ee8413af22c4235fa776cae181698573c2ca29354"
+    },
+    {
       "slug": "best-link-in-bio-platforms-open-source-vs-proprietary",
       "locale": "en",
       "title": "Best Link in Bio Platforms: Open-Source vs. Proprietary",
       "published": "2026-10-21",
       "revision": "4bb5f6d5f421d39bf945dad60bcb4dea23a8be07a29c7694b4d46f23fcace6ce",
       "sha256": "f033ae931fed9a8276936a8d68ae57759973e9c78d26d7fff3ef11f951ec1dc5"
+    },
+    {
+      "slug": "best-link-in-bio-platforms-open-source-vs-proprietary",
+      "locale": "es",
+      "title": "Las mejores plataformas de link in bio: código abierto frente a propietarias",
+      "published": "2026-10-21",
+      "revision": "0b6d6b489fa3ce922f2be6ada676d8e2dcce5882cd38cbb392e5a265449ee077",
+      "sha256": "74c21ab0538b6d7f4b4848431e228a8a1e298e9785da6068af42ca455144c5d2"
+    },
+    {
+      "slug": "best-link-in-bio-platforms-open-source-vs-proprietary",
+      "locale": "fr",
+      "title": "Meilleures plateformes de liens en bio : open source ou propriétaires",
+      "published": "2026-10-21",
+      "revision": "ee45dae19c567c1889d5a5a782086191d99a08088235e3632a72e8586d89a6ed",
+      "sha256": "c4b5b4d6be59d16b2609fc13658fd8fc4e2d18963ddede337f9a7443f1cff2fb"
+    },
+    {
+      "slug": "best-link-in-bio-platforms-open-source-vs-proprietary",
+      "locale": "it",
+      "title": "Le migliori piattaforme link in bio: open source o proprietarie",
+      "published": "2026-10-21",
+      "revision": "8fb31fa1925fdab2946833d179a5a75a55453d6a04ea0997fefe3b305d465509",
+      "sha256": "1fdeb56c008b6e3ff9dbda94bbfb015db7c3d73eab8d38a13ce3d6dd318a914d"
+    },
+    {
+      "slug": "best-link-in-bio-platforms-open-source-vs-proprietary",
+      "locale": "ja",
+      "title": "おすすめのリンクインバイオプラットフォーム：オープンソースとプロプライエタリの比較",
+      "published": "2026-10-21",
+      "revision": "33eae259e3b2e4401a7ea42d26f204d0b31d4efdc1e08762c77da874e890141f",
+      "sha256": "e73f8cc5675d3040dd6f66f438f2ddf8c688cd05e168771de2a02817abefa273"
+    },
+    {
+      "slug": "best-link-in-bio-platforms-open-source-vs-proprietary",
+      "locale": "ko",
+      "title": "최고의 링크 인 바이오 플랫폼: 오픈 소스와 독점형 비교",
+      "published": "2026-10-21",
+      "revision": "03a5ded0d2d4de5340a9fb5ecf938713183ee4e94ae4cff7a6eb3f7422ee48bc",
+      "sha256": "d3cb27a482a9af895e3cd4b840dcbee0146232bfa9d1321ecb471736176d63ea"
+    },
+    {
+      "slug": "best-link-in-bio-platforms-open-source-vs-proprietary",
+      "locale": "nl",
+      "title": "De beste link-in-bio-platforms: open source versus propriëtair",
+      "published": "2026-10-21",
+      "revision": "66a62f0c4238f92063fae2d8e6b73a7c61e8d62d552044034bb61e66ec921ee9",
+      "sha256": "65e7c2ef274d3548001dd685bf8576d4f5f98207521b9cd60c5c598b7e70bde0"
+    },
+    {
+      "slug": "best-link-in-bio-platforms-open-source-vs-proprietary",
+      "locale": "pl",
+      "title": "Najlepsze platformy link-in-bio: open source kontra rozwiązania własnościowe",
+      "published": "2026-10-21",
+      "revision": "3e5acad9bfe42ce91d3d674ecfe09bc28c42d7e8afb690b4c6d532ec0f043e88",
+      "sha256": "7142158d5ebbb774792494e55fdf5f0988586a72e4e445829baf0d4580893f20"
+    },
+    {
+      "slug": "best-link-in-bio-platforms-open-source-vs-proprietary",
+      "locale": "pt",
+      "title": "Melhores plataformas de link na bio: código aberto vs. proprietárias",
+      "published": "2026-10-21",
+      "revision": "e6a3915b73bb8fc59cd0c9ee63503c0b661bc25bc10a1181f87d312c58655982",
+      "sha256": "3ffb8c4fc360a71d20e7670ab9dbaf4335dfaccf144c0ab5564b1963adbd253d"
+    },
+    {
+      "slug": "best-link-in-bio-platforms-open-source-vs-proprietary",
+      "locale": "ru",
+      "title": "Лучшие платформы для ссылок в профиле: открытый исходный код и проприетарные решения",
+      "published": "2026-10-21",
+      "revision": "0e9a0fa3fa5cf18ca03f36879ce07fb31defde73c69fcde354430d1d380a2d99",
+      "sha256": "9b1f552274c190307a78efeeeebdb84de2ff4dfc00a61b9d25a1926176083ac4"
+    },
+    {
+      "slug": "best-link-in-bio-platforms-open-source-vs-proprietary",
+      "locale": "tr",
+      "title": "En İyi Bio Bağlantısı Platformları: Açık Kaynaklı ve Tescilli Çözümler",
+      "published": "2026-10-21",
+      "revision": "692e0099b346b3eed0133c0343726d030b6d6df3a99b9c9abc9a5aca6af0113b",
+      "sha256": "598db7adda7e5abadb4f9bcdaff68ed776321c5511184099657908ee39b5b677"
+    },
+    {
+      "slug": "best-link-in-bio-platforms-open-source-vs-proprietary",
+      "locale": "zh",
+      "title": "最佳个人简介链接平台：开源与专有方案对比",
+      "published": "2026-10-21",
+      "revision": "322dcefefafe326c089faea85613add93fb600c9849e5430765ddeeb2da48c2e",
+      "sha256": "2ae7f6315f101e42bcdb34dc99595a25d04c4ba0ecd2011de4ded7b827fa4955"
+    },
+    {
+      "slug": "how-to-build-a-high-converting-digital-marketing-portfolio",
+      "locale": "ar",
+      "title": "كيفية بناء ملف أعمال للتسويق الرقمي عالي التحويل",
+      "published": "2026-10-20",
+      "revision": "3f02343f578cac06a918e82b681fa795e7e2854f3e284e02a0d3e882df7b63ad",
+      "sha256": "a76f0285b9005e89896721508de9a9c8bad71c25e811d295c6cab2962fc3ccb9"
+    },
+    {
+      "slug": "how-to-build-a-high-converting-digital-marketing-portfolio",
+      "locale": "de",
+      "title": "So erstellen Sie ein digitales Marketingportfolio mit hoher Conversion-Rate",
+      "published": "2026-10-20",
+      "revision": "b8911b0541eb7ccd4c7ef99f541c502bb7bdb8ee9fcb32eab598e10c8b2b27cc",
+      "sha256": "caeabaaf62d2b3cd6d34c75af6f29d2fe37e38b6a388b7f468dbf5687d8b324b"
     },
     {
       "slug": "how-to-build-a-high-converting-digital-marketing-portfolio",
@@ -2314,12 +2602,220 @@
       "sha256": "7df2566acf847d7b81a1ae8cbf09e5ae3953ef2147a3ecfbfb8625dbd63b39f9"
     },
     {
+      "slug": "how-to-build-a-high-converting-digital-marketing-portfolio",
+      "locale": "es",
+      "title": "Cómo crear un portafolio de marketing digital de alta conversión",
+      "published": "2026-10-20",
+      "revision": "8be50b84e1348f4c48b87b1cac861bfa82c0b92cbc00f1247e556e987f653e60",
+      "sha256": "eb085454ef1053dda5b9af1cf9f7d3f5f15251f84bbede3554cc73411422f3d9"
+    },
+    {
+      "slug": "how-to-build-a-high-converting-digital-marketing-portfolio",
+      "locale": "fr",
+      "title": "Comment créer un portfolio de marketing digital à fort taux de conversion",
+      "published": "2026-10-20",
+      "revision": "de687235619324bef13e8478696279e89c9bea48cc682851da2f9c235c638a2a",
+      "sha256": "7a89456eb1fbed6996fb96596fd3305a0cb3031fcb02e484058601425f7fd7c8"
+    },
+    {
+      "slug": "how-to-build-a-high-converting-digital-marketing-portfolio",
+      "locale": "it",
+      "title": "Come creare un portfolio di digital marketing ad alta conversione",
+      "published": "2026-10-20",
+      "revision": "3cd45cc697650943b59887beecf63c6560eb9b67309abb9b31636331454e03c6",
+      "sha256": "fc90648451dc17b8f3abfe84853da77fdd6ab85ffbe3dc5fa495881dce8a4f96"
+    },
+    {
+      "slug": "how-to-build-a-high-converting-digital-marketing-portfolio",
+      "locale": "ja",
+      "title": "成果につながるデジタルマーケティングのポートフォリオを作成する方法",
+      "published": "2026-10-20",
+      "revision": "64e6212c300468a1fbbd0b85781bc596535c099c765db906656b003975cbad79",
+      "sha256": "6e9e16e5c6f269d06ef18f455a8c70a0c6e4a882a9ee22a555480b03c0a48838"
+    },
+    {
+      "slug": "how-to-build-a-high-converting-digital-marketing-portfolio",
+      "locale": "ko",
+      "title": "전환율이 높은 디지털 마케팅 포트폴리오를 만드는 방법",
+      "published": "2026-10-20",
+      "revision": "e3c7eaaf1fd30cf68fcaf44739eddf9ceebfc44e4280e7e5517127231d0b3246",
+      "sha256": "7087fedb5d6c2a3582841d115598fdca66d8f927299ba6fe76b8f3bfdca9ed91"
+    },
+    {
+      "slug": "how-to-build-a-high-converting-digital-marketing-portfolio",
+      "locale": "nl",
+      "title": "Een digitale-marketingportfolio bouwen dat veel conversies oplevert",
+      "published": "2026-10-20",
+      "revision": "f4a36f507c94dd3b0c1134e433aa9c271e333a9ff27922ae46c214dde2ad5bc2",
+      "sha256": "ae35bc75258cd010c763b9c8fbf161fba378743a8f68aa6bd3739047147841a1"
+    },
+    {
+      "slug": "how-to-build-a-high-converting-digital-marketing-portfolio",
+      "locale": "pl",
+      "title": "Jak zbudować portfolio marketingu cyfrowego, które skutecznie konwertuje",
+      "published": "2026-10-20",
+      "revision": "7f7825e46cf8df1acb88ad071d9e30199683a9381f33c356de6442968ac713e3",
+      "sha256": "f18ff2639bd5b642f6f12b056b06229545989dedc7c62c9b12e346adbbf5577a"
+    },
+    {
+      "slug": "how-to-build-a-high-converting-digital-marketing-portfolio",
+      "locale": "pt",
+      "title": "Como criar um portfólio de marketing digital de alta conversão",
+      "published": "2026-10-20",
+      "revision": "ede2724bb039e3f713d190e4c66a7ef3e63de3aec1edaa16a5f4f1b523079950",
+      "sha256": "2680eba25d49c1560ba4df0bca3594a898b0b4315f95e3d2e7acb1502adcfa96"
+    },
+    {
+      "slug": "how-to-build-a-high-converting-digital-marketing-portfolio",
+      "locale": "ru",
+      "title": "Как создать портфолио в сфере цифрового маркетинга, которое будет привлекать клиентов",
+      "published": "2026-10-20",
+      "revision": "934d3a7bf84c62f22498c4ff56fb069441b2f8a2e2200bcc10e62ac6435991d8",
+      "sha256": "c4dc159968a1b61f5af6d4b5f009b6b5c32636aec3dbbe9d858b26caed771e4b"
+    },
+    {
+      "slug": "how-to-build-a-high-converting-digital-marketing-portfolio",
+      "locale": "tr",
+      "title": "Dönüşüm Oranı Yüksek Bir Dijital Pazarlama Portföyü Nasıl Oluşturulur",
+      "published": "2026-10-20",
+      "revision": "0def3027ff7a7dfec67eb229e2a6e986f8c19d812cddf238e191c75f38893edd",
+      "sha256": "afa11647d6fe6f3edb7b8d70a1bac81716d88af36fe1b8dff5388e935e653f53"
+    },
+    {
+      "slug": "how-to-build-a-high-converting-digital-marketing-portfolio",
+      "locale": "zh",
+      "title": "如何打造高转化率的数字营销作品集",
+      "published": "2026-10-20",
+      "revision": "acb561ece08118b1a6fb6dd327f6df172aca16b5abd426bab29845ae6bcf651c",
+      "sha256": "199f99cd4e9711bc8dda004c834496455659c5e7d8639127e33e3b964889bee0"
+    },
+    {
+      "slug": "build-a-personal-landing-page-that-converts-in-2026",
+      "locale": "ar",
+      "title": "أنشئ صفحة هبوط شخصية تحقق التحويلات في عام 2026",
+      "published": "2026-10-19",
+      "revision": "b726b283149a9b6e91f7a75f5ad02d574929871b10e593802b819f2ba390bfad",
+      "sha256": "875160903c0c3004069440f41ae89dcfc09f5dd1d714e8435a377dd75b1db138"
+    },
+    {
+      "slug": "build-a-personal-landing-page-that-converts-in-2026",
+      "locale": "de",
+      "title": "Erstellen Sie 2026 eine persönliche Landingpage, die konvertiert",
+      "published": "2026-10-19",
+      "revision": "66a7faa0222adfe44b6df99a910e05f421ae14d20c4a09e26fe6126845193396",
+      "sha256": "ee8c66130c7b6d3d073ff2cbde25681828fdad7b90ef733d05f97395021357a3"
+    },
+    {
       "slug": "build-a-personal-landing-page-that-converts-in-2026",
       "locale": "en",
       "title": "Build a Personal Landing Page That Converts in 2026",
       "published": "2026-10-19",
       "revision": "795facb52ae54bf8a70569bbed197f1a17b4c8277fe02c9c677557e9a8adbf60",
       "sha256": "efc783a9aba6f2ab7b3c9012be0110ff491b219a116f5ae6f82c1690c8718a1b"
+    },
+    {
+      "slug": "build-a-personal-landing-page-that-converts-in-2026",
+      "locale": "es",
+      "title": "Crea una página de aterrizaje personal que convierta en 2026",
+      "published": "2026-10-19",
+      "revision": "2d6a5ecbb9ffa0490a774e13a21b6694de7a497ef322a10bd046c14fd828e39b",
+      "sha256": "04baad05a933bbcda79e450cee6b857033aeeca22030bc2872871a0cbdbf4511"
+    },
+    {
+      "slug": "build-a-personal-landing-page-that-converts-in-2026",
+      "locale": "fr",
+      "title": "Créer une page d’atterrissage personnelle qui convertit en 2026",
+      "published": "2026-10-19",
+      "revision": "8f0054c51bfe7422168c2847cba688159b3a20246b509050be83a33a33a7323f",
+      "sha256": "9b0198de6db67f707139d0f63c547ead9afbcaf5fa1d336bc9a4829e915d4c97"
+    },
+    {
+      "slug": "build-a-personal-landing-page-that-converts-in-2026",
+      "locale": "it",
+      "title": "Crea una landing page personale che converte nel 2026",
+      "published": "2026-10-19",
+      "revision": "5602069006dbf90a9f380aa43e306461222978f12c4bf50707f40e1d2032be3c",
+      "sha256": "b6640bd8fb785e3e23aa0d1ad3af4e9da3333267efb453b97e2ab8c3de5191f9"
+    },
+    {
+      "slug": "build-a-personal-landing-page-that-converts-in-2026",
+      "locale": "ja",
+      "title": "2026年に成果を生む個人向けランディングページを作る",
+      "published": "2026-10-19",
+      "revision": "e72a3bb9acd77fa79b3298bcc5f52e1c4194d71a96df47cd6fd02d9a1446f691",
+      "sha256": "7449865f0c4583f5ee1240f1f438a4e06a59e232725196edac97b935e26fa21d"
+    },
+    {
+      "slug": "build-a-personal-landing-page-that-converts-in-2026",
+      "locale": "ko",
+      "title": "2026년, 전환율 높은 개인 랜딩 페이지 만들기",
+      "published": "2026-10-19",
+      "revision": "3032703c65ac7c2e077a4767fdbb6e1f9a2e3c14ad49ac169d412ac4a779b690",
+      "sha256": "e0222b6d904944b68896fed5acdb6a680659ee188921fde419a4138cb64878ab"
+    },
+    {
+      "slug": "build-a-personal-landing-page-that-converts-in-2026",
+      "locale": "nl",
+      "title": "Bouw in 2026 een persoonlijke landingspagina die converteert",
+      "published": "2026-10-19",
+      "revision": "f3c90ee934e92c477c3ce2e699d586ea00df2fa20c7a4fcccd677da70f52519d",
+      "sha256": "10a06bbe0897699042857914c0bf5b9f8d8a3460a937790af4666bdbb9c2b88e"
+    },
+    {
+      "slug": "build-a-personal-landing-page-that-converts-in-2026",
+      "locale": "pl",
+      "title": "Stwórz osobistą stronę docelową, która konwertuje w 2026 roku",
+      "published": "2026-10-19",
+      "revision": "68423984eb16d7e555989fba561867094a8a8bdcb68372fe4d0f0b5a74bafb06",
+      "sha256": "8a158e99ec8f35002512fc6fe729c2aac3800aa04435c662b2255a1808b47d45"
+    },
+    {
+      "slug": "build-a-personal-landing-page-that-converts-in-2026",
+      "locale": "pt",
+      "title": "Crie uma página pessoal que converte em 2026",
+      "published": "2026-10-19",
+      "revision": "c84d12a20b318d111bf3a8d3d7bd250f5ed1bd9f7677463249d0765efd3a3388",
+      "sha256": "ceeff2b3ff2daabb770628679b0dc145cea530f1ba9b5be4a2742f692f66420a"
+    },
+    {
+      "slug": "build-a-personal-landing-page-that-converts-in-2026",
+      "locale": "ru",
+      "title": "Создайте личную целевую страницу, которая будет конвертировать, в 2026 году",
+      "published": "2026-10-19",
+      "revision": "e9bdd475deccb22f7a6db95e78fc5bd2ac307f76aa026ef44fb21766684cde62",
+      "sha256": "3176143b91151299d8a5b06848e183af2799fc382e4ca1411e39d8b3af81aed1"
+    },
+    {
+      "slug": "build-a-personal-landing-page-that-converts-in-2026",
+      "locale": "tr",
+      "title": "2026’da Dönüşüm Sağlayan Bir Kişisel Açılış Sayfası Oluşturun",
+      "published": "2026-10-19",
+      "revision": "7216d2e6804134447d7962d3bb838d0ba0b1a1e55acc3382428deaa0d3d40864",
+      "sha256": "8c22befcbb6694e6a03dae20006db04d23698ed6f2b1ea5e6b4c43b9a9b90ba1"
+    },
+    {
+      "slug": "build-a-personal-landing-page-that-converts-in-2026",
+      "locale": "zh",
+      "title": "打造一个在 2026 年实现高转化的个人落地页",
+      "published": "2026-10-19",
+      "revision": "616dcd06f3cab9291491a10e373417e1cb9982d60a70b06be25e8e3e8e08067c",
+      "sha256": "c532d4f3c49ab556264133dc666f64a8d23086869f51534f0d3f2826e99a20f6"
+    },
+    {
+      "slug": "one-page-website-examples-to-inspire-your-next-project",
+      "locale": "ar",
+      "title": "أمثلة لمواقع من صفحة واحدة لإلهام مشروعك القادم",
+      "published": "2026-10-18",
+      "revision": "48a827018b2f179f17c156f384c5f925d65ea2470ce6e4640bd6bc9a8b965175",
+      "sha256": "c155fcf14babfc808c13d45da3aca05d4e81f73af6b096c76de4d31f8ca3bef1"
+    },
+    {
+      "slug": "one-page-website-examples-to-inspire-your-next-project",
+      "locale": "de",
+      "title": "Beispiele für One-Page-Websites als Inspiration für Ihr nächstes Projekt",
+      "published": "2026-10-18",
+      "revision": "468baca754b55fb93b998d36617fbaf6d1f5f906430a561d80acee94c376bbec",
+      "sha256": "5de40fbec8885f35f9d2981e7fd7d3f0bd83b52f6d334411e5de1b7a28cd3753"
     },
     {
       "slug": "one-page-website-examples-to-inspire-your-next-project",
@@ -2330,6 +2826,110 @@
       "sha256": "7068ea78e87b3d862bd282e9e66c8727c02be0b9c44fd52ad14ca81fea9e595b"
     },
     {
+      "slug": "one-page-website-examples-to-inspire-your-next-project",
+      "locale": "es",
+      "title": "Ejemplos de sitios web de una sola página para inspirar tu próximo proyecto",
+      "published": "2026-10-18",
+      "revision": "78b350184e6a72ab723e39620ebdd83bbd1078ca99085ae1e3000b35a7d96f36",
+      "sha256": "57d300a1be403d1cd66eb5e9efdf41b920984b50d4fb76641d322f9c663228ca"
+    },
+    {
+      "slug": "one-page-website-examples-to-inspire-your-next-project",
+      "locale": "fr",
+      "title": "Des exemples de sites web à page unique pour inspirer votre prochain projet",
+      "published": "2026-10-18",
+      "revision": "fe15f716487ed1b6362d522a242d5913edfa024b5fa4ded2eb1636fbf0703ba7",
+      "sha256": "70dc995500e8d96810e4fe5ba798f26b1c36165ed7ff19805898dea23b99abfa"
+    },
+    {
+      "slug": "one-page-website-examples-to-inspire-your-next-project",
+      "locale": "it",
+      "title": "Esempi di siti web a pagina singola per ispirare il tuo prossimo progetto",
+      "published": "2026-10-18",
+      "revision": "37236e050214440c997ce870f0ba016de924f850cdc8c87c1fb07d3daa00737e",
+      "sha256": "47a482e503a661f8b07b9859052c262d15be1b58eb19311effaaecb4c79b3fba"
+    },
+    {
+      "slug": "one-page-website-examples-to-inspire-your-next-project",
+      "locale": "ja",
+      "title": "次のプロジェクトのヒントになる1ページウェブサイトの事例",
+      "published": "2026-10-18",
+      "revision": "4a0ef4d91b57dc7bdf1f626a3d7b082058220d24917ed050505859db7b6318f2",
+      "sha256": "49baa07ed2877bb2b057b0ab416103b8b06471f4c76812c5aa54630ba9b0fb83"
+    },
+    {
+      "slug": "one-page-website-examples-to-inspire-your-next-project",
+      "locale": "ko",
+      "title": "다음 프로젝트에 영감을 주는 원페이지 웹사이트 사례",
+      "published": "2026-10-18",
+      "revision": "8d780cd9835f02050109e5a31c72314a8ae1ade7b5eefae1ad268dff72820407",
+      "sha256": "71f31199eed564303f6bedb55dd3d6cbb4e485f1cfd52ab32875d9a5400297e8"
+    },
+    {
+      "slug": "one-page-website-examples-to-inspire-your-next-project",
+      "locale": "nl",
+      "title": "Voorbeelden van websites van één pagina ter inspiratie voor je volgende project",
+      "published": "2026-10-18",
+      "revision": "f84902405194074497956e753f448309539dd3dbb1d1ed415464c60a8b4b6e64",
+      "sha256": "8d0549ca0b0dbada04f124d8a87a1070903e622e6812f9841752da043bb104fc"
+    },
+    {
+      "slug": "one-page-website-examples-to-inspire-your-next-project",
+      "locale": "pl",
+      "title": "Przykłady jednostronicowych witryn, które zainspirują Cię do realizacji kolejnego projektu",
+      "published": "2026-10-18",
+      "revision": "f8915cbe4a6f5f0eb333e397cfaf87b9b0f7dc3ee0e9cca008a6aa468f7ed15a",
+      "sha256": "da32e6f8a7cc3c69dd7e8dd5964670d3878ea868c9be706ce046c39a1fc46332"
+    },
+    {
+      "slug": "one-page-website-examples-to-inspire-your-next-project",
+      "locale": "pt",
+      "title": "Exemplos de sites de uma página para inspirar seu próximo projeto",
+      "published": "2026-10-18",
+      "revision": "903f8835c6961dad63c9a3ba0e6483dfb060e48be8d4b6ce7de3d9df1e84d122",
+      "sha256": "5d77d43272a61311f41f5a168a7699c36259dc6a31dbbb0c0e87843840c8b38d"
+    },
+    {
+      "slug": "one-page-website-examples-to-inspire-your-next-project",
+      "locale": "ru",
+      "title": "Примеры одностраничных сайтов для вдохновения в вашем следующем проекте",
+      "published": "2026-10-18",
+      "revision": "debd5eca5985b8a94fc0cb4df22e7eb646d3ecb0ef796d19d0f83d52f2cf1970",
+      "sha256": "c31a54fac499f6342d65ee6f8e63e0c7a8bae681dbdca726b3fc0e59b53ff0b9"
+    },
+    {
+      "slug": "one-page-website-examples-to-inspire-your-next-project",
+      "locale": "tr",
+      "title": "Bir Sonraki Projenize İlham Verecek Tek Sayfalı Web Sitesi Örnekleri",
+      "published": "2026-10-18",
+      "revision": "39f8625a2829f74fb70afd6449cae5ed601b3fed45143b65cec84a5b9b7c1ef2",
+      "sha256": "23828effc79b7ad10c8b52ee36517a330e4bd1375fd8020a5f07044e0533e7a0"
+    },
+    {
+      "slug": "one-page-website-examples-to-inspire-your-next-project",
+      "locale": "zh",
+      "title": "为你的下一个项目汲取灵感：单页网站示例",
+      "published": "2026-10-18",
+      "revision": "a1dbb26a214ffc77ef4c67a57d520a1d34bda05a5fab17435d6e37e43581e70e",
+      "sha256": "26d0e8b684f71f01aff84f0b1db49a07c020f912a12704f77a5e69a7cd4807e2"
+    },
+    {
+      "slug": "best-online-restaurant-menu-builder-for-2026",
+      "locale": "ar",
+      "title": "أفضل أداة لإنشاء قوائم المطاعم عبر الإنترنت لعام 2026",
+      "published": "2026-10-17",
+      "revision": "cc114cd45b44d13315e506ed9031b15270f762905c4d44bb687d22eadbfde366",
+      "sha256": "a176a4e10c5c2f4f4d709a324128c0c9a22b899b34b0dda38f88f0a0132130a2"
+    },
+    {
+      "slug": "best-online-restaurant-menu-builder-for-2026",
+      "locale": "de",
+      "title": "Der beste Online-Editor für Restaurantmenüs 2026",
+      "published": "2026-10-17",
+      "revision": "889f4f536c079df75d2b5922aaabe27bc1b3bd03487d63c749fbff874d7457ad",
+      "sha256": "979df4dce5257487118b49f741d05fbb71053bdf9ac4f19bba627ec2aec66a08"
+    },
+    {
       "slug": "best-online-restaurant-menu-builder-for-2026",
       "locale": "en",
       "title": "Best Online Restaurant Menu Builder for 2026",
@@ -2338,12 +2938,148 @@
       "sha256": "19155961c60ed807b406a025c67b91b19904f92615e2bfd8a3fee0885530bd87"
     },
     {
+      "slug": "best-online-restaurant-menu-builder-for-2026",
+      "locale": "es",
+      "title": "El mejor creador de menús online para restaurantes de 2026",
+      "published": "2026-10-17",
+      "revision": "2738aadc974e49b2f4910e80b3ced7746512c74e90e950deba01d3d07e246f93",
+      "sha256": "f52165be3b38169f861f8323662ce5d59b7eb659e16a1344a2212d0e53822dce"
+    },
+    {
+      "slug": "best-online-restaurant-menu-builder-for-2026",
+      "locale": "fr",
+      "title": "Meilleur créateur de menus de restaurant en ligne pour 2026",
+      "published": "2026-10-17",
+      "revision": "9c69b3ee41003e792fc4208c22448332e3fce4f11895f57b52e2fa8c8dd28504",
+      "sha256": "c5fdf9c4dbfde022df4bcf16642643c4faebb99a182e6bbb96d925db02d6cc50"
+    },
+    {
+      "slug": "best-online-restaurant-menu-builder-for-2026",
+      "locale": "it",
+      "title": "Il miglior strumento online per creare menu di ristoranti nel 2026",
+      "published": "2026-10-17",
+      "revision": "8b0536127478e778715a37a50c770adf9a69dbebe6377f71a6256b98a3c7c513",
+      "sha256": "4ddfe92b333f28b1a79d519824984957811f89171509fac5de157acba64760bb"
+    },
+    {
+      "slug": "best-online-restaurant-menu-builder-for-2026",
+      "locale": "ja",
+      "title": "2026年版・オンラインレストランメニュービルダーのおすすめ",
+      "published": "2026-10-17",
+      "revision": "ab876b84c0793c407db086e03ac96170948ce267969bd6f12de0d38d6beb2ec7",
+      "sha256": "3c5774d423badc542da3616cc432f64e574ef08e531524643685a0a4dd68e1ec"
+    },
+    {
+      "slug": "best-online-restaurant-menu-builder-for-2026",
+      "locale": "ko",
+      "title": "2026년 최고의 온라인 레스토랑 메뉴 제작 도구",
+      "published": "2026-10-17",
+      "revision": "b1542ce487b051345c85da011149b2af3ac7c9c538028003eb49b5f9a7cfd3bf",
+      "sha256": "af234243cdcde3804bc63fee46a2caffd37b68e7be54171f1cfed1b1620992c4"
+    },
+    {
+      "slug": "best-online-restaurant-menu-builder-for-2026",
+      "locale": "nl",
+      "title": "De beste online restaurantmenubouwer voor 2026",
+      "published": "2026-10-17",
+      "revision": "8881dc7057d862f9c7d062cfc337b2cc72567e85068d60f6fcc6dff725c200c0",
+      "sha256": "dcf58e83cee72819bd617ed604e47da52695aa3e9636770b563e92a3c6b06d0f"
+    },
+    {
+      "slug": "best-online-restaurant-menu-builder-for-2026",
+      "locale": "pl",
+      "title": "Najlepszy internetowy kreator menu restauracji na 2026 rok",
+      "published": "2026-10-17",
+      "revision": "cdef6ebe0dffeb9d95099f552361fbe81894f791765864592c75a4f824599a10",
+      "sha256": "472ca4b8a39bf821980a047254de24f3a333854380ac79ead18dc8edad43ae6f"
+    },
+    {
+      "slug": "best-online-restaurant-menu-builder-for-2026",
+      "locale": "pt",
+      "title": "Melhor criador de menus online para restaurantes em 2026",
+      "published": "2026-10-17",
+      "revision": "63476a4baf36dc011d88da8a53a75da9c654f92c2ef6d947e314e0804ba3a539",
+      "sha256": "4f085cafb3db32bdb9a298b519edef01f7edc53d84b322d92c0ecf5304ce9826"
+    },
+    {
+      "slug": "best-online-restaurant-menu-builder-for-2026",
+      "locale": "ru",
+      "title": "Лучший онлайн-конструктор меню для ресторанов в 2026 году",
+      "published": "2026-10-17",
+      "revision": "d0332d8ba6bf4b185ce83750bb9ef8fa738de55175c5fff5469500d67b0ba872",
+      "sha256": "fa9607938ad500f7bc839932564970f2b081e75361cc6688d33feb37e53f2a8d"
+    },
+    {
+      "slug": "best-online-restaurant-menu-builder-for-2026",
+      "locale": "tr",
+      "title": "2026 için En İyi Çevrimiçi Restoran Menüsü Oluşturucu",
+      "published": "2026-10-17",
+      "revision": "489de13a62d44daed4039483b2faee420b22725a6aeae23a51293e8dcaa6958c",
+      "sha256": "861846cbfd56a005548267a4c0d43a9832b79521bde25e7c333956302e5777d4"
+    },
+    {
+      "slug": "best-online-restaurant-menu-builder-for-2026",
+      "locale": "zh",
+      "title": "2026 年最佳在线餐厅菜单制作工具",
+      "published": "2026-10-17",
+      "revision": "6d9a0f7b14666dd0ba51410d438e4b922b1ff43e0f9d61f7b6ea8a29e893cc31",
+      "sha256": "684d35a06c0fc22cd4e24ebb3b583e94e3daa96cba693ce13b38d961bad8885b"
+    },
+    {
+      "slug": "what-is-the-best-link-in-bio-tool-for-content-creators-in",
+      "locale": "de",
+      "title": "Was ist das beste Link-in-Bio-Tool für Content Creator im Jahr 2026?",
+      "published": "2026-10-16",
+      "revision": "04bf2a02182ebf5e7e4b7c4b96d8155d3cbf6ecd48c457810f98666896ad5d3c",
+      "sha256": "41dc5bc4862204034e93b044b952c0c4a72c8b5140e9b722b352bc9d22a032b0"
+    },
+    {
       "slug": "what-is-the-best-link-in-bio-tool-for-content-creators-in",
       "locale": "en",
       "title": "What Is the Best Link in Bio Tool for Content Creators in 2026?",
       "published": "2026-10-16",
       "revision": "f944dea0b35b379d270135df00a017dd025cdf6d2bb7ebfb56ef3ab0ee76f9b0",
       "sha256": "045b496d72e407d8987e33158ee031cbf9ebfabb2fa67c77fccb9675a651cd0f"
+    },
+    {
+      "slug": "what-is-the-best-link-in-bio-tool-for-content-creators-in",
+      "locale": "es",
+      "title": "¿Cuál es la mejor herramienta de enlace en la biografía para creadores de contenido en 2026?",
+      "published": "2026-10-16",
+      "revision": "741be3e797da7502f7ea85e7ae3de2f502e310ee877b80a1c24cb0e77b2e3743",
+      "sha256": "2d29c545884bbf94442029853a91aa0e203d6fbf318018313019182691a07b20"
+    },
+    {
+      "slug": "what-is-the-best-link-in-bio-tool-for-content-creators-in",
+      "locale": "fr",
+      "title": "Quel est le meilleur outil de lien en bio pour les créateurs de contenu en 2026 ?",
+      "published": "2026-10-16",
+      "revision": "ba23ba4ded0cda86ed5a18dbe368813c61e8571cbf4ec45befd36a3a123e09f0",
+      "sha256": "f458db0fef61bca8daabf8af2d8fa3f78d211915520d0aff3e95a9dfc77b39f4"
+    },
+    {
+      "slug": "what-is-the-best-link-in-bio-tool-for-content-creators-in",
+      "locale": "it",
+      "title": "Qual è il miglior strumento link in bio per i creator nel 2026?",
+      "published": "2026-10-16",
+      "revision": "9ed698f7fee83fc5954e3a6ff5f14e9e7eeae7c2fd48399a536a41c11d585d47",
+      "sha256": "8e360adc552365d2e88da35eec1e20167e74c02703539190a68428b77be8b6de"
+    },
+    {
+      "slug": "what-is-the-best-link-in-bio-tool-for-content-creators-in",
+      "locale": "nl",
+      "title": "Wat is de beste link-in-biotool voor contentmakers in 2026?",
+      "published": "2026-10-16",
+      "revision": "4b552bdc76b3d2847a49d99145d8743de687c4219559a4c2b510af618c81b3a9",
+      "sha256": "ca3eb71dac86cb7fd5d35040e2f8496b53e3c0e5027a9709723822d6664016e8"
+    },
+    {
+      "slug": "what-is-the-best-link-in-bio-tool-for-content-creators-in",
+      "locale": "pt",
+      "title": "Qual é a melhor ferramenta de link na bio para criadores de conteúdo em 2026?",
+      "published": "2026-10-16",
+      "revision": "0e2f97110fd9c3d5f0a253b14a61f0c85e063f45cf5d5949116e314dc3416431",
+      "sha256": "db739e7e3a2086baa0bb5cf6d73446e86a707103bc43e35b8b42acc6de2e3db5"
     },
     {
       "slug": "choosing-a-link-management-tool-for-growth-in-2026",
