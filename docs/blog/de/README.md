@@ -30,3 +30,8 @@
 - 2026-10-18 — [Beispiele für One-Page-Websites als Inspiration für Ihr nächstes Projekt](./one-page-website-examples-to-inspire-your-next-project.md)
 - 2026-10-17 — [Der beste Online-Editor für Restaurantmenüs 2026](./best-online-restaurant-menu-builder-for-2026.md)
 - 2026-10-16 — [Was ist das beste Link-in-Bio-Tool für Content Creator im Jahr 2026?](./what-is-the-best-link-in-bio-tool-for-content-creators-in.md)
+- 2026-10-15 — [Das richtige Link-Management-Tool für Wachstum im Jahr 2026 auswählen](./choosing-a-link-management-tool-for-growth-in-2026.md)
+- 2026-10-14 — [Den richtigen einseitigen Website-Baukasten für Open-Source-Kontrolle auswählen](./choosing-a-one-page-website-builder-for-open-source-control.md)
+- 2026-10-13 — [So generieren Sie 2026 Landingpage-Inhalte und -Layouts mit KI](./how-to-ai-generate-landing-page-content-and-layouts-in-2026.md)
+- 2026-10-12 — [Die besten KI-Website-Baukästen für 2026: Der definitive Leitfaden](./best-ai-website-builder-options-for-2026-a-definitive-guide.md)
+- 2026-10-11 — [So erhalten Sie 2026 eine kostenlose digitale Visitenkarte](./how-to-get-a-free-digital-business-card-in-2026.md)

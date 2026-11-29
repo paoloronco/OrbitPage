@@ -3027,6 +3027,14 @@
     },
     {
       "slug": "what-is-the-best-link-in-bio-tool-for-content-creators-in",
+      "locale": "ar",
+      "title": "ما أفضل أداة للروابط في النبذة لصنّاع المحتوى في 2026؟",
+      "published": "2026-10-16",
+      "revision": "4da5971b7d63bb1d188c2ea2a64ed05e927c7ba12d8ba6420e62bff2e058e1e1",
+      "sha256": "e4d96fabdbcd370fd5e5b0a68566b2a6067bb7576c8484a27cc7a1067eae7ba3"
+    },
+    {
+      "slug": "what-is-the-best-link-in-bio-tool-for-content-creators-in",
       "locale": "de",
       "title": "Was ist das beste Link-in-Bio-Tool für Content Creator im Jahr 2026?",
       "published": "2026-10-16",
@@ -3067,11 +3075,35 @@
     },
     {
       "slug": "what-is-the-best-link-in-bio-tool-for-content-creators-in",
+      "locale": "ja",
+      "title": "2026年、コンテンツクリエイターに最適なリンクインバイオツールは？",
+      "published": "2026-10-16",
+      "revision": "e2e9959c39046ccf06182cc8ac810c95db761118ffdbd4f6586e41b0b4d8626a",
+      "sha256": "9643f8bdf386996ca15f7642df26ad31babe49e39d98bbbb075e9193dc24bbeb"
+    },
+    {
+      "slug": "what-is-the-best-link-in-bio-tool-for-content-creators-in",
+      "locale": "ko",
+      "title": "2026년 콘텐츠 크리에이터를 위한 최고의 바이오 링크 도구는 무엇인가요?",
+      "published": "2026-10-16",
+      "revision": "42dc9e286fc39136d0514372add170f6c80e4d6994edf84498639a959b774402",
+      "sha256": "41e4b7b39630d125f5f8929adafc323356442690788104f3517c365683f83a8b"
+    },
+    {
+      "slug": "what-is-the-best-link-in-bio-tool-for-content-creators-in",
       "locale": "nl",
       "title": "Wat is de beste link-in-biotool voor contentmakers in 2026?",
       "published": "2026-10-16",
       "revision": "4b552bdc76b3d2847a49d99145d8743de687c4219559a4c2b510af618c81b3a9",
       "sha256": "ca3eb71dac86cb7fd5d35040e2f8496b53e3c0e5027a9709723822d6664016e8"
+    },
+    {
+      "slug": "what-is-the-best-link-in-bio-tool-for-content-creators-in",
+      "locale": "pl",
+      "title": "Jakie jest najlepsze narzędzie typu link w bio dla twórców treści w 2026 roku?",
+      "published": "2026-10-16",
+      "revision": "1e713f3f6f7a0852e2fb5315dcb66d462c6b96e81158be3dd2050fed61d9b1c9",
+      "sha256": "c2a9459a3a0df546b0159d3f2354dada412f18452127141682ae73773a48f874"
     },
     {
       "slug": "what-is-the-best-link-in-bio-tool-for-content-creators-in",
@@ -3082,12 +3114,156 @@
       "sha256": "db739e7e3a2086baa0bb5cf6d73446e86a707103bc43e35b8b42acc6de2e3db5"
     },
     {
+      "slug": "what-is-the-best-link-in-bio-tool-for-content-creators-in",
+      "locale": "ru",
+      "title": "Какой инструмент для размещения ссылки в био лучше всего подходит создателям контента в 2026 году?",
+      "published": "2026-10-16",
+      "revision": "59fbe4e140ddf6e0837cff21473a2d8b008c97643b27d9f9a600062d83d238d5",
+      "sha256": "088c525383ffd939ff37d1743fa28be6cfc060ca3dcef8d87ec1daf7b3c7f250"
+    },
+    {
+      "slug": "what-is-the-best-link-in-bio-tool-for-content-creators-in",
+      "locale": "tr",
+      "title": "2026'da İçerik Üreticileri İçin En İyi Bio Bağlantısı Aracı Hangisi?",
+      "published": "2026-10-16",
+      "revision": "28a31f01a8c1b4fe05c1eb1f441d1e57f7dd5703519e4b617b00949eda622039",
+      "sha256": "5b704214e05a386c6363c50675567b118bcf0eaf9900b1c243a129edfb7b2f87"
+    },
+    {
+      "slug": "what-is-the-best-link-in-bio-tool-for-content-creators-in",
+      "locale": "zh",
+      "title": "2026 年内容创作者的最佳个人简介链接工具是什么？",
+      "published": "2026-10-16",
+      "revision": "0a6caaf3ea1d63ee3804c9006dfbf2666e2c83e1107fa43a991626b52dc84af5",
+      "sha256": "0f13a2932111212c69e19cfa2ef09037728c1e7912e52346e0502e4d4e800e5e"
+    },
+    {
+      "slug": "choosing-a-link-management-tool-for-growth-in-2026",
+      "locale": "ar",
+      "title": "اختيار أداة لإدارة الروابط لتحقيق النمو في عام 2026",
+      "published": "2026-10-15",
+      "revision": "0ab82fb589473cc4f9d96d6bfc9edbcc6a8d6fc616a520e57a29bd2960c4caf4",
+      "sha256": "f609d68e027795c27703f97256a7f25220fc488522e327ad835dae26b3d6210a"
+    },
+    {
+      "slug": "choosing-a-link-management-tool-for-growth-in-2026",
+      "locale": "de",
+      "title": "Das richtige Link-Management-Tool für Wachstum im Jahr 2026 auswählen",
+      "published": "2026-10-15",
+      "revision": "cf377674732076c9f7a3273185957499c2076fd6e786ec5126f9f42e6570c1d4",
+      "sha256": "2050f414500c8a462fc5e8c2c022344a43d6a266f33cd65e21f5b0e01208b855"
+    },
+    {
       "slug": "choosing-a-link-management-tool-for-growth-in-2026",
       "locale": "en",
       "title": "Choosing a Link Management Tool for Growth in 2026",
       "published": "2026-10-15",
       "revision": "07ef42cb7317f9496413066393cf58eb769dca77af18ca88f953572f69cfd642",
       "sha256": "29be9534eacd6bf01c30f8e76990705c4da778dd58cf1c92177089c24ccaac4e"
+    },
+    {
+      "slug": "choosing-a-link-management-tool-for-growth-in-2026",
+      "locale": "es",
+      "title": "Cómo elegir una herramienta de gestión de enlaces para crecer en 2026",
+      "published": "2026-10-15",
+      "revision": "58dbeaa4a7babdc6cfac3439a87b53d77c1e9dc32946bd32e44d386a2fbc3753",
+      "sha256": "e217f1e39aa5a9dcfa5840837f87f1897e37c8abf635d533e3b2ab354c3b02f0"
+    },
+    {
+      "slug": "choosing-a-link-management-tool-for-growth-in-2026",
+      "locale": "fr",
+      "title": "Choisir un outil de gestion de liens pour favoriser la croissance en 2026",
+      "published": "2026-10-15",
+      "revision": "1d0db833604237e8c781fc679406c1f80ded8634fa8658107bebec896b47b534",
+      "sha256": "dbac73e1ef4a2f99ea1fa7cc0cd4f4943719dae5b03e656ad5191ff1cef4fc66"
+    },
+    {
+      "slug": "choosing-a-link-management-tool-for-growth-in-2026",
+      "locale": "it",
+      "title": "Scegliere uno strumento di gestione dei link per crescere nel 2026",
+      "published": "2026-10-15",
+      "revision": "cbcb36a0851f510b4616e62ccc604d5af4c502f13e9ed5a8b9d7cdcaa5f3d976",
+      "sha256": "34515b0fc0700b3b30891eb68e7b8d6fbf7ee3b89f919fecd18fa57faed1d8d9"
+    },
+    {
+      "slug": "choosing-a-link-management-tool-for-growth-in-2026",
+      "locale": "ja",
+      "title": "2026年に向けた成長を支えるリンク管理ツールの選び方",
+      "published": "2026-10-15",
+      "revision": "fa59f171974d28bfa4d2bb3b3782a4db9a6bfbd78bb60c7b73d58f489d37e6f0",
+      "sha256": "493c4ad67c8cc5b3c4511975a7a695475880f3a8839104ccc8208e780462a09c"
+    },
+    {
+      "slug": "choosing-a-link-management-tool-for-growth-in-2026",
+      "locale": "ko",
+      "title": "2026년 성장을 위한 링크 관리 도구 선택하기",
+      "published": "2026-10-15",
+      "revision": "bc16862d3f3fa56eaccbb8ebd4fd102eb216d9e89e939abcc1add902c029923b",
+      "sha256": "a52aabda986eac4ebcf1de2b76af736e26b909e34b4691c18130dd2ed082471e"
+    },
+    {
+      "slug": "choosing-a-link-management-tool-for-growth-in-2026",
+      "locale": "nl",
+      "title": "Een tool voor linkbeheer kiezen om in 2026 te groeien",
+      "published": "2026-10-15",
+      "revision": "06c40a16551869a9049cd8b61fb1b66b294050725baf988be8f46dd3d4f51992",
+      "sha256": "5e666118d8992439a75192967bb341255ca26f122cd66dd6d027b0cbf08a4d2e"
+    },
+    {
+      "slug": "choosing-a-link-management-tool-for-growth-in-2026",
+      "locale": "pl",
+      "title": "Wybór narzędzia do zarządzania linkami, które wspiera rozwój w 2026 roku",
+      "published": "2026-10-15",
+      "revision": "cbd03569a836d34fb9144a931be6967068f88b79927ce646ad550adfc1a10d47",
+      "sha256": "d855b7e38250a7de6524b1a70617a3462fc57ca7f833925785b683b7c3b27260"
+    },
+    {
+      "slug": "choosing-a-link-management-tool-for-growth-in-2026",
+      "locale": "pt",
+      "title": "Como escolher uma ferramenta de gestão de links para crescer em 2026",
+      "published": "2026-10-15",
+      "revision": "63d3f3fb452bcfbac949438c5c2857574908c3eea6d2a653097dfcd37a8f5e35",
+      "sha256": "1e10a6ed10b3517374a0db86f9ca1160b840088e1ba6c85099ea76b05bf27166"
+    },
+    {
+      "slug": "choosing-a-link-management-tool-for-growth-in-2026",
+      "locale": "ru",
+      "title": "Как выбрать инструмент управления ссылками для роста в 2026 году",
+      "published": "2026-10-15",
+      "revision": "9085395cb1447d89fc83e4e0b7b31ec32cf775d279fbe26e3666cbea91c9c26c",
+      "sha256": "58aaff09ec2805e425d3375b338a741a6af31dba58a0c432e0c6613e2263c041"
+    },
+    {
+      "slug": "choosing-a-link-management-tool-for-growth-in-2026",
+      "locale": "tr",
+      "title": "2026’da Büyüme İçin Bağlantı Yönetim Aracı Seçimi",
+      "published": "2026-10-15",
+      "revision": "314124f0a3100ab023e79f77f5dedd81f9f7ef195fa6dae3d7dde9c4e947778c",
+      "sha256": "70f6c5f9c45cac2e1a88e57fd63436be9ddd3dd3094d009b1b15934a213446dc"
+    },
+    {
+      "slug": "choosing-a-link-management-tool-for-growth-in-2026",
+      "locale": "zh",
+      "title": "为 2026 年的增长选择链接管理工具",
+      "published": "2026-10-15",
+      "revision": "cca58821159d7d24bd698dbfaff5389edded9f52653bf23382a9492dba75cd8f",
+      "sha256": "e7e58cb860ef365ad4a346caedbeb89ffb71b0e435085cb7bd0620eb47eb5611"
+    },
+    {
+      "slug": "choosing-a-one-page-website-builder-for-open-source-control",
+      "locale": "ar",
+      "title": "اختيار أداة إنشاء موقع من صفحة واحدة للتحكم مفتوح المصدر",
+      "published": "2026-10-14",
+      "revision": "c2ac006b06ceec0d8cc74e182f2c63edf61dcde85e8a7cfc9bf39b0bf093692e",
+      "sha256": "388ea04c616f6ce15f7bfb4d93c940b65519ac16e1696724b1128f54f830bd34"
+    },
+    {
+      "slug": "choosing-a-one-page-website-builder-for-open-source-control",
+      "locale": "de",
+      "title": "Den richtigen einseitigen Website-Baukasten für Open-Source-Kontrolle auswählen",
+      "published": "2026-10-14",
+      "revision": "807b33c5db06201ef133f152826cd2f618e33cba2fe86d6e9782d999a06f832d",
+      "sha256": "f116b0837e11debc4a2047891537656661f084eefe8d159a4b07a91236e6a9eb"
     },
     {
       "slug": "choosing-a-one-page-website-builder-for-open-source-control",
@@ -3098,12 +3274,204 @@
       "sha256": "753d311e41993db3741db7ff1afbd236738168febadcfed85d939aa7027af3a0"
     },
     {
+      "slug": "choosing-a-one-page-website-builder-for-open-source-control",
+      "locale": "es",
+      "title": "Cómo elegir un creador de sitios web de una sola página para tener control del código abierto",
+      "published": "2026-10-14",
+      "revision": "69267bbebc95945476fa98a227dfb621c08345dc89fe7793c7304989683f7456",
+      "sha256": "04bc04d7245f92132597fefecf31d805159d39b2e318ced8982e798b8f2cf3de"
+    },
+    {
+      "slug": "choosing-a-one-page-website-builder-for-open-source-control",
+      "locale": "fr",
+      "title": "Choisir un créateur de site web d’une page pour garder le contrôle grâce à l’open source",
+      "published": "2026-10-14",
+      "revision": "757d2391075ac781768e84435706cb7a525ba8963cbd420007bdf04ad29f196b",
+      "sha256": "06dd654e3f913098b64538e2dd9ff57e32f97dc31a282938dbb38dc100f9de98"
+    },
+    {
+      "slug": "choosing-a-one-page-website-builder-for-open-source-control",
+      "locale": "it",
+      "title": "Scegliere un builder per siti web a pagina singola per avere il controllo open source",
+      "published": "2026-10-14",
+      "revision": "f19a662150102a6ae96fb2f19baca396c353bfd106d484138a6fb77fdc744c73",
+      "sha256": "be2434869798deeb8e4f6bc7455c0d6a54916b677e01a7f403ba8f79d9b757f4"
+    },
+    {
+      "slug": "choosing-a-one-page-website-builder-for-open-source-control",
+      "locale": "ja",
+      "title": "オープンソースによる制御を重視した1ページウェブサイトビルダーの選び方",
+      "published": "2026-10-14",
+      "revision": "5889e3ccda286478956f424b8447d9e9914905d8f44db23cb9346fc294842dab",
+      "sha256": "cc28b696c8db3b44c804a3da17ef8982b0ae590fbca2a8dca065efbb8aaa8208"
+    },
+    {
+      "slug": "choosing-a-one-page-website-builder-for-open-source-control",
+      "locale": "ko",
+      "title": "오픈소스 제어를 위한 원페이지 웹사이트 빌더 선택하기",
+      "published": "2026-10-14",
+      "revision": "978da726231401eafc01c135611c6d3e88a4b7d88212172fb08666deff2d82b4",
+      "sha256": "6136937ef649b86d25d25b8c3b3e3635eda61e3cf8dcdd232e8aecc4d0e3f97e"
+    },
+    {
+      "slug": "choosing-a-one-page-website-builder-for-open-source-control",
+      "locale": "nl",
+      "title": "Een builder voor een onepagewebsite kiezen voor open-sourcebeheer",
+      "published": "2026-10-14",
+      "revision": "c16146e9e41544dedb24fd511bb0300ffe3f089fad4a8c001d8bcc419787ab0a",
+      "sha256": "fc5087fe47b94db7cceb485af00bc9e31e28d44f654ee8a0106c6cd5af620960"
+    },
+    {
+      "slug": "choosing-a-one-page-website-builder-for-open-source-control",
+      "locale": "pl",
+      "title": "Wybór kreatora strony jednostronicowej zapewniającego kontrolę dzięki open source",
+      "published": "2026-10-14",
+      "revision": "cf0d26fddd0b9cd019fb1211f309abc3fb5b48b9f3d3c18d4cf9a89b3be9ad7c",
+      "sha256": "3e2cfd899cc93ded7f52fccc0382530406755a8196444c343e88f701b5f51b03"
+    },
+    {
+      "slug": "choosing-a-one-page-website-builder-for-open-source-control",
+      "locale": "pt",
+      "title": "Como escolher um criador de sites de uma página para ter controle de código aberto",
+      "published": "2026-10-14",
+      "revision": "c1369a1413c98c852363bf186a8ec1f4f293cd4de0a440a1b41ed32db12383dd",
+      "sha256": "44784b376304b8557618809c8466d0f5139e059e46affd71a820ba36d958da81"
+    },
+    {
+      "slug": "choosing-a-one-page-website-builder-for-open-source-control",
+      "locale": "ru",
+      "title": "Как выбрать конструктор одностраничного сайта с открытым исходным кодом",
+      "published": "2026-10-14",
+      "revision": "56b64686b790d5d38ea6c2d7b251d5fb8f9b05c4643f64c93e7999c2cf1d2ee5",
+      "sha256": "4a5b6296e6265029190d18d93110cd40364fa80164f872637e25b5e107fcad0c"
+    },
+    {
+      "slug": "choosing-a-one-page-website-builder-for-open-source-control",
+      "locale": "tr",
+      "title": "Açık Kaynak Denetimi için Tek Sayfalık Web Sitesi Oluşturucu Seçimi",
+      "published": "2026-10-14",
+      "revision": "8ca2555bb28cb6582091ad877800b40ccdf62fec9a2f9ce1fdbc847fd681b5dc",
+      "sha256": "79bb0d20439db54f7a013cf283dbd8bb26a841cc51666d6a593315e76fe3067a"
+    },
+    {
+      "slug": "choosing-a-one-page-website-builder-for-open-source-control",
+      "locale": "zh",
+      "title": "如何选择支持开源控制的单页网站构建器",
+      "published": "2026-10-14",
+      "revision": "914db7f46f6712cfc751d2fa36d9fa3b3993670f3f40b5f39f3779dd1d725221",
+      "sha256": "881a66dbcb5fd1461d7f54e9e86e5adcdf1fa9366d73d191c758bc73afc9fd31"
+    },
+    {
+      "slug": "how-to-ai-generate-landing-page-content-and-layouts-in-2026",
+      "locale": "ar",
+      "title": "كيفية إنشاء محتوى صفحات الهبوط وتخطيطاتها بالذكاء الاصطناعي في 2026",
+      "published": "2026-10-13",
+      "revision": "3d1f6fa07a4611fabf25d3c82c371e3b44d815a2a0553e2e89ab95ffabf38122",
+      "sha256": "67f6c0141569592188a2c20adee7d2399dd67bc9a79d9e0e525c1a81dfefb3a1"
+    },
+    {
+      "slug": "how-to-ai-generate-landing-page-content-and-layouts-in-2026",
+      "locale": "de",
+      "title": "So generieren Sie 2026 Landingpage-Inhalte und -Layouts mit KI",
+      "published": "2026-10-13",
+      "revision": "6cfa2484a0de94b1a15a414bd94428ab0bb678f536a13d2a1983a8da34cfa806",
+      "sha256": "e166f10de0e1f4d565bcfcdfc8564211e938fad39e3d7fcd2a467d27915d50b9"
+    },
+    {
       "slug": "how-to-ai-generate-landing-page-content-and-layouts-in-2026",
       "locale": "en",
       "title": "How to AI Generate Landing Page Content and Layouts in 2026",
       "published": "2026-10-13",
       "revision": "9687639d4ce1648d631b717262cd2ebf4ebfdec9ac7591afbd632be2e3e97538",
       "sha256": "2d546cd15070cb094ec71cdbe8aec4ee23a238dbc0248095bc4b088ceb5b7f37"
+    },
+    {
+      "slug": "how-to-ai-generate-landing-page-content-and-layouts-in-2026",
+      "locale": "es",
+      "title": "Cómo generar con IA el contenido y los diseños de páginas de destino en 2026",
+      "published": "2026-10-13",
+      "revision": "f8b4dd847e23ca9f93ab1ad11b267ba8f8f615feff593fa81552c30b64849996",
+      "sha256": "a7535cae17d839f78fcb8764fc38adf011442d585dd52406a960563f125e4fd1"
+    },
+    {
+      "slug": "how-to-ai-generate-landing-page-content-and-layouts-in-2026",
+      "locale": "fr",
+      "title": "Comment générer avec l’IA le contenu et la mise en page d’une page d’atterrissage en 2026",
+      "published": "2026-10-13",
+      "revision": "a33f159174ec41d6f8cf2d3b07a2bd744cad2c2e816cdc95f8ddb101d7c61b4d",
+      "sha256": "40f5de514c26bf9ec98988e997300bcd9556107ff072683f03898f0709f99587"
+    },
+    {
+      "slug": "how-to-ai-generate-landing-page-content-and-layouts-in-2026",
+      "locale": "it",
+      "title": "Come generare con l’IA contenuti e layout per landing page nel 2026",
+      "published": "2026-10-13",
+      "revision": "2ecfb04b1a3e2f618616929bd5838e8c209093383f7ddbf31c96901c2b62ad3a",
+      "sha256": "9ecc92fe457e7827dcbf7e4e4a503877c4120c9b78ec6f8b9aea08c43e24aa50"
+    },
+    {
+      "slug": "how-to-ai-generate-landing-page-content-and-layouts-in-2026",
+      "locale": "ja",
+      "title": "2026年版：AIでランディングページのコンテンツとレイアウトを生成する方法",
+      "published": "2026-10-13",
+      "revision": "dcc9b45583d8ab23fa6fb050e9da2766d7444141f09713af58d223d391de69b9",
+      "sha256": "74aee0c20cae8326fbcbe143f7df9b895f7929cfa7a630117c6bb0a1e9197642"
+    },
+    {
+      "slug": "how-to-ai-generate-landing-page-content-and-layouts-in-2026",
+      "locale": "nl",
+      "title": "Zo genereer je met AI content en lay-outs voor landingspagina’s in 2026",
+      "published": "2026-10-13",
+      "revision": "0e29cffe1c13cdff8096cb7661c76734e2293d22f64ead021961d776b3caf270",
+      "sha256": "0fe2829c93a09978b10b4f1d4362cd85223b41e4ee31d2930050209b0b872be1"
+    },
+    {
+      "slug": "how-to-ai-generate-landing-page-content-and-layouts-in-2026",
+      "locale": "pl",
+      "title": "Jak generować treści i układy stron docelowych za pomocą AI w 2026 roku",
+      "published": "2026-10-13",
+      "revision": "eb7ee7f3d9fae447075af793878fbeecb71a8541b2cc20ff70c6d092e3df23d7",
+      "sha256": "b3f10c998f378ac5ff072c8820b7afd9746ba87102f6f8d843101aa9972d8ae5"
+    },
+    {
+      "slug": "how-to-ai-generate-landing-page-content-and-layouts-in-2026",
+      "locale": "pt",
+      "title": "Como gerar conteúdo e layouts de landing pages com IA em 2026",
+      "published": "2026-10-13",
+      "revision": "3d14ce7baa81c1f81f9531c2e749a1d25df4ab2cdeda6fd32e6f05987599f222",
+      "sha256": "b2d745c1e797878e0106854522444bd13b97827eabe16e02a3066d502afaa13f"
+    },
+    {
+      "slug": "how-to-ai-generate-landing-page-content-and-layouts-in-2026",
+      "locale": "ru",
+      "title": "Как создавать контент и макеты целевых страниц с помощью ИИ в 2026 году",
+      "published": "2026-10-13",
+      "revision": "b9e6e4a1b5d6085ec4cf4590cd5968577af266eac3e7e698753b7a8655423b27",
+      "sha256": "80f90af292589a37ecc6b7b8f7b14c3a60d5e6cdbf955f59ce86509f108f5282"
+    },
+    {
+      "slug": "how-to-ai-generate-landing-page-content-and-layouts-in-2026",
+      "locale": "tr",
+      "title": "2026'da Yapay Zekâyla Açılış Sayfası İçeriği ve Düzenleri Nasıl Oluşturulur",
+      "published": "2026-10-13",
+      "revision": "3a227bfb4547521d5adc61a3fdd46a90e04e9718c6f632e933add33fab728ff1",
+      "sha256": "907b4d5a931af93b77841fbedd29493fa140faa0950f06989f83295bb5c4b65d"
+    },
+    {
+      "slug": "best-ai-website-builder-options-for-2026-a-definitive-guide",
+      "locale": "ar",
+      "title": "أفضل خيارات إنشاء المواقع بالذكاء الاصطناعي لعام 2026: دليل شامل",
+      "published": "2026-10-12",
+      "revision": "e3dcab1f038f3129485cd7ea29a15f5aae0c526bf3b4550b4e49b4e02e88fcb5",
+      "sha256": "62c5ef1a46c1b10a6c7aff05e6aab11f6c9dfb5f7da31a40d3688dcadabfe737"
+    },
+    {
+      "slug": "best-ai-website-builder-options-for-2026-a-definitive-guide",
+      "locale": "de",
+      "title": "Die besten KI-Website-Baukästen für 2026: Der definitive Leitfaden",
+      "published": "2026-10-12",
+      "revision": "2b68ad313b1a07e83b8b8bee447f67ef5baf3b57159c8d13052889adff94ba7d",
+      "sha256": "ae64ae262b5f5ce7625730017e74ec9ae61861a56d285a5bb16f8febc6e7bbc8"
     },
     {
       "slug": "best-ai-website-builder-options-for-2026-a-definitive-guide",
@@ -3114,12 +3482,204 @@
       "sha256": "01fb8fd5c68d3d71beb2a721222f0b90ccf60dd485a69f4c38d130a688aafc4c"
     },
     {
+      "slug": "best-ai-website-builder-options-for-2026-a-definitive-guide",
+      "locale": "es",
+      "title": "Las mejores opciones de creadores de sitios web con IA para 2026: guía definitiva",
+      "published": "2026-10-12",
+      "revision": "6e55ccef01f9593a99b9abcba8d7863edd744051d9fa6e6793fd440f820087de",
+      "sha256": "76df4c98f32a9e5b98ebe203d70efe40fe0b21c48a6062b60c4a58816969dfcc"
+    },
+    {
+      "slug": "best-ai-website-builder-options-for-2026-a-definitive-guide",
+      "locale": "fr",
+      "title": "Les meilleurs créateurs de sites web par IA en 2026 : le guide de référence",
+      "published": "2026-10-12",
+      "revision": "27aba7d3445d73900dae0ccb7954657c43080e8eefbead23857cafa4246807d2",
+      "sha256": "f6a8e2477bc19c69f2f4415e480c3ab31041208218f7e2dd071521f4977f4f6b"
+    },
+    {
+      "slug": "best-ai-website-builder-options-for-2026-a-definitive-guide",
+      "locale": "it",
+      "title": "I migliori builder di siti web basati sull’IA per il 2026: guida definitiva",
+      "published": "2026-10-12",
+      "revision": "b2b309fce076ea513a7901591da913a1266bf34f36aeb3497167359d4b3fb79b",
+      "sha256": "141a8ec3002656a4246d8502b6730855d7f06273dc2b0464fc302d9b81d72e0a"
+    },
+    {
+      "slug": "best-ai-website-builder-options-for-2026-a-definitive-guide",
+      "locale": "ja",
+      "title": "2026年のおすすめAIウェブサイトビルダー：決定版ガイド",
+      "published": "2026-10-12",
+      "revision": "6de156f29ee587a166514c34e2ce32f2a122e3206921eec86386cd1d7701f8e8",
+      "sha256": "55194cfb24f25bee26c38be39476d0aebb811e8aba00c593a48f4b5e590bda3b"
+    },
+    {
+      "slug": "best-ai-website-builder-options-for-2026-a-definitive-guide",
+      "locale": "ko",
+      "title": "2026년 최고의 AI 웹사이트 빌더 옵션: 완벽 가이드",
+      "published": "2026-10-12",
+      "revision": "38d8f1a39f865d5eb6bc3f88e5d6cf9cf3ee05831f267e01db9b0afe1359db4e",
+      "sha256": "edca2d8110f89a520b7a2ad36c1300b7755d8fd4d0b1f93891d5ee9caee80a5d"
+    },
+    {
+      "slug": "best-ai-website-builder-options-for-2026-a-definitive-guide",
+      "locale": "nl",
+      "title": "De beste AI-websitebouwers van 2026: een complete gids",
+      "published": "2026-10-12",
+      "revision": "5bcbc1ec7368e44b1502f5c4e54e4aa78760a06032f52edd2b36fce5dcb7957f",
+      "sha256": "308e8b6569a09262bcdcf4ddc36549840eb961a76377295a67b3e609b0f46ffa"
+    },
+    {
+      "slug": "best-ai-website-builder-options-for-2026-a-definitive-guide",
+      "locale": "pl",
+      "title": "Najlepsze kreatory stron internetowych AI na 2026 rok: kompleksowy przewodnik",
+      "published": "2026-10-12",
+      "revision": "94b3fd1ca75ddcfbcd634ff96503de27cca3028f8efa33f14632a20f30cbffb9",
+      "sha256": "6ee1b6000ccef1c40705cc805424fce30172bc59cf1b1117e07c40af29e4efe0"
+    },
+    {
+      "slug": "best-ai-website-builder-options-for-2026-a-definitive-guide",
+      "locale": "pt",
+      "title": "Melhores opções de criadores de sites com IA para 2026: um guia definitivo",
+      "published": "2026-10-12",
+      "revision": "9028c085b3cfec0b08b25c615dc86d9eb47621c73700fb3b0ed7891108b2d5a9",
+      "sha256": "4d8ec7cf3bc28bbac55d6ff8d6a6c739ba25c057d44cef43c7d3b5aa265dd73c"
+    },
+    {
+      "slug": "best-ai-website-builder-options-for-2026-a-definitive-guide",
+      "locale": "ru",
+      "title": "Лучшие конструкторы сайтов на базе ИИ в 2026 году: исчерпывающее руководство",
+      "published": "2026-10-12",
+      "revision": "3caf0566a958c48549d2a77366a28c63418ad7dfbc0fff902d95d6f6a6f5bc08",
+      "sha256": "eb336bfb1aceea6ff6e9c036d7143bd1de59971a343a82cae4d762265905e08e"
+    },
+    {
+      "slug": "best-ai-website-builder-options-for-2026-a-definitive-guide",
+      "locale": "tr",
+      "title": "2026 İçin En İyi Yapay Zekâ Web Sitesi Oluşturucu Seçenekleri: Kapsamlı Bir Rehber",
+      "published": "2026-10-12",
+      "revision": "2f4c5c592696445f8f6bdcc8d327ce050dd05e3a61090a0c34c075bfe36acb62",
+      "sha256": "f8efa86372c8a1a416c9c74344205225d5a3d864fcd40fd8bd764e101def67f8"
+    },
+    {
+      "slug": "best-ai-website-builder-options-for-2026-a-definitive-guide",
+      "locale": "zh",
+      "title": "2026 年最佳 AI 网站构建工具：权威指南",
+      "published": "2026-10-12",
+      "revision": "73c7840a74afc51718f7a8b763b0bbc6795617389819b18f6e2549af9ea95b37",
+      "sha256": "0efa40453e2867a04d39fefba92254f8c156f23ce9b9c0e89772a77e2d0949d5"
+    },
+    {
+      "slug": "how-to-get-a-free-digital-business-card-in-2026",
+      "locale": "ar",
+      "title": "كيفية الحصول على بطاقة أعمال رقمية مجانية في عام 2026",
+      "published": "2026-10-11",
+      "revision": "3b75cefeccd58ad5df5e780f4cdbdb0d083d56da9c8aeeb8f545a4423b88c4e7",
+      "sha256": "e06532e73c53b059fc02aabc986440d662c94062272b0dcdf96043dc60819442"
+    },
+    {
+      "slug": "how-to-get-a-free-digital-business-card-in-2026",
+      "locale": "de",
+      "title": "So erhalten Sie 2026 eine kostenlose digitale Visitenkarte",
+      "published": "2026-10-11",
+      "revision": "ba8e7f61fe51f1a0b93060fbe45abc36e0d8c154da723cb411e82d07da046888",
+      "sha256": "543934206bad7530271c0e1be2ff492091ce8c590b5a6604174fe87f671476ec"
+    },
+    {
       "slug": "how-to-get-a-free-digital-business-card-in-2026",
       "locale": "en",
       "title": "How to Get a Free Digital Business Card in 2026",
       "published": "2026-10-11",
       "revision": "61064fe6751886428c467bc85c24d7bfad15d26e95cef510db2daa5f40acfd9d",
       "sha256": "11c715e56badcc14e1af9845b6d1ffd2f557d6c68843688adaa389e48afbc478"
+    },
+    {
+      "slug": "how-to-get-a-free-digital-business-card-in-2026",
+      "locale": "es",
+      "title": "Cómo obtener una tarjeta de presentación digital gratis en 2026",
+      "published": "2026-10-11",
+      "revision": "ac26b2a8f7771e15a1440d30f1b2c14da5bdc2ba15771f9c545642b094b0dcc9",
+      "sha256": "a2cc0d435d35e65a5a7a99d71d381661471fd194a839a5899b78e99e504e337c"
+    },
+    {
+      "slug": "how-to-get-a-free-digital-business-card-in-2026",
+      "locale": "fr",
+      "title": "Comment obtenir gratuitement une carte de visite numérique en 2026",
+      "published": "2026-10-11",
+      "revision": "78991e603021239ee62edaa9d91e714ccb7b3da949a193364f4c7093634c1667",
+      "sha256": "d7c4164080800d59b17dcce49661325dd6b71f9cc723ffac0c409accb2d42778"
+    },
+    {
+      "slug": "how-to-get-a-free-digital-business-card-in-2026",
+      "locale": "it",
+      "title": "Come ottenere un biglietto da visita digitale gratuito nel 2026",
+      "published": "2026-10-11",
+      "revision": "a8d401d075d0e14a36931cb990ae53728e6c3c51853688258ab076f7d26b1ec3",
+      "sha256": "9b68509d6b38a5c5ceb0852a613f519a1e90e71d75722eeaf84c39eb8344380e"
+    },
+    {
+      "slug": "how-to-get-a-free-digital-business-card-in-2026",
+      "locale": "ja",
+      "title": "2026年に無料のデジタル名刺を手に入れる方法",
+      "published": "2026-10-11",
+      "revision": "e20dc9a26dadf01c9e8d3188f4bdc643d8aba8b9fd03379731f7828900c87d99",
+      "sha256": "fa5b971d06a27434e57fb4a0efabfc49b78dba97098407042366e5edb4ee1f0f"
+    },
+    {
+      "slug": "how-to-get-a-free-digital-business-card-in-2026",
+      "locale": "ko",
+      "title": "2026년에 무료 디지털 명함을 만드는 방법",
+      "published": "2026-10-11",
+      "revision": "bea384b7b227a287b100c2b4ccf92152998ef5da9f3ff46d873784262a31b711",
+      "sha256": "084e910c1e632dc841c18be3a8250d8cb4b734793e994c089bcdd55a135e4aae"
+    },
+    {
+      "slug": "how-to-get-a-free-digital-business-card-in-2026",
+      "locale": "nl",
+      "title": "Zo krijg je in 2026 een gratis digitaal visitekaartje",
+      "published": "2026-10-11",
+      "revision": "e9445d13fc539e3428ef4e1be8d1450a1b9d4ecafe27992ca2c9ac48230eff54",
+      "sha256": "a52038f7886b4464d6fc067af13965af97c40c56093264068bd026905639ca29"
+    },
+    {
+      "slug": "how-to-get-a-free-digital-business-card-in-2026",
+      "locale": "pl",
+      "title": "Jak uzyskać bezpłatną cyfrową wizytówkę w 2026 roku",
+      "published": "2026-10-11",
+      "revision": "9769e16973ddb7dc8c04f9019241e4adf8c47630c4e1c1f734a72e6e285e26c3",
+      "sha256": "791288153e9277dc82be302d55e28e54cd489b8b30a9f1b0cec671581e7dabbc"
+    },
+    {
+      "slug": "how-to-get-a-free-digital-business-card-in-2026",
+      "locale": "pt",
+      "title": "Como obter um cartão de visita digital gratuito em 2026",
+      "published": "2026-10-11",
+      "revision": "5d9f47fcc3c1f571b880b51f2c233259b3d498547d379fa8dab8e15c67d779d6",
+      "sha256": "a263cf3ca8ec80db2d94310a10f795e2b085f7c7f90ce538c2bc24e902cc8c9a"
+    },
+    {
+      "slug": "how-to-get-a-free-digital-business-card-in-2026",
+      "locale": "ru",
+      "title": "Как получить бесплатную цифровую визитку в 2026 году",
+      "published": "2026-10-11",
+      "revision": "6be99ae9e46d65978c4ffad23cb7bc112917676ad179ac9af8504603f6886219",
+      "sha256": "7b960c1623deb8bf03167fadcd2dd7127d810f774b0a4bddd62cc04cbb7e5883"
+    },
+    {
+      "slug": "how-to-get-a-free-digital-business-card-in-2026",
+      "locale": "tr",
+      "title": "2026'da Ücretsiz Dijital Kartvizit Nasıl Edinilir?",
+      "published": "2026-10-11",
+      "revision": "420966ba9f12944bb5f6e441436b5a5c698783fb19f3cccefe619a0848fe17dd",
+      "sha256": "91c242ea75bd97253eac29b979b73eab36fc6cb9a90e602d3e1a4bc83fae3b8d"
+    },
+    {
+      "slug": "how-to-get-a-free-digital-business-card-in-2026",
+      "locale": "zh",
+      "title": "2026 年如何获取免费数字名片",
+      "published": "2026-10-11",
+      "revision": "8507424a6bb2a8f1dc82a5d8d3a02660372ea6b203c069cfe0b953ad0c8089dc",
+      "sha256": "a448c9263893a6b143d3defb65b1eafaf10cee96c0a28425b0cdf917fa22ca2b"
     },
     {
       "slug": "how-to-add-link-in-tiktok-bio-a-2026-guide-for-creators",

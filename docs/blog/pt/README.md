@@ -30,3 +30,8 @@
 - 2026-10-18 — [Exemplos de sites de uma página para inspirar seu próximo projeto](./one-page-website-examples-to-inspire-your-next-project.md)
 - 2026-10-17 — [Melhor criador de menus online para restaurantes em 2026](./best-online-restaurant-menu-builder-for-2026.md)
 - 2026-10-16 — [Qual é a melhor ferramenta de link na bio para criadores de conteúdo em 2026?](./what-is-the-best-link-in-bio-tool-for-content-creators-in.md)
+- 2026-10-15 — [Como escolher uma ferramenta de gestão de links para crescer em 2026](./choosing-a-link-management-tool-for-growth-in-2026.md)
+- 2026-10-14 — [Como escolher um criador de sites de uma página para ter controle de código aberto](./choosing-a-one-page-website-builder-for-open-source-control.md)
+- 2026-10-13 — [Como gerar conteúdo e layouts de landing pages com IA em 2026](./how-to-ai-generate-landing-page-content-and-layouts-in-2026.md)
+- 2026-10-12 — [Melhores opções de criadores de sites com IA para 2026: um guia definitivo](./best-ai-website-builder-options-for-2026-a-definitive-guide.md)
+- 2026-10-11 — [Como obter um cartão de visita digital gratuito em 2026](./how-to-get-a-free-digital-business-card-in-2026.md)

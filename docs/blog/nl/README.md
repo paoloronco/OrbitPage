@@ -30,3 +30,8 @@
 - 2026-10-18 — [Voorbeelden van websites van één pagina ter inspiratie voor je volgende project](./one-page-website-examples-to-inspire-your-next-project.md)
 - 2026-10-17 — [De beste online restaurantmenubouwer voor 2026](./best-online-restaurant-menu-builder-for-2026.md)
 - 2026-10-16 — [Wat is de beste link-in-biotool voor contentmakers in 2026?](./what-is-the-best-link-in-bio-tool-for-content-creators-in.md)
+- 2026-10-15 — [Een tool voor linkbeheer kiezen om in 2026 te groeien](./choosing-a-link-management-tool-for-growth-in-2026.md)
+- 2026-10-14 — [Een builder voor een onepagewebsite kiezen voor open-sourcebeheer](./choosing-a-one-page-website-builder-for-open-source-control.md)
+- 2026-10-13 — [Zo genereer je met AI content en lay-outs voor landingspagina’s in 2026](./how-to-ai-generate-landing-page-content-and-layouts-in-2026.md)
+- 2026-10-12 — [De beste AI-websitebouwers van 2026: een complete gids](./best-ai-website-builder-options-for-2026-a-definitive-guide.md)
+- 2026-10-11 — [Zo krijg je in 2026 een gratis digitaal visitekaartje](./how-to-get-a-free-digital-business-card-in-2026.md)
