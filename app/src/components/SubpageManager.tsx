@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { normalizeOrbitPageSubpageSlug } from "@orbitpage/page-schema";
 import { Files } from "lucide-react";
+import { createClientId } from "@/lib/client-id";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -42,7 +43,7 @@ function slugify(value: string) {
 function newPage(): EditorSubpage {
   const now = new Date().toISOString();
   return {
-    id: crypto.randomUUID(), slug: "new-page", title: "Untitled page", description: "", links: [],
+    id: createClientId(), slug: "new-page", title: "Untitled page", description: "", links: [],
     enabled: false, createdAt: now, updatedAt: now,
   };
 }

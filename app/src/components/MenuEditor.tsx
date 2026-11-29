@@ -1,6 +1,7 @@
 import { usePreviewDeviceSlot } from "@/lib/use-preview-device-slot";
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { createClientId } from '@/lib/client-id';
 import { parseOrbitPageMenu } from '@orbitpage/page-schema';
 import {
   ArrowDown,
@@ -74,7 +75,7 @@ const MENU_LOCALE_OPTIONS = [
 ] as const;
 
 function makeId(prefix: string) {
-  return `${prefix}-${crypto.randomUUID().slice(0, 8)}`;
+  return `${prefix}-${createClientId().slice(0, 8)}`;
 }
 
 function menuFingerprint(menu: MenuCatalog) {

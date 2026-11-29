@@ -9,6 +9,34 @@ afterEach(() => {
 });
 
 describe('managed public runtime', () => {
+  it.each([false, true])('works on LAN HTTP without randomUUID, including blocked storage: %s', blockedStorage => {
+    const local = new Map<string, string>(), session = new Map<string, string>();
+    const storage = (values: Map<string, string>) => ({
+      getItem: (key: string) => { if (blockedStorage) throw new Error('Storage blocked'); return values.get(key) || null; },
+      setItem: (key: string, value: string) => { if (blockedStorage) throw new Error('Storage blocked'); values.set(key, value); },
+    });
+    vi.spyOn(consentManager, 'isGranted').mockReturnValue(true);
+    vi.stubGlobal('crypto', undefined);
+    vi.stubGlobal('window', {
+      location: { hostname: '192.0.2.1', pathname: '/', search: '' },
+      localStorage: storage(local), sessionStorage: storage(session),
+    });
+    vi.stubGlobal('document', { referrer: '' });
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
+    vi.stubGlobal('fetch', fetchMock);
+
+    expect(() => { trackPublicPageView(); trackPublicLinkClick('link-http'); }).not.toThrow();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    const view = JSON.parse(fetchMock.mock.calls[0][1].body);
+    const click = JSON.parse(fetchMock.mock.calls[1][1].body);
+    expect(view.visitorId).toMatch(/^[0-9a-f-]{36}$/);
+    expect(click).toMatchObject({ event: 'click', linkId: 'link-http' });
+    if (!blockedStorage) {
+      expect(view.sessionId).toMatch(/^[0-9a-f-]{36}$/);
+      expect(click.visitorId).toBe(view.visitorId);
+    }
+  });
+
   it('measures visible time only after consent, stops on withdrawal and removes its listeners', () => {
     vi.useFakeTimers();
     let granted = false;

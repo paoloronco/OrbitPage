@@ -1,5 +1,6 @@
 import { type ComponentType, type CSSProperties, type UIEvent, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { createClientId } from "@/lib/client-id";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ArrowDown, ArrowUp, CalendarClock, Check, Code2, Download, FileText, Film, Image, LayoutGrid, Link, List, LockKeyhole, MailPlus, MapPin, Minus, MousePointerClick, Palette, Plus, Search, Share2, Tag, Trash2, Type, Upload, UserCircle2, UtensilsCrossed } from "lucide-react";
@@ -287,7 +288,7 @@ export const LinkManager = ({
       type: "internal_links",
       content: buildBlockContent({
         items: internalDestinations.slice(0, 3).map((destination) => ({
-          id: crypto.randomUUID(),
+          id: createClientId(),
           kind: destination.kind,
           path: destination.path,
           label: destination.title,

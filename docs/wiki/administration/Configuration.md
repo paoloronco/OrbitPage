@@ -78,6 +78,10 @@ Recreate the container after editing an environment file; `docker restart` does 
 
 Docker port mappings and volume mounts are configured in Docker Run or Compose, separately from the server's `PORT` and `DATA_DIR`. See [Deployment](./Deployment.md) for commands.
 
+Direct LAN HTTP access does not require a domain. Public rendering, analytics
+identifiers and content creation also work when the browser does not expose
+`crypto.randomUUID` on an HTTP origin.
+
 ## Variables
 
 Defaults below are the application's fallback values. The source `.env.example` sets `NODE_ENV=production` and `PORT=8080`.

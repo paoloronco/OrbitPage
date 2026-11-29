@@ -1,5 +1,6 @@
 import { apiPath, withBasePath } from './base-path';
 import { consentManager } from './consent-manager';
+import { createClientId } from './client-id';
 
 export const hasStaticPublicSnapshot = () =>
   typeof window !== 'undefined' && Boolean(
@@ -37,11 +38,11 @@ function visitorId() {
   try {
     const existing = window.localStorage.getItem(key);
     if (existing) return existing;
-    const created = crypto.randomUUID();
+    const created = createClientId();
     window.localStorage.setItem(key, created);
     return created;
   } catch {
-    return crypto.randomUUID();
+    return createClientId();
   }
 }
 
@@ -78,7 +79,7 @@ export function trackPublicPageView() {
   const sessionKey = viewSessionKey();
   try {
     if ((window.sessionStorage.getItem(sessionKey) || '').length >= 8) return;
-    window.sessionStorage.setItem(sessionKey, crypto.randomUUID());
+    window.sessionStorage.setItem(sessionKey, createClientId());
   } catch {
     // Tracking can still proceed when browser storage is unavailable.
   }
