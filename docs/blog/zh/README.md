@@ -18,3 +18,7 @@
 - 2026-10-31 — [AI 自托管：隐私、性能与实施指南](./self-hosting-ai-privacy-performance-and-implementation-guide.md)
 - 2026-10-30 — [单页网站 SEO：2026 年单页排名指南](./one-page-website-seo-the-2026-guide-to-ranking-single-pages.md)
 - 2026-10-28 — [使用免费的 AI 落地页生成器，更聪明地打造网站](./build-smarter-with-a-free-ai-landing-page-generator.md)
+- 2026-10-27 — [2026 年如何选择数字名片制作工具](./how-to-choose-a-digital-business-card-creator-in-2026.md)
+- 2026-10-26 — [什么是个人简介网站？示例及创建方法](./what-is-a-bio-site-the-guide-to-open-source-link-management.md)
+- 2026-10-25 — [链接点击跟踪：如何监控和衡量互动情况](./link-click-tracking-how-to-monitor-and-measure-engagement.md)
+- 2026-10-24 — [如何创建虚荣 URL，提升品牌辨识度](./how-to-create-a-vanity-url-for-better-brand-recognition.md)

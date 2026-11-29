@@ -18,3 +18,8 @@
 - 2026-10-31 — [KI selbst hosten: Leitfaden zu Datenschutz, Leistung und Implementierung](./self-hosting-ai-privacy-performance-and-implementation-guide.md)
 - 2026-10-30 — [SEO für einseitige Websites: Der Leitfaden 2026 für bessere Rankings mit einzelnen Seiten](./one-page-website-seo-the-2026-guide-to-ranking-single-pages.md)
 - 2026-10-28 — [Intelligenter arbeiten mit einem kostenlosen KI-Landingpage-Generator](./build-smarter-with-a-free-ai-landing-page-generator.md)
+- 2026-10-27 — [So wählen Sie 2026 einen Anbieter für digitale Visitenkarten aus](./how-to-choose-a-digital-business-card-creator-in-2026.md)
+- 2026-10-26 — [Was ist eine Bio-Seite? Beispiele und wie du eine erstellst](./what-is-a-bio-site-the-guide-to-open-source-link-management.md)
+- 2026-10-25 — [Tracking von Link-Klicks: So überwachen und messen Sie das Engagement](./link-click-tracking-how-to-monitor-and-measure-engagement.md)
+- 2026-10-24 — [So erstellen Sie eine Vanity-URL für eine bessere Markenbekanntheit](./how-to-create-a-vanity-url-for-better-brand-recognition.md)
+- 2026-10-23 — [Die beste digitale Visitenkarte für 2026: Behalten Sie die Kontrolle über Ihre Identität](./the-best-digital-business-card-for-2026-own-your-identity.md)

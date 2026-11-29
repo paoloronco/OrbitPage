@@ -19,3 +19,7 @@
 - 2026-10-30 — [SEO para sitios web de una sola página: guía de 2026 para posicionar páginas individuales](./one-page-website-seo-the-2026-guide-to-ranking-single-pages.md)
 - 2026-10-28 — [Crea de forma más inteligente con un generador gratuito de páginas de destino con IA](./build-smarter-with-a-free-ai-landing-page-generator.md)
 - 2026-10-27 — [Cómo elegir un creador de tarjetas de visita digitales en 2026](./how-to-choose-a-digital-business-card-creator-in-2026.md)
+- 2026-10-26 — [¿Qué es un sitio de bio? Ejemplos y cómo crear uno](./what-is-a-bio-site-the-guide-to-open-source-link-management.md)
+- 2026-10-25 — [Seguimiento de clics en enlaces: cómo supervisar y medir la interacción](./link-click-tracking-how-to-monitor-and-measure-engagement.md)
+- 2026-10-24 — [Cómo crear una URL personalizada para mejorar el reconocimiento de marca](./how-to-create-a-vanity-url-for-better-brand-recognition.md)
+- 2026-10-23 — [La mejor tarjeta de presentación digital de 2026: sé dueño de tu identidad](./the-best-digital-business-card-for-2026-own-your-identity.md)

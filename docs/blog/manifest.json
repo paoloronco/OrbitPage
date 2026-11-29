@@ -1795,6 +1795,22 @@
     },
     {
       "slug": "how-to-choose-a-digital-business-card-creator-in-2026",
+      "locale": "ar",
+      "title": "كيفية اختيار أداة لإنشاء بطاقات الأعمال الرقمية في عام 2026",
+      "published": "2026-10-27",
+      "revision": "6b0080250fe22d22b4bb5f130c250495a5a40e1f724cecde035b9ddcdf8a4ada",
+      "sha256": "adec9afc594ea86836d5acaf59bb7247c9076b9301bd3bf2dba74e8e2f5f9879"
+    },
+    {
+      "slug": "how-to-choose-a-digital-business-card-creator-in-2026",
+      "locale": "de",
+      "title": "So wählen Sie 2026 einen Anbieter für digitale Visitenkarten aus",
+      "published": "2026-10-27",
+      "revision": "b5c4ead1050cb6a042e8a9b1101ea1e94aebbebc724e228b0e45287d3c87452f",
+      "sha256": "67d06fe6f1f25037cfe9f1cd8b95a0c867d0d239ebc6cc9b20b656c11d0f9055"
+    },
+    {
+      "slug": "how-to-choose-a-digital-business-card-creator-in-2026",
       "locale": "en",
       "title": "How to Choose a Digital Business Card Creator in 2026",
       "published": "2026-10-27",
@@ -1811,11 +1827,99 @@
     },
     {
       "slug": "how-to-choose-a-digital-business-card-creator-in-2026",
+      "locale": "fr",
+      "title": "Comment choisir un créateur de cartes de visite numériques en 2026",
+      "published": "2026-10-27",
+      "revision": "e1c56c9dececa7cd29e556f70875465a9075da18554daea85ffa854e3e386b4e",
+      "sha256": "277a5e94b9c41764eda3fdd2b34e591c048cf6dc9e9112254bfff56644e9e750"
+    },
+    {
+      "slug": "how-to-choose-a-digital-business-card-creator-in-2026",
       "locale": "it",
       "title": "Come scegliere un creatore di biglietti da visita digitali nel 2026",
       "published": "2026-10-27",
       "revision": "e2cee195bab1563a391857124a9aab10f1959a7fc47441b8e6f153dc211adcee",
       "sha256": "f760da1448f981f6a3da484065226526a1cc4b784d8bd19854f65c90b3ee859a"
+    },
+    {
+      "slug": "how-to-choose-a-digital-business-card-creator-in-2026",
+      "locale": "ja",
+      "title": "2026年版：デジタル名刺作成ツールの選び方",
+      "published": "2026-10-27",
+      "revision": "0602c83195c6984b6b7dc1b188917b40a73aef57d776dbc8f9c12759a99bf972",
+      "sha256": "2d93ff1e6b953af498d7f4a321f174c0989f9c0fe5bc8c5214a8245f128aec78"
+    },
+    {
+      "slug": "how-to-choose-a-digital-business-card-creator-in-2026",
+      "locale": "ko",
+      "title": "2026년 디지털 명함 제작 도구 선택 방법",
+      "published": "2026-10-27",
+      "revision": "45a16074dbc8a96c8734d32266851212913e5a59f99c3ad7b686b0dc98fb6b63",
+      "sha256": "d308021afad26096516bf79767a9a688ad0bac09044571cbcc59ce424000a926"
+    },
+    {
+      "slug": "how-to-choose-a-digital-business-card-creator-in-2026",
+      "locale": "nl",
+      "title": "Een digitale visitekaartjesmaker kiezen in 2026",
+      "published": "2026-10-27",
+      "revision": "cffc53e02b484e00e19cf05afa1d7792d30762ee9c7250046ff494fc964ca229",
+      "sha256": "1db0616bf76cd917331d557856a6c8c0c6f5873b2b56b6171e22fc77559c1b78"
+    },
+    {
+      "slug": "how-to-choose-a-digital-business-card-creator-in-2026",
+      "locale": "pl",
+      "title": "Jak wybrać kreator cyfrowych wizytówek w 2026 roku",
+      "published": "2026-10-27",
+      "revision": "694267288cb434d41e64687cdb2c50dbc15ba8b10fa50a587321b8acaf6951e7",
+      "sha256": "ab50f2d5def8920b8d5d33dc8cb31927c88303d55b9ff67c6658235eefc32d45"
+    },
+    {
+      "slug": "how-to-choose-a-digital-business-card-creator-in-2026",
+      "locale": "pt",
+      "title": "Como escolher um criador de cartões de visita digitais em 2026",
+      "published": "2026-10-27",
+      "revision": "69272cbfff2f770bffea5d8676287b6fac692fe905cb9782344f473f0e09c57b",
+      "sha256": "cc013bab5730aa2ecc54e2661ca4cc4e02ce235ba325fda19224440ac78e8938"
+    },
+    {
+      "slug": "how-to-choose-a-digital-business-card-creator-in-2026",
+      "locale": "ru",
+      "title": "Как выбрать сервис для создания цифровых визиток в 2026 году",
+      "published": "2026-10-27",
+      "revision": "be412bd7503157645aed6fe5cebb7cdf61efc0fbc22e9e9367858c9a58890887",
+      "sha256": "42d662211a7402c15218dcbd8d8e1ca0f25c2f12f85d260fb6d505de0ae0a7f3"
+    },
+    {
+      "slug": "how-to-choose-a-digital-business-card-creator-in-2026",
+      "locale": "tr",
+      "title": "2026'da Dijital Kartvizit Oluşturucu Nasıl Seçilir?",
+      "published": "2026-10-27",
+      "revision": "2aef2bdcadb90ad6f2ac09dd2560fce7c98541b6c2c34672f7039a387b61f91f",
+      "sha256": "a90a9de2ba355045e078164a8d7358e30ee451d21b89baf33a2ee847ae123f2d"
+    },
+    {
+      "slug": "how-to-choose-a-digital-business-card-creator-in-2026",
+      "locale": "zh",
+      "title": "2026 年如何选择数字名片制作工具",
+      "published": "2026-10-27",
+      "revision": "f2dfebd5c8439c8a1c85a79c03bc19f709c51728c5bb7081bdda7735bf27caa5",
+      "sha256": "2c04149304b4bb16f09ebe0edc955b86a2da23e10e9b0ec97bf127387fe2b384"
+    },
+    {
+      "slug": "what-is-a-bio-site-the-guide-to-open-source-link-management",
+      "locale": "ar",
+      "title": "ما هو موقع النبذة؟ أمثلة وكيفية إنشاء واحد",
+      "published": "2026-10-26",
+      "revision": "74026254858833b4588879e7d982a2382a52f6f6243d264935b15519c6b847d7",
+      "sha256": "f7e730b8641790757c033440c09f5a34e37d3562a415b50975190c48191099d9"
+    },
+    {
+      "slug": "what-is-a-bio-site-the-guide-to-open-source-link-management",
+      "locale": "de",
+      "title": "Was ist eine Bio-Seite? Beispiele und wie du eine erstellst",
+      "published": "2026-10-26",
+      "revision": "b3a0e4ae5349645b6c78383b481d67ae8094249a9342da957f39406a09779c86",
+      "sha256": "1a8c1d78666f8d493f1c1f61139fb8c84c19bfaf2c2525bbb96623b1cb96a2cf"
     },
     {
       "slug": "what-is-a-bio-site-the-guide-to-open-source-link-management",
@@ -1826,12 +1930,220 @@
       "sha256": "c801ce33d4cc4dacf0c3304ca234e09035366a976a14b20601028f9453391040"
     },
     {
+      "slug": "what-is-a-bio-site-the-guide-to-open-source-link-management",
+      "locale": "es",
+      "title": "¿Qué es un sitio de bio? Ejemplos y cómo crear uno",
+      "published": "2026-10-26",
+      "revision": "52a808d41bcdc605611e3339c9adbb45639d4b2c9d4bfc2a2e13e982551a42b1",
+      "sha256": "1d4f5cda532fd2e183955aed28d5947f8a02a7993e492d80a058ec0e3ebab6ba"
+    },
+    {
+      "slug": "what-is-a-bio-site-the-guide-to-open-source-link-management",
+      "locale": "fr",
+      "title": "Qu’est-ce qu’un site bio ? Exemples et comment en créer un",
+      "published": "2026-10-26",
+      "revision": "a291e6150ab5a5dead37178f2037fb22c157287568590044ed838f3bb272fd30",
+      "sha256": "2f0c4386240b9b4c383a3262da06c0a7f53ebd0f76b140b915338d1ec29580eb"
+    },
+    {
+      "slug": "what-is-a-bio-site-the-guide-to-open-source-link-management",
+      "locale": "it",
+      "title": "Che cos’è un bio site? Esempi e come crearne uno",
+      "published": "2026-10-26",
+      "revision": "d7eb394fec0057eed2ada7d52f644b0f8eafd804567b02bc6a31413fc231cb75",
+      "sha256": "6ac810d0db099fa5ced3fa4941642cfa3fc2f7e19ab8a9dd452a91156505df2c"
+    },
+    {
+      "slug": "what-is-a-bio-site-the-guide-to-open-source-link-management",
+      "locale": "ja",
+      "title": "バイオサイトとは？例と作成方法",
+      "published": "2026-10-26",
+      "revision": "2b6bd854be2668cf8a98c0c752ff364e3a50b8922cc67cd32fbea70ec54de4d9",
+      "sha256": "549cbb6d3a2358eef7900401a1fcf5d498b7959574ede3f7a17f1ecfddbde915"
+    },
+    {
+      "slug": "what-is-a-bio-site-the-guide-to-open-source-link-management",
+      "locale": "ko",
+      "title": "바이오 사이트란? 예시와 만드는 방법",
+      "published": "2026-10-26",
+      "revision": "fb92db616800d59e62eec82cd14145a335b1c40eb0b85541ee16f6435c9ab1a7",
+      "sha256": "9976732a3fe4b349e606e53383ddcc872e22f44d94d6abb3619f0d91701e8f9e"
+    },
+    {
+      "slug": "what-is-a-bio-site-the-guide-to-open-source-link-management",
+      "locale": "nl",
+      "title": "Wat is een biosite? Voorbeelden en hoe je er een maakt",
+      "published": "2026-10-26",
+      "revision": "a70ed7897db9cbfa6e7d9497b01bb9ec1679fddb54af12358c93de4d7f90ca32",
+      "sha256": "7aff87a9acf36cffc1cc529a6d1a533e55717ec0c3f5dbb7bce55e1a7404925a"
+    },
+    {
+      "slug": "what-is-a-bio-site-the-guide-to-open-source-link-management",
+      "locale": "pl",
+      "title": "Czym jest strona bio? Przykłady i instrukcja tworzenia",
+      "published": "2026-10-26",
+      "revision": "5dafe5cf222cb5fecc3d2005bd137aad3d7d9aa5df35d7f1d77210dc692cc073",
+      "sha256": "662b43c8131c92148011d2301afaa45c3d5ebfe93e4b7b630667ab0931c57cd1"
+    },
+    {
+      "slug": "what-is-a-bio-site-the-guide-to-open-source-link-management",
+      "locale": "pt",
+      "title": "O que é um site de bio? Exemplos e como criar um",
+      "published": "2026-10-26",
+      "revision": "a7ec1eee5fd0b6f053b39df72ce72abe89bfc5c6f8c84d8b479b875e127b2f21",
+      "sha256": "6608843bdec051435a5ce359a29af32daa7f5738fa792f8fe8ade7d6b29d2cce"
+    },
+    {
+      "slug": "what-is-a-bio-site-the-guide-to-open-source-link-management",
+      "locale": "ru",
+      "title": "Что такое био-сайт? Примеры и инструкция по созданию",
+      "published": "2026-10-26",
+      "revision": "194982cd6afc32979ff3a76f09b8cda31fff92fa12188808b6d6b6a54f684bf3",
+      "sha256": "5115b41833f11ede2ca720e0d9eec6a08af55f7aa3776f83ba277d312c9e249d"
+    },
+    {
+      "slug": "what-is-a-bio-site-the-guide-to-open-source-link-management",
+      "locale": "tr",
+      "title": "Bio Sitesi Nedir? Örnekler ve Nasıl Oluşturulur",
+      "published": "2026-10-26",
+      "revision": "e4c49e181c0435bfae8934ec440f198384866f9b39004bfe4a2b6f808d9aef75",
+      "sha256": "8aa586fd98f73d7b93914d1bf18d3c373c16a6567b695d7b2134d0ebe894fd87"
+    },
+    {
+      "slug": "what-is-a-bio-site-the-guide-to-open-source-link-management",
+      "locale": "zh",
+      "title": "什么是个人简介网站？示例及创建方法",
+      "published": "2026-10-26",
+      "revision": "3c1a82e0ac975cf37645fd3f8845b34da3924621705abbadb3ca8f43fa17b723",
+      "sha256": "72eac1e46b26432ffc943d42613193ef1ceeac5c10b6e39a4e17e1974db04e0e"
+    },
+    {
+      "slug": "link-click-tracking-how-to-monitor-and-measure-engagement",
+      "locale": "ar",
+      "title": "تتبّع النقرات على الروابط: كيفية مراقبة التفاعل وقياسه",
+      "published": "2026-10-25",
+      "revision": "71c3b8962e2dd44cfd471ea50e9ae4e8064d21cb6c84a00348f23fbf6ba767cf",
+      "sha256": "ffaabea38dd99540f16982646ea04e364364eff78eebbfcf8b0ac696a4e9aec7"
+    },
+    {
+      "slug": "link-click-tracking-how-to-monitor-and-measure-engagement",
+      "locale": "de",
+      "title": "Tracking von Link-Klicks: So überwachen und messen Sie das Engagement",
+      "published": "2026-10-25",
+      "revision": "bc10338ccc8b9ef85a9e4d125168b0ccd91404e11e535ab0dc6b644932c02da1",
+      "sha256": "2201a3b2cfab92a1adada71428aae1ab3f5f1d848f68033daedde956b33ce758"
+    },
+    {
       "slug": "link-click-tracking-how-to-monitor-and-measure-engagement",
       "locale": "en",
       "title": "Link Click Tracking: How to Monitor and Measure Engagement",
       "published": "2026-10-25",
       "revision": "3c3d455f661187a3a3eecaaa61a8c3a45b521c950edd3808ed135752790a5981",
       "sha256": "5ceeb552755f6e0b81291f8789803b3f25f2c685a8ada7e68a93c3c546def5f6"
+    },
+    {
+      "slug": "link-click-tracking-how-to-monitor-and-measure-engagement",
+      "locale": "es",
+      "title": "Seguimiento de clics en enlaces: cómo supervisar y medir la interacción",
+      "published": "2026-10-25",
+      "revision": "7a516a6d6b89382662edaa54f3c0c0dae3bbcdab9789c673a8576fab3705664a",
+      "sha256": "38e87a9f36bfff2339f059ab0a8cef3d930ee66495f757dee1027891e98fc739"
+    },
+    {
+      "slug": "link-click-tracking-how-to-monitor-and-measure-engagement",
+      "locale": "fr",
+      "title": "Suivi des clics sur les liens : comment surveiller et mesurer l’engagement",
+      "published": "2026-10-25",
+      "revision": "859986d3010ac530d417f018b290194114e8706993490bc4a7da5dc46bde6040",
+      "sha256": "fd946df7f0eaefb35c9af6bbbe0ce6b37dfbacec2348b99f1f0060ece72e6826"
+    },
+    {
+      "slug": "link-click-tracking-how-to-monitor-and-measure-engagement",
+      "locale": "it",
+      "title": "Tracciamento dei clic sui link: come monitorare e misurare il coinvolgimento",
+      "published": "2026-10-25",
+      "revision": "05ad4d42552da7595bbc703a93c7e3aff661f03fde59ebaa91c7493e527a9391",
+      "sha256": "4323c8afb6de9c30d0d74002c98525deb7aaa47b5a3ca8ad8604db73bcf0e475"
+    },
+    {
+      "slug": "link-click-tracking-how-to-monitor-and-measure-engagement",
+      "locale": "ja",
+      "title": "リンククリックトラッキング：エンゲージメントを監視・測定する方法",
+      "published": "2026-10-25",
+      "revision": "82fe2e84dc8a599d4173f8d31c138a64c188d78a14ba48cc22849d6fd83655af",
+      "sha256": "36cc603b4fdbe9e671819aec575ce71c6d16311c8ca7633f76415c166c1b04e9"
+    },
+    {
+      "slug": "link-click-tracking-how-to-monitor-and-measure-engagement",
+      "locale": "ko",
+      "title": "링크 클릭 추적: 참여도를 모니터링하고 측정하는 방법",
+      "published": "2026-10-25",
+      "revision": "6ed122e3dcce8c823be8c827531fec941ef654725e5471db82d041b57bd09337",
+      "sha256": "2b253001838eb422da39f0a11c1eeed2b7d0871100c714154687e481752f1b7c"
+    },
+    {
+      "slug": "link-click-tracking-how-to-monitor-and-measure-engagement",
+      "locale": "nl",
+      "title": "Linkkliktracking: betrokkenheid monitoren en meten",
+      "published": "2026-10-25",
+      "revision": "ee515c5399bd63eb548ff0399bf0b8c1cece63d0ec0b49c393139eec77537eeb",
+      "sha256": "1c201cb14e9baff69029b59f0582a5557108835c0a4fe7861b4fc13bcf038a41"
+    },
+    {
+      "slug": "link-click-tracking-how-to-monitor-and-measure-engagement",
+      "locale": "pl",
+      "title": "Śledzenie kliknięć linków: jak monitorować i mierzyć zaangażowanie",
+      "published": "2026-10-25",
+      "revision": "934fa8721442058580b495debff1df54ca36d76ba3923e4a285a6134a403bc27",
+      "sha256": "a2444e19aa2a93e30ee1ce30fd702b67a9546c486256917eaec982dd49a6fc7f"
+    },
+    {
+      "slug": "link-click-tracking-how-to-monitor-and-measure-engagement",
+      "locale": "pt",
+      "title": "Rastreamento de cliques em links: como monitorar e medir o engajamento",
+      "published": "2026-10-25",
+      "revision": "f35bd167ca6c1ee6d58cc556e78d2a5be5c99e1d865817680d7ad3067720a7f7",
+      "sha256": "d36b8b0d848a422732e53f60081ac7396116a58d99d908b0cd543ec43b763e40"
+    },
+    {
+      "slug": "link-click-tracking-how-to-monitor-and-measure-engagement",
+      "locale": "ru",
+      "title": "Отслеживание кликов по ссылкам: как контролировать и измерять вовлечённость",
+      "published": "2026-10-25",
+      "revision": "46021be559534a5966cceb3f55920ca13d59418dd1454c879516cedb3672dc12",
+      "sha256": "165fef03e419632db7803d8574231ec2c97b8b075abd816f6a1ab7bc0179617d"
+    },
+    {
+      "slug": "link-click-tracking-how-to-monitor-and-measure-engagement",
+      "locale": "tr",
+      "title": "Bağlantı Tıklama Takibi: Etkileşim Nasıl İzlenir ve Ölçülür?",
+      "published": "2026-10-25",
+      "revision": "c1169f023149455ccce18cd4401a5440a5af95c371a68d26d5dbab051e6d38d4",
+      "sha256": "12a9fc85ad88d0a628e3e11cd2b74a28b5f9221b9be9b5da569dd2d8edaf48f2"
+    },
+    {
+      "slug": "link-click-tracking-how-to-monitor-and-measure-engagement",
+      "locale": "zh",
+      "title": "链接点击跟踪：如何监控和衡量互动情况",
+      "published": "2026-10-25",
+      "revision": "31c2262f8fb72d32a23a3bc12f1f122d50c83ac91bda14fdfca9ecdf7ae32b18",
+      "sha256": "0db6972b442d168f93aa1ed520ba8bc86a13e57453c425b9c5ddb4f0f6732f94"
+    },
+    {
+      "slug": "how-to-create-a-vanity-url-for-better-brand-recognition",
+      "locale": "ar",
+      "title": "كيفية إنشاء رابط URL مخصص لتعزيز التعرّف على العلامة التجارية",
+      "published": "2026-10-24",
+      "revision": "a04c17598150e451caaccb0f2b1b3945b0cf4455566d88e1217cbc6027908b5d",
+      "sha256": "97f409c4f45b7d707d3ecad169fbca68e19b51700737d655936563b890eb2d19"
+    },
+    {
+      "slug": "how-to-create-a-vanity-url-for-better-brand-recognition",
+      "locale": "de",
+      "title": "So erstellen Sie eine Vanity-URL für eine bessere Markenbekanntheit",
+      "published": "2026-10-24",
+      "revision": "ac356935ae0e652daff0816d2483655fef614fb77c3e7926bc5e3fe52c3abced",
+      "sha256": "9d492295b33d6ae9f70ed676a07f0cdd099bfacf0ce710b5f8883940d1eebe20"
     },
     {
       "slug": "how-to-create-a-vanity-url-for-better-brand-recognition",
@@ -1842,12 +2154,140 @@
       "sha256": "2e522abd6ff034664acc9927a6094fcc8ee05a1d168f4d160b3ae50c5b3a1ca4"
     },
     {
+      "slug": "how-to-create-a-vanity-url-for-better-brand-recognition",
+      "locale": "es",
+      "title": "Cómo crear una URL personalizada para mejorar el reconocimiento de marca",
+      "published": "2026-10-24",
+      "revision": "39a12935708dd3ad8bd38dd93ffce4ef756578bd48361d7e84e1ff98635d44d7",
+      "sha256": "40889fe5299d23feab77d43d101153bc9cf413655de7a1c6198577f41642f8a3"
+    },
+    {
+      "slug": "how-to-create-a-vanity-url-for-better-brand-recognition",
+      "locale": "fr",
+      "title": "Comment créer une URL personnalisée pour mieux faire connaître votre marque",
+      "published": "2026-10-24",
+      "revision": "2294d755d5b247bc80d986aec84997bc67f62f7bba324859539e85912a5ebb8b",
+      "sha256": "9330d5e3e3be36dd036f9255738e2cc05b63f8f19d34b2a7834049c28f8a0df1"
+    },
+    {
+      "slug": "how-to-create-a-vanity-url-for-better-brand-recognition",
+      "locale": "it",
+      "title": "Come creare un URL brandizzato per migliorare la riconoscibilità del marchio",
+      "published": "2026-10-24",
+      "revision": "305e21a5899fd742d046f094549706b8d9c8f0fd9d48381bff320dc3ee6bea70",
+      "sha256": "4efe21209a29ccefdf0f9224baabacb20a872ba4ab7850594aef2e24c41b20f8"
+    },
+    {
+      "slug": "how-to-create-a-vanity-url-for-better-brand-recognition",
+      "locale": "ja",
+      "title": "ブランド認知度を高めるバニティURLの作成方法",
+      "published": "2026-10-24",
+      "revision": "09635c0937c910950db7c280983cfcb2168e840b523339807d237e708b51b2b8",
+      "sha256": "1eb49ac2b74d29094e05fa57b6db4d7199765d03dbdbd94d073b147519ed574a"
+    },
+    {
+      "slug": "how-to-create-a-vanity-url-for-better-brand-recognition",
+      "locale": "ko",
+      "title": "브랜드 인지도를 높이는 바니티 URL 만들기",
+      "published": "2026-10-24",
+      "revision": "da6b20f559cea9276aca83d58713ec6170cf6a57d1d09b3bcde3ac8d5f88a117",
+      "sha256": "1e477564dabd5b55317bee567c21cc7fb0f53c9bc31cde07d937731347c5162e"
+    },
+    {
+      "slug": "how-to-create-a-vanity-url-for-better-brand-recognition",
+      "locale": "nl",
+      "title": "Een vanity-URL maken voor betere merkherkenning",
+      "published": "2026-10-24",
+      "revision": "4eb132e135230d063637e2a86719b7e96246dcfc50b40a35ab0ec40711267839",
+      "sha256": "dbe98b033a6c577247b3d96b023d6f6e695f66fbefea3828dd84b188e8146f9d"
+    },
+    {
+      "slug": "how-to-create-a-vanity-url-for-better-brand-recognition",
+      "locale": "pl",
+      "title": "Jak utworzyć markowy adres URL, aby zwiększyć rozpoznawalność marki",
+      "published": "2026-10-24",
+      "revision": "2f728b50fbcda1649cae5cdaf73540e3922801b8339770c328bb4b0cf48acf41",
+      "sha256": "7ef75a508473d4bcdd90a5bd723e6cd7b244bccad865c45ba963a2d96431840f"
+    },
+    {
+      "slug": "how-to-create-a-vanity-url-for-better-brand-recognition",
+      "locale": "pt",
+      "title": "Como criar uma URL personalizada para fortalecer o reconhecimento da marca",
+      "published": "2026-10-24",
+      "revision": "aa54a91e2d73269783510711ba8c837e8070e115cdfe7fdffa9cf4dddb66bfb4",
+      "sha256": "51a92d38be640ea3972238b3d0277ca554173e2f2073fa15a49135c7fa8716cd"
+    },
+    {
+      "slug": "how-to-create-a-vanity-url-for-better-brand-recognition",
+      "locale": "ru",
+      "title": "Как создать vanity URL для повышения узнаваемости бренда",
+      "published": "2026-10-24",
+      "revision": "9aa3706f54c172e98316f5872146932b8f62092c3d14db3a030d945810b1b1b9",
+      "sha256": "0c30eec830c65cfcf3cd9a4e84967513e91dfaabf2d581f3b67e25457ed7bf93"
+    },
+    {
+      "slug": "how-to-create-a-vanity-url-for-better-brand-recognition",
+      "locale": "tr",
+      "title": "Daha İyi Marka Bilinirliği İçin Özel URL Nasıl Oluşturulur?",
+      "published": "2026-10-24",
+      "revision": "e0d700b2ed2a47c7d984f336e51544d2ef1909a90d3beb92cf6b92762c89d17b",
+      "sha256": "9ac9e72161fd7532c3990fb4b5180d009e5270ebc9c90e57d97daa2ed0c5c9bc"
+    },
+    {
+      "slug": "how-to-create-a-vanity-url-for-better-brand-recognition",
+      "locale": "zh",
+      "title": "如何创建虚荣 URL，提升品牌辨识度",
+      "published": "2026-10-24",
+      "revision": "b4ade5881161323c303e9319fd1887f2899d51e83a45856c6498ae24667580ae",
+      "sha256": "3949a5ff7c5272024338d2ac8745157676e023c6f19bbb7a60e1653041fc5fc9"
+    },
+    {
+      "slug": "the-best-digital-business-card-for-2026-own-your-identity",
+      "locale": "de",
+      "title": "Die beste digitale Visitenkarte für 2026: Behalten Sie die Kontrolle über Ihre Identität",
+      "published": "2026-10-23",
+      "revision": "54e417095d7eaf80205847f72a39922aeec78e0cc255781781f87b72249532d7",
+      "sha256": "791191446a0e2e722f714c43b069d4898c84b1fa8cb00baba63c88170e39761f"
+    },
+    {
       "slug": "the-best-digital-business-card-for-2026-own-your-identity",
       "locale": "en",
       "title": "The Best Digital Business Card for 2026: Own Your Identity",
       "published": "2026-10-23",
       "revision": "494bb98e91e7c88a3d85aed88ec032f29403de439def96c7e820b0ef9710ddcd",
       "sha256": "69f30d769a0965c15d917804a9f1d0e82583e2acd357c8277938a18655ecf578"
+    },
+    {
+      "slug": "the-best-digital-business-card-for-2026-own-your-identity",
+      "locale": "es",
+      "title": "La mejor tarjeta de presentación digital de 2026: sé dueño de tu identidad",
+      "published": "2026-10-23",
+      "revision": "c4b7b776df5d2a269f5913c8b69b84a84152799cdb7a72c0e9fc23adeb5786d0",
+      "sha256": "09493e0a9224a92b3a0bfbb67280ad0c1cb009d699527ac81071059112bcaa50"
+    },
+    {
+      "slug": "the-best-digital-business-card-for-2026-own-your-identity",
+      "locale": "fr",
+      "title": "La meilleure carte de visite numérique de 2026 : soyez maître de votre identité",
+      "published": "2026-10-23",
+      "revision": "233f82a39962b5b7834e334e75135558ca5e53320aa6a05b823c8ae11c5f9a66",
+      "sha256": "a67f845e93d1aa046d0e6ab598cc6c977407997bdb1194ec7edd93ce14f48db6"
+    },
+    {
+      "slug": "the-best-digital-business-card-for-2026-own-your-identity",
+      "locale": "it",
+      "title": "Il miglior biglietto da visita digitale del 2026: prendi il controllo della tua identità",
+      "published": "2026-10-23",
+      "revision": "cbc1c34b420c6d57d83fbdd04675b76137d597b72e8eddfa9dcd5a392ade2ed7",
+      "sha256": "dd97a9c190b98325cf9461b571e9659f1aeb8c4e7ab1d5e7cc1a347f80356c2f"
+    },
+    {
+      "slug": "the-best-digital-business-card-for-2026-own-your-identity",
+      "locale": "pt",
+      "title": "O melhor cartão de visita digital para 2026: seja dono da sua identidade",
+      "published": "2026-10-23",
+      "revision": "9d7aa151ac0bcdd1aa819092e6ee95ee803d6d3027a49f1e710218517d944a02",
+      "sha256": "e87443b49407eeff34d01a5054a63cf6580874102685e3c720512af67fef2d16"
     },
     {
       "slug": "build-a-digital-art-portfolio-that-converts-in-2026",

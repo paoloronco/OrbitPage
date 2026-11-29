@@ -18,3 +18,7 @@
 - 2026-10-31 — [AI 셀프 호스팅: 개인정보 보호, 성능 및 구현 가이드](./self-hosting-ai-privacy-performance-and-implementation-guide.md)
 - 2026-10-30 — [원페이지 웹사이트 SEO: 단일 페이지 순위 높이기를 위한 2026년 가이드](./one-page-website-seo-the-2026-guide-to-ranking-single-pages.md)
 - 2026-10-28 — [무료 AI 랜딩 페이지 생성기로 더 스마트하게 구축하기](./build-smarter-with-a-free-ai-landing-page-generator.md)
+- 2026-10-27 — [2026년 디지털 명함 제작 도구 선택 방법](./how-to-choose-a-digital-business-card-creator-in-2026.md)
+- 2026-10-26 — [바이오 사이트란? 예시와 만드는 방법](./what-is-a-bio-site-the-guide-to-open-source-link-management.md)
+- 2026-10-25 — [링크 클릭 추적: 참여도를 모니터링하고 측정하는 방법](./link-click-tracking-how-to-monitor-and-measure-engagement.md)
+- 2026-10-24 — [브랜드 인지도를 높이는 바니티 URL 만들기](./how-to-create-a-vanity-url-for-better-brand-recognition.md)

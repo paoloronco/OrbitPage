@@ -18,3 +18,7 @@
 - 2026-10-31 — [AI zelf hosten: gids voor privacy, prestaties en implementatie](./self-hosting-ai-privacy-performance-and-implementation-guide.md)
 - 2026-10-30 — [SEO voor websites van één pagina: de gids voor 2026 om hoger te scoren met pagina's met één pagina](./one-page-website-seo-the-2026-guide-to-ranking-single-pages.md)
 - 2026-10-28 — [Bouw slimmer met een gratis AI-generator voor landingspagina’s](./build-smarter-with-a-free-ai-landing-page-generator.md)
+- 2026-10-27 — [Een digitale visitekaartjesmaker kiezen in 2026](./how-to-choose-a-digital-business-card-creator-in-2026.md)
+- 2026-10-26 — [Wat is een biosite? Voorbeelden en hoe je er een maakt](./what-is-a-bio-site-the-guide-to-open-source-link-management.md)
+- 2026-10-25 — [Linkkliktracking: betrokkenheid monitoren en meten](./link-click-tracking-how-to-monitor-and-measure-engagement.md)
+- 2026-10-24 — [Een vanity-URL maken voor betere merkherkenning](./how-to-create-a-vanity-url-for-better-brand-recognition.md)

@@ -18,3 +18,8 @@
 - 2026-10-31 — [Héberger soi-même une IA : guide sur la confidentialité, les performances et la mise en œuvre](./self-hosting-ai-privacy-performance-and-implementation-guide.md)
 - 2026-10-30 — [SEO des sites web d’une seule page : le guide 2026 pour positionner les pages uniques](./one-page-website-seo-the-2026-guide-to-ranking-single-pages.md)
 - 2026-10-28 — [Créez plus intelligemment avec un générateur gratuit de pages d’atterrissage par IA](./build-smarter-with-a-free-ai-landing-page-generator.md)
+- 2026-10-27 — [Comment choisir un créateur de cartes de visite numériques en 2026](./how-to-choose-a-digital-business-card-creator-in-2026.md)
+- 2026-10-26 — [Qu’est-ce qu’un site bio ? Exemples et comment en créer un](./what-is-a-bio-site-the-guide-to-open-source-link-management.md)
+- 2026-10-25 — [Suivi des clics sur les liens : comment surveiller et mesurer l’engagement](./link-click-tracking-how-to-monitor-and-measure-engagement.md)
+- 2026-10-24 — [Comment créer une URL personnalisée pour mieux faire connaître votre marque](./how-to-create-a-vanity-url-for-better-brand-recognition.md)
+- 2026-10-23 — [La meilleure carte de visite numérique de 2026 : soyez maître de votre identité](./the-best-digital-business-card-for-2026-own-your-identity.md)

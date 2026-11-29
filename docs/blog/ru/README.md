@@ -18,3 +18,7 @@
 - 2026-10-31 — [Самостоятельный хостинг ИИ: руководство по конфиденциальности, производительности и внедрению](./self-hosting-ai-privacy-performance-and-implementation-guide.md)
 - 2026-10-30 — [SEO одностраничных сайтов: руководство 2026 года по продвижению одной страницы](./one-page-website-seo-the-2026-guide-to-ranking-single-pages.md)
 - 2026-10-28 — [Создавайте эффективнее с бесплатным генератором целевых страниц на базе ИИ](./build-smarter-with-a-free-ai-landing-page-generator.md)
+- 2026-10-27 — [Как выбрать сервис для создания цифровых визиток в 2026 году](./how-to-choose-a-digital-business-card-creator-in-2026.md)
+- 2026-10-26 — [Что такое био-сайт? Примеры и инструкция по созданию](./what-is-a-bio-site-the-guide-to-open-source-link-management.md)
+- 2026-10-25 — [Отслеживание кликов по ссылкам: как контролировать и измерять вовлечённость](./link-click-tracking-how-to-monitor-and-measure-engagement.md)
+- 2026-10-24 — [Как создать vanity URL для повышения узнаваемости бренда](./how-to-create-a-vanity-url-for-better-brand-recognition.md)
