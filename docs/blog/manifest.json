@@ -2,6 +2,118 @@
   "version": 1,
   "articles": [
     {
+      "slug": "musician-printed-qr-code-release-live-dates",
+      "locale": "ar",
+      "title": "اجعل رمز QR مطبوعًا يروّج لإصدار موسيقي وعروض فنان مباشرة",
+      "published": "2026-11-30",
+      "revision": "587e05c46a60a4a300e5bfa566e62e1318a580b114af0a0ff4b7a08dae36812f",
+      "sha256": "758ac0ea40855f99bf8a13c95093821bdfc8e037f09f180469efd4cab09d6e3a"
+    },
+    {
+      "slug": "musician-printed-qr-code-release-live-dates",
+      "locale": "de",
+      "title": "So funktioniert ein gedruckter QR-Code für die Veröffentlichung und Live-Termine eines Musikers",
+      "published": "2026-11-30",
+      "revision": "a2ccfd7aafec545932a65aca76d653a53e3257184253570dea429c7474d9eaf1",
+      "sha256": "01eafecddd5878705bf3872b2a6bf7eaa7567e5dd37e73b48bdca767572792df"
+    },
+    {
+      "slug": "musician-printed-qr-code-release-live-dates",
+      "locale": "en",
+      "title": "Make a Printed QR Code Work for a Musician’s Release and Live Dates",
+      "published": "2026-11-30",
+      "revision": "efa835aedd9b55e52e81d29cb8b5127e2e2bf49e9a852444e8a40145c0d41cbe",
+      "sha256": "a51e2fdcc279526152a486e58096d132d163b03533bfe99e22a2ecdf1dfef344"
+    },
+    {
+      "slug": "musician-printed-qr-code-release-live-dates",
+      "locale": "es",
+      "title": "Haz que un código QR impreso funcione para el lanzamiento y las fechas en vivo de un músico",
+      "published": "2026-11-30",
+      "revision": "ecd0760caf4ed53b172ef3fbd2217ce00bac48712639c87b4d24905356b1cbd3",
+      "sha256": "1a5d6373653cf38fa9e98ae8729efdba886c15eb673dcdf8671972418a117249"
+    },
+    {
+      "slug": "musician-printed-qr-code-release-live-dates",
+      "locale": "fr",
+      "title": "Faites travailler un code QR imprimé pour la sortie et les dates de concert d’un musicien",
+      "published": "2026-11-30",
+      "revision": "9efdbdb8b39421f9ba4ad768148dbec1735e6d707179003a68194eb7672cb6ca",
+      "sha256": "ac00168db5637a8577db5ed99941bcbb2f6f5314d5e9cd058926ba0a128a9040"
+    },
+    {
+      "slug": "musician-printed-qr-code-release-live-dates",
+      "locale": "it",
+      "title": "Fai funzionare un QR code stampato per l’uscita di un musicista e le date dei concerti",
+      "published": "2026-11-30",
+      "revision": "c61628150f1fad4d3a050a3779761d59e6875e660e9f76f2db525722c5668d29",
+      "sha256": "4eb55df362742b33093750cce42e382715f99f009fe3d98860a4da8a6a8b6210"
+    },
+    {
+      "slug": "musician-printed-qr-code-release-live-dates",
+      "locale": "ja",
+      "title": "ミュージシャンのリリースとライブ日程に役立つ印刷QRコードを作る",
+      "published": "2026-11-30",
+      "revision": "3513ac455dd4b6617537619faaa651984fffb8ca5712858059708a65dd73c7f6",
+      "sha256": "416285c6773bd26bc005faccea6e1f5d14ff0981702efa7324afc0811997bce5"
+    },
+    {
+      "slug": "musician-printed-qr-code-release-live-dates",
+      "locale": "ko",
+      "title": "뮤지션의 신곡 발매와 공연 일정을 위한 인쇄용 QR 코드 활용법",
+      "published": "2026-11-30",
+      "revision": "04a9425acc8b9c6f29c2d4896602dacec82792b27c866613c6bec44063fa142d",
+      "sha256": "cdcb96f9abb9d2c249c1baccdc5ccbbcf9e9f3043ff4967660664d97e5bd3723"
+    },
+    {
+      "slug": "musician-printed-qr-code-release-live-dates",
+      "locale": "nl",
+      "title": "Zorg dat een geprinte QR-code werkt voor de release en liveoptredens van een muzikant",
+      "published": "2026-11-30",
+      "revision": "5b8f31f4625e8330fb4150244e1d8ac5c118da7be1343fa372277ecc852f128c",
+      "sha256": "a359478fe3006c03539dce08449dcb5b02935e06817b23bf46c616a1b10db396"
+    },
+    {
+      "slug": "musician-printed-qr-code-release-live-dates",
+      "locale": "pl",
+      "title": "Spraw, by drukowany kod QR promował wydawnictwo muzyka i nadchodzące koncerty",
+      "published": "2026-11-30",
+      "revision": "7ccdb3ff278aed7ec1de2a185498d9721595e7857d3ea4b34ecf17d9abb87e46",
+      "sha256": "c006e0caeaed3a24aa9b574f09a28508cbb3c3a2e6c07a8dacfcc4ba45d870d7"
+    },
+    {
+      "slug": "musician-printed-qr-code-release-live-dates",
+      "locale": "pt",
+      "title": "Faça um QR Code impresso funcionar para o lançamento e os shows de um músico",
+      "published": "2026-11-30",
+      "revision": "b574569699b8c8cf2ce61d86b2419d7410fb641eb98099db142a22eaff4503d0",
+      "sha256": "b5efac5d1fd3b63b9098a3509b83ffa4dff7b2ac42ad1236d0a62c30cce6c7bd"
+    },
+    {
+      "slug": "musician-printed-qr-code-release-live-dates",
+      "locale": "ru",
+      "title": "Как использовать печатный QR-код для релиза музыканта и информации о концертах",
+      "published": "2026-11-30",
+      "revision": "8b4b31724b873d0439234cfcbe1d35faeeb341aad344289da5f3cdcbb6c572f0",
+      "sha256": "ab9f272e5266b057615e4b12f682d5a293426d620e15b9f9b289aaf6e75afa0c"
+    },
+    {
+      "slug": "musician-printed-qr-code-release-live-dates",
+      "locale": "tr",
+      "title": "Bir Müzisyenin Yayını ve Konser Tarihleri İçin Basılı QR Kodunu İşlevsel Hale Getirin",
+      "published": "2026-11-30",
+      "revision": "b5dc0e3899ece7ada0a6ef58ca5799c69c038e720802c978057a94401d488038",
+      "sha256": "d0616b9031830f0a226c56bbec267e0f4e9112152f729a609f7a0091f2fe93b0"
+    },
+    {
+      "slug": "musician-printed-qr-code-release-live-dates",
+      "locale": "zh",
+      "title": "让印刷二维码助力音乐人的新作品发行与现场演出",
+      "published": "2026-11-30",
+      "revision": "9c590e0f1e910fdd6008a07be580f5b6b860058a3de6146f3c90f32bd99dad9f",
+      "sha256": "a2381fcb973a587efe60a3205ef45179d9077cb55fbae2b652b75ce1b64dc6b1"
+    },
+    {
       "slug": "community-activities-page-phone-accessibility",
       "locale": "ar",
       "title": "اجعل صفحة أنشطة المجتمع أسهل استخدامًا على الهاتف",
@@ -4355,11 +4467,115 @@
     },
     {
       "slug": "link-in-bio-audit",
+      "locale": "ar",
+      "title": "مراجعة مدتها 15 دقيقة لصفحة الروابط في النبذة لتظل مفيدة",
+      "published": "2026-09-17",
+      "revision": "ff4abdeb3d21100068f098f560518f69501039eece43e7cdb4b804d9a2374ebe",
+      "sha256": "0479ee524b0a3e634e0f984f7e74d4fce0c8f42e504e7e33345e303190e17599"
+    },
+    {
+      "slug": "link-in-bio-audit",
+      "locale": "de",
+      "title": "Eine 15-minütige Prüfung für eine Link-in-Bio-Seite, die nützlich bleibt",
+      "published": "2026-09-17",
+      "revision": "bdf6666ee533c373901c3073c1ecdea37f5875ea510f89d036fa0eeacb8686b8",
+      "sha256": "910aa17b7198c6c9ab2c3649226755148982267e79cfa08dfc7fb4245443feaf"
+    },
+    {
+      "slug": "link-in-bio-audit",
       "locale": "en",
       "title": "A 15-minute audit for a link-in-bio page that stays useful",
       "published": "2026-09-17",
       "revision": "fe64573a87303c99d27fa8888aebff179f2807fe419d360cfafaaf402faa46dd",
       "sha256": "293f3b4c0dacfaa54c381d14bccc8d14115e4eab9ca280474329a347f22b02d2"
+    },
+    {
+      "slug": "link-in-bio-audit",
+      "locale": "es",
+      "title": "Una auditoría de 15 minutos para que tu página de enlaces en la biografía siga siendo útil",
+      "published": "2026-09-17",
+      "revision": "5198cef9d55b77bcf06f411525cc38ab5c08d6b4e219bf550654433076496661",
+      "sha256": "7bc9be719c6880967f4416f6902c6b86c1f9e9750cbb3e85eb663965dd4eb8a8"
+    },
+    {
+      "slug": "link-in-bio-audit",
+      "locale": "fr",
+      "title": "Un audit de 15 minutes pour garder une page de liens en bio utile",
+      "published": "2026-09-17",
+      "revision": "6cdb7461afebf9954764572b609dcdc18fc2ed4c5fc93755a4bf0447e1327042",
+      "sha256": "d7ce1fa4355d57b26061c91aa0ff63a1c6cef10dd6c801fd5dcb4975c6501510"
+    },
+    {
+      "slug": "link-in-bio-audit",
+      "locale": "it",
+      "title": "Verifica in 15 minuti una pagina link in bio che continui a essere utile",
+      "published": "2026-09-17",
+      "revision": "71eea9e3339444b77ae36280d9e8733f8ab065ae999d1ffed89e3df6d4a4eabf",
+      "sha256": "600ecdd6881c5badea2991ae976f447b4ec37fe10a6e65b194dfbfa3318e191f"
+    },
+    {
+      "slug": "link-in-bio-audit",
+      "locale": "ja",
+      "title": "使いやすさを保つための、リンクインバイオページの15分監査",
+      "published": "2026-09-17",
+      "revision": "ff29e66cb0b8e78323fb8e740c950e6c30857de24951ef3e94aa9ad071e3040f",
+      "sha256": "f36f277dedbad10a6e0ec8cf4b2e0254f264700ed72d19e4119b17fc40ca8c5c"
+    },
+    {
+      "slug": "link-in-bio-audit",
+      "locale": "ko",
+      "title": "유용한 링크 인 바이오 페이지를 위한 15분 점검",
+      "published": "2026-09-17",
+      "revision": "f7c2cb66dcd771a20b5d5119ec0e93585e5aba7506b008ada9f98c5d7d00f90d",
+      "sha256": "4ccec14fc0e697758eb6fe8893693eae8fd10a9ccc913efbc7077dc3648efee5"
+    },
+    {
+      "slug": "link-in-bio-audit",
+      "locale": "nl",
+      "title": "Een controle van 15 minuten voor een link-in-bio-pagina die nuttig blijft",
+      "published": "2026-09-17",
+      "revision": "3e927c965bd01376dd3b6e861624438d1772dbdc0f446d536c1da1d61ab33a1e",
+      "sha256": "5319bafca5d70bf948a22971e27e2c4794ec3ba76f81e9ea992d7173275028ed"
+    },
+    {
+      "slug": "link-in-bio-audit",
+      "locale": "pl",
+      "title": "15-minutowy audyt strony link-in-bio, która pozostaje użyteczna",
+      "published": "2026-09-17",
+      "revision": "4d77ffa0c82fb015cfefec3df2a1d761a0d77b81d6e44355d19defee50903c06",
+      "sha256": "7a5b3f2ab86b3f69fd208358d3c2e966dd28ac4a3ed25c7fc912d7422bbd640e"
+    },
+    {
+      "slug": "link-in-bio-audit",
+      "locale": "pt",
+      "title": "Uma auditoria de 15 minutos para manter útil uma página de links na bio",
+      "published": "2026-09-17",
+      "revision": "93a181c1a5ca58eb9640a2b480f77a475432d0d22a22eb2874533fb15a09967b",
+      "sha256": "0fc010a075a707ec96804b0b2b08be7ef5ad05699bd3ecf5fcd77417de619a86"
+    },
+    {
+      "slug": "link-in-bio-audit",
+      "locale": "ru",
+      "title": "Проверка страницы со ссылками в био за 15 минут, чтобы она оставалась полезной",
+      "published": "2026-09-17",
+      "revision": "a3652cd87fe92f581aad26404692e0b684a88e54a04750e55f0f2fcfbbd82eb0",
+      "sha256": "95a24fda9784763bee5553bb90886013b00d3c633b1591b5344e445b4ef8ad44"
+    },
+    {
+      "slug": "link-in-bio-audit",
+      "locale": "tr",
+      "title": "İşe yararlılığını koruyan bir link-in-bio sayfası için 15 dakikalık denetim",
+      "published": "2026-09-17",
+      "revision": "5b5226a390c0987ff0e6199637696cdd208892680694011bdde9b6d8d1edd1ab",
+      "sha256": "8f610c8de85401e67e1afab6e7d5dfd76e0727fe3e516de24d6659f1f2d68e50"
+    },
+    {
+      "slug": "link-in-bio-audit",
+      "locale": "zh",
+      "title": "用 15 分钟审核个人简介链接页，让它持续发挥作用",
+      "published": "2026-09-17",
+      "revision": "e69943a7aaf4c0ca64b9055aabe877dc33833f60867c36799e46b9d8958bd1e9",
+      "sha256": "ccfd28f605378191f2b59316fd2fc22ef3640f534574dd9adbb1e24bbce388d0"
     },
     {
       "slug": "link-in-bio-for-community-groups",
@@ -4643,6 +4859,14 @@
     },
     {
       "slug": "link-in-bio-for-local-business",
+      "locale": "ko",
+      "title": "지역 업체는 링크 인 바이오 페이지에 무엇을 올려야 할까요?",
+      "published": "2026-09-17",
+      "revision": "642e516260e07cd2cf000b6569ababc1701914bbf7e0025f51e16db93041feba",
+      "sha256": "6bd7859ec1d4e2b3c06aaaa1a157631f4b1245b31183ac727233b408f1e7850c"
+    },
+    {
+      "slug": "link-in-bio-for-local-business",
       "locale": "nl",
       "title": "Wat moet een lokaal bedrijf op zijn link-in-bio-pagina zetten?",
       "published": "2026-09-17",
@@ -4794,12 +5018,140 @@
       "sha256": "72e86bf77b612b6853e4c281e02fddb912db5c8e4808a83b2b7118559271d189"
     },
     {
+      "slug": "link-in-bio-for-musicians",
+      "locale": "zh",
+      "title": "音乐人的个人简介链接页：先呈现新作品，再按顺序安排其他内容",
+      "published": "2026-09-17",
+      "revision": "3a7561af1ea4d3694acd919f262ff4ab7ed3236c2860aa2b730686e17ef03539",
+      "sha256": "1bcd65e1a8b92543c73cf19c43bb977ccd64cf2f22efd6281811a2da97f9cef8"
+    },
+    {
+      "slug": "make-qr-menu-useful",
+      "locale": "ar",
+      "title": "تبدأ قائمة QR الأفضل بالسؤال التالي الذي قد يطرحه الضيف",
+      "published": "2026-09-17",
+      "revision": "6997dee2c0b284a1fb57b50476ff3635ff262208845464998ada646a43cedeb4",
+      "sha256": "c5b85a47e8359bc357b9a301cd7df6b757e21c5e59966752e52827537dba1d57"
+    },
+    {
+      "slug": "make-qr-menu-useful",
+      "locale": "de",
+      "title": "Ein besseres QR-Menü beginnt mit der nächsten Frage des Gastes",
+      "published": "2026-09-17",
+      "revision": "7965e8efd028a60fddec5acc617e5e0b73698e451ce64ad59f4cb19d171716f7",
+      "sha256": "af8e553a5631b9de25083b2a86ac955769cd2b8547282b1fae6481fd2458bcad"
+    },
+    {
       "slug": "make-qr-menu-useful",
       "locale": "en",
       "title": "A better QR menu starts with the guest's next question",
       "published": "2026-09-17",
       "revision": "6c1103496cb7051363e8270dbdfef1d545c6ba97a6406b9004b06992adf5189a",
       "sha256": "1db664b699eb101420671497466c6a73a31dd771a8a9e41f1a6e0e6c47914f6b"
+    },
+    {
+      "slug": "make-qr-menu-useful",
+      "locale": "es",
+      "title": "Un mejor menú QR empieza con la siguiente pregunta del cliente",
+      "published": "2026-09-17",
+      "revision": "31dd619d2ea2b3237b221bfec6ae373bc441f8672d2f4040c327b8a04b4179fd",
+      "sha256": "ed4baa6a246c6f08f630493597496ca4d84c30fd412a840246648664136e2883"
+    },
+    {
+      "slug": "make-qr-menu-useful",
+      "locale": "fr",
+      "title": "Un meilleur menu QR commence par la prochaine question du client",
+      "published": "2026-09-17",
+      "revision": "af683cd0832d64684d9d3d8d6a9bf4d5e762bdcb5b8382c1c1a0b3ccf86cc401",
+      "sha256": "3a89e4766ee1aca820271b61aa8615d3777936a151f32e265660ecfbb8a8be2f"
+    },
+    {
+      "slug": "make-qr-menu-useful",
+      "locale": "it",
+      "title": "Un menu QR migliore parte dalla prossima domanda dell'ospite",
+      "published": "2026-09-17",
+      "revision": "a222164e314e04f1a93d4aa2068303c365b5e9c45518f053789ac40bcd7f9704",
+      "sha256": "10c4456007a4098045afd27a90485512fdf4412f6ef4024f7fc09bf6550943e9"
+    },
+    {
+      "slug": "make-qr-menu-useful",
+      "locale": "ja",
+      "title": "お客様の次の疑問に答える、より良いQRメニューを作りましょう",
+      "published": "2026-09-17",
+      "revision": "0890f468cd13588b97e7bf0e1f15456f252e01426a6b506bb85596131fd6bcd6",
+      "sha256": "fe35f6e53a8c07903aeb562b66c46f23af2e3803e12a0bfccd242a1f8951e1f5"
+    },
+    {
+      "slug": "make-qr-menu-useful",
+      "locale": "ko",
+      "title": "손님의 다음 질문에 답하는 더 나은 QR 메뉴",
+      "published": "2026-09-17",
+      "revision": "d0bcb8473d208ec00e3848825107586d95abc791ecd1300407fda2bd2f0776ac",
+      "sha256": "e6d07e1d3af287a6d0784a30be0056f8101a005377dcd6ccfcdc8dea43b2c6a4"
+    },
+    {
+      "slug": "make-qr-menu-useful",
+      "locale": "nl",
+      "title": "Een beter QR-menu begint met de volgende vraag van de gast",
+      "published": "2026-09-17",
+      "revision": "1b782db2280dee01ea6bec4fa3c767a74e06464481c3f3e5e5f2e3a1f4a49d70",
+      "sha256": "5b60e12e63ce16c31685f5899473de2bd1ac451d534fdc3cd3bb1ee6e412fbf0"
+    },
+    {
+      "slug": "make-qr-menu-useful",
+      "locale": "pl",
+      "title": "Lepsze menu QR zaczyna się od kolejnego pytania gościa",
+      "published": "2026-09-17",
+      "revision": "5830cc50a078a0658a02fe69cfa16bdf172b040fa7ca6639ba1e62dcb8e76326",
+      "sha256": "50fabb6a49f038644a675b8230f1a82049d4de0243a3619c354954a285a98dac"
+    },
+    {
+      "slug": "make-qr-menu-useful",
+      "locale": "pt",
+      "title": "Um menu QR melhor começa com a próxima pergunta do cliente",
+      "published": "2026-09-17",
+      "revision": "a19701b1d190b81ce33a0d511aa771fe3ed25f009016bb101340a2e27cbd3ac4",
+      "sha256": "69ac87b0147ba4aac8bdd0221bfacbbffb444ffec4e92576185b9a89ab53d1bb"
+    },
+    {
+      "slug": "make-qr-menu-useful",
+      "locale": "ru",
+      "title": "Хорошее QR-меню отвечает на следующий вопрос гостя",
+      "published": "2026-09-17",
+      "revision": "05121e87b559a935483d9b6007e016d6879f4bd782650b1df5dc0e7f5f6dc971",
+      "sha256": "95d1494a10d90cee19f66913b9db014fc4eb73eb5697e58a3d1858433b866ae2"
+    },
+    {
+      "slug": "make-qr-menu-useful",
+      "locale": "tr",
+      "title": "Misafirlerin bir sonraki sorusunu yanıtlayan daha iyi bir QR menüyle başlayın",
+      "published": "2026-09-17",
+      "revision": "fd04384284dade275988b6b43749bfe9ef9812f265831344369ef9886752f4f2",
+      "sha256": "c4eb73eeb082767140282dd89b6f944e5387e2b852f456bbfc417bb157b30036"
+    },
+    {
+      "slug": "make-qr-menu-useful",
+      "locale": "zh",
+      "title": "更好的二维码菜单，从预见顾客的下一个问题开始",
+      "published": "2026-09-17",
+      "revision": "c2fdb98ddf4ca54e5720f9705201be5bd3b0f90a378a212389d274f1255f90e6",
+      "sha256": "01a1bc5128e639e1d7067d98bea7cf157d373b8096d20b4c421e26c1035138fa"
+    },
+    {
+      "slug": "measure-link-in-bio-campaign",
+      "locale": "ar",
+      "title": "ما الذي ينبغي قياسه بعد حملة باستخدام رابط في النبذة التعريفية",
+      "published": "2026-09-17",
+      "revision": "d6294db96b6c76c8af5caf1e3912f94401e98df75f06a3f29bcd9414460a3458",
+      "sha256": "bfce82edade41c97ea284cbbce76622664497388f22e89d2dbf109e3db99c842"
+    },
+    {
+      "slug": "measure-link-in-bio-campaign",
+      "locale": "de",
+      "title": "Was Sie nach einer Link-in-Bio-Kampagne messen sollten",
+      "published": "2026-09-17",
+      "revision": "ddc2747b8b684222224402e1d220bb30824e449c67fe16a353cf596e341cc62e",
+      "sha256": "b3a8cea43ab4426c366163f4cbe9cfdd5e33b488e2fc531611db9ed3e07c2364"
     },
     {
       "slug": "measure-link-in-bio-campaign",
@@ -4810,6 +5162,110 @@
       "sha256": "4770f72a4de15b4e50471f10c9908181a2437ee7c1a889fb695da297666c66f5"
     },
     {
+      "slug": "measure-link-in-bio-campaign",
+      "locale": "es",
+      "title": "Qué medir después de una campaña con un enlace en la biografía",
+      "published": "2026-09-17",
+      "revision": "3f9071946b845fe545a07d14a3259f6cb7829f1f16c7f9946b743808eeafd993",
+      "sha256": "74ecbd46a003199a6025e57d81ea24e3221ac9313d841e6903044f0e5ee4d940"
+    },
+    {
+      "slug": "measure-link-in-bio-campaign",
+      "locale": "fr",
+      "title": "Que mesurer après une campagne de lien en bio",
+      "published": "2026-09-17",
+      "revision": "a32a1b645fa8f5cf4efd8d299c57ab8c6aa4abaa974535c22dcad38f86a5123c",
+      "sha256": "bcd4158f52f888f5c483cd1b10654df51cde860beeaac28b306b2dfec9706f3c"
+    },
+    {
+      "slug": "measure-link-in-bio-campaign",
+      "locale": "it",
+      "title": "Cosa misurare dopo una campagna con link in bio",
+      "published": "2026-09-17",
+      "revision": "3ed5141439ef4588fc2ffb22ca0ca244db2506b82be4a612d7cbee624b068735",
+      "sha256": "9ec389e8f6bc0a03a2f6e056f85a6e51fe108a30f2e83a98e7f8ec33bc69a770"
+    },
+    {
+      "slug": "measure-link-in-bio-campaign",
+      "locale": "ja",
+      "title": "リンクインバイオキャンペーン後に測定すべきこと",
+      "published": "2026-09-17",
+      "revision": "3c08f32f37b9e0f5331725d7093843fb34b7ed20cd1d3009ab1119f05349649e",
+      "sha256": "cbce5436c78cf8664babf0e275a17c6a625cdb695ddb94294b1f47b1d0b684ea"
+    },
+    {
+      "slug": "measure-link-in-bio-campaign",
+      "locale": "ko",
+      "title": "링크 인 바이오 캠페인 후 측정할 항목",
+      "published": "2026-09-17",
+      "revision": "dc53c230ccf46f3600dd2b5ca88a2cfd222ff5f4edc53b2e590a06992125aa25",
+      "sha256": "2a77215348e57269e67ca2f85406a927667c23d0fc4ad18e8050fb4e619fd9f3"
+    },
+    {
+      "slug": "measure-link-in-bio-campaign",
+      "locale": "nl",
+      "title": "Wat je meet na een link-in-bio-campagne",
+      "published": "2026-09-17",
+      "revision": "1676dd4ccab9a14cb89bd966bd89d35f8ed3c4264bb68a502b85f8fd22e6d9e3",
+      "sha256": "32b56d8e80615a3f4d57a6f36fab2850d4b97bf801a6b63336be273c05eb818a"
+    },
+    {
+      "slug": "measure-link-in-bio-campaign",
+      "locale": "pl",
+      "title": "Co mierzyć po kampanii link-in-bio",
+      "published": "2026-09-17",
+      "revision": "61d9ac57e3980e12f1bc16314e7a71ca3cf0424c01e7a54575d99402d844b90d",
+      "sha256": "68cce8bfe685b972b2caa52c0016f890b3c0277d0d554ca373116e057f885e68"
+    },
+    {
+      "slug": "measure-link-in-bio-campaign",
+      "locale": "pt",
+      "title": "O que medir após uma campanha de link na bio",
+      "published": "2026-09-17",
+      "revision": "f90a28c7415f685ba9141e8d909e1b7a1cd3d9eb4d7861c809796a21c271f6c4",
+      "sha256": "8cf84f42c040630561b5419fd66faf223d2cfc1d7534b3f11075d6f03d361bab"
+    },
+    {
+      "slug": "measure-link-in-bio-campaign",
+      "locale": "ru",
+      "title": "Что измерять после кампании со ссылкой в профиле",
+      "published": "2026-09-17",
+      "revision": "b322f2b02edb1b6c6b580763e11391f0d800dbf1caaee2fe2f54ff083f063e4a",
+      "sha256": "52511a5053ea8e4377e4d703b0b10a57ad57a9e87a83036f8c9d35d15bcd19c4"
+    },
+    {
+      "slug": "measure-link-in-bio-campaign",
+      "locale": "tr",
+      "title": "Biyografi bağlantısı kampanyasından sonra neler ölçülmeli?",
+      "published": "2026-09-17",
+      "revision": "ded0b25f28d8a33e6fd5bce196d788023181f5b3f6e022adda01a8474b57ab19",
+      "sha256": "2d79833aa19bbddd7d37f572c13070df33476870e2c0495cdf6e56ecde3a6b79"
+    },
+    {
+      "slug": "measure-link-in-bio-campaign",
+      "locale": "zh",
+      "title": "个人简介链接推广活动结束后该衡量什么",
+      "published": "2026-09-17",
+      "revision": "50415b12013a341838ee375e2375c24e214e5e44846bd04fe102cf569db20d07",
+      "sha256": "07b7ebd492638a29e35dc33f028e1d1cd2c3ec5593f22ea142acdfd89d3cc9ce"
+    },
+    {
+      "slug": "newsletter-signup-link-in-bio",
+      "locale": "ar",
+      "title": "كيفية جعل الاشتراك في النشرة البريدية مفيدًا على صفحة الروابط في النبذة",
+      "published": "2026-09-17",
+      "revision": "52250947ff006426b9cac404cb5ec186cb6e03568b83f0d166763355541544a2",
+      "sha256": "3f48ad7722eb3258f84a7548270b0edcf2a1d6afd162c4281f9271c9c5af9fbf"
+    },
+    {
+      "slug": "newsletter-signup-link-in-bio",
+      "locale": "de",
+      "title": "So wird die Newsletter-Anmeldung auf einer Link-in-Bio-Seite nützlich",
+      "published": "2026-09-17",
+      "revision": "f1a66f925bb31323c970ce0d3e435a087409af669f60c50356cdd6997078f1cc",
+      "sha256": "e1938b25b45072041b77e1aa1aaa0314f6c7a449339b3b66c0d46421092662b5"
+    },
+    {
       "slug": "newsletter-signup-link-in-bio",
       "locale": "en",
       "title": "How to make newsletter signup useful on a link-in-bio page",
@@ -4818,12 +5274,164 @@
       "sha256": "a6026e12f0a5f8e94a6297756643d387b2e6df9fc1aef0ff19226eddf468f311"
     },
     {
+      "slug": "newsletter-signup-link-in-bio",
+      "locale": "es",
+      "title": "Cómo hacer que la suscripción al boletín sea útil en una página de enlaces en la bio",
+      "published": "2026-09-17",
+      "revision": "a9b113ef4541b1002a4ab5380ece331a53b4c79a9ad94fe98caa29b80a867c72",
+      "sha256": "2c9f7257b3a1341f24bb4b4ab72a4090f28f02950364a6baca4fef5cef22b2d2"
+    },
+    {
+      "slug": "newsletter-signup-link-in-bio",
+      "locale": "fr",
+      "title": "Comment rendre l’inscription à une newsletter utile sur une page link-in-bio",
+      "published": "2026-09-17",
+      "revision": "6abdc07c7c5f60adb7b7c9c8bb8f143b23ee2131ee0a7cb69f8a92af7bbac61d",
+      "sha256": "55aee9115027c120fa99be14e2288e71b58232cb06e7cd36aff9aee1ad1a69cd"
+    },
+    {
+      "slug": "newsletter-signup-link-in-bio",
+      "locale": "it",
+      "title": "Come rendere utile l’iscrizione alla newsletter su una pagina link-in-bio",
+      "published": "2026-09-17",
+      "revision": "6bdf96060ba35865bc9c92d5f3caea9c9ac23220a70251d40096bc9ff89f4338",
+      "sha256": "47a477036ae88480f007a31dff50852b4ab898fa63daf76b5dbf0938eca59d83"
+    },
+    {
+      "slug": "newsletter-signup-link-in-bio",
+      "locale": "ja",
+      "title": "リンクまとめページで役立つニュースレター登録を実現する方法",
+      "published": "2026-09-17",
+      "revision": "de46e73f9bd52795242449611135796c7f07ec9d6924b2a317908820594fd197",
+      "sha256": "f7673660c87d6207375351ae406eb09a3a9111fb1ef46358511cb1d1d7fda1aa"
+    },
+    {
+      "slug": "newsletter-signup-link-in-bio",
+      "locale": "ko",
+      "title": "링크 인 바이오 페이지에서 뉴스레터 구독을 유용하게 만드는 방법",
+      "published": "2026-09-17",
+      "revision": "49aff9dcac0e1455f3c10098b166bf723bc3beab4997cd820f374a50ce43bf9d",
+      "sha256": "898712ee8f011650c994841463b3c19a9975b6c8f63d29393e8b891508640dce"
+    },
+    {
+      "slug": "newsletter-signup-link-in-bio",
+      "locale": "nl",
+      "title": "Zo maak je een nieuwsbriefinschrijving nuttig op een link-in-bio-pagina",
+      "published": "2026-09-17",
+      "revision": "5b0cfd31d6778c4bce51868a62eb8305c4500b19276db1353efa9646d1c1a49f",
+      "sha256": "4d706d53f06ba1aec67b8c82099b9700d9bdffc15e4d998f0125c5765560b740"
+    },
+    {
+      "slug": "newsletter-signup-link-in-bio",
+      "locale": "pl",
+      "title": "Jak sprawić, by zapis na biuletyn na stronie link-in-bio był przydatny",
+      "published": "2026-09-17",
+      "revision": "0de43006372644c2ad574bd533cdaaeb930062d4d28d0edeaaa6366eebee71c2",
+      "sha256": "0bf6b35ad46c77b16ae9b87efde198e9b95c30e91a7111bfbd951560e4762d26"
+    },
+    {
+      "slug": "newsletter-signup-link-in-bio",
+      "locale": "pt",
+      "title": "Como tornar útil a inscrição numa newsletter numa página de links na bio",
+      "published": "2026-09-17",
+      "revision": "9f5a7937d011e41a51678594c2c727f319bc57da7024c43e411d8b5d417902ab",
+      "sha256": "7703d4a46c860d78d31239bf671396e0b128609eb061325cae1c3cdcc567c61e"
+    },
+    {
+      "slug": "newsletter-signup-link-in-bio",
+      "locale": "ru",
+      "title": "Как сделать подписку на рассылку полезной на странице link-in-bio",
+      "published": "2026-09-17",
+      "revision": "e8622c9bdc78627ffce4193428597b87b01b71024debc78af623b766d8f24515",
+      "sha256": "b69b56ae4d5b36c5995b5999353a33074945476bf690452bf0e14e8ad4e1c37e"
+    },
+    {
+      "slug": "newsletter-signup-link-in-bio",
+      "locale": "tr",
+      "title": "Link-in-bio sayfasında bülten aboneliğini nasıl faydalı hâle getirirsiniz?",
+      "published": "2026-09-17",
+      "revision": "80404bb3d5e8e6a32a4549ce1562e30ef0cf8f9a915c20a8c4be251dde9e2d9f",
+      "sha256": "2c87998c08ae90e7a56335bbabfff89d3164fc128b4e25c520c4b0dfbb568afa"
+    },
+    {
+      "slug": "newsletter-signup-link-in-bio",
+      "locale": "zh",
+      "title": "如何让个人简介链接页面上的新闻邮件订阅更有用",
+      "published": "2026-09-17",
+      "revision": "977afab36ae254f3769462464ce4303f4eff85caa8892c88e5c5627ecc0af5f6",
+      "sha256": "e6766ea923c325720bbddab44434f301f08396652cbc144907420e98a4cc1dca"
+    },
+    {
+      "slug": "qr-codes-for-offline-campaigns",
+      "locale": "ar",
+      "title": "لا تنجح حملة رمز QR إلا إذا ظلت الوجهة مفيدة",
+      "published": "2026-09-17",
+      "revision": "d329336de9b681296a0f2a577265eaefcc7023e13061a2651fcd2d8beb324ed7",
+      "sha256": "16fb09a0fc2ddc227d0e2849217ec47da07a29cc3b949c277e0a93dc3cb0857d"
+    },
+    {
+      "slug": "qr-codes-for-offline-campaigns",
+      "locale": "de",
+      "title": "Eine QR-Code-Kampagne funktioniert nur, wenn die Zielseite nützlich bleibt",
+      "published": "2026-09-17",
+      "revision": "5c503a827b84d3586e7ff00b974bd79f24ca90087342eb46b4577f1fb1bfa03e",
+      "sha256": "35b9caa601dcbd1e53bbb03f162a8dab4a393bb881b3a760f2ddf02e5682f06f"
+    },
+    {
       "slug": "qr-codes-for-offline-campaigns",
       "locale": "en",
       "title": "A QR code campaign works only when the destination stays useful",
       "published": "2026-09-17",
       "revision": "ff733207683ff6a90a1c1a26baf1c52781f8934a4361b461268052215beb91d6",
       "sha256": "c924d47125fcf0652b9fdc5a80a5bbb7120fdce2624c215aa188cd5ece967d83"
+    },
+    {
+      "slug": "qr-codes-for-offline-campaigns",
+      "locale": "es",
+      "title": "Una campaña con códigos QR solo funciona cuando el destino sigue siendo útil",
+      "published": "2026-09-17",
+      "revision": "06767123d6cb1378f964d318ad3a1b4145eb4c0529335b105a67b571af1690a9",
+      "sha256": "eee55ee504fc6f49c906305382adc811d76a3646efb1841f9b408053d8a501a7"
+    },
+    {
+      "slug": "qr-codes-for-offline-campaigns",
+      "locale": "fr",
+      "title": "Une campagne par code QR ne fonctionne que si la destination reste utile",
+      "published": "2026-09-17",
+      "revision": "113d342b974c0c0bef72c6ab586e76ea485b8db28fb84698326cf5d199ecb38b",
+      "sha256": "97fab18346187add4f285ad58b13c7cd89d22e0305ca2e358b2b36d8afd5df0f"
+    },
+    {
+      "slug": "qr-codes-for-offline-campaigns",
+      "locale": "it",
+      "title": "Una campagna con codice QR funziona solo se la destinazione rimane utile",
+      "published": "2026-09-17",
+      "revision": "eec871f79da0293ce2d485835065ba23dcec5f5427dd3ccbc603dc052dd2b3c6",
+      "sha256": "f2bf9e54cdb287fac6b58319731bb265677ab620675aec8986e0a54da2307f36"
+    },
+    {
+      "slug": "qr-codes-for-offline-campaigns",
+      "locale": "ja",
+      "title": "QRコードキャンペーンは、リンク先が役立ち続けてこそ機能する",
+      "published": "2026-09-17",
+      "revision": "0c5e81f070656ff14a9f034b7cb8f6d745ddb0aeb17512bd1023197b1f25d2fc",
+      "sha256": "02f593a355c0f1a2d62dadf29f298d0e752f80c868fa4f2c844a52e0898ad8c3"
+    },
+    {
+      "slug": "qr-codes-for-offline-campaigns",
+      "locale": "ko",
+      "title": "목적지가 계속 유용해야 QR 코드 캠페인도 효과를 발휘합니다",
+      "published": "2026-09-17",
+      "revision": "afbb0cc6b328a5241cf631377fc03ec8c2005db788ff4d216e735fd7eaebce6e",
+      "sha256": "9f39193c14fe9cafd9a110a1c0d3d3450f4b956ade40b633416498b0613cae7e"
+    },
+    {
+      "slug": "qr-codes-for-offline-campaigns",
+      "locale": "nl",
+      "title": "Een QR-codecampagne werkt alleen als de bestemming nuttig blijft",
+      "published": "2026-09-17",
+      "revision": "3591164ec75ac3741a7adf2634a74f351c050be71251bd1658580f78870255c0",
+      "sha256": "2a1bd74d259f920ef5b48699907527971077eea9e0696987d3e812c8fddbb2ad"
     },
     {
       "slug": "sell-digital-download-link-in-bio",
@@ -4859,11 +5467,131 @@
     },
     {
       "slug": "how-to-improve-link-in-bio-clicks",
+      "locale": "ar",
+      "title": "كيفية تحسين النقرات على روابط السيرة الذاتية دون إضافة مزيد من الروابط",
+      "published": "2026-08-05",
+      "revision": "0883ffba5d80ee69e94f4a227dc1cbb133a423ec078ea45f1dd42e3a16ca0d74",
+      "sha256": "73fe4e0806ad46736be648eb913be012b0b3b36ed3d9f1257c7a0e205e9a2fd1"
+    },
+    {
+      "slug": "how-to-improve-link-in-bio-clicks",
+      "locale": "de",
+      "title": "So verbessern Sie Klicks auf Ihre Link-in-Bio-Seite, ohne weitere Links hinzuzufügen",
+      "published": "2026-08-05",
+      "revision": "659fd9fedb3bb683451b42c0368c5afd6b6963f9e4d328cb95ed4a060ad5dac0",
+      "sha256": "c9aacd3074b012a0bd2250d5b7639959bb14a5838ace617de2abb0f6257a7bfe"
+    },
+    {
+      "slug": "how-to-improve-link-in-bio-clicks",
       "locale": "en",
       "title": "How to improve link-in-bio clicks without adding more links",
       "published": "2026-08-05",
       "revision": "7aa499037f70eeaa3940c1b124c2d15fb388a14aae338fe983df0572f165e52b",
       "sha256": "6943baec91dbeccbfb24f21939e6fd0c92675d5e22d9008d122375804a939d8f"
+    },
+    {
+      "slug": "how-to-improve-link-in-bio-clicks",
+      "locale": "es",
+      "title": "Cómo mejorar los clics en tu enlace de la biografía sin añadir más enlaces",
+      "published": "2026-08-05",
+      "revision": "c53c1f5bc5f10f08b80f13a1148071c00ee9b23592e02a3d029063c7d7036840",
+      "sha256": "45505c83c10031fb6126d8c84c2c72b274ed7bbf081ced82b532a44d7427e8cc"
+    },
+    {
+      "slug": "how-to-improve-link-in-bio-clicks",
+      "locale": "fr",
+      "title": "Comment améliorer les clics sur les liens de votre bio sans en ajouter",
+      "published": "2026-08-05",
+      "revision": "8a50b084e2c5fadd40fb3f40e7f1e2eaf358ccab2ffe968ee0be528cedd8934e",
+      "sha256": "4eacd9dd319b826ec3bf360572e523250fafbab063e73bead0783abdaf6fc06e"
+    },
+    {
+      "slug": "how-to-improve-link-in-bio-clicks",
+      "locale": "it",
+      "title": "Come migliorare i clic sui link in bio senza aggiungerne altri",
+      "published": "2026-08-05",
+      "revision": "1deae7baacb765f0655221eb65303932be89d0e812a589f910e280ff4d2506b3",
+      "sha256": "4d6ea4fbcffd70a745971dcdb0eac51380e0db3a151a6a5b884d7efdcfc1e7bf"
+    },
+    {
+      "slug": "how-to-improve-link-in-bio-clicks",
+      "locale": "ja",
+      "title": "リンクを増やさずにリンクインバイオのクリックを増やす方法",
+      "published": "2026-08-05",
+      "revision": "66ccdc163b591a2cc6e166c8db6019e949c8047c3fa2a5cce91e16827c259063",
+      "sha256": "1d650e2808d3885fd5addebca07025fe354c05aa0a20310b0c3699305eccd42f"
+    },
+    {
+      "slug": "how-to-improve-link-in-bio-clicks",
+      "locale": "ko",
+      "title": "링크를 더 추가하지 않고 링크 인 바이오 클릭을 늘리는 방법",
+      "published": "2026-08-05",
+      "revision": "688e35de0e3f1bd2f2c53635a07bbcd6b37a11c2a14c1ac9905cd22d9681642b",
+      "sha256": "3c400c602ed0662201c933325399c9d128530a9573fbd8104250187f32839697"
+    },
+    {
+      "slug": "how-to-improve-link-in-bio-clicks",
+      "locale": "nl",
+      "title": "Zo verbeter je het aantal klikken op links in bio zonder meer links toe te voegen",
+      "published": "2026-08-05",
+      "revision": "de043b79ba1bde9680866d92b5b55e822719f401ebe0abcf3f505e71b529556a",
+      "sha256": "57ab7592373f7d22f014281b31237aabd663de34fd5034ca49b2dff5f7c86932"
+    },
+    {
+      "slug": "how-to-improve-link-in-bio-clicks",
+      "locale": "pl",
+      "title": "Jak zwiększyć liczbę kliknięć w link-in-bio bez dodawania kolejnych linków",
+      "published": "2026-08-05",
+      "revision": "5342a2b5d4cc3cc12d641443c7fc7ac984a6398621d2dda1f4c51692b4a1be33",
+      "sha256": "3201f643f63ec0f73b8a8f50536dd5e35c7a89b4edae9b800216120b9a393338"
+    },
+    {
+      "slug": "how-to-improve-link-in-bio-clicks",
+      "locale": "pt",
+      "title": "Como melhorar os cliques no link da bio sem adicionar mais links",
+      "published": "2026-08-05",
+      "revision": "6b6d80661a9a87489bbc6f0e98b5cecb358e5e8001a10af458d2baad03b0568e",
+      "sha256": "3e339a9b5c09584cd0b47ec50d749eed690816e42832a196291e8935f8539e78"
+    },
+    {
+      "slug": "how-to-improve-link-in-bio-clicks",
+      "locale": "ru",
+      "title": "Как увеличить число переходов по ссылкам в био, не добавляя новые ссылки",
+      "published": "2026-08-05",
+      "revision": "68482ddc92caf6f7a23a84dd75cc7d80a5b5215c06bf461168835af761c49a27",
+      "sha256": "1189fce047733da7687ba68216d39d54a8078b42917e5abefda5f6a40f79bd1e"
+    },
+    {
+      "slug": "how-to-improve-link-in-bio-clicks",
+      "locale": "tr",
+      "title": "Daha fazla bağlantı eklemeden biyografi bağlantısı tıklamaları nasıl artırılır",
+      "published": "2026-08-05",
+      "revision": "8ff593828d05367d9b85433c7bed14ffdae93a887620a676235207b88e2f9940",
+      "sha256": "c2c4770e253cecaf7524d70ee140b53a3a44aa6737275a61717ada17d5cc0f9a"
+    },
+    {
+      "slug": "how-to-improve-link-in-bio-clicks",
+      "locale": "zh",
+      "title": "如何在不添加更多链接的情况下提升个人简介链接的点击量",
+      "published": "2026-08-05",
+      "revision": "3d174e3ae9ec046e69c5a73e5074794e02ad86b022deef4b52137b33b8e1d2e5",
+      "sha256": "d4bb49fe8259a9a5e710c4ac8da46883d69ed186ba379aa9b2bf47127db1050d"
+    },
+    {
+      "slug": "link-in-bio-examples",
+      "locale": "ar",
+      "title": "سبع بنيات لصفحات الروابط في النبذة التعريفية تناسب أنواعًا مختلفة من العمل",
+      "published": "2026-08-05",
+      "revision": "60ca92f7a9a9e1a5f95f565bd49e847668eb0f96e84580e48b83bd16502e0f57",
+      "sha256": "a50baef765add1dc533a68022bd03d6b7e68e41961e5fd0e82342628ca94e3d2"
+    },
+    {
+      "slug": "link-in-bio-examples",
+      "locale": "de",
+      "title": "Sieben Link-in-Bio-Seitenstrukturen für unterschiedliche Tätigkeiten",
+      "published": "2026-08-05",
+      "revision": "f18d4e19d23034d360e58b3f3ba2ba1b5bef0f6a32b4743353e20d2fa1c49b50",
+      "sha256": "621ce9e77925f408bd50140932dfb47fc9f1e04ccf078aadd3d7411f761a1f6f"
     },
     {
       "slug": "link-in-bio-examples",
@@ -4874,6 +5602,110 @@
       "sha256": "43611bde9317b89f0b2cc9d31284ef6ea8026f2bdbdc6a4d14a799cd763bd866"
     },
     {
+      "slug": "link-in-bio-examples",
+      "locale": "es",
+      "title": "Siete estructuras de páginas de enlaces en la biografía para distintos tipos de trabajo",
+      "published": "2026-08-05",
+      "revision": "a0c1e9dfd9a90484da87adb4a544df40c73ec6276c28eb2012abd89526d60d52",
+      "sha256": "773bf14dd2cb39bfe2d6d67d95b1ddb7db763a86b2b363adf0728da8eea2f883"
+    },
+    {
+      "slug": "link-in-bio-examples",
+      "locale": "fr",
+      "title": "Sept structures de pages de liens en bio pour différents métiers",
+      "published": "2026-08-05",
+      "revision": "9facfae9e17be0b41b553e586e87beff8fe1f2030e7f002e1fc088af5392a70a",
+      "sha256": "01b11917f5dc63ad3c696053b28598bf8b57372f6da3dda0addf31e80e230ba0"
+    },
+    {
+      "slug": "link-in-bio-examples",
+      "locale": "it",
+      "title": "Sette strutture di pagine link-in-bio per diversi tipi di attività",
+      "published": "2026-08-05",
+      "revision": "122cf4480bb80bdf863583a9e4643ddf3469932f7a65c1c2c471b4ec72511dee",
+      "sha256": "c6a8a26d97e81120ec89b7fc36918e3f46043cc2cfb02cc834df4f1784f03d51"
+    },
+    {
+      "slug": "link-in-bio-examples",
+      "locale": "ja",
+      "title": "仕事の種類に合わせた7つのリンクインバイオページ構成",
+      "published": "2026-08-05",
+      "revision": "6494d1757d7531a2c1bbe8f265a50cda0275b1d57e4d92a5087aac073b3bd0bb",
+      "sha256": "faca45d1be314ed3b3890a4e735fabbd02d9509d58fc3a37b0d09accd0bad6eb"
+    },
+    {
+      "slug": "link-in-bio-examples",
+      "locale": "ko",
+      "title": "다양한 업무에 맞는 링크 인 바이오 페이지 구조 7가지",
+      "published": "2026-08-05",
+      "revision": "1aae08b4f5c43d5ef5ae5019bc881ecd9a636164f22396c46f87fd135163105f",
+      "sha256": "761ff4cab03bf403e9200c5841af9a8806bea7270c7c871a0de63c20e4e45c5d"
+    },
+    {
+      "slug": "link-in-bio-examples",
+      "locale": "nl",
+      "title": "Zeven link-in-bio-paginastructuren voor verschillende soorten werk",
+      "published": "2026-08-05",
+      "revision": "dd937e272670ac604da6e7930e3d6125d2ad609d32f3a2f5f236a20a988a5c0e",
+      "sha256": "fc891134e3c26045616a78c5b31a3a6730aee96d484cc036940544d5e9d7ffb3"
+    },
+    {
+      "slug": "link-in-bio-examples",
+      "locale": "pl",
+      "title": "Siedem struktur stron link-in-bio dla różnych rodzajów działalności",
+      "published": "2026-08-05",
+      "revision": "1341ffa6e3587bc0017f4d7cab1f350da770087d03d2afbfaa3d1a8b5ed82db1",
+      "sha256": "938ca3a7bd94fe8bd8983f624491c071e5c1f613de57f94956151afb9b4b8eac"
+    },
+    {
+      "slug": "link-in-bio-examples",
+      "locale": "pt",
+      "title": "Sete estruturas de páginas de links na bio para diferentes tipos de trabalho",
+      "published": "2026-08-05",
+      "revision": "2dd0abb267cd676d071dccdb9979e28482c932b6e5297f9f15e8abee673916db",
+      "sha256": "66b1b2438d2de76be18c80ed17ee579fb6860f9bc44952b33755dc3d8f1f2478"
+    },
+    {
+      "slug": "link-in-bio-examples",
+      "locale": "ru",
+      "title": "Семь структур страниц link-in-bio для разных видов деятельности",
+      "published": "2026-08-05",
+      "revision": "8fb84741dc8f4092aeb9eff32f7f5f6b624e14be53c12c8dd8909f32a344b4e8",
+      "sha256": "3c757ef696634686666c5713bb53e79c4cfc93fc7238d843d0a18b93926bdf27"
+    },
+    {
+      "slug": "link-in-bio-examples",
+      "locale": "tr",
+      "title": "Farklı iş türleri için yedi biyografi bağlantısı sayfa yapısı",
+      "published": "2026-08-05",
+      "revision": "c013becb45cfc8fab2d79ce9df7fe887140385b7e024feb42d20c0916133a237",
+      "sha256": "26c99fe925ca8f7f04dfaf613f2e24731eb8e1f9a41ef44419553bcf1becfe30"
+    },
+    {
+      "slug": "link-in-bio-examples",
+      "locale": "zh",
+      "title": "适用于不同工作类型的七种 bio 链接页结构",
+      "published": "2026-08-05",
+      "revision": "65e744a52e978c63903aa4f9561145c9566e300769b6eee8eace0aed975fdfb9",
+      "sha256": "7f3f61205dd1f0d25902a92187efdddd1a139d3d2756fc567202db608f86f9d6"
+    },
+    {
+      "slug": "link-in-bio-seo",
+      "locale": "ar",
+      "title": "تحسين ظهور صفحة الروابط في النبذة التعريفية في محركات البحث: ما الذي يساعد موقعًا من صفحة واحدة على الترتيب؟",
+      "published": "2026-08-05",
+      "revision": "ab0132008cd23da9b59881897b647b4840c0dd5e787f5bf66070bf5569847c53",
+      "sha256": "5a90757d9c58c79b26be528074a022874524de56c9afbb3352ba83753f1a2c3f"
+    },
+    {
+      "slug": "link-in-bio-seo",
+      "locale": "de",
+      "title": "SEO für Link-in-Bio-Seiten: Was verhilft einer einseitigen Website zu einem guten Ranking?",
+      "published": "2026-08-05",
+      "revision": "74416344b3e29455748b007d417a26e32a82fc36242b74b75977687b64511ee8",
+      "sha256": "f7d81cb629bcdd5d90b7d75b0ceb6fffe6941445422ec371dea777441b3e2415"
+    },
+    {
       "slug": "link-in-bio-seo",
       "locale": "en",
       "title": "Link-in-bio SEO: what helps a one-page site rank?",
@@ -4882,12 +5714,204 @@
       "sha256": "39c16b6bedb0d45993655e8bd81ee65b3761382c0f856fe0e0af6b7d6130da24"
     },
     {
+      "slug": "link-in-bio-seo",
+      "locale": "es",
+      "title": "SEO para páginas de enlaces en la biografía: ¿qué ayuda a posicionar un sitio de una sola página?",
+      "published": "2026-08-05",
+      "revision": "caf12b324f37b9804cfdba9df983cda2642125e000466854d13729fe76aa5589",
+      "sha256": "927d919d866c4beb345d26be8bbb8447022ae044910284286ce078fa1fd8894e"
+    },
+    {
+      "slug": "link-in-bio-seo",
+      "locale": "fr",
+      "title": "SEO des pages de liens en bio : qu’est-ce qui aide un site d’une seule page à bien se positionner ?",
+      "published": "2026-08-05",
+      "revision": "5d53a27e23d5e9334d39cf8a65841a2f632067c91f8022228dd10d6c8424c801",
+      "sha256": "3872d951aa5fee8d55bafb9f99f65feb9456e22c28a70cb90d39515dc531634e"
+    },
+    {
+      "slug": "link-in-bio-seo",
+      "locale": "it",
+      "title": "SEO per link-in-bio: cosa aiuta un sito di una sola pagina a posizionarsi?",
+      "published": "2026-08-05",
+      "revision": "aea2609e219d06a34aeeb3ef1768e8fd2f9e575496484356bad94dcf11fca7d6",
+      "sha256": "41c61c8395e2e708604b8c01695b2375d361b289db693297d7b9e09eab5e11a0"
+    },
+    {
+      "slug": "link-in-bio-seo",
+      "locale": "ja",
+      "title": "リンクインバイオSEO：1ページのサイトが検索順位を上げるには？",
+      "published": "2026-08-05",
+      "revision": "51364178fc63be411c320ebdd07579d5f539bf11ce187f71aaad8c357e4017d3",
+      "sha256": "6b37b2a8ac919295dd35f40268d919d06d23c8e03a4ab21541a614d49c4deba2"
+    },
+    {
+      "slug": "link-in-bio-seo",
+      "locale": "ko",
+      "title": "링크 인 바이오 SEO: 한 페이지짜리 사이트의 검색 순위를 높이려면?",
+      "published": "2026-08-05",
+      "revision": "c305f11837196ffb9062874f51c38ea8ed3c558352f8e93271fa62b526d7d866",
+      "sha256": "f9167852bdd410037c093bc318635e1ebb7960ab5e5d9c2e7b9c736258625018"
+    },
+    {
+      "slug": "link-in-bio-seo",
+      "locale": "nl",
+      "title": "SEO voor link-in-bio-pagina’s: wat helpt een site van één pagina hoger te scoren?",
+      "published": "2026-08-05",
+      "revision": "d12f9eadd97e84b752988a46daecffa21e0fbdf5eb09aeca423210218e307d95",
+      "sha256": "713518c73e1b8e6a7c75d3e85867f4f39eba84e09917f47082c7182695e2b136"
+    },
+    {
+      "slug": "link-in-bio-seo",
+      "locale": "pl",
+      "title": "SEO stron z linkiem w bio: co pomaga jednostronicowej witrynie osiągać wysokie pozycje?",
+      "published": "2026-08-05",
+      "revision": "70e1338ee1bb028bd7b6c7431c484fd98f7c2f2a13b267b7512452e3ba1ffcd8",
+      "sha256": "98c3214601d7bcd90164eba922f06a60b78ac8693b53844fefc7720e7757bd79"
+    },
+    {
+      "slug": "link-in-bio-seo",
+      "locale": "pt",
+      "title": "SEO para páginas de link na bio: o que ajuda um site de uma página a alcançar boas posições?",
+      "published": "2026-08-05",
+      "revision": "8f6bd0169a12ced03750b2f1f1c58fda93a746e5a3d971cec01d349b66657bdf",
+      "sha256": "aba8106d09b7c639781cec37e344f1a416fdc718ed664cda20d0f7d1673eb3ee"
+    },
+    {
+      "slug": "link-in-bio-seo",
+      "locale": "ru",
+      "title": "SEO для страниц со ссылками в биографии: что поможет одностраничному сайту подняться в поиске?",
+      "published": "2026-08-05",
+      "revision": "958598d38acf71d6b6c8848b09322eb160fee9caf22e722138b327853f127028",
+      "sha256": "a4344702c86ddb5349b374e99803abb98ded2fa445cedd298e2ceb9bd9e1a694"
+    },
+    {
+      "slug": "link-in-bio-seo",
+      "locale": "tr",
+      "title": "Link-in-bio SEO: tek sayfalık bir sitenin sıralamasına ne yardımcı olur?",
+      "published": "2026-08-05",
+      "revision": "4935ae4a73eab3d672869da1477ad9f9b979f3f67761cf57c338717c58c74719",
+      "sha256": "9391ca781b93da5dfe7e1f55229d5e36740366c6c11c25f1b19be4fa404f6ecc"
+    },
+    {
+      "slug": "link-in-bio-seo",
+      "locale": "zh",
+      "title": "简介链接 SEO：什么有助于单页网站提升排名？",
+      "published": "2026-08-05",
+      "revision": "764fbd26a8c424e75aac67557e4e3e6e807ac01740d5dff633fb2683d0824c4c",
+      "sha256": "64bf604e6c74216639d4b3cacb1aa0af2702e2242c2fb06fdfec27016658f8bb"
+    },
+    {
+      "slug": "one-page-website-vs-link-in-bio",
+      "locale": "ar",
+      "title": "موقع الصفحة الواحدة أم صفحة الروابط في النبذة التعريفية: أي تنسيق يلائم المهمة؟",
+      "published": "2026-08-05",
+      "revision": "5dd0aa4a880927a085a939c45fec40c1300c3c03394c5081c709bd84d5f05cef",
+      "sha256": "799639ce2ff02a9984003d4b2775803854b768e06a52eecb372b4d077bf4c5f5"
+    },
+    {
+      "slug": "one-page-website-vs-link-in-bio",
+      "locale": "de",
+      "title": "Einseitige Website oder Link-in-Bio-Seite: Welches Format erfüllt den Zweck?",
+      "published": "2026-08-05",
+      "revision": "b504570fb9056139a3c06145d7c4e6dc58dfffabfa59b9878275c8fc3cd6e45a",
+      "sha256": "3a1b299e9e33130b6fbf5966d4ada45658ef2b10681337a3e7aba364698aa80f"
+    },
+    {
       "slug": "one-page-website-vs-link-in-bio",
       "locale": "en",
       "title": "One-page website or link in bio: which format fits the job?",
       "published": "2026-08-05",
       "revision": "62412e00a575a2b6d8ef08d410a4abe085b859c6d88ef3738c86b1ef7bc8c73b",
       "sha256": "781ea57bd621a18db83cabe97f7d2c9e5c6c3503e3e348ca500cf4502978f7f4"
+    },
+    {
+      "slug": "one-page-website-vs-link-in-bio",
+      "locale": "es",
+      "title": "Sitio web de una sola página o enlace en la bio: ¿qué formato se adapta mejor al objetivo?",
+      "published": "2026-08-05",
+      "revision": "80ceeb7eeb6c75473da63506987594ad77d1045265c79c972b2c4111de9db075",
+      "sha256": "9fb6f10a26ceed657fdd2a690b33e79afcb5aed1ccbf391301a6b9b123252ed8"
+    },
+    {
+      "slug": "one-page-website-vs-link-in-bio",
+      "locale": "fr",
+      "title": "Site web d’une page ou lien en bio : quel format convient à l’objectif ?",
+      "published": "2026-08-05",
+      "revision": "f6a858136dad1af13d97924108afa7a9f706b58085783af3d3149095a3dcd804",
+      "sha256": "48e40e0f50ede1d59a837eacb49396a68a19a3794e9ee716f172fb3bcb072ebc"
+    },
+    {
+      "slug": "one-page-website-vs-link-in-bio",
+      "locale": "it",
+      "title": "Sito web a pagina singola o link in bio: quale formato è adatto allo scopo?",
+      "published": "2026-08-05",
+      "revision": "c039becbf59b31801fe22504819a9f3c9033d7de37a3424966f78d052c41dcc7",
+      "sha256": "4e6ddf73c5a1a380f973061fd20fffc91a37866955397417cce9aa57c11d921f"
+    },
+    {
+      "slug": "one-page-website-vs-link-in-bio",
+      "locale": "ja",
+      "title": "1ページのウェブサイトとリンク集ページ、目的に合う形式はどちら？",
+      "published": "2026-08-05",
+      "revision": "72e3cef7af5beccbcd7e54e2f3315121dcf3475acf36ebb1f7840663eb2507dd",
+      "sha256": "3724000597fcc57c60691ffdca4254d913de4539c9438333ef3f28e72c40d696"
+    },
+    {
+      "slug": "one-page-website-vs-link-in-bio",
+      "locale": "ko",
+      "title": "원페이지 웹사이트와 링크 인 바이오: 목적에 맞는 형식은?",
+      "published": "2026-08-05",
+      "revision": "f476087ef57ec4facc95789f0668361df7e2b517ce3d9757446b0946d8ad9d36",
+      "sha256": "57a2d8237e5cb4b6cff18e6c999f6efbab51d5cf2305c0b7428114b48163ff6b"
+    },
+    {
+      "slug": "one-page-website-vs-link-in-bio",
+      "locale": "nl",
+      "title": "Website van één pagina of link in bio: welk formaat past bij de opdracht?",
+      "published": "2026-08-05",
+      "revision": "d8c35b05b122c82d34ee1c63269219a08ec6d52c3b958ec3ce549bbce2ca1583",
+      "sha256": "760f3de9676e03e2fbf94ce6660791a261f8a5e7b3346d1a2eb18c013fe57eb7"
+    },
+    {
+      "slug": "one-page-website-vs-link-in-bio",
+      "locale": "pl",
+      "title": "Witryna jednostronicowa czy link w bio: który format sprawdzi się w danym przypadku?",
+      "published": "2026-08-05",
+      "revision": "019af0e8b87e650ca2bfdd633a424b76ce16949a83c280913973a1ebb55c4183",
+      "sha256": "0f9d074737dc10f326ee7799f8bd378e0a0fa142752b429565a6a4a07322efb4"
+    },
+    {
+      "slug": "one-page-website-vs-link-in-bio",
+      "locale": "pt",
+      "title": "Site de uma página ou link na bio: qual formato é adequado ao objetivo?",
+      "published": "2026-08-05",
+      "revision": "165d669c99c5aa192cf82213e3bed4d22119b03b36ce9ea0299a9dc83353c1b8",
+      "sha256": "b6086719ddb1a6e117d563fbf196e7b5192ec4530a68dcf558acda0934ac1a46"
+    },
+    {
+      "slug": "one-page-website-vs-link-in-bio",
+      "locale": "ru",
+      "title": "Одностраничный сайт или ссылка в био: какой формат подходит для вашей задачи?",
+      "published": "2026-08-05",
+      "revision": "74846588a501b18541f651beaeda9f25eb380daa3f27cf6e748ae15ff01db9f2",
+      "sha256": "ea878becb9f3203601a63c3e137c159dbd554ff8915139749ae732e147bc884b"
+    },
+    {
+      "slug": "one-page-website-vs-link-in-bio",
+      "locale": "tr",
+      "title": "Tek sayfalı web sitesi mi, biyografideki bağlantı mı: Hangi format amaca uygun?",
+      "published": "2026-08-05",
+      "revision": "81d7d1796c5a70df37dee30d6c93b74bd0e9f7afacc49306a1d0a3384dd590fe",
+      "sha256": "1678213ceb179bb120954b51db7fd8d858f9b6518985f2522c868eb99bea578a"
+    },
+    {
+      "slug": "one-page-website-vs-link-in-bio",
+      "locale": "zh",
+      "title": "单页网站还是个人简介链接页：哪种格式更适合你的需求？",
+      "published": "2026-08-05",
+      "revision": "b0c36cf6b280c16b1c3594453e0bc0e39cdc20dc02026ae06289912407813dfa",
+      "sha256": "d1800e49e1ff25c0682edd63b7d402fd45b6a5cc9e7e39dfd10df4a4809dfe71"
     },
     {
       "slug": "what-is-a-link-in-bio",

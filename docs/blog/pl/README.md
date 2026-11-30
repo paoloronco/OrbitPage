@@ -2,6 +2,7 @@
 
 [All languages](../README.md)
 
+- 2026-11-30 — [Spraw, by drukowany kod QR promował wydawnictwo muzyka i nadchodzące koncerty](./musician-printed-qr-code-release-live-dates.md)
 - 2026-11-26 — [Ułatw korzystanie ze strony wydarzeń społecznościowych na telefonie](./community-activities-page-phone-accessibility.md)
 - 2026-11-20 — [Aktualizuj stronę rezerwacji fotografa portretowego](./portrait-photographer-booking-page-maintenance.md)
 - 2026-11-20 — [Zaplanuj ścieżkę od wydrukowanego kodu QR do zapytania o projekt dla niezależnych konsultantów](./printed-qr-enquiry-journey-consultants.md)
@@ -41,7 +42,15 @@
 - 2026-09-17 — [Czy wyszukiwarka AI może znaleźć Twoją stronę? Zacznij od faktów, które można zweryfikować](./ai-search-visibility.md)
 - 2026-09-17 — [Zmień stronę freelancera z linkami w bio w niewielkie portfolio](./freelancer-portfolio-link-in-bio.md)
 - 2026-09-17 — [Ile linków umieścić na stronie z linkami w bio?](./how-many-links-in-bio.md)
+- 2026-09-17 — [15-minutowy audyt strony link-in-bio, która pozostaje użyteczna](./link-in-bio-audit.md)
 - 2026-09-17 — [Strona link-in-bio dla grup społecznościowych i małych organizacji non-profit](./link-in-bio-for-community-groups.md)
 - 2026-09-17 — [Strona wydarzenia typu link-in-bio powinna najpierw odpowiadać na cztery pytania](./link-in-bio-for-events.md)
 - 2026-09-17 — [Co lokalna firma powinna umieścić na stronie z linkami w bio?](./link-in-bio-for-local-business.md)
 - 2026-09-17 — [Strona z linkami w bio dla muzyków: najpierw premiera, potem cała reszta](./link-in-bio-for-musicians.md)
+- 2026-09-17 — [Lepsze menu QR zaczyna się od kolejnego pytania gościa](./make-qr-menu-useful.md)
+- 2026-09-17 — [Co mierzyć po kampanii link-in-bio](./measure-link-in-bio-campaign.md)
+- 2026-09-17 — [Jak sprawić, by zapis na biuletyn na stronie link-in-bio był przydatny](./newsletter-signup-link-in-bio.md)
+- 2026-08-05 — [Jak zwiększyć liczbę kliknięć w link-in-bio bez dodawania kolejnych linków](./how-to-improve-link-in-bio-clicks.md)
+- 2026-08-05 — [Siedem struktur stron link-in-bio dla różnych rodzajów działalności](./link-in-bio-examples.md)
+- 2026-08-05 — [SEO stron z linkiem w bio: co pomaga jednostronicowej witrynie osiągać wysokie pozycje?](./link-in-bio-seo.md)
+- 2026-08-05 — [Witryna jednostronicowa czy link w bio: który format sprawdzi się w danym przypadku?](./one-page-website-vs-link-in-bio.md)

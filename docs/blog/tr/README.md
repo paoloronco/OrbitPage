@@ -2,6 +2,7 @@
 
 [All languages](../README.md)
 
+- 2026-11-30 — [Bir Müzisyenin Yayını ve Konser Tarihleri İçin Basılı QR Kodunu İşlevsel Hale Getirin](./musician-printed-qr-code-release-live-dates.md)
 - 2026-11-26 — [Bir Topluluk Etkinlikleri Sayfasını Telefonda Kullanmayı Kolaylaştırın](./community-activities-page-phone-accessibility.md)
 - 2026-11-20 — [Portre Fotoğrafçısının Rezervasyon Sayfasını Güncel Tutun](./portrait-photographer-booking-page-maintenance.md)
 - 2026-11-20 — [Bağımsız Danışmanlar İçin Basılı QR Kodlu Talep Yolculuğu Planlama](./printed-qr-enquiry-journey-consultants.md)
@@ -41,7 +42,15 @@
 - 2026-09-17 — [Yapay zekâ aramaları sayfanızı bulabilir mi? İnsanların doğrulayabileceği bilgilerle başlayın](./ai-search-visibility.md)
 - 2026-09-17 — [Bir serbest çalışanın bio bağlantı sayfasını küçük bir portfolyo gibi kullanın](./freelancer-portfolio-link-in-bio.md)
 - 2026-09-17 — [Biyografi bağlantıları sayfasına kaç bağlantı koymalısınız?](./how-many-links-in-bio.md)
+- 2026-09-17 — [İşe yararlılığını koruyan bir link-in-bio sayfası için 15 dakikalık denetim](./link-in-bio-audit.md)
 - 2026-09-17 — [Topluluk grupları ve küçük kâr amacı gütmeyen kuruluşlar için biyografi bağlantısı sayfası](./link-in-bio-for-community-groups.md)
 - 2026-09-17 — [Bir etkinlik biyografi bağlantısı sayfası önce dört soruyu yanıtlamalıdır](./link-in-bio-for-events.md)
 - 2026-09-17 — [Yerel bir işletme, biyografi bağlantısı sayfasına neler koymalı?](./link-in-bio-for-local-business.md)
 - 2026-09-17 — [Müzisyenler için bir bio link sayfası: önce yayın, ardından diğer her şey sırasıyla](./link-in-bio-for-musicians.md)
+- 2026-09-17 — [Misafirlerin bir sonraki sorusunu yanıtlayan daha iyi bir QR menüyle başlayın](./make-qr-menu-useful.md)
+- 2026-09-17 — [Biyografi bağlantısı kampanyasından sonra neler ölçülmeli?](./measure-link-in-bio-campaign.md)
+- 2026-09-17 — [Link-in-bio sayfasında bülten aboneliğini nasıl faydalı hâle getirirsiniz?](./newsletter-signup-link-in-bio.md)
+- 2026-08-05 — [Daha fazla bağlantı eklemeden biyografi bağlantısı tıklamaları nasıl artırılır](./how-to-improve-link-in-bio-clicks.md)
+- 2026-08-05 — [Farklı iş türleri için yedi biyografi bağlantısı sayfa yapısı](./link-in-bio-examples.md)
+- 2026-08-05 — [Link-in-bio SEO: tek sayfalık bir sitenin sıralamasına ne yardımcı olur?](./link-in-bio-seo.md)
+- 2026-08-05 — [Tek sayfalı web sitesi mi, biyografideki bağlantı mı: Hangi format amaca uygun?](./one-page-website-vs-link-in-bio.md)

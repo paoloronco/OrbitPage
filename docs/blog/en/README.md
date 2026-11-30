@@ -2,6 +2,7 @@
 
 [All languages](../README.md)
 
+- 2026-11-30 — [Make a Printed QR Code Work for a Musician’s Release and Live Dates](./musician-printed-qr-code-release-live-dates.md)
 - 2026-11-26 — [Make a Community Activities Page Easier to Use on a Phone](./community-activities-page-phone-accessibility.md)
 - 2026-11-20 — [Keep a Portrait Photographer’s Booking Page Current](./portrait-photographer-booking-page-maintenance.md)
 - 2026-11-20 — [Plan a Printed QR Enquiry Journey for Independent Consultants](./printed-qr-enquiry-journey-consultants.md)

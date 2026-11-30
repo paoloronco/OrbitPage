@@ -2,6 +2,7 @@
 
 [All languages](../README.md)
 
+- 2026-11-30 — [Faça um QR Code impresso funcionar para o lançamento e os shows de um músico](./musician-printed-qr-code-release-live-dates.md)
 - 2026-11-26 — [Torne uma página de atividades comunitárias mais fácil de usar num telemóvel](./community-activities-page-phone-accessibility.md)
 - 2026-11-20 — [Mantenha atualizada a página de reservas de um fotógrafo de retratos](./portrait-photographer-booking-page-maintenance.md)
 - 2026-11-20 — [Planeje uma jornada de pedido de informações por QR code impresso para consultores independentes](./printed-qr-enquiry-journey-consultants.md)
@@ -41,7 +42,15 @@
 - 2026-09-17 — [A pesquisa por IA consegue encontrar a sua página? Comece com factos que as pessoas possam verificar](./ai-search-visibility.md)
 - 2026-09-17 — [Faça a página de link na bio de um freelancer funcionar como um pequeno portfólio](./freelancer-portfolio-link-in-bio.md)
 - 2026-09-17 — [Quantos links você deve colocar em uma página de link na bio?](./how-many-links-in-bio.md)
+- 2026-09-17 — [Uma auditoria de 15 minutos para manter útil uma página de links na bio](./link-in-bio-audit.md)
 - 2026-09-17 — [Uma página de links na bio para grupos comunitários e pequenas organizações sem fins lucrativos](./link-in-bio-for-community-groups.md)
 - 2026-09-17 — [Uma página de evento com link na bio deve responder primeiro a quatro perguntas](./link-in-bio-for-events.md)
 - 2026-09-17 — [O que deve um negócio local incluir na página de link na bio?](./link-in-bio-for-local-business.md)
 - 2026-09-17 — [Uma página de link na bio para músicos: primeiro o lançamento, depois todo o resto em ordem](./link-in-bio-for-musicians.md)
+- 2026-09-17 — [Um menu QR melhor começa com a próxima pergunta do cliente](./make-qr-menu-useful.md)
+- 2026-09-17 — [O que medir após uma campanha de link na bio](./measure-link-in-bio-campaign.md)
+- 2026-09-17 — [Como tornar útil a inscrição numa newsletter numa página de links na bio](./newsletter-signup-link-in-bio.md)
+- 2026-08-05 — [Como melhorar os cliques no link da bio sem adicionar mais links](./how-to-improve-link-in-bio-clicks.md)
+- 2026-08-05 — [Sete estruturas de páginas de links na bio para diferentes tipos de trabalho](./link-in-bio-examples.md)
+- 2026-08-05 — [SEO para páginas de link na bio: o que ajuda um site de uma página a alcançar boas posições?](./link-in-bio-seo.md)
+- 2026-08-05 — [Site de uma página ou link na bio: qual formato é adequado ao objetivo?](./one-page-website-vs-link-in-bio.md)
