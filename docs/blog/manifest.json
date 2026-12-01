@@ -5434,12 +5434,172 @@
       "sha256": "2a1bd74d259f920ef5b48699907527971077eea9e0696987d3e812c8fddbb2ad"
     },
     {
+      "slug": "qr-codes-for-offline-campaigns",
+      "locale": "pl",
+      "title": "Kampania z kodem QR działa tylko wtedy, gdy strona docelowa pozostaje przydatna",
+      "published": "2026-09-17",
+      "revision": "9319b6bc711035db494739eaf6aac66f559fe7bf74be18ca14b5f8e4cfd483ba",
+      "sha256": "59b3b6a898cb965b3f8c47a1ec50d83a80d45d1d0bd96bfb0c745a41afbb3360"
+    },
+    {
+      "slug": "qr-codes-for-offline-campaigns",
+      "locale": "pt",
+      "title": "Uma campanha com código QR só funciona quando o destino continua sendo útil",
+      "published": "2026-09-17",
+      "revision": "04520c9499354a805c367f15e22f8a3239254b4a6f88edd35e80b5496acbc071",
+      "sha256": "d3f3787ea136da442cadb390528d4a3447f1e8a059e6c59ead7732f42b777552"
+    },
+    {
+      "slug": "qr-codes-for-offline-campaigns",
+      "locale": "ru",
+      "title": "QR-кампания работает, только если целевая страница остаётся полезной",
+      "published": "2026-09-17",
+      "revision": "cd6a5b92a16a5f39cd90a658fed7793b98b6c76a1f249f653b3d6d42d24e4c4f",
+      "sha256": "d58ffe48d82d6254e953f0bcd08dd461cf42adb11a1db1d7cf2c3b34ef131725"
+    },
+    {
+      "slug": "qr-codes-for-offline-campaigns",
+      "locale": "tr",
+      "title": "QR kodu kampanyası ancak hedef sayfa kullanışlı kalırsa işe yarar",
+      "published": "2026-09-17",
+      "revision": "d0ec732c72bdb5d70119858b7b3797afff282f3bff758e0cbb367de297934e7a",
+      "sha256": "404c8fef77d02ae4b3621e74338b0d0ee06334ae9b96724c608cd67b5b68798d"
+    },
+    {
+      "slug": "qr-codes-for-offline-campaigns",
+      "locale": "zh",
+      "title": "只有目标页面持续有用，二维码活动才能奏效",
+      "published": "2026-09-17",
+      "revision": "644da255f62aa8ddf30d4a0e929214279d28327b19ba28a3493def9f57d1b7e7",
+      "sha256": "4a0e66d18b9d2a07a1a37f7d8225d9c99aedc893139c9c0bc084b7bb3d8a7aff"
+    },
+    {
+      "slug": "sell-digital-download-link-in-bio",
+      "locale": "ar",
+      "title": "كيفية بيع تنزيل رقمي من صفحة الرابط في النبذة",
+      "published": "2026-09-17",
+      "revision": "98de50cd5c3a838670b625f127d7feea41789861a945d41fb7e8647e4d12d402",
+      "sha256": "5245d8f77ee860bfcd200de65eebf8b82e5b31aa19133b164413753509992dba"
+    },
+    {
+      "slug": "sell-digital-download-link-in-bio",
+      "locale": "de",
+      "title": "So verkaufen Sie einen digitalen Download über eine Link-in-Bio-Seite",
+      "published": "2026-09-17",
+      "revision": "2664dca6b9dedadab39d2b515af09b4d115613617ccd70b1a2485397b0c8c01d",
+      "sha256": "b6b145d5f8e0bb43c6f4c1fb9e4dcf26d3c277f3e89db882c88b1c6df4016975"
+    },
+    {
       "slug": "sell-digital-download-link-in-bio",
       "locale": "en",
       "title": "How to sell a digital download from a link-in-bio page",
       "published": "2026-09-17",
       "revision": "e044a47927b754fec76db0cd3edae515ff580bcd45f94e270933762292b8edcc",
       "sha256": "753f68168e1fece73e408a04e9fb64d7615c9168a25dc1b8b33a63000865c8b1"
+    },
+    {
+      "slug": "sell-digital-download-link-in-bio",
+      "locale": "es",
+      "title": "Cómo vender una descarga digital desde una página de enlace en la biografía",
+      "published": "2026-09-17",
+      "revision": "e92d05f6e1ce6e58dea1b9a8803cf56787a66de43712545047b9a9586dc1e267",
+      "sha256": "050757a4d1806a00c0be3656d8a0409dd5b8626dcb6c170ac99c2b5eaf1cba15"
+    },
+    {
+      "slug": "sell-digital-download-link-in-bio",
+      "locale": "fr",
+      "title": "Comment vendre un téléchargement numérique depuis une page de lien en bio",
+      "published": "2026-09-17",
+      "revision": "ba6407dcfa50139b43520e14729e7c3a54e14e3694d152ef917ff72e50025111",
+      "sha256": "bfe26c2bb7ce9f3d8fac61b47adb6d1f657f002d092502e5bbd3b1de358ad446"
+    },
+    {
+      "slug": "sell-digital-download-link-in-bio",
+      "locale": "it",
+      "title": "Come vendere un download digitale da una pagina link-in-bio",
+      "published": "2026-09-17",
+      "revision": "c00a15ff8f425719da7e30b888ec0618c9926cca8ec831b4f6320416299a789b",
+      "sha256": "89989476a296557ce1359215c72b21567724a6bd33906f7c5303ae1b174b8f32"
+    },
+    {
+      "slug": "sell-digital-download-link-in-bio",
+      "locale": "ja",
+      "title": "リンクインバイオページからデジタルダウンロード商品を販売する方法",
+      "published": "2026-09-17",
+      "revision": "fdeb03d22cb6102054956c29d1e99076288dd5bdc8e9b9cefa1842699b6a2928",
+      "sha256": "7b66cdf3433c789dac9b54dcf68a382d397b53e74cfa9f2de3e1eb1381010435"
+    },
+    {
+      "slug": "sell-digital-download-link-in-bio",
+      "locale": "ko",
+      "title": "링크 인 바이오 페이지에서 디지털 다운로드를 판매하는 방법",
+      "published": "2026-09-17",
+      "revision": "e6b277d2af5225dbf1c93286846b8869236b4dd697f5eab9ec9eca060b84651a",
+      "sha256": "0e11e69cda891366e523e83c7799d022b21a198a2f042406f462acd4774cbff1"
+    },
+    {
+      "slug": "sell-digital-download-link-in-bio",
+      "locale": "nl",
+      "title": "Een digitale download verkopen via een link-in-bio-pagina",
+      "published": "2026-09-17",
+      "revision": "4f5d8dfe4bfe87d2f7f005db5234bb44487eb26d1f686409e50709829e0dd4de",
+      "sha256": "392da5c82dc68ef10527d987d7994234d58bdcaf73e10e7e25f4f4e993d7fe5f"
+    },
+    {
+      "slug": "sell-digital-download-link-in-bio",
+      "locale": "pl",
+      "title": "Jak sprzedawać pliki do pobrania ze strony z linkiem w bio",
+      "published": "2026-09-17",
+      "revision": "9bead9fdb15643b997efb6afc51c261f3ffb1d656cf7f12d1801e5bdb8eae282",
+      "sha256": "fa8aa1160e1b99c4b84a25ba079b92bad637eef5568a4e6d1b4bd8995da14b9d"
+    },
+    {
+      "slug": "sell-digital-download-link-in-bio",
+      "locale": "pt",
+      "title": "Como vender um download digital a partir de uma página de link na bio",
+      "published": "2026-09-17",
+      "revision": "27ee753f231966a638b5bdddb49223a01feb5e6f8ff4d606fa03aa56b8b04997",
+      "sha256": "bb9e3483646a436ad3292612b479fd6922e6dd1b40c70304964de5a6c1634efd"
+    },
+    {
+      "slug": "sell-digital-download-link-in-bio",
+      "locale": "ru",
+      "title": "Как продавать цифровой файл для скачивания со страницы со ссылками в биографии",
+      "published": "2026-09-17",
+      "revision": "c0368e9d614c9b0d3c16be8020799000f7af6822d92eb8d4fa70f14c97a8cf93",
+      "sha256": "0313b59318087396d1d059b8ee0ff8d20fd738d2f42042d9ff190f5945daae5c"
+    },
+    {
+      "slug": "sell-digital-download-link-in-bio",
+      "locale": "tr",
+      "title": "Biyografi bağlantısı sayfasından dijital indirme ürünü nasıl satılır?",
+      "published": "2026-09-17",
+      "revision": "73d9c67f5170d5265f06d56ec502ac31d5c074e3f97d1962ff666418248d1696",
+      "sha256": "d5d38565c323b123c63eedbf8911fdc8c25f289b1872f9e527a885ca5600db76"
+    },
+    {
+      "slug": "sell-digital-download-link-in-bio",
+      "locale": "zh",
+      "title": "如何通过个人简介链接页面销售数字下载产品",
+      "published": "2026-09-17",
+      "revision": "a39d4e14d560618cf9c16d47964965bc21d98d640edc2c5e6d753f09ea57fa54",
+      "sha256": "beb149d787acf616f99af4fe5de5ffdf07f74974fcb5d63d4886451bc7ce9508"
+    },
+    {
+      "slug": "start-page-design-from-screenshot",
+      "locale": "ar",
+      "title": "ابدأ تصميم صفحة من لقطة شاشة—من دون نسخ أخطائها",
+      "published": "2026-09-17",
+      "revision": "c4d77181a85daff27b379012e3b2990d47d277cbcea127056f384558c1629198",
+      "sha256": "2ee6a00defc7fca07fa6c5f31328d6f418fda5a4c64f0d842acb3ac0789b3e9a"
+    },
+    {
+      "slug": "start-page-design-from-screenshot",
+      "locale": "de",
+      "title": "Mit einem Screenshot mit dem Entwurf einer Seite beginnen – ohne dessen Fehler zu übernehmen",
+      "published": "2026-09-17",
+      "revision": "91652d85652840694acdc8d13c5b7d91ba0c3ab1c80c42493238c6c1a898b12d",
+      "sha256": "afd542db058230e50cbcae54ad7ae1e7377d40a0080ff46a730d22c3314d27fd"
     },
     {
       "slug": "start-page-design-from-screenshot",
@@ -5450,6 +5610,110 @@
       "sha256": "486b15584119c3ea43cd7eefdb1c0e676c1a6eec05eeae246623e694c84a4af7"
     },
     {
+      "slug": "start-page-design-from-screenshot",
+      "locale": "es",
+      "title": "Empieza a diseñar una página a partir de una captura, sin copiar sus errores",
+      "published": "2026-09-17",
+      "revision": "af6893aaa946500182c2c9c322f888f988d0a57df9fdec044580090101ce5934",
+      "sha256": "5a861ca60fb2f060232262862dbade842646e0ed3df784bad630e567acebad41"
+    },
+    {
+      "slug": "start-page-design-from-screenshot",
+      "locale": "fr",
+      "title": "Commencer une conception de page à partir d’une capture d’écran, sans en reproduire les erreurs",
+      "published": "2026-09-17",
+      "revision": "f470e330f379ff31dbded8152958f7e26184bdabab39d380e84d8d035d671d59",
+      "sha256": "8c004653767d30b1b60bf42dd531ae1cf135f93b4a545e2b25e40fb46fae7972"
+    },
+    {
+      "slug": "start-page-design-from-screenshot",
+      "locale": "it",
+      "title": "Inizia a progettare una pagina da uno screenshot, senza copiarne gli errori",
+      "published": "2026-09-17",
+      "revision": "ac0627e575078fd8ea2d0a0397c09036fa6fcb47209246316fab661f9ac8cb0a",
+      "sha256": "d3b7e1b5be5c54aa6079e04d6c7d86799b6e1aa04f3df5713f5878957da9ca39"
+    },
+    {
+      "slug": "start-page-design-from-screenshot",
+      "locale": "ja",
+      "title": "スクリーンショットからページデザインを始める—間違いまでまねずに",
+      "published": "2026-09-17",
+      "revision": "2564222402a53385a4fbfe4d98e1b2598b1e30bbb3a24145d0b8d03b3369ecb8",
+      "sha256": "c0d6912fc1a935eb4d4945f1c6d30950adcfea28e271d0f0bb5a3a433a5fa75c"
+    },
+    {
+      "slug": "start-page-design-from-screenshot",
+      "locale": "ko",
+      "title": "스크린샷으로 페이지 디자인 시작하기—실수까지 따라 하지 않기",
+      "published": "2026-09-17",
+      "revision": "c0e244f5f3ac1708985816f96c4cc0779a4d6da532fb435a55a5a1f991eb4b5b",
+      "sha256": "1439deaa277bf7929767266be6a3695bf4530a8b581501711a115fd2d9a436f2"
+    },
+    {
+      "slug": "start-page-design-from-screenshot",
+      "locale": "nl",
+      "title": "Start een paginaontwerp vanuit een screenshot—zonder de fouten ervan over te nemen",
+      "published": "2026-09-17",
+      "revision": "49c355863fbba68c7de41b801c1a53f53221e1355a71e481af08fb3b3644bc06",
+      "sha256": "f5826aaabe12778f969428cdf0c243f273bda3bb9e2c288b4ede4fdf1eeff3a6"
+    },
+    {
+      "slug": "start-page-design-from-screenshot",
+      "locale": "pl",
+      "title": "Rozpocznij projektowanie strony od zrzutu ekranu — nie powielając jego błędów",
+      "published": "2026-09-17",
+      "revision": "846309d82fa37a3aab2683fcb4c06b0d0609b5eb750283aa2ec4301a6704fac6",
+      "sha256": "52f898cfdab5908a01755b53c7e8dff26c67945deca5ac283b5a32f5e13d4ff9"
+    },
+    {
+      "slug": "start-page-design-from-screenshot",
+      "locale": "pt",
+      "title": "Comece o design de uma página a partir de uma captura de tela — sem copiar os erros dela",
+      "published": "2026-09-17",
+      "revision": "0acbb30702c78dd1e7fca91919f602fd7fcf2c3572ec44395a0ee06719e66094",
+      "sha256": "03660be6c255da848f6e87264c9f295bf70b25f3b16b335c11cc67171b48c5b3"
+    },
+    {
+      "slug": "start-page-design-from-screenshot",
+      "locale": "ru",
+      "title": "Начните создавать дизайн страницы со скриншота — не копируя его ошибки",
+      "published": "2026-09-17",
+      "revision": "0d7c33542b1feb798021a48f73587321ffa1b626218d4718d2eab2b87328263f",
+      "sha256": "382fe79e3c3aa5c22f0eeaef98b2939e6dd7082f5e4c8ea61d0b3d8be8d8ea12"
+    },
+    {
+      "slug": "start-page-design-from-screenshot",
+      "locale": "tr",
+      "title": "Ekran görüntüsünden sayfa tasarımına başlayın—hatalarını kopyalamadan",
+      "published": "2026-09-17",
+      "revision": "68a6159e6a50ce3c19306ecdd7b28c687d5dc4584b634d9a8988516d5a4e2c8e",
+      "sha256": "37f081f747dbfb3b1ae8cb6e1f1f0e75396538faaed524a6619a5ae68f45de8e"
+    },
+    {
+      "slug": "start-page-design-from-screenshot",
+      "locale": "zh",
+      "title": "从截图开始设计页面——但别照搬其中的错误",
+      "published": "2026-09-17",
+      "revision": "f417cb1da32739e73b6a1768426a869aa2bcb5df66bcc682caf37d7209736c2f",
+      "sha256": "6e6309529404a9c1513e846949b3a66a086d0dc8564eb3334bb035880fa23ebf"
+    },
+    {
+      "slug": "when-to-add-custom-domain",
+      "locale": "ar",
+      "title": "متى تحتاج صفحتك العامة إلى نطاق خاص بها؟",
+      "published": "2026-09-17",
+      "revision": "fad6f047ed15db476a08488e018748c0f9f5921c69422e2589b72a20e6501bc8",
+      "sha256": "ffbb1dea91682d2477d81a936776358d33ad9b4be1773b56234ac04a5bbc9be1"
+    },
+    {
+      "slug": "when-to-add-custom-domain",
+      "locale": "de",
+      "title": "Wann braucht deine öffentliche Seite eine eigene Domain?",
+      "published": "2026-09-17",
+      "revision": "cf8083d4f94f7679755f9f4d26a0a45f1dc629c1fbf8976d20dc911b07d2f44c",
+      "sha256": "5726f4ff1b55c5ccf07756e5eb532127c4eae58d0c900abf23b857d100c98b01"
+    },
+    {
       "slug": "when-to-add-custom-domain",
       "locale": "en",
       "title": "When does your public page need its own domain?",
@@ -5458,12 +5722,204 @@
       "sha256": "e536d80386f9f4fa83226d082ac97f906bcc43eb26e0ba5bf208b5450462f80f"
     },
     {
+      "slug": "when-to-add-custom-domain",
+      "locale": "es",
+      "title": "¿Cuándo necesita tu página pública su propio dominio?",
+      "published": "2026-09-17",
+      "revision": "4b3230f62217047dc733df11f2083f046bb76df959c6e56fb71edc5ac6461b1a",
+      "sha256": "957b80b82bb5e05c8c8433a0a32d4a3f8da3136df2f049971a8576c7a4ec84c8"
+    },
+    {
+      "slug": "when-to-add-custom-domain",
+      "locale": "fr",
+      "title": "Quand votre page publique a-t-elle besoin de son propre domaine ?",
+      "published": "2026-09-17",
+      "revision": "33c44fffd62abb75ca5cec5cc095650cbafb356ddc14f0087f4abd0cf1c13fc9",
+      "sha256": "a288cdfa0304a269569015d3dde5f5fc721301b531b92759d733be5399c9c0df"
+    },
+    {
+      "slug": "when-to-add-custom-domain",
+      "locale": "it",
+      "title": "Quando serve un dominio proprio alla tua pagina pubblica?",
+      "published": "2026-09-17",
+      "revision": "eb296f6693e29fd96f0195b2bab892d613ccc74bea83f1e0456e5e6abcff1fc9",
+      "sha256": "28c463ea6bdd014ed35d67d6890cdcacbdb5a8884b2ab88c1df4a040ea12981d"
+    },
+    {
+      "slug": "when-to-add-custom-domain",
+      "locale": "ja",
+      "title": "公開ページに独自ドメインが必要になるのはいつ？",
+      "published": "2026-09-17",
+      "revision": "4efb19681f92f845cbf6758bc2788a26aedf87f618ca5ae375284bb67a1ca674",
+      "sha256": "22417423f71117edd19018fdd9464094b83021e244a2bb6dab9539ce804404a9"
+    },
+    {
+      "slug": "when-to-add-custom-domain",
+      "locale": "ko",
+      "title": "공개 페이지에 자체 도메인이 필요한 때는 언제일까요?",
+      "published": "2026-09-17",
+      "revision": "f2aebddcba96ba8215732325f5ad4c0c55ec76b0cd30a30a6bac10b09a315b92",
+      "sha256": "1a484d8faa5b9126d7712fc16f3ca3f610722c7a1ceff195f982261a11a4fab3"
+    },
+    {
+      "slug": "when-to-add-custom-domain",
+      "locale": "nl",
+      "title": "Wanneer heeft je openbare pagina een eigen domein nodig?",
+      "published": "2026-09-17",
+      "revision": "64f24d3d5c76fbe23811e68b32c1b824ba78c6cffcf8b8067c95835490cea90e",
+      "sha256": "8464cddc8668c31f9bb319c1b4a4f11181f3fea0883c0709994c1e5b90fbb6da"
+    },
+    {
+      "slug": "when-to-add-custom-domain",
+      "locale": "pl",
+      "title": "Kiedy Twoja strona publiczna potrzebuje własnej domeny?",
+      "published": "2026-09-17",
+      "revision": "2341997b074be53e5d87cca94d3da95d6b9e55f34004e65e5e61e3bda508580f",
+      "sha256": "641f31f646296ca559ad3a70c41f57f42553058e730b21851cef85e3ca0815b2"
+    },
+    {
+      "slug": "when-to-add-custom-domain",
+      "locale": "pt",
+      "title": "Quando é que a sua página pública precisa do seu próprio domínio?",
+      "published": "2026-09-17",
+      "revision": "86b02215be140bfbdb17ea00259b98d837a32f7aa10459cd99fd9e183901b078",
+      "sha256": "b6df7a97ec24d44828df0ff38671d80c5f1ef2a51fce154c4ed90a690a12a176"
+    },
+    {
+      "slug": "when-to-add-custom-domain",
+      "locale": "ru",
+      "title": "Когда публичной странице нужен собственный домен?",
+      "published": "2026-09-17",
+      "revision": "f5133fcd08dc2077cca854889ff836f50b3d3a5153437bf69fd4fda48b1efb73",
+      "sha256": "67346e5ac262dfe7f0933c12fcfef8e6d52b94cc7620a5ca6b168662cba2b309"
+    },
+    {
+      "slug": "when-to-add-custom-domain",
+      "locale": "tr",
+      "title": "Herkese açık sayfanızın ne zaman kendine ait bir alan adına ihtiyacı olur?",
+      "published": "2026-09-17",
+      "revision": "ddeb7875a5cd3f3c17537cc7cb0fe311317436dad063d44a762fa287473a06d2",
+      "sha256": "7dff50fe93f5bf4913a8da86a1bbb13aacc54374fa63f680f7e79332e33814eb"
+    },
+    {
+      "slug": "when-to-add-custom-domain",
+      "locale": "zh",
+      "title": "你的公开页面何时需要自己的域名？",
+      "published": "2026-09-17",
+      "revision": "1a4790a42f7492c9c77d321d823c67119968c57230d26a64e05366b1542dfbeb",
+      "sha256": "280df82860f6d2517dd7f2069e5f42967541f48be3ea3095944b32670512ebda"
+    },
+    {
+      "slug": "write-page-title-and-link-preview",
+      "locale": "ar",
+      "title": "كيفية كتابة عنوان للصفحة ومعاينة للرابط يثق بهما الناس",
+      "published": "2026-09-17",
+      "revision": "44c7a82bfe1fe4387ddde91eee6757cc40ab6679dbfd7b8643694b51d8517624",
+      "sha256": "528cec47e00fabcc1f119d66fe6ca735e6437dabad2d11c43eec25b2838f1dd1"
+    },
+    {
+      "slug": "write-page-title-and-link-preview",
+      "locale": "de",
+      "title": "So verfassen Sie einen Seitentitel und eine Linkvorschau, denen man vertrauen kann",
+      "published": "2026-09-17",
+      "revision": "1ecaded37c6245a8e1e4ff40708999f6b63ea424f97eef71ae56154c9dbe127e",
+      "sha256": "6904c3b44bb363489143d49135d7f8b56f81d83375716b1da99b0c3ac332bf05"
+    },
+    {
       "slug": "write-page-title-and-link-preview",
       "locale": "en",
       "title": "How to write a page title and link preview people can trust",
       "published": "2026-09-17",
       "revision": "adc1dfdc3a8b97ad03b0fd1300e80357d8326f1b13180574127b38356cda727a",
       "sha256": "85c921166ed52d9ae5992b69ef69aa74a307b3b2c6859f2071c2410733ca0d10"
+    },
+    {
+      "slug": "write-page-title-and-link-preview",
+      "locale": "es",
+      "title": "Cómo escribir un título de página y una vista previa de enlace en los que la gente pueda confiar",
+      "published": "2026-09-17",
+      "revision": "2994c40c49b155ae7810b1c2e1deb361fd651be0dbe42cc216215408457bb123",
+      "sha256": "b152d7315539692a914c9d189de459bc5a465d1dc8120087520f6d79f0071b02"
+    },
+    {
+      "slug": "write-page-title-and-link-preview",
+      "locale": "fr",
+      "title": "Comment rédiger un titre de page et un aperçu de lien auxquels on peut se fier",
+      "published": "2026-09-17",
+      "revision": "c609b0e41e436285768872e40a3a7c543bd40e4912e6d2897dfa16dd3b444509",
+      "sha256": "496cfaa5db9d0adad3539e26087a08b4c733e5377dea23cf34a79f0fb16349eb"
+    },
+    {
+      "slug": "write-page-title-and-link-preview",
+      "locale": "it",
+      "title": "Come scrivere un titolo di pagina e un’anteprima del link di cui le persone possano fidarsi",
+      "published": "2026-09-17",
+      "revision": "d692b4e2be74025360eb71da6512de1c79aa7a5bf66dbd984eebf0bec137d85c",
+      "sha256": "fa63a265e11140d769f3bf66f4df09ba6a74a2afe85688bcaf81b56e323ff884"
+    },
+    {
+      "slug": "write-page-title-and-link-preview",
+      "locale": "ja",
+      "title": "信頼されるページタイトルとリンクプレビューの書き方",
+      "published": "2026-09-17",
+      "revision": "7e7a317e509a0f89a6271e6cc57f8c33b0fa0ae58ccb6aeaca4b352eba178a90",
+      "sha256": "b1b93e2bca4ab5d4df855aee0a7cb156b7f8e69470ec00c11b88315c43420341"
+    },
+    {
+      "slug": "write-page-title-and-link-preview",
+      "locale": "ko",
+      "title": "신뢰할 수 있는 페이지 제목과 링크 미리보기 작성법",
+      "published": "2026-09-17",
+      "revision": "28b722bd7477acbd66da4c5beb564e80d1d98c651618641dc158469cd70e5562",
+      "sha256": "8ab5638dbcfb1938075122c41b14ac93c755025ffc7e78aa2a213cb058149f33"
+    },
+    {
+      "slug": "write-page-title-and-link-preview",
+      "locale": "nl",
+      "title": "Een paginatitel en linkvoorbeeld schrijven die mensen kunnen vertrouwen",
+      "published": "2026-09-17",
+      "revision": "c029c64997e48bb01ee80421ffe00e1c8f778354e250d5c2b02fb1e373597ae5",
+      "sha256": "8256d3e871e520c4661bd9b99f549965b3aa09ce52d2800b3df493fa99db381e"
+    },
+    {
+      "slug": "write-page-title-and-link-preview",
+      "locale": "pl",
+      "title": "Jak napisać tytuł strony i podgląd linku, którym można zaufać",
+      "published": "2026-09-17",
+      "revision": "259a38891fdf4ef5308cb0d475b19145cb4eda89ba168cdc29883320f3373ac3",
+      "sha256": "9c642ce3f6df2146951fda14b54c42ba4ca43f1856533c20c9889d130517e0ed"
+    },
+    {
+      "slug": "write-page-title-and-link-preview",
+      "locale": "pt",
+      "title": "Como escrever um título de página e uma pré-visualização de link em que as pessoas possam confiar",
+      "published": "2026-09-17",
+      "revision": "2fb67f953f6533bc906c14c42e3652022b0ae45abc63db35403df8703d1df1b4",
+      "sha256": "d704a1a42146599d8288072693aa36a1bd57c1d977ec2a2096f13fb8065b1aec"
+    },
+    {
+      "slug": "write-page-title-and-link-preview",
+      "locale": "ru",
+      "title": "Как написать заголовок страницы и превью ссылки, которым можно доверять",
+      "published": "2026-09-17",
+      "revision": "7c003b19f680f01407fb8e5ddd29e3d9e4baf1ad1d055ee8840d9a13991cc1ec",
+      "sha256": "29ddae30e998266dbeef96b1269dbbc1e5f4d2905fff802e1fbce0b83143b83e"
+    },
+    {
+      "slug": "write-page-title-and-link-preview",
+      "locale": "tr",
+      "title": "Güven veren bir sayfa başlığı ve bağlantı önizlemesi nasıl yazılır",
+      "published": "2026-09-17",
+      "revision": "c8767512fd6900dfc81fa6c72c549656250fa2667f6e0c766f9b20596244fedf",
+      "sha256": "9d4caf36dfc36a6b9060ffeb8c307749b4344fd18fdbf139c773f5d57e4d7539"
+    },
+    {
+      "slug": "write-page-title-and-link-preview",
+      "locale": "zh",
+      "title": "如何撰写值得信任的页面标题和链接预览",
+      "published": "2026-09-17",
+      "revision": "65ea31411ea25029c7b3352b4e271681551d585b319c8893bc8271146830b134",
+      "sha256": "f052e14b7d550be294e9ce340430e7dbf30b39d902b55c2179de731a104b41c4"
     },
     {
       "slug": "how-to-improve-link-in-bio-clicks",
@@ -5915,11 +6371,115 @@
     },
     {
       "slug": "what-is-a-link-in-bio",
+      "locale": "ar",
+      "title": "ما رابط النبذة التعريفية، وما الذي ينبغي أن تتضمنه الصفحة؟",
+      "published": "2026-08-05",
+      "revision": "165047f30536d5006ab4cbad84d4acdbaa50b4eeda968fa400a7d026441f9cdd",
+      "sha256": "4459aa47c745621ed1eb7fd625cdb44bcbe29ed9c0b5f7c8536d4f22d9aa7661"
+    },
+    {
+      "slug": "what-is-a-link-in-bio",
+      "locale": "de",
+      "title": "Was ist ein Link in der Bio, und was sollte auf der Seite stehen?",
+      "published": "2026-08-05",
+      "revision": "fcc98ad409d7f55525cb435f770ca2f3f5c6b89b1a81a525bdb0e1ea30ba1d78",
+      "sha256": "2255e7f79d52c2068c4a0b5998302c8fbaa4990820b57bda00f7a7bf4559c433"
+    },
+    {
+      "slug": "what-is-a-link-in-bio",
       "locale": "en",
       "title": "What is a link in bio, and what should the page contain?",
       "published": "2026-08-05",
       "revision": "ede3b7910e21961415bffbdff70ea36be0214e10fe4fd8f41e311bf3b64a0ecd",
       "sha256": "e65f343aebe3ceae75489af56badfe80e9f76203104bd4e6ebeb8563c1386baf"
+    },
+    {
+      "slug": "what-is-a-link-in-bio",
+      "locale": "es",
+      "title": "¿Qué es un enlace en la bio y qué debe incluir la página?",
+      "published": "2026-08-05",
+      "revision": "0a5cb32dc92af8d8367bb5ac703ea58a31d3d6a0a8386f4c1c172a8fe0a5b569",
+      "sha256": "726fcf82c4ba549736a17c1660b51578f4db6a0694c86471aca80cbaaea34945"
+    },
+    {
+      "slug": "what-is-a-link-in-bio",
+      "locale": "fr",
+      "title": "Qu’est-ce qu’un lien en bio et que doit contenir la page ?",
+      "published": "2026-08-05",
+      "revision": "45dd877e743c8064a805e86a431fc1657686677d2cddf3efb0f9be426d3154eb",
+      "sha256": "be34a592ae6c432a13323067b9251b38633781ee7224fae6c41a943bb2e31353"
+    },
+    {
+      "slug": "what-is-a-link-in-bio",
+      "locale": "it",
+      "title": "Cos’è un link in bio e cosa dovrebbe contenere la pagina?",
+      "published": "2026-08-05",
+      "revision": "4c9aef8e125a133dc326e1238d9560d08d36dd0c3d283e344413e6edbfcda44e",
+      "sha256": "b728511c1966505edc5fb2f37e36f78088566d739d0b171d583bc2137a366112"
+    },
+    {
+      "slug": "what-is-a-link-in-bio",
+      "locale": "ja",
+      "title": "リンクインバイオとは何か、ページには何を掲載すべきか？",
+      "published": "2026-08-05",
+      "revision": "f0522726d573d1a7e7af9cda4947dec21bb449c7f22612cd63acddc6f7be10fa",
+      "sha256": "aaf8a48f4eed5a06fba2b0e3c33f9ef982fb35dde6c8810fc44d9afb7b45718d"
+    },
+    {
+      "slug": "what-is-a-link-in-bio",
+      "locale": "ko",
+      "title": "링크 인 바이오란 무엇이며, 페이지에는 무엇을 담아야 할까요?",
+      "published": "2026-08-05",
+      "revision": "18cf5dba00b8b4800c0c895cb60a3aab187e9e1225f942f0cc8738abd10420a3",
+      "sha256": "46e0cfef265505cb8722d6063387c9dcb94aa7bc4ba0e135a5ad0018ff605828"
+    },
+    {
+      "slug": "what-is-a-link-in-bio",
+      "locale": "nl",
+      "title": "Wat is een link in bio en wat hoort er op de pagina?",
+      "published": "2026-08-05",
+      "revision": "70f1a26a46218a2aa13a3c6ba7e77a507339a0c69ca007ace7b476cc544a158b",
+      "sha256": "4c142effb56c6f2ebc97e1d912029b2d64bc00ab5af61a66614ad2c01a72e711"
+    },
+    {
+      "slug": "what-is-a-link-in-bio",
+      "locale": "pl",
+      "title": "Czym jest link in bio i co powinna zawierać strona?",
+      "published": "2026-08-05",
+      "revision": "00b27af8d97462554e50ca191e1924a4386e93b1e20bc327d3189e1868f36667",
+      "sha256": "1c7c196850955ccc6c931ea8782557b42de5f0d14ca46748aceacd2632e7a42c"
+    },
+    {
+      "slug": "what-is-a-link-in-bio",
+      "locale": "pt",
+      "title": "O que é um link na bio e o que a página deve conter?",
+      "published": "2026-08-05",
+      "revision": "f965a4f943e338ad23d5f802f54f095022c48fdd8e162c54c180bfbfdd278cd9",
+      "sha256": "afe7205f2f6e01f85b755c80457ce2da8a3523015e34a237dfd614b6282163eb"
+    },
+    {
+      "slug": "what-is-a-link-in-bio",
+      "locale": "ru",
+      "title": "Что такое ссылка в профиле и что должно быть на странице?",
+      "published": "2026-08-05",
+      "revision": "d95458752470d97c29ad315f736d71aa17527bb3fdaea8f36a2275a620ba12ef",
+      "sha256": "38e46f43884038984b52da9fed44a17a73ae8c8872482589f57bfa5374c9157a"
+    },
+    {
+      "slug": "what-is-a-link-in-bio",
+      "locale": "tr",
+      "title": "Bio bağlantısı nedir ve sayfada neler yer almalıdır?",
+      "published": "2026-08-05",
+      "revision": "a344be5ddda3924937243dfe7458cff500ed7fe75c42456d71180d1b7f85c690",
+      "sha256": "8c00e99971f3ef513cc895f98404a5406ecb493808159bbdbc23aba9630b9ca7"
+    },
+    {
+      "slug": "what-is-a-link-in-bio",
+      "locale": "zh",
+      "title": "什么是个人简介链接？页面上应该放什么内容？",
+      "published": "2026-08-05",
+      "revision": "5ccaa7c64a35d3b95ee4e1f4f67abb0d68dbd5fe40eb994da97e67f99e64f3be",
+      "sha256": "742652bf15bc0eedf55c66d4f5e1712a522e2d70fc83c0dbcfac8350a01e18e8"
     }
   ]
 }
