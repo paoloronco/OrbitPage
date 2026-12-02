@@ -45,6 +45,7 @@ Prefer managed hosting? Explore [orbitpage.com](https://orbitpage.com). This rep
 ## Contents
 
 - [Why OrbitPage](#why-orbitpage)
+- [Public repositories and packages](#public-repositories-and-packages)
 - [Docker](#docker)
 - [Linux installer](#linux-installer)
 - [Proxmox VE](#proxmox-ve)
@@ -62,6 +63,19 @@ Prefer managed hosting? Explore [orbitpage.com](https://orbitpage.com). This rep
 - **Visual editing.** Manage content, design, menus, subpages, and publishing from the dashboard.
 - **Flexible content.** Add images, video, links, contact details, events, maps, and venue menus.
 - **Sharing and discovery.** Generate QR codes, set search and social metadata, and track visits with consent-aware analytics.
+
+## Public repositories and packages
+
+Official OrbitPage source code, integrations, and published packages:
+
+| Project | Links | Purpose |
+| --- | --- | --- |
+| OrbitPage OSS | [GitHub](https://github.com/paoloronco/OrbitPage) | Self-hosted page builder, editor, and renderer. |
+| OrbitPage for n8n | [GitHub](https://github.com/paoloronco/n8n-nodes-orbitpage) · [npm](https://www.npmjs.com/package/n8n-nodes-orbitpage) | Community nodes for workflows and automation. |
+| OrbitPage for Cursor | [GitHub](https://github.com/paoloronco/orbitpage-cursor-plugin) | Agent plugin for page editing, publishing, and version restore. |
+
+The n8n and Cursor integrations connect to the [managed OrbitPage service](https://orbitpage.com).
+See their READMEs for account and access requirements.
 
 <a id="quick-start"></a>
 
