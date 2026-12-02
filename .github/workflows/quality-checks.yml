@@ -80,6 +80,13 @@ jobs:
       - name: Install backend dependencies
         run: npm --prefix server ci --prefer-offline --no-audit
 
+      - name: Verify patched tar extraction and SQLite source compilation
+        env:
+          npm_config_build_from_source: "true"
+        run: |
+          npm run test:security:tar
+          npm --prefix server rebuild sqlite3 --foreground-scripts
+
       - name: Audit frontend production dependencies
         run: npm audit --omit=dev --audit-level=high
 
@@ -173,6 +180,12 @@ jobs:
           npm --prefix server ci --ignore-scripts --prefer-offline --no-audit
       - name: Verify native Windows paths and manual mock source
         run: npm run test:security:mocker
+
+      - name: Verify patched tar extraction on Windows
+        run: npm run test:security:tar
+
+      - name: Verify Windows batch argument escaping
+        run: npm run test:security:spawn
 
   e2e:
     name: E2E (${{ matrix.browser }})

@@ -12,6 +12,8 @@ This directory contains the Express backend used by the bundled self-hosted dash
   legal-policy projection and executable-CMP permission checks.
 - `services/`: AI planning, backup, media, upload, and two-factor services.
 - `*.test.js` and `services/*.test.js`: Vitest backend coverage.
+- `tar-build-compat/`: extraction adapter for SQLite/node-gyp installation,
+  backed by patched registry tar 8; see [Dependency maintenance](../../SECURITY.md#dependency-maintenance).
 
 The server is one Express application. Add domain logic to an existing schema or service; extract routes without changing their paths or middleware order.
 

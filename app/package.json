@@ -1,7 +1,7 @@
 {
   "name": "orbitpage",
   "private": true,
-  "version": "4.21.179",
+  "version": "4.21.180",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,6 +12,8 @@
     "test": "vitest",
     "test:unit": "vitest run && cd server && npm test -- --run",
     "test:security:mocker": "node scripts/check-mocker-security.mjs",
+    "test:security:tar": "node --test ../scripts/test-tar-build-compat.mjs",
+    "test:security:spawn": "node --test ../scripts/test-cross-spawn-security.mjs",
     "clean:e2e": "node scripts/clean-e2e.js",
     "test:e2e": "npm run test:e2e:chromium",
     "test:e2e:chromium": "npm run clean:e2e && playwright test --project=chromium",
@@ -92,7 +94,8 @@
     "rollup": "^4.60.0",
     "flatted": "^3.4.2",
     "picomatch": "^4.0.4",
-    "brace-expansion": "^5.0.12"
+    "brace-expansion": "^5.0.12",
+    "cross-spawn": "^7.1.0"
   },
   "engines": {
     "node": "^22.23.4 || ^24.22.1 || ^26.12.1"

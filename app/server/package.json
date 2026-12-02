@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
   "name": "orbitpage-backend",
-  "version": "4.21.179",
+  "version": "4.21.180",
   "description": "Standalone backend for OrbitPage public page manager",
   "main": "server.js",
   "type": "module",
@@ -25,11 +25,12 @@
     "selfsigned": "^5.5.0",
     "sqlite3": "^6.0.1",
     "stripe": "^22.3.1",
+    "tar": "file:tar-build-compat",
     "zod": "^4.6.6"
   },
   "overrides": {
-    "tar": "^7.5.12",
-    "cross-spawn": "^7.0.6",
+    "tar": "$tar",
+    "cross-spawn": "^7.1.0",
     "picomatch": "^4.0.4",
     "brace-expansion": "^5.0.12",
     "path-to-regexp": "0.1.13"

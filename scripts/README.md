@@ -44,6 +44,16 @@ they are not needed by a running installation. The root Dockerfile bundles only
 
 ## Isolated verification helpers
 
+- [`test-cross-spawn-security.mjs`](./test-cross-spawn-security.mjs), run with
+  `npm --prefix app run test:security:spawn`: verifies ordinary Windows batch
+  arguments, command-injection prevention and rejection of line breaks with
+  isolated synthetic scripts. The Windows CI job runs this regression check.
+
+- [`test-tar-build-compat.mjs`](./test-tar-build-compat.mjs), run with
+  `npm --prefix app run test:security:tar`: verifies the installed tar adapter's
+  SQLite synchronous cleanup, node-gyp header extraction and archive security
+  boundaries with synthetic fixtures. CI also rebuilds SQLite from source.
+
 - [`app/scripts/check-mocker-security.mjs`](../app/scripts/check-mocker-security.mjs),
   run with `npm --prefix app run test:security:mocker`: exercises both installed
   Vitest mockers over loopback HTTP/WebSocket with synthetic modules and an

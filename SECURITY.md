@@ -116,3 +116,21 @@ removing the legacy glob/minimatch chain affected by that issue and the
 [glob cancellation advisory](https://github.com/isaacs/node-glob/security/advisories/GHSA-3g3m-2fjr-6pw4).
 Keep both lockfiles committed and audit development dependencies as well as
 runtime dependencies when refreshing them.
+
+The frontend cross-spawn override requires 7.1.0 or newer to address
+[Windows batch argument injection](https://github.com/advisories/GHSA-ghv9-86vm-4v8m).
+The backend overrides `tar` with the local `@orbitpage/tar-build-compat` adapter,
+which delegates all archive parsing and extraction to registry `tar` 8.0.5
+(installed as `tar8`). No tar 7 parser remains. The adapter translates SQLite's
+synchronous extraction and node-gyp's Node.js writable extraction to the tar 8
+API, preserving SQLite's immediate `VERSION` cleanup and waiting for extraction
+before marking header downloads complete. Its npm configuration packs the local
+adapter and installs its locked registry dependency during ordinary `npm ci`.
+
+The [archive checks](./scripts/test-tar-build-compat.mjs) cover valid extraction,
+completion, filters, traversal, chained symlinks, non-finite PAX sizes and stream
+failures. CI also compiles SQLite from source. Remove the adapter when supported
+SQLite and node-gyp releases both consume patched tar natively; track the
+[node-gyp migration](https://github.com/nodejs/node-gyp/pull/3396).
+OrbitPage does not use tar to process dashboard uploads or backups; its current
+consumers are dependency installation/build tooling.

@@ -1,0 +1,15 @@
+{
+  "name": "@orbitpage/tar-build-compat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "tar 8 extraction adapter for SQLite and node-gyp build tooling",
+  "main": "index.cjs",
+  "files": ["index.cjs"],
+  "license": "MIT",
+  "dependencies": {
+    "tar8": "npm:tar@8.0.5"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
