@@ -378,3 +378,5 @@ Report suspected vulnerabilities privately through a [GitHub Security Advisory](
 Issues and focused pull requests are welcome. Read [CONTRIBUTING.md](./CONTRIBUTING.md) for setup, checks, compatibility expectations, and the contribution workflow. Participation follows the [Code of Conduct](./CODE_OF_CONDUCT.md).
 
 OrbitPage's open-source edition is available under the [MIT License](./LICENSE.txt).
+
+Created and maintained by [Paolo Ronco](https://paoloronco.it/), whose portfolio covers OrbitPage and related open-source projects.
