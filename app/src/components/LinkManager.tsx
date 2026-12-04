@@ -23,7 +23,7 @@ import { ServiceBrandIcon } from "./ServiceBrandIcon";
 import type { BrandServiceProvider } from "@/lib/service-brand";
 import { mergeLinkPreviews } from "./link-preview-state";
 import { OrbitLoader } from "@/components/ui/orbit-loader";
-import { rebaseLinkDrafts, clearSubmittedDrafts } from './editor-draft-state';
+import { rebaseLinkDrafts, rebaseLinkPreviews, clearSubmittedDrafts, draftsEqual } from './editor-draft-state';
 import { useEditorSaveParticipant, type RegisterEditorSave } from './site-editor-save-state';
 
 interface LinkManagerProps {
@@ -179,15 +179,18 @@ export const LinkManager = ({
     setIsBlockLibraryOpen(false);
   };
 
-  // Keep working copy in sync when parent provides a new links array
+  const syncedLinksRef = useRef(links);
+  // Merge incoming saves with every pending card instead of retaining stale snapshots.
   useEffect(() => {
-    if (hasUnsavedChanges) return;
-    // Replace working copy only when the incoming prop reference changes
-    setWorkingLinks(links);
-    setPreviewDrafts(new Map());
-    setIsDirty(false);
+    const previous = syncedLinksRef.current;
+    syncedLinksRef.current = links;
+    if (previous === links) return;
+    const next = rebaseLinkDrafts(previous, workingLinksRef.current, links);
+    setWorkingLinks(next);
+    setPreviewDrafts(current => rebaseLinkPreviews(previous, current, next));
+    setIsDirty(current => current && !draftsEqual(next, links));
     setSaveError("");
-  }, [hasUnsavedChanges, links]);
+  }, [links]);
 
   useEffect(() => {
     onLinksPreview?.(mergeLinkPreviews(workingLinks, previewDrafts));

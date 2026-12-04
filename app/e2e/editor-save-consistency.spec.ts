@@ -167,3 +167,37 @@ test('screen navigation preserves drafts and returning after Save shows the same
     await expect(page.locator('#profile-name')).toHaveValue('Draft across screens');
   } finally { await restore(); }
 });
+
+test('a later card draft retains styles saved from another screen', async ({ page }) => {
+  test.setTimeout(90_000);
+  const restore = await fixture(page);
+  let release = () => {};
+  try {
+    await openAdminSection(page, 'Theme');
+    await page.getByRole('tab', { name: 'Fine tuning', exact: true }).click();
+    await page.locator('.theme-fine-page-preview [data-public-editor-link-id="one"]').click();
+    const dialog = page.locator('.theme-fine-dialog');
+    await dialog.getByRole('button', { name: /^Card background: #/ }).click();
+    await page.getByRole('textbox', { name: 'Card background HEX value', exact: true }).fill('#123456');
+    await page.keyboard.press('Escape');
+    await dialog.getByRole('button', { name: 'Done', exact: true }).click();
+    await openAdminSection(page, 'Page');
+    let started = () => {};
+    const received = new Promise<void>(resolve => { started = resolve; });
+    const held = new Promise<void>(resolve => { release = resolve; });
+    let delayed = false;
+    await page.route('**/api/links', async route => {
+      if (route.request().method() === 'PUT' && !delayed) { delayed = true; started(); await held; }
+      await route.continue();
+    });
+    await contentSaveButton(page).click();
+    await received;
+    const preview = page.locator('.visual-site-editor__canvas [data-public-editor-link-id="one"]');
+    const { editor } = await openPreviewContentCard(page, preview);
+    await editor.getByPlaceholder('Link title', { exact: true }).fill('Typed during style save');
+    release();
+    await expect(page.locator('.admin-profile-saved-notice')).toBeVisible();
+    await saveEditorChanges(page);
+    expect((await (await page.request.get('/api/links')).json())[0]).toMatchObject({ title: 'Typed during style save', backgroundColor: '#123456' });
+  } finally { release(); await page.unroute('**/api/links'); await restore(); }
+});

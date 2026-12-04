@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { clearSubmittedDrafts, rebaseDraft, rebaseLinkDrafts } from './editor-draft-state';
+import { clearSubmittedDrafts, rebaseDraft, rebaseLinkDrafts, rebaseLinkPreviews } from './editor-draft-state';
 
 describe('saved editor snapshots', () => {
   it('accepts uploaded paths while retaining a later bio and both viewport layouts', () => {
@@ -28,5 +28,13 @@ describe('saved editor snapshots', () => {
     const two = { ...one, id: 'two' };
     expect([...clearSubmittedDrafts(new Map([['one', one], ['two', { ...two, title: 'Later' }]]), new Map([['one', one], ['two', two]]))])
       .toEqual([['two', { ...two, title: 'Later' }]]);
+  });
+
+  it('updates untouched style fields inside a full card draft without replacing later text', () => {
+    const one = { id: 'one', title: 'One', description: '', url: '' };
+    const saved = { ...one, backgroundColor: '#123456', alignment: 'right' as const };
+    const drafts = new Map([['one', { ...one, title: 'Typed during save' }]]);
+    expect([...rebaseLinkPreviews([one], drafts, [saved])]).toEqual([['one', { ...saved, title: 'Typed during save' }]]);
+    expect(rebaseLinkPreviews([one], new Map([['one', one]]), [saved]).size).toBe(0);
   });
 });

@@ -1,4 +1,5 @@
 import { BlockIconPicker } from "./BlockIconPicker";
+import { rebaseDraft } from './editor-draft-state';
 import { resolvePublicImageUrl } from "@/lib/public-asset-readiness";
 import { type ChangeEvent, type CSSProperties, type DragEvent, useCallback, useEffect, useLayoutEffect, useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
@@ -200,9 +201,15 @@ export const LinkCard = ({
   const lastEditRequestRef = useRef<number | undefined>(undefined);
   const lastSavedRevisionRef = useRef(savedRevision);
   const lastPreviewRevisionRef = useRef(savedRevision);
+  const syncedLinkRef = useRef(link);
+  const lastPreviewLinkRef = useRef(link);
 
   useLayoutEffect(() => {
-    if (!isEditing || !draft) {
+    const previous = syncedLinkRef.current;
+    syncedLinkRef.current = link;
+    if (previous !== link) {
+      setEditLink(current => rebaseDraft(previous, current, draft || link));
+    } else if (!isEditing || !draft) {
       setEditLink(draft || link);
       setImageUploadError("");
       setVideoUploadError("");
@@ -231,6 +238,10 @@ export const LinkCard = ({
   const canReorder = editMode === 'full';
 
   useEffect(() => {
+    if (lastPreviewLinkRef.current !== link) {
+      lastPreviewLinkRef.current = link;
+      return;
+    }
     if (lastPreviewRevisionRef.current !== savedRevision) {
       lastPreviewRevisionRef.current = savedRevision;
       return;

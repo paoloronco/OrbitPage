@@ -32,3 +32,14 @@ export function rebaseLinkDrafts(baseline: LinkData[], current: LinkData[], save
 export function clearSubmittedDrafts(current: ReadonlyMap<string, LinkData>, submitted: ReadonlyMap<string, LinkData>) {
   return new Map([...current].filter(([id, draft]) => !draftsEqual(draft, submitted.get(id))));
 }
+
+export function rebaseLinkPreviews(baseline: LinkData[], drafts: ReadonlyMap<string, LinkData>, working: LinkData[]) {
+  const before = new Map(baseline.map(link => [String(link.id), link]));
+  return new Map(working.flatMap(link => {
+    const id = String(link.id);
+    const draft = drafts.get(id);
+    if (!draft) return [];
+    const next = rebaseDraft(before.get(id), draft, link);
+    return next && !draftsEqual(next, link) ? [[id, next] as const] : [];
+  }));
+}
