@@ -1,7 +1,5 @@
 # OrbitPage documentation
 
-The [wiki index](./wiki/README.md) is the complete, task-oriented guide to the open-source, self-hosted application. Start there to install, use, maintain or develop OrbitPage.
-
 For the managed service, use [OrbitPage's online documentation](https://orbitpage.com/en-US/docs). Installation commands and owner-managed credentials in this repository apply to self-hosted OrbitPage.
 
 <a id="documentation"></a>
