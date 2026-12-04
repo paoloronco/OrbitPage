@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { contentSaveButton, E2E_ADMIN_PASSWORD, openAdminSection, openAuthenticatedAdmin, openPreviewContentCard, preservePageData, saveEditorChanges } from './helpers';
 
-async function fixture(page: Page) {
+async function fixture(page: Page, cardType: 'link' | 'text' = 'link') {
   await page.setViewportSize({ width: 1440, height: 980 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await openAuthenticatedAdmin(page);
@@ -12,7 +12,7 @@ async function fixture(page: Page) {
   const layout = { positions: { name: { x: 0, y: 0, width: 100, height: 64 }, work: { x: 0, y: 100, width: 100, height: 40 } }, height: 160 };
   expect((await page.request.put('/api/profile', { headers, data: { ...profile, name: 'Saved baseline', bio: '', avatar: '', showAvatar: false, social_links: {},
     appearance: { profileDetails: { primary: 'Designer', secondary: '' }, layouts: { desktop: layout, mobile: layout } } } })).ok()).toBe(true);
-  expect((await page.request.put('/api/links', { headers, data: ['one', 'two'].map(id => ({ id, title: `Card ${id}`, description: '', url: 'https://example.com', isActive: true })) })).ok()).toBe(true);
+  expect((await page.request.put('/api/links', { headers, data: ['one', 'two'].map(id => ({ id, type: id === 'one' ? cardType : 'link', title: `Card ${id}`, description: '', url: cardType === 'text' && id === 'one' ? '' : 'https://example.com', ...(cardType === 'text' && id === 'one' ? { content: 'Saved text' } : {}), isActive: true })) })).ok()).toBe(true);
   await page.reload();
   return restore;
 }
@@ -168,9 +168,9 @@ test('screen navigation preserves drafts and returning after Save shows the same
   } finally { await restore(); }
 });
 
-test('a later card draft retains styles saved from another screen', async ({ page }) => {
+for (const cardType of ['link', 'text'] as const) test(`a later ${cardType} card draft retains styles saved from another screen`, async ({ page }) => {
   test.setTimeout(90_000);
-  const restore = await fixture(page);
+  const restore = await fixture(page, cardType);
   let release = () => {};
   try {
     await openAdminSection(page, 'Theme');
@@ -194,10 +194,11 @@ test('a later card draft retains styles saved from another screen', async ({ pag
     await received;
     const preview = page.locator('.visual-site-editor__canvas [data-public-editor-link-id="one"]');
     const { editor } = await openPreviewContentCard(page, preview);
-    await editor.getByPlaceholder('Link title', { exact: true }).fill('Typed during style save');
+    if (cardType === 'text') await editor.getByLabel('Information text').fill('Typed during style save');
+    else await editor.getByPlaceholder('Link title', { exact: true }).fill('Typed during style save');
     release();
     await expect(page.locator('.admin-profile-saved-notice')).toBeVisible();
     await saveEditorChanges(page);
-    expect((await (await page.request.get('/api/links')).json())[0]).toMatchObject({ title: 'Typed during style save', backgroundColor: '#123456' });
+    expect((await (await page.request.get('/api/links')).json())[0]).toMatchObject({ [cardType === 'text' ? 'content' : 'title']: 'Typed during style save', backgroundColor: '#123456' });
   } finally { release(); await page.unroute('**/api/links'); await restore(); }
 });

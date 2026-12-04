@@ -1,4 +1,5 @@
 import { BlockIconPicker } from "./BlockIconPicker";
+import { rebaseDraft } from './editor-draft-state';
 import { resolvePublicImageUrl } from "@/lib/public-asset-readiness";
 import { type CSSProperties, useCallback, useEffect, useLayoutEffect, useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
@@ -51,9 +52,15 @@ export const TextCard = ({ link, onUpdate, onPreview, onPreparingChange, onDelet
   const lastEditRequestRef = useRef<number | undefined>(undefined);
   const lastSavedRevisionRef = useRef(savedRevision);
   const lastPreviewRevisionRef = useRef(savedRevision);
+  const syncedLinkRef = useRef(link);
+  const lastPreviewLinkRef = useRef(link);
 
   useLayoutEffect(() => {
-    if (!isEditing || !draft) {
+    const previous = syncedLinkRef.current;
+    syncedLinkRef.current = link;
+    if (previous !== link) {
+      setEditLink(current => rebaseDraft(previous, current, draft || link));
+    } else if (!isEditing || !draft) {
       setEditLink(draft || link);
       setImageUploadError("");
     }
@@ -70,14 +77,18 @@ export const TextCard = ({ link, onUpdate, onPreview, onPreparingChange, onDelet
     if (lastSavedRevisionRef.current === savedRevision) return;
     lastSavedRevisionRef.current = savedRevision;
     if (editing === undefined) setIsEditing(false);
-    setEditLink(link);
-  }, [editing, link, savedRevision, setIsEditing]);
+    setEditLink(draft || link);
+  }, [draft, editing, link, savedRevision, setIsEditing]);
 
   const isFullEdit = editMode === 'full';
   const canEdit = editMode !== 'view';
   const isListCard = Array.isArray(editLink.textItems);
 
   useEffect(() => {
+    if (lastPreviewLinkRef.current !== link) {
+      lastPreviewLinkRef.current = link;
+      return;
+    }
     if (lastPreviewRevisionRef.current !== savedRevision) {
       lastPreviewRevisionRef.current = savedRevision;
       return;
