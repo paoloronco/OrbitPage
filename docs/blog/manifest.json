@@ -2,6 +2,118 @@
   "version": 1,
   "articles": [
     {
+      "slug": "mobile-friendly-digital-product-catalogue",
+      "locale": "ar",
+      "title": "اجعل كتالوج منتجات رقميًا صغيرًا أسهل استخدامًا على الهاتف",
+      "published": "2026-12-04",
+      "revision": "840e657c8a05a35cbdd5c3aa5c7158151bbec151ef920849a4c1a95944bda38c",
+      "sha256": "578cedf741b462a022640a1712f90181f4e61b98cf39e716470d5b87106c740e"
+    },
+    {
+      "slug": "mobile-friendly-digital-product-catalogue",
+      "locale": "de",
+      "title": "Einen kleinen digitalen Produktkatalog auf dem Smartphone einfacher nutzbar machen",
+      "published": "2026-12-04",
+      "revision": "8b3eb0c0dbcb1ac924cb179983abb95af561f535914054acc01862e848ca801a",
+      "sha256": "979ec34fda6621a8cf073890a220dd0bde5213992aa62f15d7ab0dc68a03b5b4"
+    },
+    {
+      "slug": "mobile-friendly-digital-product-catalogue",
+      "locale": "en",
+      "title": "Make a Small Digital Product Catalogue Easier to Use on a Phone",
+      "published": "2026-12-04",
+      "revision": "f59af93e62df972a1cad1d667a5cccb8e5bb33bd97aa0b8b5744a8c99ed3404c",
+      "sha256": "34a447610ee73c43fb466ccc72b1396fbeb085f36eb13cec4e7648eb945743ea"
+    },
+    {
+      "slug": "mobile-friendly-digital-product-catalogue",
+      "locale": "es",
+      "title": "Haz que un pequeño catálogo digital de productos sea más fácil de usar en el teléfono",
+      "published": "2026-12-04",
+      "revision": "820e3d17d69076dfcb0ef0e697c9897f931ce5686da9d7c490e43b3de86d9b55",
+      "sha256": "7e51f5383b1efe38a766325448856802f7fea0570ab54f381666874e63880310"
+    },
+    {
+      "slug": "mobile-friendly-digital-product-catalogue",
+      "locale": "fr",
+      "title": "Rendre un petit catalogue numérique de produits plus facile à utiliser sur téléphone",
+      "published": "2026-12-04",
+      "revision": "83a8e5608eaf6d72269f3d5721b3fe08e222fabc567275d92935685ddae19f6d",
+      "sha256": "84acdf51619c618d7c16ccc2f8b4c7c21cf3cdab414433fb87c11eeb35800915"
+    },
+    {
+      "slug": "mobile-friendly-digital-product-catalogue",
+      "locale": "it",
+      "title": "Rendi più facile da usare sul telefono un piccolo catalogo digitale di prodotti",
+      "published": "2026-12-04",
+      "revision": "a93e7d745fc1d24e71e2624ef70fe78816807accbde8b7fcd4f3456070452300",
+      "sha256": "ddf612ab7be72baaab0625d4a08ff227d4c939ad43e93b849cdb558bbac6699d"
+    },
+    {
+      "slug": "mobile-friendly-digital-product-catalogue",
+      "locale": "ja",
+      "title": "スマートフォンで使いやすい小規模なデジタル商品カタログを作る",
+      "published": "2026-12-04",
+      "revision": "d6c60396103ec4f5fc3b1ed1b38a30d264c235371e04e38e903fd19de5a82929",
+      "sha256": "6966abb8656dd59af6351e5a4be4887db8fbe087a76f9dca3d82bf1a3662895c"
+    },
+    {
+      "slug": "mobile-friendly-digital-product-catalogue",
+      "locale": "ko",
+      "title": "작은 디지털 제품 카탈로그를 휴대폰에서 더 쉽게 이용하기",
+      "published": "2026-12-04",
+      "revision": "ee80681dbad67f834ad061c402cf15cfb2fd379a28259a9a569afa5e49e77144",
+      "sha256": "1af2916a4a046baff1957b8760be489208cb1b6e65ac504cb71c24807b125248"
+    },
+    {
+      "slug": "mobile-friendly-digital-product-catalogue",
+      "locale": "nl",
+      "title": "Maak een kleine digitale productcatalogus gebruiksvriendelijker op een telefoon",
+      "published": "2026-12-04",
+      "revision": "e57b897ac222d85321fd973d2e65245f50363ad482635be0ba8d99526354bc4d",
+      "sha256": "c413e6dc8056c7ac09dc6b5f7a4db47ec373f146c6276db2e6cb19b79f7eb5cf"
+    },
+    {
+      "slug": "mobile-friendly-digital-product-catalogue",
+      "locale": "pl",
+      "title": "Ułatw korzystanie z niewielkiego cyfrowego katalogu produktów na telefonie",
+      "published": "2026-12-04",
+      "revision": "4147f4ee0a746a65877330aa2f7d4d8552fa872a41d28d7a5473c7a9dc3576a2",
+      "sha256": "23b09aabe83ea2928e64eff791acbc68089ffca5decd72c452bfbd32e7ac94f4"
+    },
+    {
+      "slug": "mobile-friendly-digital-product-catalogue",
+      "locale": "pt",
+      "title": "Torne um pequeno catálogo digital de produtos mais fácil de usar no celular",
+      "published": "2026-12-04",
+      "revision": "9c765345f947ddfaf59939fbf4eb12d5fa3ef67b7f8af535ce491b56b6f2f1b3",
+      "sha256": "ded32f58218c83202a9518e49a27b1a2370729bd485582a277854eaa69b7542d"
+    },
+    {
+      "slug": "mobile-friendly-digital-product-catalogue",
+      "locale": "ru",
+      "title": "Сделайте небольшой цифровой каталог товаров удобнее для использования на телефоне",
+      "published": "2026-12-04",
+      "revision": "c73e04083136d195e78475a46a722d8189c77f99e7b391461f96f868a62e4502",
+      "sha256": "c6d869938fd23f29ce40840ffc76bbade6a81041508cb81b9e33aa8d067f4273"
+    },
+    {
+      "slug": "mobile-friendly-digital-product-catalogue",
+      "locale": "tr",
+      "title": "Küçük Bir Dijital Ürün Kataloğunu Telefonda Kullanmayı Kolaylaştırın",
+      "published": "2026-12-04",
+      "revision": "a64a7b40c858269b31290c9e24dc770aca2a5686ff4d8e23ed2f5cdc4adb32dc",
+      "sha256": "a90231546dffe8dd8fd583eb1b759c9dbe0d57c63d2b1d00616a7fc88b8049a6"
+    },
+    {
+      "slug": "mobile-friendly-digital-product-catalogue",
+      "locale": "zh",
+      "title": "让小型数字产品目录更便于在手机上使用",
+      "published": "2026-12-04",
+      "revision": "6ce790f97037ba81aadfa2ec7e315d927901fceb16f42b2b2ae54c0b815cfc47",
+      "sha256": "f8c01ef4dc912518f60d55439a8376c9a708f812dbd7bf967582c5072bb521e5"
+    },
+    {
       "slug": "musician-printed-qr-code-release-live-dates",
       "locale": "ar",
       "title": "اجعل رمز QR مطبوعًا يروّج لإصدار موسيقي وعروض فنان مباشرة",

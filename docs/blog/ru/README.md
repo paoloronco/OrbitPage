@@ -2,6 +2,7 @@
 
 [All languages](../README.md)
 
+- 2026-12-04 — [Сделайте небольшой цифровой каталог товаров удобнее для использования на телефоне](./mobile-friendly-digital-product-catalogue.md)
 - 2026-11-30 — [Как использовать печатный QR-код для релиза музыканта и информации о концертах](./musician-printed-qr-code-release-live-dates.md)
 - 2026-11-26 — [Сделайте страницу мероприятий сообщества удобнее для использования на телефоне](./community-activities-page-phone-accessibility.md)
 - 2026-11-20 — [Поддерживайте страницу бронирования портретного фотографа в актуальном состоянии](./portrait-photographer-booking-page-maintenance.md)

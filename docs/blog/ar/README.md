@@ -2,6 +2,7 @@
 
 [All languages](../README.md)
 
+- 2026-12-04 — [اجعل كتالوج منتجات رقميًا صغيرًا أسهل استخدامًا على الهاتف](./mobile-friendly-digital-product-catalogue.md)
 - 2026-11-30 — [اجعل رمز QR مطبوعًا يروّج لإصدار موسيقي وعروض فنان مباشرة](./musician-printed-qr-code-release-live-dates.md)
 - 2026-11-26 — [اجعل صفحة أنشطة المجتمع أسهل استخدامًا على الهاتف](./community-activities-page-phone-accessibility.md)
 - 2026-11-20 — [حافظ على تحديث صفحة حجز مصوّر البورتريه](./portrait-photographer-booking-page-maintenance.md)

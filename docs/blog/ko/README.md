@@ -2,6 +2,7 @@
 
 [All languages](../README.md)
 
+- 2026-12-04 — [작은 디지털 제품 카탈로그를 휴대폰에서 더 쉽게 이용하기](./mobile-friendly-digital-product-catalogue.md)
 - 2026-11-30 — [뮤지션의 신곡 발매와 공연 일정을 위한 인쇄용 QR 코드 활용법](./musician-printed-qr-code-release-live-dates.md)
 - 2026-11-26 — [휴대폰에서 커뮤니티 활동 페이지를 더 쉽게 이용하도록 만들기](./community-activities-page-phone-accessibility.md)
 - 2026-11-20 — [인물 사진작가의 예약 페이지를 최신 상태로 유지하기](./portrait-photographer-booking-page-maintenance.md)

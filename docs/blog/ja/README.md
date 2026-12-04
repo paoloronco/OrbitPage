@@ -2,6 +2,7 @@
 
 [All languages](../README.md)
 
+- 2026-12-04 — [スマートフォンで使いやすい小規模なデジタル商品カタログを作る](./mobile-friendly-digital-product-catalogue.md)
 - 2026-11-30 — [ミュージシャンのリリースとライブ日程に役立つ印刷QRコードを作る](./musician-printed-qr-code-release-live-dates.md)
 - 2026-11-26 — [スマートフォンで使いやすいコミュニティ活動ページを作る](./community-activities-page-phone-accessibility.md)
 - 2026-11-20 — [ポートレート写真家の予約ページを最新に保つ](./portrait-photographer-booking-page-maintenance.md)

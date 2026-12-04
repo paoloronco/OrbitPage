@@ -2,6 +2,7 @@
 
 [All languages](../README.md)
 
+- 2026-12-04 — [Torne um pequeno catálogo digital de produtos mais fácil de usar no celular](./mobile-friendly-digital-product-catalogue.md)
 - 2026-11-30 — [Faça um QR Code impresso funcionar para o lançamento e os shows de um músico](./musician-printed-qr-code-release-live-dates.md)
 - 2026-11-26 — [Torne uma página de atividades comunitárias mais fácil de usar num telemóvel](./community-activities-page-phone-accessibility.md)
 - 2026-11-20 — [Mantenha atualizada a página de reservas de um fotógrafo de retratos](./portrait-photographer-booking-page-maintenance.md)
