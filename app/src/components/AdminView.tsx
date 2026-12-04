@@ -1,7 +1,10 @@
 import { useDialogAccessibility } from "@/lib/use-dialog-accessibility";
 import type { ShopView } from "./shop-client";
 import { shopRequest } from "@/lib/api-client";
-import { lazy, Suspense, useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { SiteEditorSaveControls } from './SiteEditorSaveControls';
+import { useSiteEditorSave } from './site-editor-save-state';
+import { rebaseDraft, rebaseLinkDrafts } from './editor-draft-state';
 import { ProfileSection } from "./ProfileSection";
 import { LinkManager } from "./LinkManager";
 import { LinkData } from "./LinkCard";
@@ -239,6 +242,15 @@ export const AdminView = ({
   const [previewProfile, setPreviewProfile] = useState(profile);
   const [previewLinks, setPreviewLinks] = useState(links);
   const [previewTheme, setPreviewTheme] = useState(theme);
+  const savedProfileRef = useRef(profile);
+  const savedLinksRef = useRef(links);
+  const savedThemeRef = useRef(theme);
+  const previewProfileRef = useRef(previewProfile);
+  previewProfileRef.current = previewProfile;
+  const siteSave = useSiteEditorSave();
+  const [themeVisited, setThemeVisited] = useState(false);
+  const [themeDialogOpen, setThemeDialogOpen] = useState(false);
+  useEffect(() => { if (activeTab === 'theme') setThemeVisited(true); }, [activeTab]);
   const [previewSubpage, setPreviewSubpage] = useState<{ page: EditorSubpage; links: LinkData[] } | null>(null);
   const onSubpagePreviewChange = useCallback((preview: { page: EditorSubpage; links: LinkData[] } | null) => setPreviewSubpage(preview), []);
   const [visualSection, setVisualSection] = useState<VisualSiteEditorSection>(() => {
@@ -251,6 +263,8 @@ export const AdminView = ({
     return requestedContent ? visualSectionForContent(requestedContent) : "profile";
   });
   const [visualLinkId, setVisualLinkId] = useState<string | null>(null);
+  const [linksVisited, setLinksVisited] = useState(false);
+  useEffect(() => { if (visualSection === 'links') setLinksVisited(true); }, [visualSection]);
   const [visualPreviewDevice, setVisualPreviewDevice] = useState<PreviewDevice>(() => (
     typeof window !== "undefined" && window.matchMedia("(min-width: 900px)").matches ? "desktop" : "mobile"
   ));
@@ -353,15 +367,21 @@ export const AdminView = ({
   }, [hasEditorIntegration, locale, publicUrlOverride]);
 
   useEffect(() => {
-    setPreviewProfile(profile);
+    const previous = savedProfileRef.current;
+    savedProfileRef.current = profile;
+    setPreviewProfile(current => rebaseDraft(previous, current, profile));
   }, [profile]);
 
   useEffect(() => {
-    setPreviewLinks(links);
+    const previous = savedLinksRef.current;
+    savedLinksRef.current = links;
+    setPreviewLinks(current => rebaseLinkDrafts(previous, current, links));
   }, [links]);
 
   useEffect(() => {
-    setPreviewTheme(theme);
+    const previous = savedThemeRef.current;
+    savedThemeRef.current = theme;
+    setPreviewTheme(current => rebaseDraft(previous, current, theme));
   }, [theme]);
 
   useEffect(() => {
@@ -585,16 +605,17 @@ export const AdminView = ({
       const link = previewLinks.find((item) => String(item.id) === id);
       return link ? [{ ...link, id }] : [];
     });
-    const currentLayout = profile.appearance?.cardLayouts?.mobile;
+    const currentProfile = previewProfileRef.current;
+    const currentLayout = currentProfile.appearance?.cardLayouts?.mobile;
     const profileRect = currentLayout?.positions?.[PROFILE_CARD_LAYOUT_ID];
     if (profileRect) cards.unshift({ id: PROFILE_CARD_LAYOUT_ID, type: "profile", prepend: true, defaultRect: profileRect });
     const nextLayout = moveMobileCard(currentLayout, cards, visibleIds, cardId, direction);
     if (!nextLayout) return;
     const nextProfile = {
-      ...profile,
+      ...currentProfile,
       appearance: {
-        ...profile.appearance,
-        cardLayouts: { ...profile.appearance?.cardLayouts, mobile: nextLayout },
+        ...currentProfile.appearance,
+        cardLayouts: { ...currentProfile.appearance?.cardLayouts, mobile: nextLayout },
       },
     };
     setPreviewProfile(nextProfile);
@@ -706,12 +727,13 @@ export const AdminView = ({
           ? tr("Manage the storefront shown from your OrbitPage.", "Gestisci lo shop mostrato dalla tua OrbitPage.")
           : tr("Create and edit the other pages in your site.", "Crea e modifica le altre pagine del sito.");
 
-  const visualInspector = visualSection === "profile" ? (
+  const profileInspector = (
     <ProfileSection
       profile={profile}
       theme={previewTheme}
       onProfileUpdate={onProfileUpdate}
       onProfilePreview={setPreviewProfile}
+      onSaveStateChange={siteSave.registerProfile}
       profileLayoutCommand={visualProfileLayoutCommand}
       cardLayoutCommand={visualCardLayoutCommand}
       onEditingComplete={() => setVisualLayoutEditing(false)}
@@ -721,12 +743,14 @@ export const AdminView = ({
       pageTypeEditable={false}
       visualMode
     />
-  ) : visualSection === "links" ? (
+  );
+  const linksInspector = (
     <LinkManager
       links={links}
       theme={previewTheme}
       onLinksUpdate={onLinksUpdate}
       onLinksPreview={setPreviewLinks}
+      onSaveStateChange={siteSave.registerLinks}
       editMode={linkEditMode}
       maxBlocks={entitlements?.maxBlocks}
       planName={editorAccess?.name}
@@ -742,13 +766,15 @@ export const AdminView = ({
       }))}
       internalDestinations={internalDestinations}
       visualMode
+      visualActive={activeTab === 'profile' && visualSection === 'links'}
       visualFocusLinkId={visualLinkId}
       visualEditRequest={visualEditRequest}
       onVisualFocusChange={setVisualLinkId}
       mobilePreviewActive={visualPreviewDevice === "mobile"}
       onMoveMobileCard={canEditProfile ? moveVisualMobileCard : undefined}
     />
-  ) : visualSection === "menu" ? (
+  );
+  const otherInspector = visualSection === "menu" ? (
     <Suspense fallback={<OrbitLoader size={24} state="composing" />}><MenuEditor
       selectedPanel={subsection === "design" ? "appearance" : "content"}
       onPanelChange={(panel) => selectSubsection("menu", panel === "appearance" ? "design" : "content")}
@@ -780,7 +806,7 @@ export const AdminView = ({
       managePlanHref={managePlanHref}
       internalDestinations={internalDestinations}
     />
-  ) : (
+  ) : visualSection === "shop" ? (
     !embeddedEditor && canManageUsers
       ? <Suspense fallback={null}><SelfHostedShop key={workspaceRefreshKey} embedded onBackToContent={() => selectVisualSection("links")} onViewPlans={() => setActiveTab("plan")} onStatusChange={setSelfHostedShopEnabled} selectedView={(subsection || "products") as ShopView | "legal"} onViewChange={view => selectSubsection("shop", view === "settings" ? "legal" : view)} /></Suspense>
       : embeddedEditor && extensionShop?.entitled
@@ -794,7 +820,12 @@ export const AdminView = ({
             : tr("An administrator can configure payments and manage this installation’s Shop.", "Un amministratore può configurare i pagamenti e gestire lo Shop di questa installazione.")}
           managePlanHref={managePlanHref}
         />
-  );
+  ) : null;
+  const visualInspector = <>
+    <div hidden={visualSection !== 'profile'}>{profileInspector}</div>
+    <div hidden={visualSection !== 'links'}>{(linksVisited || visualSection === 'links') && linksInspector}</div>
+    {otherInspector}
+  </>;
 
   return (
     <div
@@ -992,7 +1023,7 @@ export const AdminView = ({
             className={isProspectReadOnly && activeTab !== "analytics" ? "admin-tab-stage admin-readonly-stage" : "admin-tab-stage"}
             {...(isProspectReadOnly && activeTab !== "analytics" ? { inert: "" } : {})}
           >
-          <TabsContent value="profile" className="admin-tab-content">
+          <TabsContent value="profile" forceMount hidden={activeTab !== 'profile'} className="admin-tab-content">
             <VisualSiteEditor
                 profile={previewProfile}
                 links={previewLinks}
@@ -1039,19 +1070,22 @@ export const AdminView = ({
             </TabsContent>
           )}
 
-          <TabsContent value="theme" className="admin-tab-content">
-            <Suspense fallback={<OrbitLoader size={24} state="composing" />}><ThemeCustomizer
+          <TabsContent value="theme" forceMount hidden={activeTab !== 'theme'} className="admin-tab-content">
+            {(themeVisited || activeTab === 'theme') && <Suspense fallback={<OrbitLoader size={24} state="composing" />}><ThemeCustomizer
               selectedScope={subsection === "fine-tuning" ? "fine-tuning" : subsection === "card" ? "cards" : "page"}
               onScopeChange={(scope) => selectSubsection("theme", scope === "cards" ? "card" : scope)}
               theme={theme}
-              profile={profile}
-              links={links}
+              profile={previewProfile}
+              links={previewLinks}
               publicPageHref={publicPageHref}
               showOrbitPageBadge={resolveOrbitPageBadgeVisibility(profile.showOrbitPageBadge)}
               onLinksChange={onLinksUpdate}
-              onProfileAppearanceChange={appearance => onProfileUpdate({ ...profile, appearance })}
+              onProfileAppearanceChange={appearance => onProfileUpdate({ ...previewProfileRef.current, appearance })}
               onThemeChange={onThemeChange}
-              onThemePreview={(nextTheme) => applyTheme(nextTheme)}
+              onThemePreview={(nextTheme) => { setPreviewTheme(nextTheme); applyTheme(nextTheme); }}
+              onSaveStateChange={siteSave.registerTheme}
+              onSaveAll={siteSave.save}
+              onDialogChange={setThemeDialogOpen}
               renderPreview={(previewTheme, device, previewProfile, previewLinks) => (
                 <LivePreview
                   profile={previewProfile}
@@ -1068,7 +1102,7 @@ export const AdminView = ({
               maxVideoUploadBytes={entitlements?.maxVideoUploadBytes}
               managePlanHref={managePlanHref}
               showEmbeddedPreview
-            /></Suspense>
+            /></Suspense>}
           </TabsContent>
 
           <TabsContent value="publish" className="admin-tab-content">
@@ -1216,6 +1250,7 @@ export const AdminView = ({
       </div>
       {!hasEditorIntegration && !DEMO_MODE && <SelfHostedUpdateDialog requestedVersion={updateDialogVersion} canInstall={canManageUsers} onClose={() => setUpdateDialogVersion(null)} />}
       {!hasEditorIntegration && !isProspectReadOnly && activeTab !== "ai" && <SelfHostedAiAgent historyKey={currentUser?.username} onApplied={onAiApplied} />}
+      {!isProspectReadOnly && !themeDialogOpen && (activeTab === 'theme' || (activeTab === 'profile' && (visualSection === 'profile' || visualSection === 'links'))) && <SiteEditorSaveControls state={siteSave} />}
     </div>
   );
 };

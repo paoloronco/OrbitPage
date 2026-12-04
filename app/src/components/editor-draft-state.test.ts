@@ -1,0 +1,32 @@
+import { describe, expect, it } from 'vitest';
+import { clearSubmittedDrafts, rebaseDraft, rebaseLinkDrafts } from './editor-draft-state';
+
+describe('saved editor snapshots', () => {
+  it('accepts uploaded paths while retaining a later bio and both viewport layouts', () => {
+    const before = { avatar: 'blob:logo', bio: '', appearance: { layouts: { desktop: { y: 8 }, mobile: { y: 16 } } } };
+    const current = { ...before, bio: 'Typed while saving', appearance: { layouts: { desktop: { y: 8 }, mobile: { y: 24 } } } };
+    expect(rebaseDraft(before, current, { ...before, avatar: '/uploads/logo.png' })).toEqual({
+      ...current, avatar: '/uploads/logo.png',
+    });
+  });
+
+  it('retains explicit removals and applies unrelated saved fields', () => {
+    expect(rebaseDraft({ name: 'Before', appearance: { color: 'red' } }, { name: 'Before', appearance: {} },
+      { name: 'Saved', appearance: { color: 'red', radius: 8 } })).toEqual({ name: 'Saved', appearance: { radius: 8 } });
+  });
+
+  it('merges saved cards by ID without losing later reordering, deletion or additions', () => {
+    const one = { id: 'one', title: 'One', description: '', url: 'example.com' };
+    const two = { ...one, id: 'two', title: 'Two' };
+    const three = { ...one, id: 'three', title: 'Three' };
+    expect(rebaseLinkDrafts([one, two], [three, { ...one, alignment: 'right' }], [{ ...one, url: 'https://example.com' }, two]))
+      .toEqual([three, { ...one, url: 'https://example.com', alignment: 'right' }]);
+  });
+
+  it('clears only submitted drafts and keeps later card edits', () => {
+    const one = { id: 'one', title: 'One', description: '', url: '' };
+    const two = { ...one, id: 'two' };
+    expect([...clearSubmittedDrafts(new Map([['one', one], ['two', { ...two, title: 'Later' }]]), new Map([['one', one], ['two', two]]))])
+      .toEqual([['two', { ...two, title: 'Later' }]]);
+  });
+});

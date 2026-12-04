@@ -220,8 +220,8 @@ export const LinkCard = ({
     if (lastSavedRevisionRef.current === savedRevision) return;
     lastSavedRevisionRef.current = savedRevision;
     if (editing === undefined) setIsEditing(false);
-    setEditLink(link);
-  }, [editing, link, savedRevision, setIsEditing]);
+    setEditLink(draft || link);
+  }, [draft, editing, link, savedRevision, setIsEditing]);
 
   const isFullEdit = editMode === 'full';
   const canEditStyle = editMode === 'full' || editMode === 'style';

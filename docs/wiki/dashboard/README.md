@@ -80,8 +80,8 @@ See [Account and team](./sections/account-and-team.md) for access controls. Self
 
 ### Save changes
 
-1. Edit a section and use its **Save** action.
-2. Save each additional section you changed. Saving Theme does not save an unsaved Menu or Page.
+1. Edit Page, Content or Theme, then select **Save** to save their pending main-page changes together, including desktop and mobile arrangements.
+2. Save Menu, additional pages and other workspaces with their own save controls.
 3. Open **Public page** to check the saved result.
 
 ### Preview and publication
@@ -92,7 +92,7 @@ SaaS publication can report a failure while the previous valid public version re
 
 ### Drafts
 
-Subpage settings and blocks have separate save controls. Theme, Menu, Privacy, and Publish keep their own drafts. Browser refresh discards unsaved work; switching a tab keeps a Menu or Theme draft.
+Page, Content and Theme drafts remain available when switching dashboard screens. Changes made while a save is in progress remain pending for the next save. A failed save keeps the remaining draft available for retry. Browser refresh discards unsaved work. Subpage settings and blocks, Menu, Privacy and Publish use separate save controls.
 
 ## URLs and tabs
 

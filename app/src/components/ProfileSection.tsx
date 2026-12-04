@@ -45,6 +45,8 @@ import type { CardLayout } from "@/lib/card-layout";
 import { uploadApi } from "@/lib/api-client";
 import type { EditorSeoAccess } from "@/lib/editor-capabilities";
 import { useAppI18n } from "@/lib/i18n";
+import { rebaseDraft, draftsEqual } from './editor-draft-state';
+import { useEditorSaveParticipant, type RegisterEditorSave } from './site-editor-save-state';
 
 interface ProfileData {
   name: string;
@@ -76,6 +78,7 @@ interface ProfileSectionProps {
   onEditingComplete?: () => void;
   pageTypeEditable?: boolean;
   visualMode?: boolean;
+  onSaveStateChange?: RegisterEditorSave;
 }
 
 type ProfilePreset = NonNullable<ProfileAppearance["profilePreset"]>;
@@ -192,6 +195,7 @@ export const ProfileSection = ({
   profileLayoutCommand,
   cardLayoutCommand,
   onEditingComplete,
+  onSaveStateChange,
   pageTypeEditable = true,
   visualMode = false,
 }: ProfileSectionProps) => {
@@ -213,6 +217,8 @@ export const ProfileSection = ({
   const faviconInputRef = useRef<HTMLInputElement>(null);
   const cardBackgroundInputRef = useRef<HTMLInputElement>(null);
   const syncedProfileRef = useRef(profile);
+  const latestDraftRef = useRef(draft);
+  latestDraftRef.current = draft;
   const savedNoticeTimerRef = useRef<number | null>(null);
   const appliedLayoutCommandRef = useRef(0);
   const appliedCardLayoutCommandRef = useRef(0);
@@ -247,10 +253,10 @@ export const ProfileSection = ({
   );
 
   useEffect(() => {
-    const profileChanged = syncedProfileRef.current !== profile;
+    const previous = syncedProfileRef.current;
     syncedProfileRef.current = profile;
-    if (profileChanged && !pendingLogoFile && !pendingFaviconFile && !pendingCardBackgroundFile) setDraft(profile);
-  }, [profile, pendingCardBackgroundFile, pendingFaviconFile, pendingLogoFile]);
+    if (previous !== profile) setDraft(current => rebaseDraft(previous, current, profile));
+  }, [profile]);
 
   useEffect(() => {
     onProfilePreview?.(draft);
@@ -377,7 +383,9 @@ export const ProfileSection = ({
   };
 
   const handleSave = async () => {
-    if (!isDirty || isSaving) return;
+    if (!isDirty) return;
+    if (isSaving) return false;
+    const submittedDraft = draft;
     const previousProfile = cloneProfile(profile);
     setUploadError(null);
     setIsSaving(true);
@@ -405,26 +413,28 @@ export const ProfileSection = ({
         };
       }
       await onProfileUpdate(nextProfile);
-      setDraft(nextProfile);
-      setPendingLogoFile(null);
-      setPendingFaviconFile(null);
-      setPendingCardBackgroundFile(null);
-      setPendingLogoPreviewUrl(null);
-      setPendingFaviconPreviewUrl(null);
-      setPendingCardBackgroundPreviewUrl(null);
+      setDraft(current => rebaseDraft(submittedDraft, current, nextProfile));
+      setPendingLogoFile(current => current === pendingLogoFile ? null : current);
+      setPendingFaviconFile(current => current === pendingFaviconFile ? null : current);
+      setPendingCardBackgroundFile(current => current === pendingCardBackgroundFile ? null : current);
+      setPendingLogoPreviewUrl(current => current === pendingLogoPreviewUrl ? null : current);
+      setPendingFaviconPreviewUrl(current => current === pendingFaviconPreviewUrl ? null : current);
+      setPendingCardBackgroundPreviewUrl(current => current === pendingCardBackgroundPreviewUrl ? null : current);
       setFaviconDialogOpen(false);
-      showSavedNotice(previousProfile);
-      onEditingComplete?.();
+      if (!onSaveStateChange) showSavedNotice(previousProfile);
+      if (draftsEqual(latestDraftRef.current, submittedDraft)) onEditingComplete?.();
+      return async () => { if (!await restoreSavedProfile(previousProfile)) throw new Error('The previous page version could not be restored.'); };
     } catch (error) {
       setUploadError(error instanceof Error ? error.message : "The page profile could not be saved.");
+      return false;
     } finally {
       setIsSaving(false);
     }
   };
 
-  const handleRevertSavedProfile = async () => {
-    if (!savedNotice || isReverting) return;
-    const previousProfile = cloneProfile(savedNotice.previousProfile);
+  const restoreSavedProfile = async (value: ProfileData) => {
+    if (isReverting) return false;
+    const previousProfile = cloneProfile(value);
     setUploadError(null);
     setIsReverting(true);
     try {
@@ -437,12 +447,16 @@ export const ProfileSection = ({
       setPendingFaviconPreviewUrl(null);
       setPendingCardBackgroundPreviewUrl(null);
       dismissSavedNotice();
+      return true;
     } catch (error) {
       setUploadError(error instanceof Error ? error.message : "The previous page version could not be restored.");
+      return false;
     } finally {
       setIsReverting(false);
     }
   };
+
+  const handleRevertSavedProfile = () => savedNotice ? restoreSavedProfile(savedNotice.previousProfile) : undefined;
 
   const resetDraft = () => {
     setDraft(profile);
@@ -455,6 +469,8 @@ export const ProfileSection = ({
     setUploadError(null);
     onEditingComplete?.();
   };
+
+  useEditorSaveParticipant(onSaveStateChange, { dirty: isDirty, busy: isSaving || isReverting || preparingFavicon, save: handleSave, revert: resetDraft });
 
   const resetCardAppearance = () => {
     setPendingCardBackgroundFile(null);
@@ -837,7 +853,7 @@ export const ProfileSection = ({
         </div>
       </div>
 
-      {typeof document !== "undefined" && (isDirty || isSaving || savedNotice) ? createPortal(
+      {typeof document !== "undefined" && !onSaveStateChange && (isDirty || isSaving || savedNotice) ? createPortal(
         <div className="admin-profile-save-layer">
           {(isDirty || isSaving) && (
             <div className="admin-profile-save-float" data-onboarding="profile-actions">

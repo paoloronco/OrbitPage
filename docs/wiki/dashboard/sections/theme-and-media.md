@@ -43,7 +43,7 @@ The design precedence is:
 2. Profile-card overrides in Page.
 3. Individual block overrides in Content.
 
-All edits stay in a draft until **Save** or **Save changes**. **Done** closes the dialog while keeping the draft; **Revert** discards unsaved changes. Switching among the three Theme tabs preserves the draft and shows it in the comparison preview. If saving multiple sections partly succeeds, the error explains which changes remain unsaved and retry keeps that remaining draft. Save changes before leaving the Theme workspace.
+All edits stay in a draft until **Save** or **Save changes**, which also saves pending main-page profile and content edits. **Done** closes the dialog while keeping the draft; **Revert** discards unsaved changes. Switching Theme tabs or dashboard screens preserves the draft. If saving multiple sections partly succeeds, the error reports the remaining unsaved changes and retry keeps that draft. Save before refreshing or closing the browser.
 
 ## Media lifecycle
 

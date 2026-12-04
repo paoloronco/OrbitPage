@@ -31,7 +31,7 @@ In **Social links**, enter the username for each network; OrbitPage builds the p
 
 Most profile-card settings inherit from **Theme**. An explicit value in **Page** takes precedence. Use **Use theme** or reset the card appearance when you want it to inherit the shared design again.
 
-Changes in Page remain a draft in the browser until you select **Save** in the Page toolbar. **Revert** discards the current unsaved draft.
+Changes in Page remain a draft in the browser until you select **Save**. This saves pending Page, Content and Theme changes together. Switching screens keeps these drafts, including both responsive arrangements. **Revert** discards their unsaved changes; the timed confirmation offers a separate revert of the completed save.
 
 ### Arrange the layout
 

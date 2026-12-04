@@ -33,6 +33,8 @@ import type { EditorThemeAccess } from "@/lib/editor-capabilities";
 import { PreviewDeviceToggle, type PreviewDevice } from "./LivePreview";
 import { useAppI18n } from "@/lib/i18n";
 import { Comparison, ComparisonHandle, ComparisonItem } from "@/components/ui/comparison";
+import { rebaseDraft, draftsEqual } from './editor-draft-state';
+import { useEditorSaveParticipant, type RegisterEditorSave } from './site-editor-save-state';
 
 interface ThemeCustomizerProps {
   theme: ThemeConfig;
@@ -54,6 +56,9 @@ interface ThemeCustomizerProps {
   selectedScope?: PresetScope;
   onScopeChange?: (scope: PresetScope) => void;
   headerAction?: ReactNode;
+  onSaveStateChange?: RegisterEditorSave;
+  onSaveAll?: () => Promise<boolean>;
+  onDialogChange?: (open: boolean) => void;
 }
 
 type PresetScope = "page" | "cards" | "fine-tuning";
@@ -199,6 +204,7 @@ export const ThemeCustomizer = ({
   selectedScope,
   onScopeChange,
   headerAction,
+  onSaveStateChange, onSaveAll, onDialogChange,
 }: ThemeCustomizerProps) => {
   const { tr } = useAppI18n();
   const [localScope, setLocalScope] = useState<PresetScope>("page");
@@ -217,7 +223,8 @@ export const ThemeCustomizer = ({
   const linksDirty = links.some(link => Object.entries(linkEdits[link.id] || {}).some(([key, value]) => value !== link[key as keyof LinkStylePatch]));
   const profileDirty = Object.entries(profileEdits).some(([key, value]) => value !== profile.appearance?.[key as keyof ProfileAppearance]);
   const [saveState, setSaveState] = useState<"idle" | "saving" | "saved" | "error">("idle");
-  const [isDirty, setIsDirty] = useState(false);
+  const isDirty = themeHasChanges(pendingTheme, theme);
+  const savedThemeRef = useRef(theme);
   const [saveError, setSaveError] = useState("");
   const hasDraft = isDirty || linksDirty || profileDirty;
   const [previewDevice, setPreviewDevice] = useState<PreviewDevice>("mobile");
@@ -228,10 +235,11 @@ export const ThemeCustomizer = ({
   const availableThemePresets = accessLevel === "essential" ? themePresets.slice(0, 3) : themePresets;
 
   useEffect(() => {
-    setPendingTheme(theme);
+    const previous = savedThemeRef.current;
+    savedThemeRef.current = theme;
+    setPendingTheme(current => rebaseDraft(previous, current, theme));
     setSelectedPresetId(findMatchingPreset(theme));
     setSelectedCardPresetId(findMatchingCardPreset(theme));
-    setIsDirty(false);
     setSaveError("");
     setSaveState(current => current === "saving" ? current : "idle");
   }, [theme]);
@@ -255,7 +263,6 @@ export const ThemeCustomizer = ({
     const changed = themeHasChanges(nextTheme, theme);
     setPendingTheme(changed ? nextTheme : theme);
     setSelectedPresetId(presetId);
-    setIsDirty(changed);
     setPreviewOpen(true);
     setComparisonPosition(50);
     setSaveError("");
@@ -288,8 +295,13 @@ export const ThemeCustomizer = ({
     setSelectedCardPresetId(preset.id);
   };
 
-  const saveTheme = async () => {
-    if (!hasDraft) return true;
+  const commitTheme = async () => {
+    if (!hasDraft) return;
+    const previousTheme = theme;
+    const previousLinks = links;
+    const previousAppearance = profile.appearance;
+    const submittedLinks = linkEdits;
+    const submittedProfile = profileEdits;
     setSaveState("saving");
     setSaveError("");
     let savedSections = 0;
@@ -297,24 +309,37 @@ export const ThemeCustomizer = ({
       if (isDirty) {
         const result = await commitPendingTheme({ isDirty, theme: pendingTheme, onSave: onThemeChange });
         if (result.error) throw new Error(result.error);
-        setIsDirty(false);
         savedSections++;
       }
-      if (linksDirty) { await onLinksChange(previewLinks); setLinkEdits({}); savedSections++; }
-      if (profileDirty) { await onProfileAppearanceChange(previewProfile.appearance); setProfileEdits({}); }
+      if (linksDirty) {
+        await onLinksChange(previewLinks);
+        setLinkEdits(current => Object.fromEntries(Object.entries(current).filter(([id, patch]) => !draftsEqual(patch, submittedLinks[id]))));
+        savedSections++;
+      }
+      if (profileDirty) {
+        await onProfileAppearanceChange(previewProfile.appearance);
+        setProfileEdits(current => Object.fromEntries(Object.entries(current).filter(([key, value]) => !draftsEqual(value, submittedProfile[key as keyof ProfileAppearance]))));
+      }
       setSaveState("saved");
-      return true;
+      return async () => {
+        if (profileDirty) await onProfileAppearanceChange(previousAppearance);
+        if (linksDirty) await onLinksChange(previousLinks);
+        if (isDirty) await onThemeChange(previousTheme);
+        setPendingTheme(previousTheme); setLinkEdits({}); setProfileEdits({}); onThemePreview?.(previousTheme);
+      };
     } catch (error) {
       setSaveError((savedSections ? tr("Some changes were saved. Retry to save the remaining changes. ", "Alcune modifiche sono state salvate. Riprova per salvare le restanti. ") : "") + (error instanceof Error ? error.message : tr("Could not save changes.", "Impossibile salvare le modifiche.")));
       setSaveState("error");
       return false;
     }
   };
+  const saveTheme = async () => onSaveAll ? onSaveAll() : await commitTheme() !== false;
 
   const revert = () => {
     setPendingTheme(theme); setSelectedPresetId(findMatchingPreset(theme)); setSelectedCardPresetId(findMatchingCardPreset(theme));
-    setLinkEdits({}); setProfileEdits({}); setIsDirty(false); setSaveError(""); setSaveState("idle"); onThemePreview?.(theme);
+    setLinkEdits({}); setProfileEdits({}); setSaveError(""); setSaveState("idle"); onThemePreview?.(theme);
   };
+  useEditorSaveParticipant(onSaveStateChange, { dirty: hasDraft, busy: saveState === 'saving', save: commitTheme, revert });
 
   const livePreviewPanel = (
     <aside className="admin-theme-preview-rail">
@@ -400,7 +425,7 @@ export const ThemeCustomizer = ({
         onLinkChange={(id, patch) => { setLinkEdits(current => ({ ...current, [id]: { ...current[id], ...patch } })); setSaveState("idle"); setSaveError(""); }}
         onProfileChange={patch => { setProfileEdits(current => ({ ...current, ...patch })); setSaveState("idle"); setSaveError(""); }}
         publicPageHref={publicPageHref} showOrbitPageBadge={showOrbitPageBadge}
-        onSave={saveTheme} saving={saveState === "saving"} dirty={hasDraft} error={saveError} onDialogChange={setFineDialogOpen}
+        onSave={saveTheme} saving={saveState === "saving"} dirty={hasDraft} error={saveError} onDialogChange={open => { setFineDialogOpen(open); onDialogChange?.(open); }}
         videoUploadsEnabled={videoUploadsEnabled} maxUploadBytes={maxUploadBytes} maxVideoUploadBytes={maxVideoUploadBytes} managePlanHref={managePlanHref}
       /> : <div className="admin-inline-plan-lock"><LockKeyhole size={20} /><span>{tr("Fine tuning is available on Pro.", "La personalizzazione avanzata è disponibile con Pro.")}</span><a href={managePlanHref} target="_top">{tr("View plans", "Vedi i piani")}</a></div> : <div className={showEmbeddedPreview ? "admin-theme-layout" : "admin-theme-layout admin-theme-layout--without-preview"}>
         <section className="admin-theme-catalog rounded-2xl border border-slate-200 bg-slate-50/80 p-4 sm:p-6">
@@ -469,7 +494,7 @@ export const ThemeCustomizer = ({
       </div>}</TabsContent>
       </Tabs>
 
-    {typeof document !== "undefined" && !fineDialogOpen && (hasDraft || saveState === "saving") ? createPortal(
+    {!onSaveStateChange && typeof document !== "undefined" && !fineDialogOpen && (hasDraft || saveState === "saving") ? createPortal(
         <div className="admin-profile-save-layer"><div className="admin-profile-save-float">
           <Button variant="outline" size="sm" disabled={saveState === "saving"} onClick={revert}>{tr("Revert", "Ripristina")}</Button>
           <Button aria-busy={saveState === "saving"} size="sm" disabled={saveState === "saving"} onClick={() => void saveTheme()}>{saveState === "saving" ? <OrbitLoader size={16} /> : null}{saveState === "saving" ? tr("Saving", "Salvataggio") : tr("Save", "Salva")}</Button>

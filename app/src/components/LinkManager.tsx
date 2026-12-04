@@ -23,6 +23,8 @@ import { ServiceBrandIcon } from "./ServiceBrandIcon";
 import type { BrandServiceProvider } from "@/lib/service-brand";
 import { mergeLinkPreviews } from "./link-preview-state";
 import { OrbitLoader } from "@/components/ui/orbit-loader";
+import { rebaseLinkDrafts, clearSubmittedDrafts } from './editor-draft-state';
+import { useEditorSaveParticipant, type RegisterEditorSave } from './site-editor-save-state';
 
 interface LinkManagerProps {
   links: LinkData[];
@@ -43,11 +45,13 @@ interface LinkManagerProps {
   availablePages?: Array<{ title: string; url: string }>;
   internalDestinations?: InternalDestinationOption[];
   visualMode?: boolean;
+  visualActive?: boolean;
   visualFocusLinkId?: string | null;
   visualEditRequest?: number;
   onVisualFocusChange?: (linkId: string | null) => void;
   mobilePreviewActive?: boolean;
   onMoveMobileCard?: (id: string, direction: -1 | 1) => Promise<void>;
+  onSaveStateChange?: RegisterEditorSave;
 }
 
 type BlockLibraryCategoryId = "essential" | "services" | "structure" | "media" | "engagement";
@@ -96,16 +100,20 @@ export const LinkManager = ({
   availablePages = [],
   internalDestinations = [],
   visualMode = false,
+  visualActive = true,
   visualFocusLinkId = null,
   visualEditRequest,
   onVisualFocusChange,
   mobilePreviewActive = false,
   onMoveMobileCard,
+  onSaveStateChange,
 }: LinkManagerProps) => {
   const { tr } = useAppI18n();
   const [busy, setBusy] = useState(false);
   const { toast } = useToast();
   const [workingLinks, setWorkingLinks] = useState<LinkData[]>(links);
+  const workingLinksRef = useRef(workingLinks);
+  workingLinksRef.current = workingLinks;
   const [previewDrafts, setPreviewDrafts] = useState<ReadonlyMap<string, LinkData>>(() => new Map());
   const [preparingLinks, setPreparingLinks] = useState<ReadonlySet<string>>(() => new Set());
   const [savedRevision, setSavedRevision] = useState(0);
@@ -190,10 +198,10 @@ export const LinkManager = ({
   }, [hasUnsavedChanges, onDirtyChange]);
 
   useEffect(() => {
-    setVisualHeaderSlot(visualMode
+    setVisualHeaderSlot(visualMode && visualActive
       ? document.querySelector<HTMLElement>("[data-orbitpage-content-header-slot]")
       : null);
-  }, [visualMode]);
+  }, [visualMode, visualActive]);
 
   useEffect(() => {
     if (visualMode && !visualFocusLinkId) setEditingLinkId(null);
@@ -774,7 +782,10 @@ export const LinkManager = ({
   };
 
   const handleSave = async () => {
-    if (!hasUnsavedChanges || preparingLinks.size > 0 || busy) return;
+    if (!hasUnsavedChanges) return;
+    if (preparingLinks.size > 0 || busy) return false;
+    const submittedWorking = workingLinks;
+    const submittedDrafts = previewDrafts;
     const previousLinks = cloneLinks(links);
     setBusy(true);
     setSaveError("");
@@ -784,16 +795,19 @@ export const LinkManager = ({
         nextLinks.push(link.type === 'map' || previewDrafts.has(String(link.id)) ? await prepareLinkForSave(link) : link);
       }
       const result = await commitWorkingLinks({ isDirty: hasUnsavedChanges, links: nextLinks, onSave: onLinksUpdate });
-      setIsDirty(result.isDirty);
+      setIsDirty(current => workingLinksRef.current !== submittedWorking ? current : result.isDirty);
       setSaveError(result.error);
       if (result.saved) {
-        setWorkingLinks(nextLinks);
-        setPreviewDrafts(new Map());
+        setWorkingLinks(current => rebaseLinkDrafts(submittedWorking, current, nextLinks));
+        setPreviewDrafts(current => clearSubmittedDrafts(current, submittedDrafts));
         setSavedRevision((current) => current + 1);
-        showSavedNotice(previousLinks);
+        if (!onSaveStateChange) showSavedNotice(previousLinks);
+        return async () => { if (!await restoreSavedContent(previousLinks)) throw new Error('The previous content version could not be restored.'); };
       }
+      return false;
     } catch (error) {
       setSaveError(error instanceof Error ? error.message : tr("Changes could not be saved. Try again.", "Impossibile salvare le modifiche. Riprova."));
+      return false;
     } finally {
       setBusy(false);
     }
@@ -812,9 +826,9 @@ export const LinkManager = ({
     }
   };
 
-  const handleRevertSavedContent = async () => {
-    if (!savedNotice || busy) return;
-    const previousLinks = cloneLinks(savedNotice.previousLinks);
+  const restoreSavedContent = async (value: LinkData[]) => {
+    if (busy) return false;
+    const previousLinks = cloneLinks(value);
     setBusy(true);
     setSaveError("");
     try {
@@ -825,12 +839,17 @@ export const LinkManager = ({
       setEditingLinkId(null);
       setSavedRevision((current) => current + 1);
       dismissSavedNotice();
+      return true;
     } catch (error) {
       setSaveError(error instanceof Error ? error.message : tr("The previous content version could not be restored.", "Impossibile ripristinare la versione precedente dei contenuti."));
+      return false;
     } finally {
       setBusy(false);
     }
   };
+
+  const handleRevertSavedContent = () => savedNotice ? restoreSavedContent(savedNotice.previousLinks) : undefined;
+  useEditorSaveParticipant(onSaveStateChange, { dirty: hasUnsavedChanges, busy: busy || preparingLinks.size > 0, save: handleSave, revert: revertUnsavedChanges });
 
   const isFullEdit = editMode === 'full';
   const isViewOnly = editMode === 'view';
@@ -1351,7 +1370,7 @@ export const LinkManager = ({
         </fieldset>
       )}
 
-      {typeof document !== "undefined" && !isViewOnly && (editingLinkId || hasUnsavedChanges || savedNotice) ? createPortal(
+      {typeof document !== "undefined" && !onSaveStateChange && !isViewOnly && (editingLinkId || hasUnsavedChanges || savedNotice) ? createPortal(
         <div className="admin-profile-save-layer">
           {(editingLinkId || hasUnsavedChanges) && (
             <div className="admin-profile-save-float">
