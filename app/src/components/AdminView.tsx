@@ -1085,6 +1085,8 @@ export const AdminView = ({
               onThemePreview={(nextTheme) => { setPreviewTheme(nextTheme); applyTheme(nextTheme); }}
               onSaveStateChange={siteSave.registerTheme}
               onSaveAll={siteSave.save}
+              saveAllBusy={siteSave.busy}
+              saveAllError={siteSave.error}
               onDialogChange={setThemeDialogOpen}
               renderPreview={(previewTheme, device, previewProfile, previewLinks) => (
                 <LivePreview

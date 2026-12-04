@@ -1248,7 +1248,7 @@
   "Mobile layout": "Mobil düzen",
   "Desktop layout": "Masaüstü düzeni",
   "Move and resize cards freely with the handles. Arrow keys: 1 px; Shift: 10 px. Hold Shift while dragging to align.": "Tutamaçları kullanarak kartları serbestçe taşıyın ve yeniden boyutlandırın. Ok tuşları: 1 piksel; Kaydırma: 10 piksel. Hizalamak için sürüklerken Shift tuşunu basılı tutun.",
-  "Profile elements snap to an 8 px grid; hold Alt to move freely. The bio stays below them.": "Profil öğeleri 8 piksellik bir ızgaraya yapışır; Serbestçe hareket etmek için Alt tuşunu basılı tutun. Biyografi onların altında kalır.",
+  "Move profile elements freely; hold Shift while dragging to align. The bio stays below them.": "Profil öğelerini serbestçe taşıyın; hizalamak için sürüklerken Shift tuşunu basılı tutun. Biyografi aşağıda kalır.",
   "Click profile or cards to edit": "Düzenlemek için profile veya kartlara tıklayın",
   "Change not applied: space occupied": "Değişiklik uygulanmadı: alan dolu",
   "This position or size would overlap another element. The previous layout was kept. Move the element to a free area or make it smaller.": "Bu konum veya boyut başka bir öğeyle çakışır. Önceki düzen korundu. Öğeyi boş bir alana taşıyın veya küçültün.",

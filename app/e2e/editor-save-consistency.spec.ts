@@ -124,6 +124,32 @@ test('a late save response preserves edits made while saving', async ({ page }) 
   } finally { release(); await page.unroute('**/api/profile'); await restore(); }
 });
 
+test('Fine tuning reports a profile save failure and retains both drafts for retry', async ({ page }) => {
+  const restore = await fixture(page);
+  try {
+    await page.locator('#profile-name').fill('Profile awaiting retry');
+    await openAdminSection(page, 'Theme');
+    await page.getByRole('tab', { name: 'Fine tuning', exact: true }).click();
+    await page.locator('.theme-fine-targets').getByRole('button', { name: /^Page layout/ }).click();
+    const dialog = page.locator('.theme-fine-dialog');
+    await dialog.getByRole('slider', { name: 'Card spacing', exact: true }).press('ArrowRight');
+    const expectedSpacing = Number(await dialog.getByRole('slider', { name: 'Card spacing', exact: true }).getAttribute('aria-valuenow'));
+    let fail = true;
+    await page.route('**/api/profile', route => route.request().method() === 'PUT' && fail
+      ? route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: 'Temporary save failure' }) }) : route.continue());
+    await dialog.getByRole('button', { name: 'Save changes', exact: true }).click();
+    await expect(dialog.getByRole('alert')).toContainText('Changes could not be saved');
+    expect((await (await page.request.get('/api/profile')).json()).name).toBe('Saved baseline');
+    fail = false;
+    await dialog.getByRole('button', { name: 'Save changes', exact: true }).click();
+    await expect(dialog).toBeHidden();
+    expect((await (await page.request.get('/api/profile')).json()).name).toBe('Profile awaiting retry');
+    expect((await (await page.request.get('/api/theme')).json()).cardSpacing).toBe(expectedSpacing);
+    await openAdminSection(page, 'Page');
+    await expect(contentSaveButton(page)).toBeHidden();
+  } finally { await page.unroute('**/api/profile'); await restore(); }
+});
+
 test('screen navigation preserves drafts and returning after Save shows the same page', async ({ page }) => {
   test.setTimeout(90_000);
   const restore = await fixture(page);

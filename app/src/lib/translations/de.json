@@ -1248,7 +1248,7 @@
   "Mobile layout": "Mobiles Layout",
   "Desktop layout": "Desktop-Layout",
   "Move and resize cards freely with the handles. Arrow keys: 1 px; Shift: 10 px. Hold Shift while dragging to align.": "Mit den Griffen können Sie Karten frei bewegen und ihre Größe ändern. Pfeiltasten: 1 px; Verschiebung: 10 px. Halten Sie beim Ziehen die Umschalttaste gedrückt, um sie auszurichten.",
-  "Profile elements snap to an 8 px grid; hold Alt to move freely. The bio stays below them.": "Profilelemente werden an einem 8-Pixel-Raster ausgerichtet; Halten Sie die Alt-Taste gedrückt, um sich frei zu bewegen. Die Biografie bleibt unter ihnen.",
+  "Move profile elements freely; hold Shift while dragging to align. The bio stays below them.": "Verschiebe Profilelemente frei; halte beim Ziehen die Umschalttaste zum Ausrichten gedrückt. Die Biografie bleibt darunter.",
   "Click profile or cards to edit": "Klicken Sie zum Bearbeiten auf das Profil oder die Karten",
   "Change not applied: space occupied": "Änderung nicht übernommen: Platz belegt",
   "This position or size would overlap another element. The previous layout was kept. Move the element to a free area or make it smaller.": "Diese Position oder Größe würde ein anderes Element überlappen. Das bisherige Layout wurde beibehalten. Verschiebe das Element in einen freien Bereich oder verkleinere es.",

@@ -1248,7 +1248,7 @@
   "Mobile layout": "移动端布局",
   "Desktop layout": "桌面端布局",
   "Move and resize cards freely with the handles. Arrow keys: 1 px; Shift: 10 px. Hold Shift while dragging to align.": "使用手柄自由移动卡片并调整其大小。方向键：1 px；平移：10 像素。按住 Shift 的同时拖动以对齐。",
-  "Profile elements snap to an 8 px grid; hold Alt to move freely. The bio stays below them.": "配置文件元素捕捉到 8 像素网格；按住 Alt 可自由移动。生物位于它们下方。",
+  "Move profile elements freely; hold Shift while dragging to align. The bio stays below them.": "自由移动个人资料元素；拖动时按住 Shift 即可对齐。简介始终位于下方。",
   "Click profile or cards to edit": "点击个人资料或卡片进行编辑",
   "Change not applied: space occupied": "更改未应用：空间已被占用",
   "This position or size would overlap another element. The previous layout was kept. Move the element to a free area or make it smaller.": "此位置或尺寸会与其他元素重叠。已保留原来的布局。请将元素移到空白区域或缩小元素。",

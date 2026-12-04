@@ -58,6 +58,8 @@ interface ThemeCustomizerProps {
   headerAction?: ReactNode;
   onSaveStateChange?: RegisterEditorSave;
   onSaveAll?: () => Promise<boolean>;
+  saveAllBusy?: boolean;
+  saveAllError?: boolean;
   onDialogChange?: (open: boolean) => void;
 }
 
@@ -204,7 +206,7 @@ export const ThemeCustomizer = ({
   selectedScope,
   onScopeChange,
   headerAction,
-  onSaveStateChange, onSaveAll, onDialogChange,
+  onSaveStateChange, onSaveAll, onDialogChange, saveAllBusy = false, saveAllError = false,
 }: ThemeCustomizerProps) => {
   const { tr } = useAppI18n();
   const [localScope, setLocalScope] = useState<PresetScope>("page");
@@ -425,7 +427,7 @@ export const ThemeCustomizer = ({
         onLinkChange={(id, patch) => { setLinkEdits(current => ({ ...current, [id]: { ...current[id], ...patch } })); setSaveState("idle"); setSaveError(""); }}
         onProfileChange={patch => { setProfileEdits(current => ({ ...current, ...patch })); setSaveState("idle"); setSaveError(""); }}
         publicPageHref={publicPageHref} showOrbitPageBadge={showOrbitPageBadge}
-        onSave={saveTheme} saving={saveState === "saving"} dirty={hasDraft} error={saveError} onDialogChange={open => { setFineDialogOpen(open); onDialogChange?.(open); }}
+        onSave={saveTheme} saving={saveAllBusy || saveState === "saving"} dirty={hasDraft} error={saveError || (saveAllError ? tr('Changes could not be saved. Try again.', 'Impossibile salvare le modifiche. Riprova.') : '')} onDialogChange={open => { setFineDialogOpen(open); onDialogChange?.(open); }}
         videoUploadsEnabled={videoUploadsEnabled} maxUploadBytes={maxUploadBytes} maxVideoUploadBytes={maxVideoUploadBytes} managePlanHref={managePlanHref}
       /> : <div className="admin-inline-plan-lock"><LockKeyhole size={20} /><span>{tr("Fine tuning is available on Pro.", "La personalizzazione avanzata è disponibile con Pro.")}</span><a href={managePlanHref} target="_top">{tr("View plans", "Vedi i piani")}</a></div> : <div className={showEmbeddedPreview ? "admin-theme-layout" : "admin-theme-layout admin-theme-layout--without-preview"}>
         <section className="admin-theme-catalog rounded-2xl border border-slate-200 bg-slate-50/80 p-4 sm:p-6">

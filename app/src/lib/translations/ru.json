@@ -1248,7 +1248,7 @@
   "Mobile layout": "Мобильный макет",
   "Desktop layout": "Настольный макет",
   "Move and resize cards freely with the handles. Arrow keys: 1 px; Shift: 10 px. Hold Shift while dragging to align.": "Свободно перемещайте и изменяйте размер карточек с помощью маркеров. Клавиши со стрелками: 1 пиксель; Сдвиг: 10 пикселей. Удерживайте Shift во время перетаскивания, чтобы выровнять.",
-  "Profile elements snap to an 8 px grid; hold Alt to move freely. The bio stays below them.": "Элементы профиля привязываются к сетке размером 8 пикселей; удерживайте Alt, чтобы свободно перемещаться. Биография остается под ними.",
+  "Move profile elements freely; hold Shift while dragging to align. The bio stays below them.": "Свободно перемещайте элементы профиля; удерживайте Shift при перетаскивании для выравнивания. Биография остаётся ниже.",
   "Click profile or cards to edit": "Нажмите на профиль или карточки, чтобы изменить их.",
   "Change not applied: space occupied": "Изменение не применено: место занято",
   "This position or size would overlap another element. The previous layout was kept. Move the element to a free area or make it smaller.": "При таком расположении или размере элемент перекроет другой элемент. Предыдущая компоновка сохранена. Переместите элемент в свободное место или уменьшите его.",

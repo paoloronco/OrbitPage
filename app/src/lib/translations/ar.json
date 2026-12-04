@@ -1248,7 +1248,7 @@
   "Mobile layout": "تنسيق الهاتف المحمول",
   "Desktop layout": "تنسيق سطح المكتب",
   "Move and resize cards freely with the handles. Arrow keys: 1 px; Shift: 10 px. Hold Shift while dragging to align.": "قم بتحريك البطاقات وتغيير حجمها بحرية باستخدام المقابض. مفاتيح الأسهم: 1 بكسل؛ التحول: 10 بكسل. اضغط مع الاستمرار على Shift أثناء السحب للمحاذاة.",
-  "Profile elements snap to an 8 px grid; hold Alt to move freely. The bio stays below them.": "يتم ربط عناصر الملف الشخصي بشبكة بحجم 8 بكسل؛ اضغط على Alt للتحرك بحرية. تبقى السيرة الذاتية تحتهم.",
+  "Move profile elements freely; hold Shift while dragging to align. The bio stays below them.": "حرّك عناصر الملف الشخصي بحرية؛ اضغط باستمرار على Shift أثناء السحب للمحاذاة. تبقى النبذة أسفلها.",
   "Click profile or cards to edit": "انقر على الملف الشخصي أو البطاقات لتحريرها",
   "Change not applied: space occupied": "لم يُطبّق التغيير: المساحة مشغولة",
   "This position or size would overlap another element. The previous layout was kept. Move the element to a free area or make it smaller.": "سيؤدي هذا الموضع أو الحجم إلى تداخل مع عنصر آخر. تم الاحتفاظ بالتخطيط السابق. انقل العنصر إلى مساحة فارغة أو قلّل حجمه.",
