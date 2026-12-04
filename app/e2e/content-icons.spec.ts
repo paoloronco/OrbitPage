@@ -53,7 +53,7 @@ test('content fields and all three icon sources survive save and public renderin
     await editor.getByRole('tab', { name: 'Upload custom' }).click();
     const png = await page.evaluate(() => {
       const canvas = document.createElement('canvas'); canvas.width = 1200; canvas.height = 600;
-      canvas.getContext('2d')!.fillRect(0, 0, 1200, 600);
+      canvas.getContext('2d')!.fillRect(300, 150, 600, 300);
       return canvas.toDataURL('image/png').split(',')[1];
     });
     await editor.getByLabel('Upload custom icon', { exact: true }).setInputFiles({ name: 'wide-icon.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') });

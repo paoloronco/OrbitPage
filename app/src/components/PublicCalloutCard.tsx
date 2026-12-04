@@ -33,7 +33,7 @@ export const PublicCalloutCard = ({ link }: PublicCalloutCardProps) => {
     >
       <div className="absolute inset-x-0 top-0 h-1 bg-primary/60" />
       <div className={`public-block-header ${getPublicBlockPadding(link.size)}`}>
-        <div className={`flex ${getPublicIconSize(link.size)} shrink-0 items-center justify-center rounded-lg bg-primary/14 text-primary ring-1 ring-primary/20`} style={getPublicAccentStyle(link)}>
+        <div data-block-icon className={`flex ${getPublicIconSize(link.size)} shrink-0 items-center justify-center rounded-lg bg-primary/14 text-primary ring-1 ring-primary/20`} style={getPublicAccentStyle(link)}>
           {getPublicIconContent(link, <Megaphone className="h-5 w-5" />)}
         </div>
         <div className="public-block-copy space-y-2">

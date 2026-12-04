@@ -52,7 +52,7 @@ export const PublicEventCard = ({ link }: PublicEventCardProps) => {
     <Card className="glass-card overflow-hidden p-0" style={cardStyle}>
       <div className="flex flex-col">
         <div className="public-block-header public-block-content bg-primary/12 py-3 text-primary ring-1 ring-inset ring-primary/15" style={getPublicAccentStyle(link)}>
-          <span className="mb-2 flex h-6 w-6 items-center justify-center">
+          <span data-block-icon className="mb-2 flex h-6 w-6 items-center justify-center">
             {getPublicIconContent(link, <CalendarDays className="h-5 w-5" />)}
           </span>
           <span className="text-xs font-semibold uppercase tracking-[0.12em]">Event</span>

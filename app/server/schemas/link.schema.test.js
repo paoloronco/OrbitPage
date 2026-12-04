@@ -3,6 +3,10 @@ import { describe, expect, it } from 'vitest';
 import { LinkSchema, LinksPayloadSchema } from './link.schema.js';
 
 describe('link schemas', () => {
+  it('validates and preserves custom icon sizes', () => {
+    expect(LinkSchema.parse({ id: 'icon', title: 'Icon', iconSize: 64 }).iconSize).toBe(64);
+    for (const iconSize of [0, 15, 97, 32.5, '48']) expect(() => LinkSchema.parse({ id: 'icon', title: 'Icon', iconSize })).toThrow();
+  });
   it.each([undefined, false, true])('preserves the copy preference and rejects non-booleans (%s)', (showCopyButton) => {
     expect(LinkSchema.parse({ id: 'copy', title: 'Website', showCopyButton }).showCopyButton).toBe(showCopyButton);
     expect(() => LinkSchema.parse({ id: 'copy', title: 'Website', showCopyButton: 'true' })).toThrow();

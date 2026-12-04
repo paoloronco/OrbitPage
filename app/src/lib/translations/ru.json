@@ -1411,5 +1411,6 @@
   "Your API token has been created. Copy it now: OrbitPage will not show it again.": "Ваш токен API создан. Скопируйте его сейчас: OrbitPage больше не покажет его.",
   "The example has been copied to your clipboard.": "Пример скопирован в буфер обмена.",
   "The API token has been copied to your clipboard.": "Токен API был скопирован в буфер обмена.",
-  "The signup link has been copied to your clipboard.": "Ссылка на регистрацию скопирована в буфер обмена."
+  "The signup link has been copied to your clipboard.": "Ссылка на регистрацию скопирована в буфер обмена.",
+  "Icon size (px)": "Размер значка (px)"
 }

@@ -5,7 +5,7 @@ import { trackPublicLinkClick } from '@/lib/public-runtime';
 import type { LinkData } from './LinkCard';
 import { useAppI18n } from '@/lib/i18n';
 import { resolveSafePublicHref } from '@/lib/browser-network-policy';
-import { getPublicBlockPadding, getPublicBlockStyle } from '@/lib/public-block-style';
+import { getPublicBlockPadding, getPublicBlockStyle, getPublicIconContent } from '@/lib/public-block-style';
 
 interface PublicMenuCardProps {
   link: LinkData;
@@ -36,8 +36,8 @@ export const PublicMenuCard = ({ link }: PublicMenuCardProps) => {
         className={`public-block-header min-h-[88px] ${getPublicBlockPadding(link.size)} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${unavailable ? 'cursor-not-allowed' : ''}`}
         aria-label={link.title || 'Open menu'}
       >
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm ring-1 ring-black/5">
-          <UtensilsCrossed className="h-5 w-5" aria-hidden="true" />
+        <span data-block-icon className="rounded-lg bg-primary text-primary-foreground shadow-sm ring-1 ring-black/5">
+          {getPublicIconContent(link, <UtensilsCrossed aria-hidden="true" />)}
         </span>
         <span className="public-block-copy">
           <span className="mb-1 block text-[10px] font-bold uppercase tracking-[0.14em] opacity-60">

@@ -1411,5 +1411,6 @@
   "Your API token has been created. Copy it now: OrbitPage will not show it again.": "API トークンが作成されました。今すぐコピーしてください。OrbitPage では再度表示されません。",
   "The example has been copied to your clipboard.": "例はクリップボードにコピーされました。",
   "The API token has been copied to your clipboard.": "API トークンがクリップボードにコピーされました。",
-  "The signup link has been copied to your clipboard.": "サインアップ リンクがクリップボードにコピーされました。"
+  "The signup link has been copied to your clipboard.": "サインアップ リンクがクリップボードにコピーされました。",
+  "Icon size (px)": "アイコンのサイズ（px）"
 }

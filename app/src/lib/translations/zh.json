@@ -1411,5 +1411,6 @@
   "Your API token has been created. Copy it now: OrbitPage will not show it again.": "您的 API 令牌已创建。立即复制：OrbitPage 将不再显示。",
   "The example has been copied to your clipboard.": "该示例已复制到您的剪贴板。",
   "The API token has been copied to your clipboard.": "API 令牌已复制到您的剪贴板。",
-  "The signup link has been copied to your clipboard.": "注册链接已复制到您的剪贴板。"
+  "The signup link has been copied to your clipboard.": "注册链接已复制到您的剪贴板。",
+  "Icon size (px)": "图标大小（px）"
 }

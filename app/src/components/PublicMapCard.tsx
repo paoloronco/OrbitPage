@@ -104,7 +104,7 @@ export const PublicMapCard = ({ link }: PublicMapCardProps) => {
             <span className="mt-1 text-xs text-white/75">Open cookie preferences to load {provider}.</span>
           </button>
         ) : null}
-        <div className="pointer-events-none absolute left-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg ring-2 ring-background/70" style={getPublicButtonStyle(link)}>
+        <div data-block-icon className="pointer-events-none absolute left-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg ring-2 ring-background/70" style={getPublicButtonStyle(link)}>
           {getPublicIconContent(link, <MapPinned className="h-4 w-4" />)}
         </div>
       </div>

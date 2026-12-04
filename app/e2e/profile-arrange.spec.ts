@@ -67,7 +67,7 @@ test('existing profile detail rows repair themselves without saving and adapt to
   expect(mutations).toEqual([]);
 });
 
-test('Arrange places profile elements on a grid, locks the bio and saves independent layouts without overlaps', async ({ page }) => {
+test('Arrange freely places profile elements, locks the bio and saves independent layouts without overlaps', async ({ page }) => {
   test.setTimeout(120_000);
   page.setDefaultTimeout(10_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -120,7 +120,7 @@ test('Arrange places profile elements on a grid, locks the bio and saves indepen
     await dragName(71);
     const snappedY = (await position('name'))[1];
     expect(snappedY).toBeGreaterThan(0);
-    expect(snappedY % 8).toBe(0);
+    expect(Math.abs(snappedY - 71)).toBeLessThanOrEqual(1);
     await dragName(-5, true);
     const freeY = (await position('name'))[1];
     expect(Math.abs(freeY - (snappedY - 5))).toBeLessThanOrEqual(2);
@@ -145,8 +145,9 @@ test('Arrange places profile elements on a grid, locks the bio and saves indepen
     await expect(page.locator('.page-layout-overlap-warning')).toBeHidden();
     await card.getByRole('button', { name: 'Resize Work', exact: true }).press('ArrowUp');
     expect((await position('work'))[3]).toBe(39);
+    const socialsY = (await position('socials'))[1];
     await card.getByRole('button', { name: 'Move Social links', exact: true }).press('Shift+ArrowDown');
-    await expect.poll(async () => (await position('socials'))[1]).toBe(233);
+    await expect.poll(async () => (await position('socials'))[1]).toBe(socialsY + 8);
     await expect.poll(() => page.locator('.visual-site-editor__canvas').getByRole('heading', { name: 'Following card', exact: true }).evaluate(next => next.closest('.glass-card')!.getBoundingClientRect().top >= document.querySelector('.visual-site-editor__canvas .profile-card')!.getBoundingClientRect().bottom)).toBe(true);
     await card.locator('[data-profile-layout-item="location"]').hover();
     await card.getByRole('button', { name: 'Align left Location', exact: true }).click();

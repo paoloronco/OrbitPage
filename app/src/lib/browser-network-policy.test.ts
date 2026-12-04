@@ -7,6 +7,12 @@ import {
 } from './browser-network-policy';
 
 describe('browser network policy', () => {
+  it('normalizes bare public domains in drafts and public links', () => {
+    expect(resolveSafePublicHref(' example.com/path?q=one#two ')).toBe('https://example.com/path?q=one#two');
+    expect(resolveSafePublicHref('www.example.com')).toBe('https://www.example.com/');
+    expect(resolveSafePublicHref('javascript:alert(1)')).toBeNull();
+    expect(resolveSafePublicHref('//example.com')).toBeNull();
+  });
   it.each([
     'localhost', 'preview.localhost', '127.0.0.1', '10.0.0.8', '172.16.0.1', '192.168.1.20',
     'router', 'nas', 'router.local', '198.18.0.1', '224.0.0.1', '::ffff:127.0.0.1', '::ffff:7f00:1',

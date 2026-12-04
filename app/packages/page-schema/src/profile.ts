@@ -58,7 +58,7 @@ const OrbitPageProfileLayoutRectSchema = z.object({
   x: z.number().finite().min(0).max(100),
   y: z.number().finite().min(0).max(1_600),
   width: z.number().finite().min(12).max(100),
-  height: z.number().finite().min(36).max(600)
+  height: z.number().finite().min(24).max(600)
 }).strict().refine((rect) => rect.x + rect.width <= 100.01, "Profile layout items must stay inside the canvas.");
 
 const OrbitPageCardLayoutRectSchema = z.object({
@@ -87,7 +87,7 @@ export const OrbitPageProfileLayoutSchema = z.object({
     .refine((items) => new Set(items).size === items.length, "Profile layout items must be unique.")
     .optional(),
   spans: OrbitPageProfileLayoutSpansSchema.optional(),
-  gap: z.number().int().min(8).max(32).optional(),
+  gap: z.number().int().min(0).max(32).optional(),
   positions: OrbitPageProfileLayoutPositionsSchema.optional(),
   alignments: OrbitPageProfileLayoutAlignmentsSchema.optional(),
   height: z.number().finite().min(160).max(2_000).optional()

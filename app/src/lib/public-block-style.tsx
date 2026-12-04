@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import type { LinkData } from "@/components/LinkCard";
 import { resolvePublicImageUrl } from "@/lib/public-asset-readiness";
 import { isSocialRowContent } from "@/lib/link-blocks";
+import { PublicIconImage } from '@/components/PublicIconImage';
 
 const parseHexColor = (color?: string) => {
   if (!color) return null;
@@ -45,6 +46,7 @@ export const getPublicBlockStyle = (link: LinkData): PublicBlockCssProperties =>
     '--font-card-description-effective': link.descriptionFontFamily || "var(--font-card-description, inherit)",
     textAlign: alignment,
     '--public-block-align': { left: "start", center: "center", right: "end" }[alignment],
+    '--public-icon-size': `${Math.min(96, Math.max(16, link.iconSize ?? 32))}px`,
   };
 };
 
@@ -65,7 +67,7 @@ export const getPublicIconContent = (link: LinkData, fallback: ReactNode) => {
   if (link.iconType === "image" || link.iconType === "svg") {
     const safeIcon = resolvePublicImageUrl(link.icon);
     return safeIcon
-      ? <img src={safeIcon} alt="" className="h-full w-full object-contain" loading="lazy" decoding="async" />
+      ? <PublicIconImage src={safeIcon} />
       : fallback;
   }
   return <span className="text-xl leading-none">{link.icon}</span>;

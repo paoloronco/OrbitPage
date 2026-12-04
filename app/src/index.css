@@ -7008,6 +7008,40 @@ html[dir="rtl"] .admin-dashboard-language select { padding: 0 0 0 15px; }
   font-size: 1rem;
 }
 
+[data-block-icon] {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: var(--public-icon-size, 32px);
+  height: var(--public-icon-size, 32px);
+  overflow: hidden;
+}
+
+[data-block-icon] > svg,
+[data-block-icon] > span:not([data-block-icon]) {
+  width: 100%;
+  height: 100%;
+  font-size: calc(var(--public-icon-size, 32px) * .85);
+  line-height: var(--public-icon-size, 32px);
+  text-align: center;
+}
+
+[data-block-icon] > .public-icon-image {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  left: 0;
+  top: 0;
+}
+
+.public-link-card--compact.public-block-content,
+.public-link-card--compact > .public-block-content {
+  padding-block: 8px;
+}
+
 .public-link-card__header {
   position: relative;
   container-type: inline-size;

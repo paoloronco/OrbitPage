@@ -26,7 +26,6 @@ import {
   fitVisibleProfileLayout,
   updateProfileLayoutAlignment,
   updateProfileLayoutItem,
-  snapProfileLayoutRect,
   type NormalizedProfileLayout,
   type ProfileLayout,
   type ProfileLayoutItem,
@@ -112,7 +111,7 @@ const safeProfileLayoutUpdate = (
 ) => {
   const candidate = updateProfileLayoutItem(layout, item, rect);
   const positions = Object.fromEntries(visibleItems.map(id => [id, candidate.positions[id]]));
-  const reflowed = reflowLayoutItem({ positions, height: candidate.height }, item, 16, 1_600);
+  const reflowed = reflowLayoutItem({ positions, height: candidate.height }, item, 0, 1_600);
   return reflowed ? { ...candidate, positions: { ...candidate.positions, ...reflowed.positions }, height: Math.max(160, Math.min(2_000, reflowed.height)) } : null;
 };
 
@@ -273,7 +272,7 @@ export const PublicProfileSection = ({
     const avatarSize = Math.min(192, Math.max(56, profile.appearance?.avatarSize ?? 112));
     return {
       width: item === "avatar" && canvas ? Math.min(100, avatarSize / Number.parseFloat(getComputedStyle(canvas).width) * 100) : 12,
-      height: item === "avatar" ? avatarSize : Math.max(36, measureProfileItemHeight(contentElement)),
+      height: item === "avatar" ? avatarSize : Math.max(24, measureProfileItemHeight(contentElement)),
     };
   };
 
@@ -325,7 +324,7 @@ export const PublicProfileSection = ({
           width: Math.max(gesture.minimumWidth, gesture.startRect.width + deltaX),
           height: Math.max(gesture.minimumHeight, gesture.startRect.height + deltaY),
         };
-    const gridRect = event.altKey ? rect : snapProfileLayoutRect(rect, gesture.mode, gesture.bounds.width / gesture.scale);
+    const gridRect = { ...rect };
     if (gesture.mode === "resize") {
       gridRect.width = Math.min(100 - gridRect.x, Math.max(gesture.minimumWidth, gridRect.width));
       gridRect.height = Math.max(gesture.minimumHeight, gridRect.height);
@@ -336,10 +335,8 @@ export const PublicProfileSection = ({
       gesture.item,
       gridRect,
       gesture.mode,
-      6 / gesture.bounds.width * 100,
-      6 / gesture.scale,
-      16 / (gesture.bounds.width / gesture.scale) * 100,
-      16,
+      2 / gesture.bounds.width * 100,
+      2 / gesture.scale,
     );
     pendingLayoutRef.current = safeProfileLayoutUpdate(
       gesture.layout,

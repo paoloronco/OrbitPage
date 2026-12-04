@@ -8,6 +8,14 @@ const cards = [
 ];
 
 describe("responsive card layout", () => {
+  it("allows compact title-only cards and grows them to fit added content", () => {
+    const sources = [{ id: 'compact', type: 'link', description: '' }];
+    expect(normalizeCardLayout(undefined, sources, 'desktop').positions.compact.height).toBe(56);
+    const compact = updateCardLayoutItem(undefined, sources, 'desktop', 'compact', { x: 0, y: 0, width: 100, height: 48 }, 'resize');
+    expect(compact.positions.compact.height).toBe(48);
+    expect(fitCardLayoutHeights(compact, { compact: 124 }).positions.compact.height).toBe(124);
+    expect(normalizeCardLayout(compact, sources, 'mobile').positions.compact.height).toBe(48);
+  });
   it("inserts and enlarges cards by moving only intersecting neighbors with a fixed gap", () => {
     const layout = { height: 400, positions: {
       active: { x: 0, y: 0, width: 48, height: 240 },

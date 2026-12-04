@@ -1411,5 +1411,6 @@
   "Your API token has been created. Copy it now: OrbitPage will not show it again.": "Seu token de API foi criado. Copie agora: OrbitPage não irá mostrá-lo novamente.",
   "The example has been copied to your clipboard.": "O exemplo foi copiado para sua área de transferência.",
   "The API token has been copied to your clipboard.": "O token da API foi copiado para sua área de transferência.",
-  "The signup link has been copied to your clipboard.": "O link de inscrição foi copiado para sua área de transferência."
+  "The signup link has been copied to your clipboard.": "O link de inscrição foi copiado para sua área de transferência.",
+  "Icon size (px)": "Tamanho do ícone (px)"
 }

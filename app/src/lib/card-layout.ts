@@ -162,6 +162,7 @@ export const defaultCardHeight = (card: CardLayoutSource) => {
   if (card.type === "text" || card.type === "callout" || card.type === "event") return 132;
   if (card.type === "separator") return 48;
   if (card.type === "heading") return 72;
+  if ((!card.type || card.type === "link") && !card.description?.trim()) return card.size === "large" ? 80 : card.size === "small" ? 48 : 56;
   return card.size === "large" ? 120 : card.size === "small" ? 92 : 100;
 };
 
@@ -172,7 +173,9 @@ function normalizeCardRect(
   viewport: CardLayoutViewport,
 ): CardLayoutRect {
   const minimumWidth = viewport === "mobile" ? 44 : 20;
-  const minimumHeight = defaultCardHeight(card);
+  // Content measurement supplies the real minimum; the initial suggested height
+  // must not prevent a title-only card from being resized into a compact row.
+  const minimumHeight = ["profile", "image", "video", "embed", "map", "menu"].includes(card.type || "") ? defaultCardHeight(card) : 24;
   const width = round(clamp(finite(candidate?.width, fallback.width), minimumWidth, 100));
   return {
     x: round(clamp(finite(candidate?.x, fallback.x), 0, 100 - width)),

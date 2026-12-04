@@ -62,7 +62,7 @@ function normalizeRect(candidate: Partial<ProfileLayoutRect> | undefined, fallba
     x: round(clamp(finite(candidate?.x, fallback.x), 0, 100 - width)),
     y: Math.round(clamp(finite(candidate?.y, fallback.y), 0, 1_600)),
     width,
-    height: Math.round(clamp(finite(candidate?.height, fallback.height), 36, 600)),
+    height: Math.round(clamp(finite(candidate?.height, fallback.height), 24, 600)),
   };
 }
 

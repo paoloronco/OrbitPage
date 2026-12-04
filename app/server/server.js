@@ -623,6 +623,7 @@ const formatLinkPayload = (link) => {
     hideUrl: link.hide_url === 1,
     showCopyButton: link.show_copy_button === 1,
     icon,
+    iconSize: link.icon_size ?? undefined,
     iconType: link.icon_type || (icon ? 'image' : undefined),
     content: link.content || null,
     textItems: link.text_items ? (() => { try { return JSON.parse(link.text_items); } catch { return null; } })() : null,
@@ -3266,7 +3267,7 @@ const ProfileLayoutRectSchema = z.object({
   x: z.number().min(0).max(100),
   y: z.number().min(0).max(1600),
   width: z.number().min(12).max(100),
-  height: z.number().min(36).max(600),
+  height: z.number().min(24).max(600),
 }).strip().refine((rect) => rect.x + rect.width <= 100.01);
 const ProfileLayoutSchema = z.object({
   order: z.array(ProfileLayoutItemSchema).max(6).refine((items) => new Set(items).size === items.length).optional(),
@@ -3278,7 +3279,7 @@ const ProfileLayoutSchema = z.object({
     socials: z.union([z.literal(1), z.literal(2)]).optional(),
     bio: z.union([z.literal(1), z.literal(2)]).optional(),
   }).strip().optional(),
-  gap: z.number().int().min(8).max(32).optional(),
+  gap: z.number().int().min(0).max(32).optional(),
   positions: z.object({
     avatar: ProfileLayoutRectSchema.optional(),
     name: ProfileLayoutRectSchema.optional(),
@@ -3602,6 +3603,7 @@ app.get('/api/links/export', authenticateToken, requirePermission('links:write')
       hideUrl: link.hide_url === 1,
       type: link.type || 'link',
       icon: link.icon || null,
+      iconSize: link.icon_size ?? undefined,
       iconType: link.icon_type || null,
       backgroundColor: link.background_color || null,
       surfaceEffect: normalizeCardSurfaceEffect(link.surface_effect),
@@ -3677,8 +3679,8 @@ app.post('/api/links/import', authenticateToken, requirePermission('links:write'
             text_alignment, title_font_size, description_font_size,
             text_items, sort_order, is_active,
             click_count, cta_action, cta_click_count, status, campaign_name, start_date, start_time, end_date, end_time, timezone,
-            cover_image, cover_image_alt, availability, show_copy_button
-          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            cover_image, cover_image_alt, availability, show_copy_button, icon_size
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
           [
             link.id || String(index + 1),
             link.title,
@@ -3715,6 +3717,7 @@ app.post('/api/links/import', authenticateToken, requirePermission('links:write'
             link.coverImageAlt || null,
             link.availability === 'unavailable' ? 'unavailable' : 'available',
             link.showCopyButton === true ? 1 : 0,
+            link.iconSize ?? null,
           ]
         );
       }
@@ -3783,7 +3786,7 @@ app.put('/api/links', authenticateToken, requirePermission('links:write'), async
           : (link.ctaClicks || 0);
 
         await dbRun(
-          'INSERT INTO links (id, title, description, url, hide_url, icon, type, text_items, sort_order, is_active, background_color, text_color, surface_effect, size, icon_type, content, title_font_family, description_font_family, text_alignment, title_font_size, description_font_size, click_count, cta_action, cta_click_count, status, campaign_name, start_date, start_time, end_date, end_time, timezone, cover_image, cover_image_alt, availability, show_copy_button) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+          'INSERT INTO links (id, title, description, url, hide_url, icon, type, text_items, sort_order, is_active, background_color, text_color, surface_effect, size, icon_type, content, title_font_family, description_font_family, text_alignment, title_font_size, description_font_size, click_count, cta_action, cta_click_count, status, campaign_name, start_date, start_time, end_date, end_time, timezone, cover_image, cover_image_alt, availability, show_copy_button, icon_size) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
           [
             linkId,
             link.title,
@@ -3820,6 +3823,7 @@ app.put('/api/links', authenticateToken, requirePermission('links:write'), async
             link.coverImageAlt || null,
             link.availability === 'unavailable' ? 'unavailable' : 'available',
             link.showCopyButton === true ? 1 : 0,
+            link.iconSize ?? null,
           ]
         );
       }
@@ -4107,7 +4111,7 @@ const persistAiLinks = async (transaction, input, permissions) => {
     const clickCount = savedClicks.has(linkId) ? savedClicks.get(linkId) : (link.clickCount || 0);
     const ctaClicks = savedCtaClicks.has(linkId) ? savedCtaClicks.get(linkId) : (link.ctaClicks || 0);
     await transaction.run(
-      'INSERT INTO links (id, title, description, url, hide_url, icon, type, text_items, sort_order, is_active, background_color, text_color, surface_effect, size, icon_type, content, title_font_family, description_font_family, text_alignment, title_font_size, description_font_size, click_count, cta_action, cta_click_count, status, campaign_name, start_date, start_time, end_date, end_time, timezone, cover_image, cover_image_alt, availability, show_copy_button) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      'INSERT INTO links (id, title, description, url, hide_url, icon, type, text_items, sort_order, is_active, background_color, text_color, surface_effect, size, icon_type, content, title_font_family, description_font_family, text_alignment, title_font_size, description_font_size, click_count, cta_action, cta_click_count, status, campaign_name, start_date, start_time, end_date, end_time, timezone, cover_image, cover_image_alt, availability, show_copy_button, icon_size) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
       [
         linkId,
         link.title,
@@ -4144,6 +4148,7 @@ const persistAiLinks = async (transaction, input, permissions) => {
         link.coverImageAlt || null,
         link.availability === 'unavailable' ? 'unavailable' : 'available',
         link.showCopyButton === true ? 1 : 0,
+        link.iconSize ?? null,
       ],
     );
   }
@@ -4619,7 +4624,9 @@ app.patch('/api/links/:id/style', authenticateToken, requireAnyPermission('links
       titleFontSize:        'title_font_size',
       descriptionFontSize:  'description_font_size',
       size:                 'size',
+      iconSize:             'icon_size',
     };
+    if (req.body.iconSize != null && (!Number.isInteger(req.body.iconSize) || req.body.iconSize < 16 || req.body.iconSize > 96)) return res.status(400).json({ error: 'Icon size must be an integer from 16 to 96.' });
     const fields = [];
     const values = [];
     for (const [key, col] of Object.entries(colMap)) {

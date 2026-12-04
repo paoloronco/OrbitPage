@@ -1,4 +1,5 @@
 import { isAllowedRasterImageFile } from "./media-validation";
+import { visibleIconBounds } from './icon-image';
 
 const MB = 1024 * 1024;
 
@@ -86,7 +87,22 @@ export async function optimizeImageForUpload(file: File, variant: ImageUploadVar
       throw new Error("The selected image has too many pixels. Resize it below 40 megapixels first.");
     }
 
-    const baseScale = Math.min(1, limits.maxDimension / Math.max(image.naturalWidth, image.naturalHeight));
+    let source = { x: 0, y: 0, width: image.naturalWidth, height: image.naturalHeight };
+    if (variant === 'icon') {
+      const sample = document.createElement('canvas');
+      const sampleScale = Math.min(1, 256 / Math.max(source.width, source.height));
+      sample.width = Math.max(1, Math.round(source.width * sampleScale));
+      sample.height = Math.max(1, Math.round(source.height * sampleScale));
+      const context = sample.getContext('2d', { willReadFrequently: true });
+      if (!context) throw new Error("This browser cannot optimize images.");
+      // Sampling must not invent translucent pixels outside the artwork.
+      context.imageSmoothingEnabled = false;
+      context.drawImage(image, 0, 0, sample.width, sample.height);
+      const bounds = visibleIconBounds(context.getImageData(0, 0, sample.width, sample.height).data, sample.width, sample.height);
+      source = { x: bounds.x / sample.width * source.width, y: bounds.y / sample.height * source.height,
+        width: bounds.width / sample.width * source.width, height: bounds.height / sample.height * source.height };
+    }
+    const baseScale = Math.min(1, limits.maxDimension / Math.max(source.width, source.height));
     const attempts = [
       { scale: 1, quality: 0.86 },
       { scale: 0.82, quality: 0.76 },
@@ -97,14 +113,14 @@ export async function optimizeImageForUpload(file: File, variant: ImageUploadVar
       : ["image/avif", "image/webp", "image/png", "image/jpeg"];
 
     for (const attempt of attempts) {
-      const width = Math.max(1, Math.round(image.naturalWidth * baseScale * attempt.scale));
-      const height = Math.max(1, Math.round(image.naturalHeight * baseScale * attempt.scale));
+      const width = Math.max(1, Math.round(source.width * baseScale * attempt.scale));
+      const height = Math.max(1, Math.round(source.height * baseScale * attempt.scale));
       const canvas = document.createElement("canvas");
       canvas.width = width;
       canvas.height = height;
       const context = canvas.getContext("2d");
       if (!context) throw new Error("This browser cannot optimize images.");
-      context.drawImage(image, 0, 0, width, height);
+      context.drawImage(image, source.x, source.y, source.width, source.height, 0, 0, width, height);
       for (const type of outputTypes) {
         const blob = await canvasBlob(canvas, type, attempt.quality);
         if (blob && blob.size <= limits.maxOutputBytes) {

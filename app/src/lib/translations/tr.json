@@ -1411,5 +1411,6 @@
   "Your API token has been created. Copy it now: OrbitPage will not show it again.": "API belirteciniz oluşturuldu. Şimdi kopyalayın: OrbitPage onu bir daha göstermeyecek.",
   "The example has been copied to your clipboard.": "Örnek panonuza kopyalandı.",
   "The API token has been copied to your clipboard.": "API jetonu panonuza kopyalandı.",
-  "The signup link has been copied to your clipboard.": "Kayıt bağlantısı panonuza kopyalandı."
+  "The signup link has been copied to your clipboard.": "Kayıt bağlantısı panonuza kopyalandı.",
+  "Icon size (px)": "Simge boyutu (px)"
 }

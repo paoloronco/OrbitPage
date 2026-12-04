@@ -92,7 +92,7 @@ export const PublicEmbedCard = ({ link }: PublicEmbedCardProps) => {
   return (
     <Card className="glass-card overflow-hidden p-0" style={getPublicBlockStyle(link)}>
       {showHeader && <div className={`public-block-header ${getPublicBlockPadding(link.size)}`}>
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/12 text-primary ring-1 ring-primary/15" style={{ ...getPublicAccentStyle(link), ...(!link.icon && brandColor ? { color: brandColor } : {}) }}>
+        <span data-block-icon className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/12 text-primary ring-1 ring-primary/15" style={{ ...getPublicAccentStyle(link), ...(!link.icon && brandColor ? { color: brandColor } : {}) }}>
           {getPublicIconContent(link, getProviderIcon(provider))}
         </span>
         <div className="public-block-copy">

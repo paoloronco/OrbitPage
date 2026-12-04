@@ -55,7 +55,7 @@ export const PublicContactCard = ({ link }: PublicContactCardProps) => {
     <Card className="glass-card overflow-hidden p-0" style={cardStyle}>
       <div className={`space-y-4 ${getPublicBlockPadding(link.size)}`}>
         <div className="public-block-header">
-          <div className={`flex ${getPublicIconSize(link.size)} shrink-0 items-center justify-center rounded-lg bg-primary/12 text-primary ring-1 ring-primary/15`} style={getPublicAccentStyle(link)}>
+          <div data-block-icon className={`flex ${getPublicIconSize(link.size)} shrink-0 items-center justify-center rounded-lg bg-primary/12 text-primary ring-1 ring-primary/15`} style={getPublicAccentStyle(link)}>
             {getPublicIconContent(link, <UserRound className="h-5 w-5" />)}
           </div>
           <div className="public-block-copy">

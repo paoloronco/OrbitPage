@@ -19,7 +19,6 @@ import {
   alignCardLayoutRect,
   fitCardLayoutHeights,
   reflowLayoutItem,
-  snapCardLayoutGaps,
   normalizeCardLayout,
   PROFILE_CARD_LAYOUT_ID,
   updateCardLayoutItem,
@@ -229,17 +228,12 @@ export function PublicCardLayout({
       ? { ...gesture.startRect, x: gesture.startRect.x + deltaX, y: gesture.startRect.y + deltaY }
       : { ...gesture.startRect, width: gesture.startRect.width + deltaX, height: gesture.startRect.height + deltaY };
     const canvasWidth = gesture.bounds.width / gesture.scale;
-    const spaced = event.altKey ? rect : snapCardLayoutGaps(gesture.layout.positions, gesture.cardId, rect, gesture.mode, canvasWidth, viewport === "mobile" ? 44 : 20);
-    const aligned = alignCardLayoutRect(gesture.layout.positions, gesture.layout.height, gesture.cardId, spaced, gesture.mode, 8 / canvasWidth * 100, 8, 24 / canvasWidth * 100, 24);
+    const aligned = alignCardLayoutRect(gesture.layout.positions, gesture.layout.height, gesture.cardId, rect, gesture.mode, 2 / canvasWidth * 100, 2);
     const candidate = event.altKey ? rect : aligned.rect;
-    if (!event.altKey) {
-      if (spaced.x !== rect.x) candidate.x = spaced.x;
-      if (spaced.width !== rect.width) candidate.width = spaced.width;
-    }
     if (gesture.mode === "resize") candidate.width = Math.min(candidate.width, 100 - candidate.x);
     const next = reflowLayoutItem(fitCardLayoutHeights(
       updateCardLayoutItem(gesture.layout, layoutCards, viewport, gesture.cardId, candidate, gesture.mode), heights, false, hasProfileCard,
-    ), gesture.cardId, 24, 4_000, gesture.mode === "move" ? gesture.startRect : undefined);
+    ), gesture.cardId, 0, 4_000, gesture.mode === "move" ? gesture.startRect : undefined);
     gesture.rejected = !next;
     if (!next) {
       setGuides({});
@@ -295,7 +289,7 @@ export function PublicCardLayout({
     event.stopPropagation();
     // Measure the final width before committing: wrapping can make a resized card taller.
     flushSync(() => updateGesturePosition(event));
-    const completed = reflowLayoutItem(fitCardLayoutHeights(latestLayoutRef.current, measureCardHeights(event.currentTarget), false, hasProfileCard), gesture.cardId);
+    const completed = reflowLayoutItem(fitCardLayoutHeights(latestLayoutRef.current, measureCardHeights(event.currentTarget), false, hasProfileCard), gesture.cardId, 0);
     const rejected = gesture.rejected || !completed;
     const next = rejected ? gesture.layout : normalizeCardLayout(completed, layoutCards, viewport);
     resetGesture();
@@ -336,10 +330,10 @@ export function PublicCardLayout({
       : { ...rect, x: rect.x + dx, y: rect.y + dy };
     const proposed = reflowLayoutItem(fitCardLayoutHeights(
       updateCardLayoutItem(activeLayout, layoutCards, viewport, cardId, candidate, mode), heights, false, hasProfileCard,
-    ), cardId);
+    ), cardId, 0);
     if (!proposed) { warnOverlap(); return; }
     flushSync(() => applyWorkingLayout(proposed));
-    const measured = reflowLayoutItem(fitCardLayoutHeights(proposed, measureCardHeights(canvasRef.current), false, hasProfileCard), cardId);
+    const measured = reflowLayoutItem(fitCardLayoutHeights(proposed, measureCardHeights(canvasRef.current), false, hasProfileCard), cardId, 0);
     if (!measured) {
       applyWorkingLayout(activeLayout);
       warnOverlap();

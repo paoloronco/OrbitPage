@@ -1411,5 +1411,6 @@
   "Your API token has been created. Copy it now: OrbitPage will not show it again.": "귀하의 API 토큰이 생성되었습니다. 지금 복사하세요. OrbitPage는 다시 표시하지 않습니다.",
   "The example has been copied to your clipboard.": "예제가 클립보드에 복사되었습니다.",
   "The API token has been copied to your clipboard.": "API 토큰이 클립보드에 복사되었습니다.",
-  "The signup link has been copied to your clipboard.": "가입 링크가 클립보드에 복사되었습니다."
+  "The signup link has been copied to your clipboard.": "가입 링크가 클립보드에 복사되었습니다.",
+  "Icon size (px)": "아이콘 크기(px)"
 }

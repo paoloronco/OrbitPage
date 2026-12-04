@@ -1411,5 +1411,6 @@
   "Your API token has been created. Copy it now: OrbitPage will not show it again.": "تم إنشاء رمز واجهة برمجة التطبيقات (API) الخاص بك. انسخه الآن: لن يظهره OrbitPage مرة أخرى.",
   "The example has been copied to your clipboard.": "تم نسخ المثال إلى الحافظة الخاصة بك.",
   "The API token has been copied to your clipboard.": "تم نسخ رمز API المميز إلى الحافظة الخاصة بك.",
-  "The signup link has been copied to your clipboard.": "تم نسخ رابط التسجيل إلى الحافظة الخاصة بك."
+  "The signup link has been copied to your clipboard.": "تم نسخ رابط التسجيل إلى الحافظة الخاصة بك.",
+  "Icon size (px)": "حجم الأيقونة (بكسل)"
 }

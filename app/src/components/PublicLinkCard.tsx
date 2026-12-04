@@ -14,6 +14,7 @@ import { CompactLinkIcon } from './CompactLinkIcon';
 import type { SocialLinkPlatform } from '@/lib/link-blocks';
 import { getPublicBlockPadding, getPublicBlockStyle, getPublicTextColor } from '@/lib/public-block-style';
 import { isNativeShopLink } from '@/lib/native-shop-link';
+import { PublicIconImage } from './PublicIconImage';
 
 const resolveCoverImageUrl = (src?: string | null): string | null => {
   const safeUrl = resolveSafePublicMediaUrl(src);
@@ -141,13 +142,13 @@ export const PublicLinkCard = ({ link }: PublicLinkCardProps) => {
   // Determine what to show in the icon area
   const renderIcon = () => {
     if (isShopLink && !link.icon) {
-      return <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/15 text-primary"><ShoppingBag className="h-5 w-5" aria-hidden="true" /></span>;
+      return <span data-block-icon className="rounded-lg bg-primary/15 text-primary"><ShoppingBag aria-hidden="true" /></span>;
     }
 
     if (service && !link.icon) {
       return (
         <div
-          className="flex h-9 w-9 items-center justify-center rounded-lg bg-white ring-1 ring-black/10"
+          data-block-icon className="rounded-lg bg-white ring-1 ring-black/10"
           style={{ color: brandServiceColors[service] }}
         >
           <ServiceBrandIcon provider={service} className="h-5 w-5" />
@@ -157,7 +158,7 @@ export const PublicLinkCard = ({ link }: PublicLinkCardProps) => {
 
     if (link.icon && link.iconType === 'emoji') {
       return (
-        <div className="public-link-icon-fallback w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center overflow-hidden">
+        <div data-block-icon className="public-link-icon-fallback rounded-full bg-gray-200 dark:bg-gray-700">
           <span className="text-lg leading-none" aria-hidden="true">{link.icon}</span>
         </div>
       );
@@ -165,7 +166,7 @@ export const PublicLinkCard = ({ link }: PublicLinkCardProps) => {
 
     if (semanticIconName && socialIconNames.has(semanticIconName as SocialLinkPlatform)) {
       return (
-        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10">
+        <div data-block-icon className="rounded-full bg-white/10">
           <CompactLinkIcon platform={semanticIconName as SocialLinkPlatform} url={safeHref || ''} className="h-4 w-4" />
         </div>
       );
@@ -174,7 +175,7 @@ export const PublicLinkCard = ({ link }: PublicLinkCardProps) => {
     const SemanticIcon = semanticIconComponents[semanticIconName as keyof typeof semanticIconComponents];
     if (SemanticIcon) {
       return (
-        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10">
+        <div data-block-icon className="rounded-full bg-white/10">
           <SemanticIcon className="h-4 w-4" aria-hidden="true" />
         </div>
       );
@@ -186,12 +187,9 @@ export const PublicLinkCard = ({ link }: PublicLinkCardProps) => {
     }
     // If we have an icon URL, render it with proper error handling. Use full-size image filling the container to avoid layout clipping.
     return (
-      <div className="w-8 h-8 flex items-center justify-center bg-white/10 rounded-lg">
-        <img
+      <div data-block-icon className="bg-white/10 rounded-lg">
+        <PublicIconImage
           src={iconUrl}
-          alt=""
-          loading="eager"
-          decoding="async"
           className="public-link-icon-image w-full h-full object-contain"
           onError={() => {
             console.error('Error loading image:', iconUrl);
@@ -230,8 +228,8 @@ export const PublicLinkCard = ({ link }: PublicLinkCardProps) => {
           className={`public-cta-link public-block-content public-block-header min-h-[88px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${unavailable ? 'cursor-not-allowed' : ''}`}
           aria-label={`${ctaConfig.label}: ${link.title || 'Open action'}`}
         >
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white/16 text-white ring-1 ring-white/25">
-            <Icon className="h-5 w-5" />
+          <span data-block-icon className="rounded-lg bg-white/16 text-white ring-1 ring-white/25">
+            {renderedIcon || <Icon />}
           </span>
           <span className="public-block-copy">
             <span className="mb-1 inline-flex rounded-md bg-white/14 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/85" style={{ fontFamily: 'var(--font-button, inherit)' }}>
@@ -260,7 +258,7 @@ export const PublicLinkCard = ({ link }: PublicLinkCardProps) => {
 
   return (
     <Card
-      className={`glass-card ${hasCoverImage ? 'overflow-hidden' : getPublicBlockPadding(link.size)} transition-smooth hover:glow-effect group`}
+      className={`glass-card ${hasCoverImage ? 'overflow-hidden' : getPublicBlockPadding(link.size)} ${!link.description?.trim() ? 'public-link-card--compact' : ''} transition-smooth hover:glow-effect group`}
       style={getPublicBlockStyle(link)}
     >
       {hasCoverImage && (

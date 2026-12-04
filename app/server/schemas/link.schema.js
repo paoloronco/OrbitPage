@@ -22,6 +22,7 @@ export const LinkSchema = z.object({
   title: z.string().max(500).optional().default(''),
   description: z.string().max(2000).optional().default(''),
   url: z.string().max(5000).optional().default(''),
+  iconSize: z.number().int().min(16).max(96).nullable().optional(),
   hideUrl: z.boolean().optional(),
   showCopyButton: z.boolean().optional(),
   // Accept any string: data:image/ base64, http(s)/blob URLs, or short emoji/text strings.

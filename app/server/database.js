@@ -177,6 +177,7 @@ export const initializeDatabase = () => {
       db.run(`ALTER TABLE links ADD COLUMN text_color TEXT`, (err) => { /* ignore if exists */ });
       db.run(`ALTER TABLE links ADD COLUMN surface_effect TEXT`, (err) => { /* ignore if exists */ });
       db.run(`ALTER TABLE links ADD COLUMN size TEXT`, (err) => { /* ignore if exists */ });
+      db.run(`ALTER TABLE links ADD COLUMN icon_size INTEGER`, (err) => { /* ignore if exists */ });
       db.run(`ALTER TABLE links ADD COLUMN icon_type TEXT`, (err) => { /* ignore if exists */ });
       db.run(`ALTER TABLE links ADD COLUMN content TEXT`, (err) => { /* ignore if exists */ });
       db.run(`ALTER TABLE links ADD COLUMN hide_url BOOLEAN DEFAULT 0`, (err) => { /* ignore if exists */ });

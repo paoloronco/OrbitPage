@@ -1,3 +1,5 @@
+import { normalizeOrbitPagePublicHref } from '@orbitpage/page-schema';
+
 const normalizeHostname = (hostname: string): string =>
   hostname.trim().toLowerCase().replace(/^\[|\]$/g, '').replace(/\.$/, '');
 
@@ -90,7 +92,7 @@ const hasAsciiControlCharacter = (value: string): boolean =>
   });
 
 export const resolveSafePublicHref = (value?: string | null, currentHref = getCurrentBrowserHref()): string | null => {
-  const candidate = String(value || '').trim();
+  const candidate = normalizeOrbitPagePublicHref(String(value || ''));
   if (!candidate || hasAsciiControlCharacter(candidate)) return null;
   if (candidate.startsWith('#')) return encodeURI(`#${candidate.slice(1)}`);
   if (/^\/(?!\/)/.test(candidate)) return encodeURI(`/${candidate.replace(/^\/+/, '')}`);

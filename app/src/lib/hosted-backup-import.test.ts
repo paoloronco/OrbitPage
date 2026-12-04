@@ -30,6 +30,7 @@ describe('hosted backup import', () => {
           type: 'link',
           icon: '/uploads/icon.png',
           icon_type: 'image',
+          icon_size: 64,
           sort_order: 0,
           is_active: 1,
           hide_url: 1,
@@ -70,6 +71,7 @@ describe('hosted backup import', () => {
           description: 'icon.png',
           hideUrl: true,
           showCopyButton: true,
+          iconSize: 64,
           icon: 'https://media.example/backup-import-content-links-0-icon',
         }],
         theme: { primary: '#167d91' },
@@ -77,7 +79,7 @@ describe('hosted backup import', () => {
       },
     });
     const restored = prepareSelfHostedRestoreBackup(result.backup);
-    expect(restored).toMatchObject({ tables: { links: [{ show_copy_button: 1 }] } });
+    expect(restored).toMatchObject({ tables: { links: [{ show_copy_button: 1, icon_size: 64 }] } });
   });
 
   it('keeps supported managed backups portable', async () => {

@@ -1411,5 +1411,6 @@
   "Your API token has been created. Copy it now: OrbitPage will not show it again.": "Uw API-token is aangemaakt. Kopieer het nu: OrbitPage zal het niet meer weergeven.",
   "The example has been copied to your clipboard.": "Het voorbeeld is naar uw klembord gekopieerd.",
   "The API token has been copied to your clipboard.": "Het API-token is naar uw klembord gekopieerd.",
-  "The signup link has been copied to your clipboard.": "De aanmeldingslink is naar uw klembord gekopieerd."
+  "The signup link has been copied to your clipboard.": "De aanmeldingslink is naar uw klembord gekopieerd.",
+  "Icon size (px)": "Pictogramgrootte (px)"
 }

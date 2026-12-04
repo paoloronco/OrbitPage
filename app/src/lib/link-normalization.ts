@@ -17,6 +17,7 @@ function toLinkData(link: OrbitPageBlock): LinkData {
     type: link.type,
     icon: emptyToUndefined(link.icon),
     iconType: link.iconType || undefined,
+    iconSize: link.iconSize ?? undefined,
     backgroundColor: emptyToUndefined(link.backgroundColor),
     textColor: emptyToUndefined(link.textColor),
     surfaceEffect: link.surfaceEffect || undefined,

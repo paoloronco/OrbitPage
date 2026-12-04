@@ -3,6 +3,10 @@ import { describe, expect, it } from 'vitest';
 import { normalizeLinkDto, normalizeLinkDtos } from './link-normalization';
 
 describe('link normalization', () => {
+  it('keeps icon size through canonical validation and rejects unsupported sizes', () => {
+    expect(normalizeLinkDto({ id: 'sized', title: 'Icon', iconSize: 64 }).iconSize).toBe(64);
+    expect(() => normalizeLinkDto({ id: 'sized', title: 'Icon', iconSize: 97 })).toThrow();
+  });
   it.each([undefined, false, true])('defaults copy to off and preserves an explicit preference (%s)', showCopyButton => {
     expect(normalizeLinkDto({ id: 'copy', title: 'Website', showCopyButton }).showCopyButton).toBe(showCopyButton === true);
   });

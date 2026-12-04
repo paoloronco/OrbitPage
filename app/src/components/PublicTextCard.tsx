@@ -1,3 +1,4 @@
+import { PublicIconImage } from './PublicIconImage';
 import { useState, useEffect } from 'react';
 import { Card } from "@/components/ui/card";
 import type { LinkData } from "./LinkCard";
@@ -117,9 +118,9 @@ export const PublicTextCard = ({ link }: PublicTextCardProps) => {
       <div className="public-link-card__header">
         <div className={link.icon ? 'public-link-card__row' : ''}>
             {link.icon && (
-              <div className="flex-shrink-0" data-card-content-layout-item="icon">
+              <div data-block-icon className="flex-shrink-0" data-card-content-layout-item="icon">
                 {link.iconType === 'image' || link.iconType === 'svg' ? (
-                  iconUrl ? <img src={iconUrl} alt="" className="w-5 h-5 object-contain" /> : null
+                  iconUrl ? <PublicIconImage src={iconUrl} /> : null
                 ) : (
                   <span className="text-lg">{link.icon}</span>
                 )}

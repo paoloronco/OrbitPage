@@ -1057,7 +1057,7 @@ export const linksApi = {
     surfaceEffect?: import('./theme').CardSurfaceEffect | 'inherit';
     titleFontFamily?: string; descriptionFontFamily?: string;
     alignment?: string; titleFontSize?: string; descriptionFontSize?: string;
-    size?: string;
+    size?: string; iconSize?: number;
   }): Promise<ApiResponse> => {
     return apiRequest<ApiResponse>(`/links/${encodeURIComponent(id)}/style`, {
       method: 'PATCH',

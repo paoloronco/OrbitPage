@@ -70,6 +70,7 @@ export interface LinkData {
   showCopyButton?: boolean;
   icon?: string;
   iconType?: 'emoji' | 'image' | 'svg';
+  iconSize?: number;
   backgroundColor?: string;
   textColor?: string;
   surfaceEffect?: CardSurfaceEffect | 'inherit';
@@ -2047,6 +2048,12 @@ export const LinkCard = ({
               </Select>
               <p className="text-xs leading-5 text-slate-500">Transparent removes the surface. Liquid glass keeps the background visible with blur and a subtle rim.</p>
             </div>
+            {!isImage && !isVideo && <div className="space-y-2">
+              <Label htmlFor={`link-card-icon-size-${link.id}`}>{tr("Icon size (px)", "Dimensione icona (px)")}</Label>
+              <Input id={`link-card-icon-size-${link.id}`} type="number" min={16} max={96} step={1}
+                value={editLink.iconSize ?? 32}
+                onChange={event => setEditLink(previous => ({ ...previous, iconSize: event.target.value === '' ? undefined : Math.min(96, Math.max(16, Number(event.target.value))) }))} />
+            </div>}
             <div className="space-y-2">
               <Label htmlFor={`link-card-size-${link.id}`} className="text-sm font-medium">Size</Label>
               <Select

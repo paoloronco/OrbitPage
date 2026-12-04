@@ -72,6 +72,7 @@ const CommonBlockShape = {
   icon: NullableString(2_048),
   iconType: z.enum(["emoji", "image", "svg"]).nullable().optional(),
   icon_type: z.enum(["emoji", "image", "svg"]).nullable().optional(),
+  iconSize: z.number().int().min(16).max(96).nullable().optional(),
   backgroundColor: NullableHex,
   textColor: NullableHex,
   surfaceEffect: SurfaceEffectSchema,
@@ -391,6 +392,7 @@ export const OrbitPageBlockSchema = z.object({
   type: OrbitPageBlockTypeSchema,
   icon: boundedString(2_048).nullable().optional(),
   iconType: z.enum(["emoji", "image", "svg"]).nullable().optional(),
+  iconSize: z.number().int().min(16).max(96).nullable().optional(),
   backgroundColor: NullableHex,
   textColor: NullableHex,
   surfaceEffect: SurfaceEffectSchema,
@@ -453,6 +455,7 @@ function canonicalBlock(value: unknown, position: number, strict: boolean): Orbi
     ...(input.showCopyButton != null ? { showCopyButton: input.showCopyButton } : {}),
     type,
     ...(input.icon !== undefined ? { icon: input.icon } : {}),
+    ...(input.iconSize !== undefined ? { iconSize: input.iconSize } : {}),
     ...(input.iconType !== undefined || input.icon_type !== undefined
       ? { iconType: input.iconType ?? input.icon_type }
       : {}),
@@ -534,6 +537,7 @@ export function normalizeStoredOrbitPageBlocks(value: unknown) {
 }
 
 export const OrbitPageBlockStylePatchSchema = z.object({
+  iconSize: z.number().int().min(16).max(96).nullable().optional(),
   backgroundColor: NullableHex,
   textColor: NullableHex,
   surfaceEffect: SurfaceEffectSchema,

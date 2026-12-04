@@ -396,6 +396,7 @@ const Admin = () => {
               titleFontSize: newLink.titleFontSize,
               descriptionFontSize: newLink.descriptionFontSize,
               size: newLink.size,
+              iconSize: newLink.iconSize,
             });
           }
           if (canImages) {
