@@ -1,13 +1,13 @@
 import { expect, test } from '@playwright/test';
-import { contentSaveButton, openAuthenticatedAdmin, openPreviewContentCard } from './helpers';
+import { contentSaveButton, openAuthenticatedAdmin, openPreviewContentCard, saveEditorChanges } from './helpers';
 
 test('keeps information text editable and identical in the live preview', async ({ page }) => {
   await openAuthenticatedAdmin(page);
   await page.getByRole('button', { name: 'Content', exact: true }).click();
   await page.getByRole('button', { name: 'Add content' }).click();
   await page.getByRole('dialog', { name: 'Add content' }).getByRole('button', { name: /^Text/ }).click();
-  await contentSaveButton(page).click();
-  await expect(contentSaveButton(page)).toBeDisabled();
+  await saveEditorChanges(page);
+  await expect(contentSaveButton(page)).toBeHidden();
 
   const previewCard = page.locator('.visual-site-editor__canvas [data-public-editor-link-id]').filter({ hasText: 'New text' }).last();
   const { editor: textCard, id: cardId } = await openPreviewContentCard(page, previewCard);
@@ -23,7 +23,7 @@ test('keeps information text editable and identical in the live preview', async 
   await expect(textCard.getByRole('button', { name: 'Save', exact: true })).toHaveCount(0);
   const saveContent = contentSaveButton(page);
   await expect(saveContent).toBeEnabled();
-  await saveContent.click();
+  await saveEditorChanges(page);
   await expect(preview).toContainText('Opening hours');
   await page.reload();
   await page.getByRole('button', { name: 'Content', exact: true }).click();

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { contentSaveButton, openAuthenticatedAdmin, openPreviewContentCard } from './helpers';
+import { contentSaveButton, openAuthenticatedAdmin, openPreviewContentCard, saveEditorChanges } from './helpers';
 
 test('builds an icon-only quick link dock and keeps it first on the public page', async ({ page }) => {
   await openAuthenticatedAdmin(page);
@@ -45,10 +45,10 @@ test('builds an icon-only quick link dock and keeps it first on the public page'
     response.request().method() === 'PUT' &&
     new URL(response.url()).pathname.endsWith('/api/links')
   );
-  await workspaceSave.click();
+  await saveEditorChanges(page);
   const saveResponse = await saveResponsePromise;
   expect(saveResponse.ok()).toBeTruthy();
-  await expect(workspaceSave).toBeDisabled();
+  await expect(workspaceSave).toBeHidden();
 
   await expect.poll(async () => {
     const response = await page.request.get('/api/public-page');
