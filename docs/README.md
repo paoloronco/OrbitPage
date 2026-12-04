@@ -1,5 +1,11 @@
 # OrbitPage documentation
 
+Documentation is available in three places:
+
+- **In this repository:** [Self-hosted guides](./wiki/README.md), versioned with the source code.
+- **On the OrbitPage website:** [Open-source documentation](https://orbitpage.com/en-US/docs/oss).
+- **On Notion:** [Website Documentation](https://paoloronco.notion.site/Website-Documentation-42cf0ba27c32819e8146f9a64793755e?source=copy_link), organized into SaaS and OSS guides.
+
 For the managed service, use [OrbitPage's online documentation](https://orbitpage.com/en-US/docs). Installation commands and owner-managed credentials in this repository apply to self-hosted OrbitPage.
 
 <a id="documentation"></a>
