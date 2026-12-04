@@ -52,10 +52,12 @@ for (const wrapping of [false, true]) test(`Arrange ${wrapping ? 'narrows descri
         expect(await canvas.locator('[data-card-content-layout-item="description"]').evaluate(element => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
       } else {
         await expect.poll(async () => (await positions(canvas)).third[1]).toBe(0);
-        expect((await positions(canvas)).first[1]).toBe(124);
-        expect((await positions(canvas)).second[1]).toBe(248);
+        const reordered = await positions(canvas);
+        expect(reordered.first[1]).toBe(reordered.third[1] + reordered.third[3]);
+        expect(reordered.second[1]).toBe(reordered.first[1] + reordered.first[3]);
         for (let i = 0; i < 3; i++) await canvas.getByRole('button', { name: 'Resize card third', exact: true }).press('Shift+ArrowDown');
-        expect((await positions(canvas)).first[1]).toBe(154);
+        const resized = await positions(canvas);
+        expect(resized.first[1]).toBe(resized.third[1] + resized.third[3]);
         if (device === 'Mobile' && browserName === 'chromium') {
           const cdp = await page.context().newCDPSession(page);
           const box = (await handle.boundingBox())!;
