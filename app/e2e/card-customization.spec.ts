@@ -80,7 +80,7 @@ test('icon size, bare URLs, compact cards and touching profile elements survive 
     await openAdminSection(page, 'Content');
     ({ editor } = await openPreviewContentCard(page, preview));
     await editor.locator('textarea').first().fill('A useful description with enough detail to wrap onto multiple lines. '.repeat(8));
-    await contentSaveButton(page).click();
+    await saveEditorChanges(page);
     await expect.poll(() => preview.locator('.glass-card').evaluate(card => card.getBoundingClientRect().height)).toBeGreaterThan(100);
     await page.goto('/');
     await expect(page.locator('[data-block-icon]')).toHaveCSS('width', '48px');
