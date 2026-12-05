@@ -172,7 +172,9 @@ function normalizeCardRect(
   card: CardLayoutSource,
   viewport: CardLayoutViewport,
 ): CardLayoutRect {
-  const minimumWidth = viewport === "mobile" ? 44 : 20;
+  const minimumWidth = card.type === "profile"
+    ? (viewport === "mobile" ? 44 : 20)
+    : (viewport === "mobile" ? 24 : 12);
   // Content measurement supplies the real minimum; the initial suggested height
   // must not prevent a title-only card from being resized into a compact row.
   const minimumHeight = ["profile", "image", "video", "embed", "map", "menu"].includes(card.type || "") ? defaultCardHeight(card) : 24;

@@ -4,7 +4,7 @@ import { Card } from "@/components/ui/card";
 import type { LinkData } from "./LinkCard";
 import { internalAssetPath } from "@/lib/base-path";
 import { trackPublicLinkClick } from "@/lib/public-runtime";
-import { getPublicBlockPadding, getPublicBlockStyle, getPublicTextColor } from "@/lib/public-block-style";
+import { getPublicBlockAlignment, getPublicBlockPadding, getPublicBlockStyle, getPublicTextColor } from "@/lib/public-block-style";
 import { resolvePublicImageUrl } from "@/lib/public-asset-readiness";
 import { resolveSafePublicHref, resolveSafePublicMediaUrl } from "@/lib/browser-network-policy";
 
@@ -115,7 +115,7 @@ export const PublicTextCard = ({ link }: PublicTextCardProps) => {
         className={hasCoverImage ? getPublicBlockPadding(link.size) : ''}
         onClick={hasCoverImage && safeHref ? handleClick : undefined}
       >
-      <div className="public-link-card__header">
+      <div className="public-link-card__header" data-alignment={getPublicBlockAlignment(link)}>
         <div className={link.icon ? 'public-link-card__row' : ''}>
             {link.icon && (
               <div data-block-icon className="flex-shrink-0" data-card-content-layout-item="icon">

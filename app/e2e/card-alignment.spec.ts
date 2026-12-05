@@ -132,10 +132,14 @@ async function checkTextFrame(root: Locator, links: LinkData[], alignment: LinkD
       const range = document.createRange();
       range.selectNodeContents(element);
       const text = range.getBoundingClientRect();
-      const inset = 17 + (element.closest('.public-text-card__list') ? 24 : element.closest('.public-link-card__row') ? 44 : 0);
+      const row = element.closest('.public-link-card__row');
+      const slot = row && (alignment === 'right'
+        ? row.parentElement!.querySelector(':scope > button')
+        : row.querySelector('[data-card-content-layout-item="icon"]')) ? 44 : 0;
+      const inset = 17 + (element.closest('.public-text-card__list') ? 24 : slot);
       return Math.abs(alignment === 'center' ? (text.left + text.right - frame.left - frame.right) / 2 / scale
         : alignment === 'right' ? (frame.right - text.right) / scale - inset : (text.left - frame.left) / scale - inset);
-    }, alignment)).toBeLessThanOrEqual(.1);
+    }, alignment), { message: `${alignment} text frame: ${await title.textContent()}` }).toBeLessThanOrEqual(.1);
   }
   for (const link of links.filter(link => link.type === 'text' && link.icon)) {
     await expect.poll(() => root.getByText(link.title, { exact: true }).evaluate(title => {

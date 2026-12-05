@@ -12,7 +12,7 @@ import { resolveSafePublicHref, resolveSafePublicMediaUrl } from '@/lib/browser-
 import { isPublicImageReference, resolvePublicImageUrl } from '@/lib/public-asset-readiness';
 import { CompactLinkIcon } from './CompactLinkIcon';
 import type { SocialLinkPlatform } from '@/lib/link-blocks';
-import { getPublicBlockPadding, getPublicBlockStyle, getPublicTextColor } from '@/lib/public-block-style';
+import { getPublicBlockAlignment, getPublicBlockPadding, getPublicBlockStyle, getPublicTextColor } from '@/lib/public-block-style';
 import { isNativeShopLink } from '@/lib/native-shop-link';
 import { PublicIconImage } from './PublicIconImage';
 
@@ -285,7 +285,7 @@ export const PublicLinkCard = ({ link }: PublicLinkCardProps) => {
         </a>
       )}
       <div className={hasCoverImage ? getPublicBlockPadding(link.size) : ''} data-card-content-layout={hasCoverImage ? undefined : link.id}>
-        <div className="public-link-card__header">
+        <div className="public-link-card__header" data-alignment={getPublicBlockAlignment(link)}>
           <a
             href={unavailable ? undefined : safeHref || undefined}
             target={linkTarget}

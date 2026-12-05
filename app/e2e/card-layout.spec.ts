@@ -3,6 +3,75 @@ import { E2E_ADMIN_PASSWORD, openAuthenticatedAdmin, preservePageData, saveEdito
 
 test.use({ hasTouch: true });
 
+test('narrow link cards release unused side space and preserve resized widths after saving', async ({ page }) => {
+  test.setTimeout(120_000);
+  page.setDefaultTimeout(10_000);
+  await page.setViewportSize({ width: 1440, height: 980 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openAuthenticatedAdmin(page);
+  const restore = await preservePageData(page);
+  try {
+    const { token } = await (await page.request.post('/api/auth/login', { data: { password: E2E_ADMIN_PASSWORD } })).json();
+    const headers = { Authorization: `Bearer ${token}` };
+    const profile = await (await page.request.get('/api/profile', { headers })).json();
+    const links = [
+      { id: 'narrow-details', title: 'Example studio website', description: 'Explore a fictional portfolio, read the project details and find useful resources.', icon: '/brand/orbitpage-mark-192.png', iconType: 'image' },
+      { id: 'narrow-title', title: 'Example assistant plugin', description: '', icon: 'link' },
+    ].map(link => ({ ...link, type: 'link', url: 'https://example.invalid', hideUrl: true, showCopyButton: false, alignment: 'left', backgroundColor: '#203454', textColor: '#ffffff', isActive: true }));
+    const layout = (mobile: boolean) => ({ positions: Object.fromEntries(links.map((link, index) => [link.id, {
+      x: 0, y: index * 400, width: mobile ? 60 : 24, height: 260,
+    }])), height: 660 });
+    expect((await page.request.put('/api/profile', { headers, data: { ...profile, name: '', bio: '', avatar: '', showAvatar: false,
+      appearance: { cardLayouts: { desktop: layout(false), mobile: layout(true) } },
+    } })).ok()).toBeTruthy();
+    expect((await page.request.put('/api/links', { headers, data: links })).ok()).toBeTruthy();
+    await page.reload();
+    const expectedWidths: Record<string, Record<string, number>> = { desktop: {}, mobile: {} };
+    for (const device of ['Desktop', 'Mobile'] as const) {
+      await page.getByRole('button', { name: `${device} preview`, exact: true }).click();
+      await page.getByRole('button', { name: 'Arrange', exact: true }).click();
+      const targetWidth = device === 'Desktop' ? 14 : 30;
+      for (const link of links) {
+        const card = page.locator(`.visual-site-editor__canvas [data-card-layout-item="${link.id}"]`);
+        const handle = card.getByRole('button', { name: /^Resize card/ });
+        await handle.evaluate(element => element.scrollIntoView({ block: 'center' }));
+        const before = (await card.getAttribute('data-card-layout-position'))!.split(',').map(Number);
+        const start = (await handle.boundingBox())!;
+        const canvas = (await page.locator('.visual-site-editor__canvas .public-card-stack--layout').boundingBox())!;
+        const x = start.x + start.width / 2, y = start.y + start.height / 2;
+        await page.keyboard.down('Alt');
+        await page.mouse.move(x, y);
+        await page.mouse.down();
+        await page.mouse.move(x + (targetWidth - before[2]) / 100 * canvas.width, y, { steps: 8 });
+        await page.mouse.up();
+        await page.keyboard.up('Alt');
+        // Pointer coordinates round to screen pixels in Firefox and WebKit.
+        await expect.poll(async () => Math.abs(Number((await card.getAttribute('data-card-layout-position'))!.split(',')[2]) - targetWidth) / 100 * canvas.width).toBeLessThanOrEqual(1);
+        expectedWidths[device.toLowerCase()][link.id] = Number((await card.getAttribute('data-card-layout-position'))!.split(',')[2]);
+        await expect.poll(() => card.locator('.public-link-card__row').evaluate(row => Math.abs(row.getBoundingClientRect().right - row.querySelector('.public-block-copy')!.getBoundingClientRect().right))).toBeLessThan(1);
+        await expect(card.locator('.glass-card')).toHaveCSS('padding-left', '8px');
+      }
+      await expect(page.locator('.page-layout-overlap-warning')).toBeHidden();
+      await saveEditorChanges(page);
+    }
+    const saved = await (await page.request.get('/api/profile', { headers })).json();
+    for (const link of links) {
+      expect(saved.appearance.cardLayouts.desktop.positions[link.id].width).toBe(expectedWidths.desktop[link.id]);
+      expect(saved.appearance.cardLayouts.mobile.positions[link.id].width).toBe(expectedWidths.mobile[link.id]);
+    }
+    await page.goto('/');
+    for (const width of [1440, 390, 320]) {
+      await page.setViewportSize({ width, height: 980 });
+      for (const link of links) {
+        const card = page.locator(`[data-card-layout-item="${link.id}"]`);
+        await expect.poll(async () => Number((await card.getAttribute('data-card-layout-position'))!.split(',')[2])).toBe(expectedWidths[width === 1440 ? 'desktop' : 'mobile'][link.id]);
+        await expect.poll(() => card.locator('.glass-card').evaluate(element => element.scrollWidth <= element.clientWidth + 1 && element.scrollHeight <= element.clientHeight + 1)).toBe(true);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+  } finally { await restore(); }
+});
+
 for (const reducedMotion of ['no-preference', 'reduce'] as const) {
   test(`public navigation cards keep stable dimensions over time with ${reducedMotion} motion`, async ({ page }) => {
     test.setTimeout(60_000);

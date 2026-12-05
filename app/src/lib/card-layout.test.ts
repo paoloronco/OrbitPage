@@ -8,6 +8,16 @@ const cards = [
 ];
 
 describe("responsive card layout", () => {
+  it("keeps compact content widths below the old limits without narrowing the profile", () => {
+    for (const viewport of ['desktop', 'mobile'] as const) {
+      const width = viewport === 'desktop' ? 14 : 30;
+      const layout = { positions: { large: { x: 8, y: 0, width, height: 100 } } };
+      expect(normalizeCardLayout(layout, cards, viewport).positions.large.width).toBe(width);
+      const resized = updateCardLayoutItem(layout, cards, viewport, 'large', { ...layout.positions.large, width: 0 }, 'resize');
+      expect(resized.positions.large.width).toBe(viewport === 'desktop' ? 12 : 24);
+      expect(normalizeCardLayout(resized, cards, viewport).positions.large.width).toBe(resized.positions.large.width);
+    }
+  });
   it("allows compact title-only cards and grows them to fit added content", () => {
     const sources = [{ id: 'compact', type: 'link', description: '' }];
     expect(normalizeCardLayout(undefined, sources, 'desktop').positions.compact.height).toBe(56);
@@ -170,7 +180,7 @@ describe("responsive card layout", () => {
   it("keeps fractional widths and coordinates without preset snapping", () => {
     const rect = { x: 12.34, y: 57, width: 37.68, height: 173 };
     expect(updateCardLayoutItem(undefined, cards, "desktop", "large", rect).positions.large).toEqual(rect);
-    expect(updateCardLayoutItem(undefined, cards, "mobile", "large", { ...rect, x: 90, width: 12 }).positions.large).toMatchObject({ x: 56, width: 44 });
+    expect(updateCardLayoutItem(undefined, cards, "mobile", "large", { ...rect, x: 90, width: 12 }).positions.large).toMatchObject({ x: 76, width: 24 });
   });
 
   it("fits wrapped content without losing gaps or moving independent columns", () => {

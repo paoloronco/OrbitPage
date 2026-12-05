@@ -6946,6 +6946,7 @@ html[dir="rtl"] .admin-dashboard-language select { padding: 0 0 0 15px; }
 }
 
 .page-card-layout__surface {
+  container-type: inline-size;
   border-radius: var(--card-radius);
   overflow-wrap: anywhere;
 }
@@ -7045,19 +7046,39 @@ html[dir="rtl"] .admin-dashboard-language select { padding: 0 0 0 15px; }
 .public-link-card__header {
   position: relative;
   container-type: inline-size;
+  --public-link-icon-slot: 0px;
+}
+
+.public-link-card__header:has([data-card-content-layout-item="icon"]) {
+  --public-link-icon-slot: var(--public-icon-size, 32px);
+  --public-link-leading-slot: calc(var(--public-link-icon-slot) + .75rem);
+}
+
+.public-link-card__header:has(> button) {
+  --public-link-trailing-slot: 2.75rem;
+}
+
+.public-link-card__header[data-alignment="center"]:is(:has([data-card-content-layout-item="icon"]), :has(> button)) {
+  /* Balance only centered copy; other alignments use every unoccupied slot. */
+  --public-link-leading-slot: calc(max(2rem, var(--public-link-icon-slot)) + .75rem);
+  --public-link-trailing-slot: var(--public-link-leading-slot);
 }
 
 .public-link-card__row {
   display: grid;
-  /* Equal side slots keep centered copy on the card's axis. */
-  grid-template-columns: 2rem minmax(0, 1fr) 2rem;
+  grid-template-columns: var(--public-link-leading-slot, 0px) minmax(0, 1fr) var(--public-link-trailing-slot, 0px);
   align-items: center;
-  gap: .75rem;
+  gap: 0;
 }
 
 .public-link-card__row > [data-card-content-layout-item="icon"] {
   grid-area: 1 / 1;
   align-self: start;
+  min-width: 0;
+}
+
+.public-link-card__row [data-block-icon] {
+  max-width: 100%;
 }
 
 .public-link-card__row > .public-block-copy {
@@ -7071,10 +7092,17 @@ html[dir="rtl"] .admin-dashboard-language select { padding: 0 0 0 15px; }
   transform: translateY(-50%);
 }
 
-@container (max-width: 180px) {
+@container (max-width: 240px) {
+  .page-card-layout__surface .public-block-content {
+    padding-inline: 8px;
+  }
+}
+
+@container (max-width: 120px) {
   .public-link-card__row {
     grid-template-columns: minmax(0, 1fr);
     justify-items: var(--public-block-align, start);
+    row-gap: .5rem;
   }
 
   .public-link-card__row > .public-block-copy {
@@ -7088,6 +7116,9 @@ html[dir="rtl"] .admin-dashboard-language select { padding: 0 0 0 15px; }
     transform: none;
   }
 
+}
+
+@container (max-width: 180px) {
   .public-internal-links__items--stacked .public-internal-link {
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
