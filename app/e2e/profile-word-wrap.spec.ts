@@ -49,9 +49,12 @@ test('name and location resize to complete words, wrap at spaces and persist in 
       const box = (await handle.boundingBox())!;
       const width = (await card.boundingBox())!.width;
       await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      // Isolate the word limit from nearby edge snapping; free resize still keeps words whole.
+      await page.keyboard.down('Alt');
       await page.mouse.down();
       await page.mouse.move(box.x - width * 2, box.y + box.height / 2, { steps: 10 });
       await page.mouse.up();
+      await page.keyboard.up('Alt');
       await expect.poll(() => item('name').evaluate(element => {
         const canvas = element.closest('.profile-card__layout')!;
         const scale = canvas.getBoundingClientRect().width / Number.parseFloat(getComputedStyle(canvas).width);
