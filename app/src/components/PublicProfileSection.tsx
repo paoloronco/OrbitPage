@@ -24,6 +24,7 @@ import { getProfileAppearanceStyle, getProfileAvatarStyle, type ProfileAppearanc
 import {
   normalizeVisibleProfileLayout,
   fitVisibleProfileLayout,
+  compactProfileLayoutContent,
   updateProfileLayoutAlignment,
   updateProfileLayoutItem,
   type NormalizedProfileLayout,
@@ -35,7 +36,7 @@ import {
 import { useAppI18n } from "@/lib/i18n";
 import { useIsMobile } from "@/hooks/use-mobile";
 import type { CardSurfaceEffect } from "@/lib/theme";
-import { alignCardLayoutRect, reflowLayoutItem, PROFILE_CARD_LAYOUT_ID, type CardLayoutGuides } from "@/lib/card-layout";
+import { alignCardLayoutRect, hasCardLayoutOverlap, reflowLayoutItem, PROFILE_CARD_LAYOUT_ID, type CardLayoutGuides } from "@/lib/card-layout";
 import { useLayoutOverlapWarning } from "@/hooks/use-layout-overlap-warning";
 
 interface ProfileData {
@@ -72,6 +73,7 @@ interface PublicProfileSectionProps {
 
 type LayoutGesture = {
   rejected?: boolean;
+  moved: boolean;
   item: ProfileLayoutItem;
   mode: "move" | "resize";
   pointerId: number;
@@ -79,6 +81,7 @@ type LayoutGesture = {
   startY: number;
   startRect: ProfileLayoutRect;
   layout: NormalizedProfileLayout;
+  originalLayout: NormalizedProfileLayout;
   bounds: DOMRect;
   scale: number;
   minimumWidth: number;
@@ -155,6 +158,7 @@ export const PublicProfileSection = ({
   const savedLayout = useMemo(() => normalizeVisibleProfileLayout(rawLayout, visibleLayoutItems), [rawLayout, visibleLayoutItems]);
   const [workingLayout, setWorkingLayout] = useState(savedLayout);
   const [activeItem, setActiveItem] = useState<ProfileLayoutItem | null>(null);
+  const [selectedItem, setSelectedItem] = useState<ProfileLayoutItem | null>(null);
   const [guides, setGuides] = useState<CardLayoutGuides>({});
   const [contentHeights, setContentHeights] = useState<Record<string, number>>({});
   const layoutRef = useRef<HTMLDivElement>(null);
@@ -179,8 +183,8 @@ export const PublicProfileSection = ({
     gestureRef.current = null;
     pendingLayoutRef.current = null;
     if (gesture) {
-      latestLayoutRef.current = gesture.layout;
-      setWorkingLayout(gesture.layout);
+      latestLayoutRef.current = gesture.originalLayout;
+      setWorkingLayout(gesture.originalLayout);
       setActiveItem(null); setGuides({});
     }
     if (gesture?.control.hasPointerCapture(gesture.pointerId)) gesture.control.releasePointerCapture(gesture.pointerId);
@@ -256,7 +260,7 @@ export const PublicProfileSection = ({
     observer.observe(canvas);
     canvas.querySelectorAll("[data-profile-layout-item], .profile-card__layout-content > *").forEach((item) => observer.observe(item));
     return () => observer.disconnect();
-  }, [displayName, hasSocialLinks, layout, layoutEditing, profile.avatar, profile.bio, profile.showAvatar, profileDetails?.primary, profileDetails?.secondary]);
+  }, [displayName, hasCustomLayout, visibleLayoutItems, activeLayoutViewport, layoutEditing, profile.avatar, profile.bio, profile.showAvatar, profileDetails?.primary, profileDetails?.secondary]);
 
   if (!hasVisibleProfile) return null;
 
@@ -288,16 +292,19 @@ export const PublicProfileSection = ({
     event.stopPropagation();
     (event.currentTarget.tagName === "BUTTON" ? event.currentTarget : canvas).focus({ preventScroll: true });
     const bounds = canvas.getBoundingClientRect();
-    const startRect = { ...layout.positions[item] };
+    const gestureLayout = mode === "move" ? compactProfileLayoutContent(layout, visibleLayoutItems, contentHeights) : layout;
+    const startRect = { ...gestureLayout.positions[item] };
     const minimumSize = minimumItemSize(item);
     gestureRef.current = {
       item,
       mode,
+      moved: false,
       pointerId: event.pointerId,
       startX: event.clientX,
       startY: event.clientY,
       startRect,
-      layout,
+      layout: gestureLayout,
+      originalLayout: layout,
       bounds,
       scale: Math.max(.01, bounds.width / Number.parseFloat(getComputedStyle(canvas).width)),
       minimumWidth: minimumSize.width,
@@ -307,6 +314,7 @@ export const PublicProfileSection = ({
     latestLayoutRef.current = layout;
     pendingLayoutRef.current = null;
     event.currentTarget.setPointerCapture(event.pointerId);
+    setSelectedItem(item);
     setActiveItem(item);
   };
 
@@ -315,6 +323,8 @@ export const PublicProfileSection = ({
     if (!gesture || gesture.pointerId !== event.pointerId) return;
     event.preventDefault();
     event.stopPropagation();
+    if (!gesture.moved && Math.hypot(event.clientX - gesture.startX, event.clientY - gesture.startY) < (event.altKey ? 1 : 3)) return;
+    gesture.moved = true;
     const deltaX = (event.clientX - gesture.startX) / gesture.bounds.width * 100;
     const deltaY = (event.clientY - gesture.startY) / gesture.scale;
     const rect = gesture.mode === "move"
@@ -329,33 +339,39 @@ export const PublicProfileSection = ({
       gridRect.width = Math.min(100 - gridRect.x, Math.max(gesture.minimumWidth, gridRect.width));
       gridRect.height = Math.max(gesture.minimumHeight, gridRect.height);
     }
+    const positions = Object.fromEntries(visibleLayoutItems.map(id => [id, gesture.layout.positions[id]]));
     const snapped = alignCardLayoutRect(
-      Object.fromEntries(visibleLayoutItems.map(id => [id, gesture.layout.positions[id]])),
+      positions,
       gesture.layout.height,
       gesture.item,
       gridRect,
       gesture.mode,
-      2 / gesture.bounds.width * 100,
-      2 / gesture.scale,
+      6 / gesture.bounds.width * 100,
+      6 / gesture.scale,
     );
+    // A guide must not turn a clear gap into a collision that pushes a neighbor away.
+    const useSnap = !event.altKey && (hasCardLayoutOverlap(positions, gesture.item, gridRect)
+      || !hasCardLayoutOverlap(positions, gesture.item, snapped.rect));
     pendingLayoutRef.current = safeProfileLayoutUpdate(
       gesture.layout,
       gesture.item,
-      event.altKey ? rect : snapped.rect,
+      useSnap ? snapped.rect : gridRect,
       visibleLayoutItems,
     );
     gesture.rejected = !pendingLayoutRef.current;
-    setGuides(event.altKey ? {} : snapped.guides);
+    setGuides(useSnap ? snapped.guides : {});
     if (pendingLayoutRef.current) {
-      flushSync(() => applyWorkingLayout(pendingLayoutRef.current!));
-      const element = layoutRef.current?.querySelector<HTMLElement>(`[data-profile-layout-item="${gesture.item}"] .profile-card__layout-content`);
-      const height = measureProfileItemHeight(element);
-      const candidate = pendingLayoutRef.current.positions[gesture.item];
-      pendingLayoutRef.current = safeProfileLayoutUpdate(pendingLayoutRef.current, gesture.item, { ...candidate, height: Math.max(candidate.height, height) }, visibleLayoutItems);
-      gesture.rejected = !pendingLayoutRef.current;
+      if (gesture.mode === "resize") {
+        flushSync(() => applyWorkingLayout(pendingLayoutRef.current!));
+        const element = layoutRef.current?.querySelector<HTMLElement>(`[data-profile-layout-item="${gesture.item}"] .profile-card__layout-content`);
+        const height = measureProfileItemHeight(element);
+        const candidate = pendingLayoutRef.current.positions[gesture.item];
+        pendingLayoutRef.current = safeProfileLayoutUpdate(pendingLayoutRef.current, gesture.item, { ...candidate, height: Math.max(candidate.height, height) }, visibleLayoutItems);
+        gesture.rejected = !pendingLayoutRef.current;
+      }
       if (pendingLayoutRef.current) applyWorkingLayout(pendingLayoutRef.current);
     }
-    if (!pendingLayoutRef.current) applyWorkingLayout(gesture.layout);
+    if (!pendingLayoutRef.current) applyWorkingLayout(gesture.originalLayout);
   };
 
   const finishGesture = (event: ReactPointerEvent<HTMLElement>) => {
@@ -370,6 +386,7 @@ export const PublicProfileSection = ({
     setGuides({});
     applyWorkingLayout(committedLayout);
     if (gesture.control.hasPointerCapture(gesture.pointerId)) gesture.control.releasePointerCapture(gesture.pointerId);
+    if (!gesture.moved) return;
     if (gesture.rejected) { warnOverlap(); return; }
     onLayoutChange?.(committedLayout);
   };
@@ -381,11 +398,12 @@ export const PublicProfileSection = ({
     pendingLayoutRef.current = null;
     setActiveItem(null);
     setGuides({});
-    applyWorkingLayout(gesture.layout);
+    applyWorkingLayout(gesture.originalLayout);
   };
 
-  const commitKeyboardChange = (item: ProfileLayoutItem, rect: ProfileLayoutRect) => {
-    let next = safeProfileLayoutUpdate(layout, item, rect, visibleLayoutItems);
+  const commitKeyboardChange = (item: ProfileLayoutItem, rect: ProfileLayoutRect, compact = false) => {
+    const base = compact ? compactProfileLayoutContent(layout, visibleLayoutItems, contentHeights) : layout;
+    let next = safeProfileLayoutUpdate(base, item, { ...rect, ...(compact ? { height: base.positions[item].height } : {}) }, visibleLayoutItems);
     if (!next) { warnOverlap(); return; }
     flushSync(() => applyWorkingLayout(next!));
     const element = layoutRef.current?.querySelector<HTMLElement>(`[data-profile-layout-item="${item}"] .profile-card__layout-content`);
@@ -413,7 +431,7 @@ export const PublicProfileSection = ({
       ...rect,
       x: rect.x + (event.key === "ArrowLeft" ? -dx : event.key === "ArrowRight" ? dx : 0),
       y: rect.y + (event.key === "ArrowUp" ? -step : event.key === "ArrowDown" ? step : 0),
-    });
+    }, true);
   };
 
   const resizeWithKeyboard = (event: ReactKeyboardEvent, item: ProfileLayoutItem) => {
@@ -452,7 +470,7 @@ export const PublicProfileSection = ({
             const gesture = gestureRef.current;
             gestureRef.current = null;
             pendingLayoutRef.current = null;
-            applyWorkingLayout(gesture.layout);
+            applyWorkingLayout(gesture.originalLayout);
             setActiveItem(null); setGuides({});
             if (gesture.control.hasPointerCapture(gesture.pointerId)) gesture.control.releasePointerCapture(gesture.pointerId);
           }}
@@ -466,7 +484,7 @@ export const PublicProfileSection = ({
             const canAlignText = item === "name" || item === "work" || item === "location";
             return (
               <div
-                className={`profile-card__layout-item profile-card__layout-item--${item}${activeItem === item ? " is-dragging" : ""}`}
+                className={`profile-card__layout-item profile-card__layout-item--${item}${activeItem === item ? " is-dragging" : ""}${selectedItem === item ? " is-selected" : ""}`}
                 data-profile-layout-align={alignment}
                 data-profile-layout-item={item}
                 data-profile-layout-position={`${rect.x},${rect.y},${rect.width},${rect.height}`}

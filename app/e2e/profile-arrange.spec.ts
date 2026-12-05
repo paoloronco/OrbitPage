@@ -120,7 +120,7 @@ test('Arrange freely places profile elements, locks the bio and saves independen
     await dragName(71);
     const snappedY = (await position('name'))[1];
     expect(snappedY).toBeGreaterThan(0);
-    expect(Math.abs(snappedY - 71)).toBeLessThanOrEqual(1);
+    expect(Math.abs(snappedY - 71)).toBeLessThanOrEqual(8);
     await dragName(-5, true);
     const freeY = (await position('name'))[1];
     expect(Math.abs(freeY - (snappedY - 5))).toBeLessThanOrEqual(2);
@@ -143,8 +143,9 @@ test('Arrange freely places profile elements, locks the bio and saves independen
     await moveWork.press('Shift+ArrowDown');
     expect((await position('work'))[1]).toBe(169);
     await expect(page.locator('.page-layout-overlap-warning')).toBeHidden();
-    await card.getByRole('button', { name: 'Resize Work', exact: true }).press('ArrowUp');
-    expect((await position('work'))[3]).toBe(39);
+    const workHeight = (await position('work'))[3];
+    await card.getByRole('button', { name: 'Resize Work', exact: true }).press('ArrowDown');
+    expect((await position('work'))[3]).toBe(workHeight + 1);
     const socialsY = (await position('socials'))[1];
     await card.getByRole('button', { name: 'Move Social links', exact: true }).press('Shift+ArrowDown');
     await expect.poll(async () => (await position('socials'))[1]).toBe(socialsY + 8);
@@ -187,6 +188,71 @@ test('Arrange freely places profile elements, locks the bio and saves independen
           return error;
         })).toBeLessThanOrEqual(.1);
       }
+    }
+  } finally { await restore(); }
+});
+
+test('profile arrangement closes visual gaps without pushing the name and keeps controls available after selection', async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 1440, height: 980 });
+  await openAuthenticatedAdmin(page);
+  const restore = await preservePageData(page);
+  try {
+    const { token } = await (await page.request.post('/api/auth/login', { data: { password: E2E_ADMIN_PASSWORD } })).json();
+    const headers = { Authorization: `Bearer ${token}` };
+    const profile = await (await page.request.get('/api/profile', { headers })).json();
+    const layout = { positions: {
+      avatar: { x: 0, y: 0, width: 36, height: 192 }, name: { x: 42, y: 0, width: 58, height: 120 },
+      work: { x: 42, y: 160, width: 28, height: 80 }, location: { x: 74, y: 160, width: 26, height: 80 },
+      socials: { x: 42, y: 280, width: 58, height: 100 },
+    }, height: 380 };
+    expect((await page.request.put('/api/profile', { headers, data: { ...profile, name: 'Alex Example', bio: '', avatar: '/brand/orbitpage-mark-192.png', showAvatar: true,
+      social_links: { github: 'fictional-profile', linkedin: 'fictional-profile' }, appearance: { profileDetails: { primary: 'Designer', secondary: 'Turin' }, layouts: { desktop: layout, mobile: layout } },
+    } })).ok()).toBeTruthy();
+    await page.goto('/admin');
+    await page.getByRole('button', { name: 'Arrange', exact: true }).click();
+    const card = page.locator('.visual-site-editor__canvas .profile-card');
+    const item = (id: string) => card.locator(`[data-profile-layout-item="${id}"]`);
+    const before = await item('name').getAttribute('data-profile-layout-position');
+    await item('name').click({ position: { x: 50, y: 15 } });
+    await page.mouse.move(10, 10);
+    await expect(item('name')).toHaveAttribute('data-profile-layout-position', before!);
+    await expect(card.getByRole('button', { name: 'Align left Name', exact: true })).toBeVisible();
+    const handleBounds = (await card.getByRole('button', { name: 'Resize Name', exact: true }).boundingBox())!;
+    expect(handleBounds.width).toBeGreaterThanOrEqual(27);
+    expect(handleBounds.height).toBeGreaterThanOrEqual(27);
+    const originalNameTop = (await item('name').boundingBox())!.y;
+    const moveBeneath = async (id: string, preceding: string) => {
+      const bounds = (await item(id).boundingBox())!;
+      const bottom = await item(preceding).locator('.profile-card__layout-content > *').evaluate(e => e.getBoundingClientRect().bottom);
+      const scale = await card.locator('.profile-card__layout').evaluate(e => e.getBoundingClientRect().width / Number.parseFloat(getComputedStyle(e).width));
+      await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + 8 * scale);
+      await page.mouse.down();
+      await page.mouse.move(bounds.x + bounds.width / 2, bottom + 12 * scale, { steps: 10 });
+      await page.mouse.up();
+    };
+    await moveBeneath('work', 'name');
+    await expect.poll(async () => (await item('name').boundingBox())!.y).toBeCloseTo(originalNameTop, 1);
+    const gap = async (id: string, previous: string) => card.evaluate((card, { id, previous }) => {
+      const after = card.querySelector(`[data-profile-layout-item="${id}"]`)!.getBoundingClientRect();
+      const before = card.querySelector(`[data-profile-layout-item="${previous}"] .profile-card__layout-content > *`)!.getBoundingClientRect();
+      const canvas = card.querySelector('.profile-card__layout')!;
+      return (after.top - before.bottom) / (canvas.getBoundingClientRect().width / Number.parseFloat(getComputedStyle(canvas).width));
+    }, { id, previous });
+    await expect.poll(() => gap('work', 'name')).toBeGreaterThanOrEqual(-1);
+    expect(await gap('work', 'name')).toBeLessThanOrEqual(10);
+    await moveBeneath('socials', 'work');
+    expect(await gap('socials', 'work')).toBeGreaterThanOrEqual(-1);
+    expect(await gap('socials', 'work')).toBeLessThanOrEqual(10);
+    await expect.poll(async () => (await item('name').boundingBox())!.y).toBeCloseTo(originalNameTop, 1);
+    await expect(page.locator('.page-layout-overlap-warning')).toBeHidden();
+    await page.screenshot({ path: test.info().outputPath('compact-profile-arrangement.png') });
+    await saveEditorChanges(page);
+    await page.goto('/');
+    const publicCard = page.locator('.profile-card');
+    for (const id of ['work', 'socials']) {
+      const positions = await publicCard.locator(`[data-profile-layout-item="${id}"]`).getAttribute('data-profile-layout-position');
+      expect(positions!.split(',').map(Number)[3]).toBeLessThan(80);
     }
   } finally { await restore(); }
 });

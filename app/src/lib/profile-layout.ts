@@ -174,6 +174,22 @@ export function fitVisibleProfileLayout(
   return { ...layout, positions: { ...layout.positions, ...fitted.positions }, height: fitted.height };
 }
 
+// Text is positioned by its visible content when arranging, rather than the
+// unused space in an older, manually sized box. Keep all saved anchors intact.
+export function compactProfileLayoutContent(
+  layout: NormalizedProfileLayout,
+  visibleItems: ProfileLayoutItem[],
+  heights: Record<string, number>,
+): NormalizedProfileLayout {
+  const positions = { ...layout.positions };
+  for (const item of visibleItems) {
+    const height = heights[item];
+    if (item === "avatar" || !Number.isFinite(height) || height <= 0) continue;
+    positions[item] = { ...positions[item], height: Math.max(24, Math.ceil(height)) };
+  }
+  return { ...layout, positions, height: Math.max(160, ...visibleItems.map(item => positions[item].y + positions[item].height)) };
+}
+
 export function updateProfileLayoutItem(
   layout: ProfileLayout | null | undefined,
   item: ProfileLayoutItem,

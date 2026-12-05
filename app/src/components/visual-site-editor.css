@@ -622,7 +622,7 @@ html:has(.admin-visual-editor-enabled) {
 }
 
 .profile-card--layout-editing .profile-card__layout-item {
-  min-height: 36px;
+  min-height: var(--profile-layout-item-height, 24px);
   padding: 0;
   border: 0;
   border-radius: 9px;
@@ -658,19 +658,27 @@ html:has(.admin-visual-editor-enabled) {
   position: absolute;
   z-index: 2;
   display: grid;
-  width: 48px;
-  height: 48px;
+  width: calc(28px / var(--preview-scale, 1));
+  height: calc(28px / var(--preview-scale, 1));
   place-items: center;
-  border: 0;
-  background: transparent;
+  border: 1px solid #c9d6f4;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(23 52 124 / 18%);
   color: #2454d6;
   cursor: grab;
   touch-action: none;
 }
 
 .profile-card__layout-grip {
-  top: -8px;
-  left: -32px;
+  top: 0;
+  left: calc(-30px / var(--preview-scale, 1));
+}
+
+.profile-card__layout-grip svg,
+.profile-card__layout-resize > svg {
+  width: calc(17px / var(--preview-scale, 1));
+  height: calc(17px / var(--preview-scale, 1));
 }
 
 .profile-card__layout-grip svg {
@@ -680,8 +688,8 @@ html:has(.admin-visual-editor-enabled) {
 }
 
 .profile-card__layout-resize {
-  right: -8px;
-  bottom: -8px;
+  right: calc(-12px / var(--preview-scale, 1));
+  bottom: calc(-12px / var(--preview-scale, 1));
   cursor: nwse-resize;
 }
 
@@ -730,7 +738,7 @@ html:has(.admin-visual-editor-enabled) {
   pointer-events: none;
 }
 
-.profile-card__layout-item:is(:hover, :focus-within, .is-dragging) > :is(.profile-card__layout-grip, .profile-card__layout-resize, .profile-card__layout-align) {
+.profile-card__layout-item:is(:hover, :focus-within, .is-dragging, .is-selected) > :is(.profile-card__layout-grip, .profile-card__layout-resize, .profile-card__layout-align) {
   opacity: 1;
   pointer-events: auto;
 }
@@ -781,6 +789,8 @@ html:has(.admin-visual-editor-enabled) {
   display: grid;
   width: 48px;
   height: 48px;
+  min-width: calc(28px / var(--preview-scale, 1));
+  min-height: calc(28px / var(--preview-scale, 1));
   place-items: center;
   border: 0;
   background: transparent;
@@ -817,6 +827,12 @@ html:has(.admin-visual-editor-enabled) {
   border-radius: 6px;
   background: #fff;
   box-shadow: 0 2px 8px rgb(23 52 124 / 18%);
+}
+
+.page-card-layout__grip svg,
+.page-card-layout__resize > svg {
+  width: calc(17px / var(--preview-scale, 1));
+  height: calc(17px / var(--preview-scale, 1));
 }
 
 .page-card-layout__resize {

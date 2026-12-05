@@ -4,12 +4,28 @@ import {
   normalizeProfileLayout,
   normalizeVisibleProfileLayout,
   fitVisibleProfileLayout,
+  compactProfileLayoutContent,
   updateProfileLayoutAlignment,
   updateProfileLayoutItem,
   snapProfileLayoutRect,
 } from "./profile-layout";
 
 describe("profile layout", () => {
+  it("releases invisible text and social space for movement without changing anchors or avatar sizing", () => {
+    const saved = normalizeVisibleProfileLayout({ positions: {
+      avatar: { x: 0, y: 0, width: 36, height: 192 },
+      name: { x: 42, y: 0, width: 58, height: 120 },
+      work: { x: 42, y: 160, width: 28, height: 80 },
+      socials: { x: 42, y: 280, width: 58, height: 100 },
+    } }, ["avatar", "name", "work", "socials"]);
+    const compact = compactProfileLayoutContent(saved, ["avatar", "name", "work", "socials"], { avatar: 112, name: 38.4, work: 21, socials: 36 });
+    expect(compact.positions.avatar).toEqual(saved.positions.avatar);
+    expect(compact.positions.name).toEqual({ ...saved.positions.name, height: 39 });
+    expect(compact.positions.work).toEqual({ ...saved.positions.work, height: 24 });
+    expect(compact.positions.socials).toEqual({ ...saved.positions.socials, height: 36 });
+    expect(saved.positions.name.height).toBe(120);
+    expect(compactProfileLayoutContent(saved, ["name"], { name: NaN }).positions.name).toEqual(saved.positions.name);
+  });
   it("snaps movement and resizing to the same 8px grid at fractional canvas widths", () => {
     const rect = { x: 7, y: 13, width: 47, height: 53 };
     const moved = snapProfileLayoutRect(rect, 'move', 300.5);

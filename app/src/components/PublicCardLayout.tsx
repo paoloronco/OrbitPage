@@ -17,6 +17,7 @@ import { PublicBlockRenderer } from "./PublicBlockRenderer";
 import type { PublicEditorTarget } from "./PublicView";
 import {
   alignCardLayoutRect,
+  hasCardLayoutOverlap,
   fitCardLayoutHeights,
   reflowLayoutItem,
   normalizeCardLayout,
@@ -48,6 +49,7 @@ interface PublicCardLayoutProps {
 
 type Gesture = {
   rejected?: boolean;
+  moved: boolean;
   cardId: string;
   mode: "move" | "resize";
   pointerId: number;
@@ -205,6 +207,7 @@ export function PublicCardLayout({
     const scrollContainer = event.currentTarget.closest<HTMLElement>(".admin-live-preview__scroll");
     gestureRef.current = {
       cardId,
+      moved: false,
       mode: control.dataset.pageCardLayoutMode as Gesture["mode"],
       pointerId: event.pointerId,
       startX: event.clientX, startY: event.clientY,
@@ -221,15 +224,18 @@ export function PublicCardLayout({
   const updateGesturePosition = (event: { clientX: number; clientY: number; pointerId: number; altKey: boolean }) => {
     const gesture = gestureRef.current;
     if (!gesture || gesture.pointerId !== event.pointerId) return;
+    if (!gesture.moved && Math.hypot(event.clientX - gesture.startX, event.clientY - gesture.startY) < (event.altKey ? 1 : 3)) return;
+    gesture.moved = true;
     const deltaX = (event.clientX - gesture.startX) / gesture.bounds.width * 100;
     const deltaY = (event.clientY - gesture.startY + window.scrollY - gesture.windowScrollY) / gesture.scale
       + (gesture.scrollContainer?.scrollTop || 0) - gesture.scrollTop;
     const rect = gesture.mode === "move"
       ? { ...gesture.startRect, x: gesture.startRect.x + deltaX, y: gesture.startRect.y + deltaY }
       : { ...gesture.startRect, width: gesture.startRect.width + deltaX, height: gesture.startRect.height + deltaY };
-    const canvasWidth = gesture.bounds.width / gesture.scale;
-    const aligned = alignCardLayoutRect(gesture.layout.positions, gesture.layout.height, gesture.cardId, rect, gesture.mode, 2 / canvasWidth * 100, 2);
-    const candidate = event.altKey ? rect : aligned.rect;
+    const aligned = alignCardLayoutRect(gesture.layout.positions, gesture.layout.height, gesture.cardId, rect, gesture.mode, 8 / gesture.bounds.width * 100, 8 / gesture.scale);
+    const useSnap = !event.altKey && (hasCardLayoutOverlap(gesture.layout.positions, gesture.cardId, rect)
+      || !hasCardLayoutOverlap(gesture.layout.positions, gesture.cardId, aligned.rect));
+    const candidate = useSnap ? aligned.rect : rect;
     if (gesture.mode === "resize") candidate.width = Math.min(candidate.width, 100 - candidate.x);
     const next = reflowLayoutItem(fitCardLayoutHeights(
       updateCardLayoutItem(gesture.layout, layoutCards, viewport, gesture.cardId, candidate, gesture.mode), heights, false, hasProfileCard,
@@ -241,7 +247,7 @@ export function PublicCardLayout({
     }
     // Shrinking the canvas during a drag clamps scrollTop and moves the card again.
     next.height = Math.max(next.height, gesture.layout.height);
-    setGuides(aligned.guides);
+    setGuides(useSnap ? aligned.guides : {});
     applyWorkingLayout(next);
   };
 
@@ -265,9 +271,11 @@ export function PublicCardLayout({
   };
 
   const updateGesture = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (!gestureRef.current || gestureRef.current.pointerId !== event.pointerId) return;
+    const gesture = gestureRef.current;
+    if (!gesture || gesture.pointerId !== event.pointerId) return;
     event.preventDefault();
     event.stopPropagation();
+    if (!gesture.moved && Math.hypot(event.clientX - gesture.startX, event.clientY - gesture.startY) < (event.altKey ? 1 : 3)) return;
     pointerRef.current = { clientX: event.clientX, clientY: event.clientY, pointerId: event.pointerId, altKey: event.altKey };
     if (frameRef.current !== null) return;
     frameRef.current = requestAnimationFrame(renderGestureFrame);
@@ -289,6 +297,11 @@ export function PublicCardLayout({
     event.stopPropagation();
     // Measure the final width before committing: wrapping can make a resized card taller.
     flushSync(() => updateGesturePosition(event));
+    if (!gesture.moved) {
+      resetGesture();
+      if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+      return;
+    }
     const completed = reflowLayoutItem(fitCardLayoutHeights(latestLayoutRef.current, measureCardHeights(event.currentTarget), false, hasProfileCard), gesture.cardId, 0);
     const rejected = gesture.rejected || !completed;
     const next = rejected ? gesture.layout : normalizeCardLayout(completed, layoutCards, viewport);
