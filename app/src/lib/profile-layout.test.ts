@@ -11,6 +11,17 @@ import {
 } from "./profile-layout";
 
 describe("profile layout", () => {
+  it("fits complete words inside the canvas and reflows newly intersecting neighbors", () => {
+    const saved = normalizeVisibleProfileLayout({ positions: {
+      name: { x: 70, y: 0, width: 30, height: 64 },
+      location: { x: 0, y: 0, width: 50, height: 40 },
+    } }, ["name", "location"]);
+    const fitted = fitVisibleProfileLayout(saved, ["name", "location"], {}, { name: 65, location: 55 });
+    expect(fitted.positions.name).toMatchObject({ x: 35, width: 65 });
+    expect(fitted.positions.location).toMatchObject({ x: 0, width: 55, y: 88 });
+    expect(fitVisibleProfileLayout(fitted, ["name", "location"], {}, { name: 65, location: 55 })).toEqual(fitted);
+    expect(saved.positions.name.width).toBe(30);
+  });
   it("releases invisible text and social space for movement without changing anchors or avatar sizing", () => {
     const saved = normalizeVisibleProfileLayout({ positions: {
       avatar: { x: 0, y: 0, width: 36, height: 192 },

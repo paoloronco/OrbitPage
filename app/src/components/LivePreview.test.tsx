@@ -38,7 +38,7 @@ describe("LivePreview", () => {
     expect(html).toContain('data-background-layer-mode="container"');
     expect(html).toContain('data-preview-source-width="390"');
     expect(html).toContain('/media/prospect-background.mp4');
-    expect(html).toContain('Prospect preview');
+    expect(html.replace(/<[^>]+>/g, '')).toContain('Prospect preview');
     expect(html).toContain('Book now');
     expect(html).toContain('Public footer');
     expect(html).toContain('Privacy Policy');

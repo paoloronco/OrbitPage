@@ -145,8 +145,13 @@ export function fitVisibleProfileLayout(
   layout: NormalizedProfileLayout,
   visibleItems: ProfileLayoutItem[],
   heights: Record<string, number>,
+  minimumWidths: Record<string, number> = {},
 ): NormalizedProfileLayout {
-  const positions = Object.fromEntries(visibleItems.map(id => [id, layout.positions[id]]));
+  const positions = Object.fromEntries(visibleItems.map(id => {
+    const rect = layout.positions[id];
+    const width = Math.min(100, Math.max(rect.width, minimumWidths[id] || 0));
+    return [id, { ...rect, width, x: Math.min(rect.x, 100 - width) }];
+  }));
   const { work, location } = positions;
   const sharedDetailRow = work && location && work.y === location.y
     && (work.x + work.width <= location.x || location.x + location.width <= work.x)

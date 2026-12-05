@@ -26,7 +26,8 @@ for (const legacyGrid of [false, true]) test(`profile details align on narrow sc
     if (legacyGrid) expect(await page.locator('.profile-card').evaluate(card => {
       const avatar = card.querySelector('[data-profile-layout-item="avatar"]')!.getBoundingClientRect();
       const name = card.querySelector('[data-profile-layout-item="name"]')!.getBoundingClientRect();
-      return Math.abs(avatar.top - name.top) < .1;
+      // Keep paired rows when words fit; a wider name may use the next row intact.
+      return Math.abs(avatar.top - name.top) < .1 || name.top >= avatar.bottom;
     })).toBe(true);
   }
 });

@@ -83,7 +83,8 @@ describe("PublicProfileSection custom layout", () => {
     expect(publicHtml).toContain('data-profile-layout-position="10,144,80,48"');
     expect(profile.appearance.layout.positions.bio.y).toBe(120);
     expect(publicHtml).toContain("profile-card__title--stacked");
-    expect(publicHtml).toContain(">Mario</span><span>Rossi</span>");
+    expect(publicHtml).toContain('class="profile-card__word">Mario</span>');
+    expect(publicHtml).toContain('class="profile-card__word">Rossi</span>');
     expect(publicHtml).toContain('profile-card__layout-item--socials" data-profile-layout-align="center"');
     expect(publicHtml).not.toContain("profile-card__layout-grip");
 

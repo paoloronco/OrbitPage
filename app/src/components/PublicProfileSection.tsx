@@ -106,6 +106,9 @@ const SOCIALS = [
 const measureProfileItemHeight = (content?: Element | null) =>
   Math.max(0, ...Array.from(content?.children || []).map(child => child.scrollHeight));
 
+const wholeWords = (text: string) => text.split(/([ \t\r\n\f]+)/).map((part, index) =>
+  /^[ \t\r\n\f]+$/.test(part) ? part : <span className="profile-card__word" key={index}>{part}</span>);
+
 const safeProfileLayoutUpdate = (
   layout: NormalizedProfileLayout,
   item: ProfileLayoutItem,
@@ -162,13 +165,18 @@ export const PublicProfileSection = ({
   const [controlsScale, setControlsScale] = useState(1);
   const [guides, setGuides] = useState<CardLayoutGuides>({});
   const [contentHeights, setContentHeights] = useState<Record<string, number>>({});
+  const [wordMetrics, setWordMetrics] = useState<{ canvasWidth: number; items: Record<string, { width: number; em: number; reserve: number }> }>({ canvasWidth: 0, items: {} });
+  const cardRef = useRef<HTMLDivElement>(null);
   const layoutRef = useRef<HTMLDivElement>(null);
   const gestureRef = useRef<LayoutGesture | null>(null);
   const pendingLayoutRef = useRef<NormalizedProfileLayout | null>(null);
   const latestLayoutRef = useRef(workingLayout);
   const hasVisibleProfile = Boolean(displayName || hasBio || hasSocialLinks || hasProfileDetails || avatarVisible || layoutEditing);
   const baseLayout = layoutEditing ? workingLayout : savedLayout;
-  const layout = useMemo(() => fitVisibleProfileLayout(baseLayout, visibleLayoutItems, contentHeights), [baseLayout, contentHeights, visibleLayoutItems]);
+  const minimumWidths = useMemo(() => Object.fromEntries(Object.entries(wordMetrics.items).map(([id, metrics]) => [id,
+    wordMetrics.canvasWidth ? Math.min(100, Math.ceil((metrics.width + metrics.reserve + 1) / wordMetrics.canvasWidth * 10_000) / 100) : 12,
+  ])), [wordMetrics]);
+  const layout = useMemo(() => fitVisibleProfileLayout(baseLayout, visibleLayoutItems, contentHeights, minimumWidths), [baseLayout, contentHeights, minimumWidths, visibleLayoutItems]);
   const compactNameMatch = layout.positions.name.width <= 50 && displayName.match(/^(.*)\s+(\S+)$/);
   const nameLines = compactNameMatch ? [compactNameMatch[1], compactNameMatch[2]] : [displayName];
 
@@ -197,12 +205,17 @@ export const PublicProfileSection = ({
       <AvatarFallback delayMs={1_200} className="profile-card__avatar-fallback text-4xl font-bold">{profile.name?.charAt(0) ?? "U"}</AvatarFallback>
     </Avatar>
   ) : null;
+  const wordStyle = (item: string): CSSProperties => ({
+    "--profile-word-max-width": wordMetrics.canvasWidth ? `${Math.max(1, wordMetrics.canvasWidth - (wordMetrics.items[item]?.reserve || 0) - 1)}px` : undefined,
+    "--profile-word-length": wordMetrics.items[item]?.em || 1,
+  } as CSSProperties);
   const name = displayName ? (
     <h1
       className={`profile-card__title font-bold${nameLines.length > 1 ? " profile-card__title--stacked" : ""}`}
-      style={{ "--profile-name-font-size": profile.nameFontSize || "2rem", fontFamily: "var(--font-profile-name, inherit)" } as CSSProperties}
+      data-profile-nowrap="name"
+      style={{ ...wordStyle("name"), "--profile-name-font-size": profile.nameFontSize || "2rem", fontFamily: "var(--font-profile-name, inherit)" } as CSSProperties}
     >
-      {nameLines.map((line, index) => <span key={`${index}-${line}`}>{line}</span>)}
+      {nameLines.map((line, index) => <span key={`${index}-${line}`}>{wholeWords(line)}</span>)}
     </h1>
   ) : null;
   const socials = hasSocialLinks ? (
@@ -237,7 +250,7 @@ export const PublicProfileSection = ({
     avatar: avatar ? <div className="profile-card__avatar-slot flex justify-center">{avatar}</div> : null,
     name,
     work: profileDetails?.primary ? <span className="profile-card__detail inline-flex items-center justify-center gap-1.5"><BriefcaseBusiness className="h-3.5 w-3.5" /><span>{profileDetails.primary}</span></span> : null,
-    location: profileDetails?.secondary ? <span className="profile-card__detail inline-flex items-center justify-center gap-1.5"><MapPin className="h-3.5 w-3.5" /><span>{profileDetails.secondary}</span></span> : null,
+    location: profileDetails?.secondary ? <span className="profile-card__detail profile-card__detail--location inline-flex items-center justify-center gap-1.5" data-profile-nowrap="location" style={wordStyle("location")}><MapPin className="h-3.5 w-3.5" /><span>{wholeWords(profileDetails.secondary)}</span></span> : null,
     socials,
     bio,
   };
@@ -246,9 +259,24 @@ export const PublicProfileSection = ({
 
   useLayoutEffect(() => {
     const canvas = layoutRef.current;
-    if (!canvas) return;
+    const container = canvas || cardRef.current;
+    if (!container) return;
     const measure = () => {
-      const items = Array.from(canvas.querySelectorAll<HTMLElement>("[data-profile-layout-item]"));
+      const style = getComputedStyle(container);
+      const canvasWidth = Number.parseFloat(style.width) - (canvas ? 0 : Number.parseFloat(style.paddingLeft) + Number.parseFloat(style.paddingRight) + Number.parseFloat(style.borderLeftWidth) + Number.parseFloat(style.borderRightWidth));
+      const scale = container.getBoundingClientRect().width / Number.parseFloat(style.width);
+      if (!(canvasWidth > 0) || !(scale > 0)) return;
+      const wordItems = Object.fromEntries(Array.from(container.querySelectorAll<HTMLElement>("[data-profile-nowrap]")).map(element => {
+        const words = Array.from(element.querySelectorAll<HTMLElement>(".profile-card__word"));
+        const widths = words.map(word => word.getBoundingClientRect().width / scale);
+        const em = Math.max(1, ...words.map((word, index) => widths[index] / Number.parseFloat(getComputedStyle(word).fontSize)));
+        const icon = element.querySelector<SVGElement>("svg");
+        const reserve = icon ? Number.parseFloat(getComputedStyle(icon).width) + Number.parseFloat(getComputedStyle(element).columnGap) : 0;
+        return [element.dataset.profileNowrap!, { width: Math.ceil(Math.max(0, ...widths) * 100) / 100, em: Math.ceil(em * 10_000) / 10_000, reserve }];
+      }));
+      const nextMetrics = { canvasWidth, items: wordItems };
+      setWordMetrics(previous => JSON.stringify(previous) === JSON.stringify(nextMetrics) ? previous : nextMetrics);
+      const items = Array.from(container.querySelectorAll<HTMLElement>("[data-profile-layout-item]"));
       const heights = Object.fromEntries(items.map(item => [item.dataset.profileLayoutItem!,
         measureProfileItemHeight(item.querySelector(".profile-card__layout-content")),
       ]));
@@ -258,8 +286,8 @@ export const PublicProfileSection = ({
     measure();
     if (typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(measure);
-    observer.observe(canvas);
-    canvas.querySelectorAll("[data-profile-layout-item], .profile-card__layout-content > *").forEach((item) => observer.observe(item));
+    observer.observe(container);
+    container.querySelectorAll("[data-profile-layout-item], .profile-card__layout-content > *, [data-profile-nowrap], .profile-card__word").forEach((item) => observer.observe(item));
     return () => observer.disconnect();
   }, [displayName, hasCustomLayout, visibleLayoutItems, activeLayoutViewport, layoutEditing, profile.avatar, profile.bio, profile.showAvatar, profileDetails?.primary, profileDetails?.secondary]);
 
@@ -283,7 +311,7 @@ export const PublicProfileSection = ({
     const contentElement = itemElement?.querySelector<HTMLElement>(".profile-card__layout-content");
     const avatarSize = Math.min(192, Math.max(56, profile.appearance?.avatarSize ?? 112));
     return {
-      width: item === "avatar" && canvas ? Math.min(100, avatarSize / Number.parseFloat(getComputedStyle(canvas).width) * 100) : 12,
+      width: item === "avatar" && canvas ? Math.min(100, avatarSize / Number.parseFloat(getComputedStyle(canvas).width) * 100) : Math.max(12, minimumWidths[item] || 0),
       height: item === "avatar" ? avatarSize : Math.max(24, measureProfileItemHeight(contentElement)),
     };
   };
@@ -361,10 +389,12 @@ export const PublicProfileSection = ({
     // A guide must not turn a clear gap into a collision that pushes a neighbor away.
     const useSnap = !event.altKey && (hasCardLayoutOverlap(positions, gesture.item, gridRect)
       || !hasCardLayoutOverlap(positions, gesture.item, snapped.rect));
+    const candidate = useSnap ? snapped.rect : gridRect;
+    const bounded = gesture.mode === "resize" ? { ...candidate, width: Math.max(gesture.minimumWidth, candidate.width) } : candidate;
     pendingLayoutRef.current = safeProfileLayoutUpdate(
       gesture.layout,
       gesture.item,
-      useSnap ? snapped.rect : gridRect,
+      bounded,
       visibleLayoutItems,
     );
     gesture.rejected = !pendingLayoutRef.current;
@@ -460,6 +490,7 @@ export const PublicProfileSection = ({
 
   return (
     <Card
+      ref={cardRef}
       className={`profile-card glass-card p-8 text-center transition-smooth hover:glow-effect${cardBackgroundImage ? " profile-card--has-background-image" : ""}${layoutEditing ? " profile-card--layout-editing" : ""}`}
       data-profile-layout-editor={layoutEditing ? "true" : undefined}
       data-profile-layout-viewport={activeLayoutViewport}
