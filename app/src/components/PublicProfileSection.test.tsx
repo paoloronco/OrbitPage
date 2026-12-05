@@ -91,8 +91,8 @@ describe("PublicProfileSection custom layout", () => {
     expect(editorHtml).toContain("profile-card--layout-editing");
     expect(editorHtml).toContain("profile-card__layout-grip");
     expect(editorHtml).toContain("profile-card__layout-resize");
-    expect(editorHtml).toContain('aria-label="Align Work"');
-    expect(editorHtml).toContain('aria-label="Align center Work"');
+    expect(editorHtml).not.toContain('aria-label="Align Work"');
+    expect(editorHtml).not.toContain('aria-label="Align center Work"');
     expect(editorHtml).not.toContain('aria-label="Move Description"');
     expect(editorHtml).not.toContain('aria-label="Resize Description"');
     expect(editorHtml).not.toContain('aria-label="Align Description"');

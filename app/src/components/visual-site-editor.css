@@ -702,10 +702,10 @@ html:has(.admin-visual-editor-enabled) {
 .profile-card__layout-align {
   position: absolute;
   z-index: 3;
-  top: -30px;
+  top: calc(-34px / var(--preview-scale, 1));
   left: 50%;
   display: flex;
-  padding: 2px;
+  padding: calc(2px / var(--preview-scale, 1));
   border: 1px solid #c9d6f4;
   border-radius: 999px;
   background: #fff;
@@ -715,13 +715,22 @@ html:has(.admin-visual-editor-enabled) {
 
 .profile-card__layout-align button {
   display: grid;
-  width: 28px;
-  height: 26px;
+  width: calc(28px / var(--preview-scale, 1));
+  height: calc(28px / var(--preview-scale, 1));
   place-items: center;
   border: 0;
   border-radius: 999px;
   background: transparent;
   color: #536b9f;
+}
+
+.profile-card__layout-align[data-placement="below"] {
+  top: calc(100% + 4px / var(--preview-scale, 1));
+}
+
+.profile-card__layout-align button svg {
+  width: calc(17px / var(--preview-scale, 1));
+  height: calc(17px / var(--preview-scale, 1));
 }
 
 .profile-card__layout-align button:hover,

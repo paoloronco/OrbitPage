@@ -159,6 +159,7 @@ export const PublicProfileSection = ({
   const [workingLayout, setWorkingLayout] = useState(savedLayout);
   const [activeItem, setActiveItem] = useState<ProfileLayoutItem | null>(null);
   const [selectedItem, setSelectedItem] = useState<ProfileLayoutItem | null>(null);
+  const [controlsScale, setControlsScale] = useState(1);
   const [guides, setGuides] = useState<CardLayoutGuides>({});
   const [contentHeights, setContentHeights] = useState<Record<string, number>>({});
   const layoutRef = useRef<HTMLDivElement>(null);
@@ -269,6 +270,13 @@ export const PublicProfileSection = ({
     setWorkingLayout(next);
   };
 
+  const selectLayoutItem = (item: ProfileLayoutItem) => {
+    const canvas = layoutRef.current;
+    if (!canvas) return;
+    setSelectedItem(item);
+    setControlsScale(Math.max(.01, canvas.getBoundingClientRect().width / Number.parseFloat(getComputedStyle(canvas).width)));
+  };
+
   const minimumItemSize = (item: ProfileLayoutItem) => {
     const canvas = layoutRef.current;
     const itemElement = canvas?.querySelector<HTMLElement>(`[data-profile-layout-item="${item}"]`);
@@ -314,6 +322,7 @@ export const PublicProfileSection = ({
     latestLayoutRef.current = layout;
     pendingLayoutRef.current = null;
     event.currentTarget.setPointerCapture(event.pointerId);
+    setControlsScale(gestureRef.current.scale);
     setSelectedItem(item);
     setActiveItem(item);
   };
@@ -464,9 +473,12 @@ export const PublicProfileSection = ({
           className="profile-card__layout profile-card__layout--free"
           ref={layoutRef}
           tabIndex={-1}
+          onPointerDown={(event) => { if (event.target === event.currentTarget) setSelectedItem(null); }}
           onKeyDown={(event) => {
-            if (event.key !== "Escape" || !gestureRef.current) return;
+            if (!layoutEditing || event.key !== "Escape") return;
             event.preventDefault(); event.stopPropagation();
+            setSelectedItem(null);
+            if (!gestureRef.current) return;
             const gesture = gestureRef.current;
             gestureRef.current = null;
             pendingLayoutRef.current = null;
@@ -489,6 +501,7 @@ export const PublicProfileSection = ({
                 data-profile-layout-item={item}
                 data-profile-layout-position={`${rect.x},${rect.y},${rect.width},${rect.height}`}
                 key={item}
+                onFocus={layoutEditing ? () => selectLayoutItem(item) : undefined}
                 onPointerCancel={cancelGesture}
                 onLostPointerCapture={cancelGesture}
                 onPointerDown={(event) => {
@@ -525,8 +538,8 @@ export const PublicProfileSection = ({
                   {content || <span className="profile-card__layout-placeholder">{labels[item]}</span>}
                 </div>
 
-                {layoutEditing && canAlignText && (
-                  <div className="profile-card__layout-align" role="group" aria-label={`${tr("Align", "Allinea")} ${labels[item]}`} onPointerDown={(event) => event.stopPropagation()}>
+                {layoutEditing && canAlignText && selectedItem === item && (
+                  <div className="profile-card__layout-align" data-placement={rect.y * controlsScale < 36 ? "below" : "above"} role="group" aria-label={`${tr("Align", "Allinea")} ${labels[item]}`} onPointerDown={(event) => event.stopPropagation()}>
                     {([
                       ["left", AlignLeft, tr("Align left", "Allinea a sinistra")],
                       ["center", AlignCenter, tr("Align center", "Allinea al centro")],

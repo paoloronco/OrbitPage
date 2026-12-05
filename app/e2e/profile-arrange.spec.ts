@@ -151,6 +151,7 @@ test('Arrange freely places profile elements, locks the bio and saves independen
     await expect.poll(async () => (await position('socials'))[1]).toBe(socialsY + 8);
     await expect.poll(() => page.locator('.visual-site-editor__canvas').getByRole('heading', { name: 'Following card', exact: true }).evaluate(next => next.closest('.glass-card')!.getBoundingClientRect().top >= document.querySelector('.visual-site-editor__canvas .profile-card')!.getBoundingClientRect().bottom)).toBe(true);
     await card.locator('[data-profile-layout-item="location"]').hover();
+    await card.locator('[data-profile-layout-item="location"]').click();
     await card.getByRole('button', { name: 'Align left Location', exact: true }).click();
     await expect(card.locator('[data-profile-layout-item="location"]')).toHaveAttribute('data-profile-layout-align', 'left');
     const compactHeight = await card.evaluate(card => card.getBoundingClientRect().height);
@@ -217,7 +218,17 @@ test('profile arrangement closes visual gaps without pushing the name and keeps 
     await item('name').click({ position: { x: 50, y: 15 } });
     await page.mouse.move(10, 10);
     await expect(item('name')).toHaveAttribute('data-profile-layout-position', before!);
-    await expect(card.getByRole('button', { name: 'Align left Name', exact: true })).toBeVisible();
+    const alignName = card.getByRole('button', { name: 'Align left Name', exact: true });
+    await expect(alignName).toBeVisible();
+    const alignmentBounds = (await alignName.boundingBox())!;
+    expect(alignmentBounds.width).toBeGreaterThanOrEqual(27);
+    expect(alignmentBounds.height).toBeGreaterThanOrEqual(27);
+    const previewBounds = (await page.locator('.admin-live-preview__scroll').boundingBox())!;
+    expect(alignmentBounds.y).toBeGreaterThanOrEqual(previewBounds.y);
+    await alignName.click();
+    await expect(item('name')).toHaveAttribute('data-profile-layout-align', 'left');
+    await page.keyboard.press('Escape');
+    await expect(alignName).toHaveCount(0);
     const handleBounds = (await card.getByRole('button', { name: 'Resize Name', exact: true }).boundingBox())!;
     expect(handleBounds.width).toBeGreaterThanOrEqual(27);
     expect(handleBounds.height).toBeGreaterThanOrEqual(27);
