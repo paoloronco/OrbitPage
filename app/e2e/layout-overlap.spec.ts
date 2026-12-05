@@ -180,7 +180,13 @@ test('legacy overlaps and growing profile elements stay separated at every publi
       })).toBe(true);
     }
     expect(await page.locator('.public-page-footer').evaluate(footer => footer.getBoundingClientRect().top >= document.querySelector('.public-page-content')!.getBoundingClientRect().bottom)).toBe(true);
-    expect(await page.locator('.profile-card').evaluate(card => Math.abs(card.querySelector('.profile-card__layout-item--work .profile-card__detail')!.getBoundingClientRect().top - card.querySelector('.profile-card__layout-item--location .profile-card__detail')!.getBoundingClientRect().top))).toBeLessThan(.1);
-    expect(await page.locator('.profile-card').evaluate(card => Math.abs(card.querySelector('.profile-card__layout-item--work .profile-card__detail svg')!.getBoundingClientRect().top - card.querySelector('.profile-card__layout-item--location .profile-card__detail svg')!.getBoundingClientRect().top))).toBeLessThan(.1);
+    expect(await page.locator('.profile-card').evaluate(card => {
+      const work = card.querySelector('.profile-card__layout-item--work .profile-card__detail')!.getBoundingClientRect();
+      const location = card.querySelector('.profile-card__layout-item--location .profile-card__detail')!.getBoundingClientRect();
+      const workIcon = card.querySelector('.profile-card__layout-item--work .profile-card__detail svg')!.getBoundingClientRect();
+      const locationIcon = card.querySelector('.profile-card__layout-item--location .profile-card__detail svg')!.getBoundingClientRect();
+      // The unspaced location uses a full row when its whole word cannot fit beside work.
+      return location.top >= work.bottom - .1 || (Math.abs(work.top - location.top) < .1 && Math.abs(workIcon.top - locationIcon.top) < .1);
+    })).toBe(true);
   }
 });

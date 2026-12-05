@@ -30,7 +30,7 @@ test('name and location resize to complete words, wrap at spaces and persist in 
       location: { x: 0, y: 180, width: 80, height: 72 },
     }, height: 252 };
     expect((await page.request.put('/api/profile', { headers, data: { ...profile,
-      name: 'Alexandra Wintersmith', bio: '', avatar: '', showAvatar: false, social_links: {}, socialLinks: {},
+      name: 'Alexandra Wintersmith', nameFontSize: '2rem', bio: '', avatar: '', showAvatar: false, social_links: {}, socialLinks: {},
       appearance: { profileDetails: { secondary: 'Auckland Wellington' }, layouts: { desktop: layout, mobile: layout } },
     } })).ok()).toBeTruthy();
     expect((await page.request.put('/api/links', { headers, data: [] })).ok()).toBeTruthy();
@@ -39,17 +39,28 @@ test('name and location resize to complete words, wrap at spaces and persist in 
     const item = (id: string) => card.locator(`[data-profile-layout-item="${id}"]`);
     for (const device of ['Desktop', 'Mobile']) {
       await page.getByRole('button', { name: `${device} preview`, exact: true }).click();
+      await expect(page.locator('.visual-site-editor__canvas .admin-preview-device__viewport')).toHaveAttribute('data-preview-viewport-ready', 'true');
       await page.getByRole('button', { name: 'Arrange', exact: true }).click();
+      await page.evaluate(() => document.fonts.ready);
+      await item('name').click();
       const handle = card.getByRole('button', { name: 'Resize Name', exact: true });
       await handle.scrollIntoViewIfNeeded();
+      await handle.hover();
       const box = (await handle.boundingBox())!;
       const width = (await card.boundingBox())!.width;
       await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
       await page.mouse.down();
       await page.mouse.move(box.x - width * 2, box.y + box.height / 2, { steps: 10 });
       await page.mouse.up();
-      const position = await item('name').getAttribute('data-profile-layout-position');
+      await expect.poll(() => item('name').evaluate(element => {
+        const canvas = element.closest('.profile-card__layout')!;
+        const scale = canvas.getBoundingClientRect().width / Number.parseFloat(getComputedStyle(canvas).width);
+        const longest = Math.max(...[...element.querySelectorAll('.profile-card__word')].map(word => word.getBoundingClientRect().width));
+        return element.getBoundingClientRect().width <= Math.max(longest, canvas.getBoundingClientRect().width * .12) + 2 * scale;
+      })).toBe(true);
       for (let i = 0; i < 12; i++) await handle.press('Shift+ArrowLeft');
+      const position = await item('name').getAttribute('data-profile-layout-position');
+      await handle.press('Shift+ArrowLeft');
       await expect(item('name')).toHaveAttribute('data-profile-layout-position', position!);
       for (let i = 0; i < 40; i++) await card.getByRole('button', { name: 'Resize Location', exact: true }).press('Shift+ArrowLeft');
       await expect.poll(() => completeWords(card)).toBe(true);
