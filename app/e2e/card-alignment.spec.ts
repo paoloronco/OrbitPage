@@ -40,6 +40,37 @@ const blocks = (alignment: LinkData['alignment']) => examples.map((example, inde
   ...example,
 } as LinkData));
 
+test('large icons leave readable text in centered narrow link and text cards', async ({ page }) => {
+  await page.addInitScript(() => {
+    const links = [
+      { id: 'large-image', type: 'link', icon: '/brand/orbitpage-mark-192.png', iconType: 'image' },
+      { id: 'large-emoji', type: 'link', icon: '📁', iconType: 'emoji' },
+      { id: 'large-text', type: 'text', icon: '📁', iconType: 'emoji', content: 'Fictional readable details.' },
+    ].map(link => ({ ...link, title: 'Fictional narrow card', description: 'Useful fictional details.', alignment: 'center', iconSize: 96, url: 'https://example.invalid', hideUrl: true, isActive: true }));
+    const layout = (mobile: boolean) => ({ positions: Object.fromEntries(links.map((link, index) => [link.id, {
+      x: 0, y: index * 504, width: mobile ? 30 : [14, 20, 24][index], height: 480,
+    }])), height: 1488 });
+    (window as unknown as { __ORBITPAGE_STATIC_SNAPSHOT__: unknown }).__ORBITPAGE_STATIC_SNAPSHOT__ = {
+      page: { profile: { name: '', bio: '', avatar: '', showAvatar: false, appearance: { cardLayouts: { desktop: layout(false), mobile: layout(true) } } }, links, theme: {}, branding: { showOrbitPageBadge: false } },
+      consentConfig: { mode: 'disabled', enabled: false },
+    };
+  });
+  await page.goto('/');
+  await expect(page.locator('[data-card-layout-item]')).toHaveCount(3);
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect.poll(() => page.locator('[data-card-layout-item]').evaluateAll(cards => cards.every(card => {
+      const surface = card.querySelector('.glass-card')!, copy = card.querySelector('.public-block-copy')!;
+      const icon = card.querySelector('[data-block-icon]')!.getBoundingClientRect();
+      const text = copy.getBoundingClientRect(), bounds = surface.getBoundingClientRect();
+      return text.width > 10 && Math.abs((text.left + text.right - bounds.left - bounds.right) / 2) <= .1
+        && Math.abs(icon.width - icon.height) <= .1
+        && surface.scrollWidth <= surface.clientWidth + 1 && surface.scrollHeight <= surface.clientHeight + 1;
+    }))).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+});
+
 test('mobile link icons and navigation stay on compact horizontal rows', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addInitScript(() => {

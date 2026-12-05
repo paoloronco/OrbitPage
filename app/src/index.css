@@ -7050,7 +7050,7 @@ html[dir="rtl"] .admin-dashboard-language select { padding: 0 0 0 15px; }
 }
 
 .public-link-card__header:has([data-card-content-layout-item="icon"]) {
-  --public-link-icon-slot: var(--public-icon-size, 32px);
+  --public-link-icon-slot: min(var(--public-icon-size, 32px), 30cqi);
   --public-link-leading-slot: calc(var(--public-link-icon-slot) + .75rem);
 }
 
@@ -7078,7 +7078,15 @@ html[dir="rtl"] .admin-dashboard-language select { padding: 0 0 0 15px; }
 }
 
 .public-link-card__row [data-block-icon] {
+  --public-link-rendered-icon-size: min(var(--public-icon-size, 32px), 30cqi);
+  width: var(--public-link-rendered-icon-size);
+  height: var(--public-link-rendered-icon-size);
   max-width: 100%;
+}
+
+.public-link-card__row [data-block-icon] > span {
+  font-size: calc(var(--public-link-rendered-icon-size) * .85);
+  line-height: var(--public-link-rendered-icon-size);
 }
 
 .public-link-card__row > .public-block-copy {
@@ -7099,6 +7107,10 @@ html[dir="rtl"] .admin-dashboard-language select { padding: 0 0 0 15px; }
 }
 
 @container (max-width: 120px) {
+  .public-link-card__row [data-block-icon] {
+    --public-link-rendered-icon-size: min(var(--public-icon-size, 32px), 100cqi);
+  }
+
   .public-link-card__row {
     grid-template-columns: minmax(0, 1fr);
     justify-items: var(--public-block-align, start);
