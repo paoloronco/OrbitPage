@@ -39,7 +39,7 @@ Select **Arrange** (the pencil button) in a desktop browser to move or resize wh
 
 #### Move and resize content cards
 
-Card edges and rows snap automatically within 8 pixels. Adjacent cards offer a 24px gap and a small width adjustment when needed to fit; hold Alt while dragging for free placement. Arrow keys adjust by one pixel, or ten with Shift. Escape cancels the current drag.
+Card edges and rows snap automatically within 8 pixels. Whole cards keep at least 24px of vertical space wherever their horizontal ranges overlap, leaving room for their rounded edges and Arrange handles. Larger saved gaps and independent columns are preserved. The gutter remains in place after dragging, resizing, text wrapping and saving, and matches the public page. Adjacent columns offer a small width adjustment when needed to fit; hold Alt while dragging for free placement. Arrow keys adjust by one pixel, or ten with Shift. Escape cancels the current drag.
 
 Card text wraps and the card grows to keep it readable. Content cards can be narrowed to 12% of the desktop canvas or 24% of the mobile canvas; saved compact widths stay independent for each device. Existing vertical gaps are preserved when text needs more height. Icons, titles, descriptions and URLs use the automatic card layout; choose Left, Center or Right in the card's **Alignment** setting. Old saved text coordinates are ignored.
 
@@ -61,7 +61,7 @@ Resizing the whole profile card vertically sets its minimum height; longer conte
 
 Dragging a card into an occupied area moves intersecting neighbors down with a 24px gap. Cards in the same vertical column exchange order as the dragged card crosses their centers, closing the vacated slot. Independent columns and larger existing gaps remain unchanged. Narrowing a description grows its card and makes room below it. Pointer, touch and keyboard changes all prevent overlap.
 
-Escape or a cancelled touch restores the entire arrangement. A gesture can continue through occupied space without releasing the handle. Only the page's storage limits can reject a move, with a **Change not applied: layout limit reached** notice; an invalid final drop keeps the previous arrangement. Existing overlapping layouts are repaired at render time without rewriting saved data. No per-page reset is required.
+Escape or a cancelled touch restores the entire arrangement. A gesture can continue through occupied space without releasing the handle. Only the page's storage limits can reject a move, with a **Change not applied: layout limit reached** notice; an invalid final drop keeps the previous arrangement. Existing touching or overlapping layouts are repaired at render time without rewriting saved data. No per-page reset is required.
 
 | Control | Behavior |
 | --- | --- |

@@ -7,8 +7,71 @@ const separated = (canvas: Locator) => canvas.locator('[data-card-layout-item]')
   return rects.every((a, i) => rects.every((b, j) => i === j || a.right <= b.left + .1 || a.left >= b.right - .1 || a.bottom <= b.top + .1 || a.top >= b.bottom - .1));
 });
 
+test('touching saved cards keep their surfaces and editing handles separated after resize and save', async ({ page }) => {
+  test.setTimeout(120_000);
+  page.setDefaultTimeout(10_000);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1440, height: 980 });
+  await openAuthenticatedAdmin(page);
+  const restore = await preservePageData(page);
+  const ids = ['first', 'second', 'third'];
+  const clearGutters = (canvas: Locator, controls = false) => canvas.evaluate((root, { ids, controls }) => {
+    const scale = root.getBoundingClientRect().width / Number.parseFloat(getComputedStyle(root).width);
+    return ids.slice(1).every((id, index) => {
+      const previous = root.querySelector(`[data-card-layout-item="${ids[index]}"] .glass-card`)!.getBoundingClientRect();
+      const current = root.querySelector(`[data-card-layout-item="${id}"]`)!;
+      const surface = current.querySelector('.glass-card')!.getBoundingClientRect();
+      const handle = current.querySelector('.page-card-layout__grip')?.getBoundingClientRect();
+      return (surface.top - previous.bottom) / scale >= 23.9
+        && (!controls || Boolean(handle && handle.top >= previous.bottom - .1));
+    });
+  }, { ids, controls });
+  try {
+    const { token } = await (await page.request.post('/api/auth/login', { data: { password: E2E_ADMIN_PASSWORD } })).json();
+    const headers = { Authorization: `Bearer ${token}` };
+    const profile = await (await page.request.get('/api/profile', { headers })).json();
+    const layout = { positions: {
+      first: { x: 0, y: 0, width: 100, height: 100 },
+      second: { x: 0, y: 100, width: 100, height: 80 },
+      third: { x: 0, y: 180, width: 100, height: 80 },
+    }, height: 260 };
+    expect((await page.request.put('/api/profile', { headers, data: { ...profile, name: '', bio: '', avatar: '', showAvatar: false, socialLinks: {}, social_links: {},
+      appearance: { cardLayouts: { desktop: layout, mobile: layout } },
+    } })).ok()).toBeTruthy();
+    expect((await page.request.put('/api/links', { headers, data: ids.map((id, index) => ({
+      id, type: 'link', title: index ? 'Example resource' : 'Example browser extension session helper',
+      icon: index ? '📁' : '/brand/orbitpage-mark-192.png', iconType: index ? 'emoji' : 'image',
+      url: 'https://example.invalid', isActive: true,
+    })) })).ok()).toBeTruthy();
+    await page.reload();
+    const canvas = page.locator('.visual-site-editor__canvas .public-card-stack--layout');
+    for (const device of ['Desktop', 'Mobile']) {
+      await page.getByRole('button', { name: `${device} preview`, exact: true }).click();
+      await page.getByRole('button', { name: 'Arrange', exact: true }).click();
+      await expect.poll(() => clearGutters(canvas, true)).toBe(true);
+      const unchanged = await (await page.request.get('/api/profile', { headers })).json();
+      expect(unchanged.appearance.cardLayouts[device.toLowerCase()].positions.second.y).toBe(100);
+      await canvas.getByRole('button', { name: /^Resize card Example browser/ }).press('Shift+ArrowDown');
+      await expect.poll(() => clearGutters(canvas, true)).toBe(true);
+      await saveEditorChanges(page);
+      const saved = await (await page.request.get('/api/profile', { headers })).json();
+      const positions = saved.appearance.cardLayouts[device.toLowerCase()].positions;
+      for (let i = 1; i < ids.length; i++) expect(positions[ids[i]].y - positions[ids[i - 1]].y - positions[ids[i - 1]].height).toBeGreaterThanOrEqual(24);
+      await page.reload();
+      await page.getByRole('button', { name: `${device} preview`, exact: true }).click();
+      await expect.poll(() => clearGutters(canvas)).toBe(true);
+    }
+    await page.goto('/');
+    for (const width of [1440, 768, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect.poll(() => clearGutters(page.locator('.public-card-stack--layout'))).toBe(true);
+    }
+  } finally { await restore(); }
+});
+
 for (const wrapping of [false, true]) test(`Arrange ${wrapping ? 'narrows descriptions and makes room' : 'reorders occupied rows and cancels atomically'}`, async ({ page, browserName }) => {
   test.setTimeout(120_000);
+  page.setDefaultTimeout(10_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 1440, height: 980 });
   await openAuthenticatedAdmin(page);
@@ -53,11 +116,11 @@ for (const wrapping of [false, true]) test(`Arrange ${wrapping ? 'narrows descri
       } else {
         await expect.poll(async () => (await positions(canvas)).third[1]).toBe(0);
         const reordered = await positions(canvas);
-        expect(reordered.first[1]).toBe(reordered.third[1] + reordered.third[3]);
-        expect(reordered.second[1]).toBe(reordered.first[1] + reordered.first[3]);
+        expect(reordered.first[1]).toBe(reordered.third[1] + reordered.third[3] + 24);
+        expect(reordered.second[1]).toBe(reordered.first[1] + reordered.first[3] + 24);
         for (let i = 0; i < 3; i++) await canvas.getByRole('button', { name: 'Resize card third', exact: true }).press('Shift+ArrowDown');
         const resized = await positions(canvas);
-        expect(resized.first[1]).toBe(resized.third[1] + resized.third[3]);
+        expect(resized.first[1]).toBe(resized.third[1] + resized.third[3] + 24);
         if (device === 'Mobile' && browserName === 'chromium') {
           const cdp = await page.context().newCDPSession(page);
           const box = (await handle.boundingBox())!;

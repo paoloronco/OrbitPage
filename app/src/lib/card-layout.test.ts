@@ -8,6 +8,24 @@ const cards = [
 ];
 
 describe("responsive card layout", () => {
+  it("keeps a minimum vertical gutter around touching whole cards and measured growth", () => {
+    const layout = { height: 260, positions: {
+      first: { x: 0, y: 0, width: 50, height: 100 },
+      second: { x: 0, y: 100, width: 50, height: 80 },
+      third: { x: 0, y: 180, width: 50, height: 80 },
+      side: { x: 60, y: 100, width: 40, height: 80 },
+    } };
+    const fitted = fitCardLayoutHeights(layout, {}, true, false, 24);
+    expect(fitted.positions.second.y).toBe(124);
+    expect(fitted.positions.third.y).toBe(228);
+    expect(fitted.positions.side).toEqual(layout.positions.side);
+    expect(fitCardLayoutHeights(fitted, {}, true, false, 24)).toEqual(fitted);
+    const grown = fitCardLayoutHeights(layout, { first: 130 }, true, false, 24);
+    expect(grown.positions.second.y).toBe(154);
+    expect(grown.positions.third.y).toBe(258);
+    expect(layout.positions.second.y).toBe(100);
+    expect(fitCardLayoutHeights(layout, {}).positions.second.y).toBe(100);
+  });
   it("keeps compact content widths below the old limits without narrowing the profile", () => {
     for (const viewport of ['desktop', 'mobile'] as const) {
       const width = viewport === 'desktop' ? 14 : 30;

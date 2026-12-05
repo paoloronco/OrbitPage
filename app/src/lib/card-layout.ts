@@ -29,7 +29,7 @@ export type NormalizedCardLayout = {
 };
 export type CardLayoutGuides = { x?: number; y?: number };
 
-const CARD_GAP = 24;
+export const CARD_GAP = 24;
 const LEGACY_PROFILE_CARD_LAYOUT_ID = "__orbitpage_profile__";
 
 export const PROFILE_CARD_LAYOUT_ID = ORBITPAGE_PROFILE_CARD_LAYOUT_ID;
@@ -286,7 +286,7 @@ export function moveMobileCard(
 }
 
 // Preserve saved gaps and columns; repair older overlapping layouts without changing saved data.
-export function fitCardLayoutHeights(layout: NormalizedCardLayout, heights: Record<string, number>, moveFollowing = true, fitProfileHeight = false): NormalizedCardLayout {
+export function fitCardLayoutHeights(layout: NormalizedCardLayout, heights: Record<string, number>, moveFollowing = true, fitProfileHeight = false, minimumGap = 0): NormalizedCardLayout {
   const positions: Record<string, CardLayoutRect> = {};
   const ordered = Object.entries(layout.positions).sort(([, a], [, b]) => a.y - b.y);
   for (const [id, rect] of ordered) {
@@ -309,7 +309,8 @@ export function fitCardLayoutHeights(layout: NormalizedCardLayout, heights: Reco
     const fitted = { ...rect, y: rect.y + (growth ?? 0), height };
     if (moveFollowing) {
       for (const previous of Object.values(positions).sort((a, b) => a.y - b.y)) {
-        if (overlaps(fitted, previous)) fitted.y = previous.y + previous.height + CARD_GAP;
+        const clearance = { ...previous, y: previous.y - minimumGap, height: previous.height + minimumGap * 2 };
+        if (overlaps(fitted, clearance)) fitted.y = previous.y + previous.height + Math.max(CARD_GAP, minimumGap);
       }
     }
     positions[id] = fitted;

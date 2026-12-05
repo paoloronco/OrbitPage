@@ -17,6 +17,7 @@ import { PublicBlockRenderer } from "./PublicBlockRenderer";
 import type { PublicEditorTarget } from "./PublicView";
 import {
   alignCardLayoutRect,
+  CARD_GAP,
   hasCardLayoutOverlap,
   fitCardLayoutHeights,
   reflowLayoutItem,
@@ -148,7 +149,7 @@ export function PublicCardLayout({
   const useFreeLayout = layoutEditing || Boolean(rawLayout);
   const activeLayout = useMemo(() => {
     const fitted = fitCardLayoutHeights(
-      layoutEditing ? normalizeCardLayout(workingLayout, layoutCards, viewport) : savedLayout, heights, true, hasProfileCard,
+      layoutEditing ? normalizeCardLayout(workingLayout, layoutCards, viewport) : savedLayout, heights, true, hasProfileCard, CARD_GAP,
     );
     // Discard unused saved canvas space; keep the canvas stable during a drag.
     if (!activeCard) fitted.height = Math.max(48, ...Object.values(fitted.positions).map(rect => rect.y + rect.height));
@@ -239,7 +240,7 @@ export function PublicCardLayout({
     if (gesture.mode === "resize") candidate.width = Math.min(candidate.width, 100 - candidate.x);
     const next = reflowLayoutItem(fitCardLayoutHeights(
       updateCardLayoutItem(gesture.layout, layoutCards, viewport, gesture.cardId, candidate, gesture.mode), heights, false, hasProfileCard,
-    ), gesture.cardId, 0, 4_000, gesture.mode === "move" ? gesture.startRect : undefined);
+    ), gesture.cardId, CARD_GAP, 4_000, gesture.mode === "move" ? gesture.startRect : undefined);
     gesture.rejected = !next;
     if (!next) {
       setGuides({});
@@ -302,7 +303,7 @@ export function PublicCardLayout({
       if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
       return;
     }
-    const completed = reflowLayoutItem(fitCardLayoutHeights(latestLayoutRef.current, measureCardHeights(event.currentTarget), false, hasProfileCard), gesture.cardId, 0);
+    const completed = reflowLayoutItem(fitCardLayoutHeights(latestLayoutRef.current, measureCardHeights(event.currentTarget), true, hasProfileCard, CARD_GAP), gesture.cardId, CARD_GAP);
     const rejected = gesture.rejected || !completed;
     const next = rejected ? gesture.layout : normalizeCardLayout(completed, layoutCards, viewport);
     resetGesture();
@@ -343,10 +344,10 @@ export function PublicCardLayout({
       : { ...rect, x: rect.x + dx, y: rect.y + dy };
     const proposed = reflowLayoutItem(fitCardLayoutHeights(
       updateCardLayoutItem(activeLayout, layoutCards, viewport, cardId, candidate, mode), heights, false, hasProfileCard,
-    ), cardId, 0);
+    ), cardId, CARD_GAP);
     if (!proposed) { warnOverlap(); return; }
     flushSync(() => applyWorkingLayout(proposed));
-    const measured = reflowLayoutItem(fitCardLayoutHeights(proposed, measureCardHeights(canvasRef.current), false, hasProfileCard), cardId, 0);
+    const measured = reflowLayoutItem(fitCardLayoutHeights(proposed, measureCardHeights(canvasRef.current), true, hasProfileCard, CARD_GAP), cardId, CARD_GAP);
     if (!measured) {
       applyWorkingLayout(activeLayout);
       warnOverlap();

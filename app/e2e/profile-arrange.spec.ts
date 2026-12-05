@@ -232,7 +232,13 @@ test('profile arrangement closes visual gaps without pushing the name and keeps 
     const handleBounds = (await card.getByRole('button', { name: 'Resize Name', exact: true }).boundingBox())!;
     expect(handleBounds.width).toBeGreaterThanOrEqual(27);
     expect(handleBounds.height).toBeGreaterThanOrEqual(27);
-    const originalNameTop = (await item('name').boundingBox())!.y;
+    // Keep the name's anchor inside the profile independent of page scrolling or recentering.
+    const nameTop = () => card.evaluate(card => {
+      const canvas = card.querySelector('.profile-card__layout')!;
+      const scale = canvas.getBoundingClientRect().width / Number.parseFloat(getComputedStyle(canvas).width);
+      return (card.querySelector('[data-profile-layout-item="name"]')!.getBoundingClientRect().top - canvas.getBoundingClientRect().top) / scale;
+    });
+    const originalNameTop = await nameTop();
     const moveBeneath = async (id: string, preceding: string) => {
       const bounds = (await item(id).boundingBox())!;
       const bottom = await item(preceding).locator('.profile-card__layout-content > *').evaluate(e => e.getBoundingClientRect().bottom);
@@ -243,7 +249,7 @@ test('profile arrangement closes visual gaps without pushing the name and keeps 
       await page.mouse.up();
     };
     await moveBeneath('work', 'name');
-    await expect.poll(async () => (await item('name').boundingBox())!.y).toBeCloseTo(originalNameTop, 1);
+    await expect.poll(nameTop).toBeCloseTo(originalNameTop, 1);
     const gap = async (id: string, previous: string) => card.evaluate((card, { id, previous }) => {
       const after = card.querySelector(`[data-profile-layout-item="${id}"]`)!.getBoundingClientRect();
       const before = card.querySelector(`[data-profile-layout-item="${previous}"] .profile-card__layout-content > *`)!.getBoundingClientRect();
@@ -255,7 +261,7 @@ test('profile arrangement closes visual gaps without pushing the name and keeps 
     await moveBeneath('socials', 'work');
     expect(await gap('socials', 'work')).toBeGreaterThanOrEqual(-1);
     expect(await gap('socials', 'work')).toBeLessThanOrEqual(10);
-    await expect.poll(async () => (await item('name').boundingBox())!.y).toBeCloseTo(originalNameTop, 1);
+    await expect.poll(nameTop).toBeCloseTo(originalNameTop, 1);
     await expect(page.locator('.page-layout-overlap-warning')).toBeHidden();
     await page.screenshot({ path: test.info().outputPath('compact-profile-arrangement.png') });
     await saveEditorChanges(page);
