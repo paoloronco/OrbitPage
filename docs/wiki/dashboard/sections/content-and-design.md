@@ -8,7 +8,7 @@ Edit your public identity, content blocks, menu, additional pages and appearance
 2. Add and arrange the main-page blocks in **Content > Link**.
 3. Add a menu or additional pages if needed.
 4. Set colors, fonts, and background in **Theme**.
-5. Save each workspace, then open **Public page** and check the result at mobile and desktop widths.
+5. Select **Save** to keep pending Page, Content and Theme changes together, then open **Public page** and check the result at mobile and desktop widths.
 
 The dashboard preview uses the public renderer, but the public URL is the final check for browser metadata, external embeds, consent behavior, and public navigation.
 

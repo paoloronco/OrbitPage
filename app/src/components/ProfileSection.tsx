@@ -248,7 +248,7 @@ export const ProfileSection = ({
   const profileBorderWidth = draft.appearance?.cardBorderWidth ?? 1;
   const profileShadowOpacity = draft.appearance?.cardShadowOpacity ?? theme.cardShadow.opacity;
   const isDirty = useMemo(
-    () => JSON.stringify(draft) !== JSON.stringify(profile) || Boolean(pendingLogoFile || pendingFaviconFile || pendingCardBackgroundFile),
+    () => !draftsEqual(draft, profile) || Boolean(pendingLogoFile || pendingFaviconFile || pendingCardBackgroundFile),
     [draft, pendingCardBackgroundFile, pendingFaviconFile, pendingLogoFile, profile],
   );
 

@@ -46,6 +46,11 @@ test('one Save keeps profile, both responsive arrangements and edits to multiple
       expect.objectContaining({ id: 'one', title: 'Edited one', alignment: 'right' }),
       expect.objectContaining({ id: 'two', title: 'Edited two', alignment: 'right' }),
     ]));
+    await expect(contentSaveButton(page)).toBeHidden();
+    await openAdminSection(page, 'Theme');
+    await openAdminSection(page, 'Page');
+    await expect(page.locator('#profile-name')).toHaveValue('All edits retained');
+    await expect(contentSaveButton(page)).toBeHidden();
     await page.locator('.admin-profile-saved-notice').getByRole('button', { name: 'Revert', exact: true }).click();
     await expect.poll(async () => (await (await page.request.get('/api/profile')).json()).name).toBe('Saved baseline');
     expect(await (await page.request.get('/api/links')).json()).toEqual(expect.arrayContaining([
@@ -155,16 +160,33 @@ test('screen navigation preserves drafts and returning after Save shows the same
   const restore = await fixture(page);
   try {
     await page.locator('#profile-name').fill('Draft across screens');
+    for (const [device, moves] of [['Desktop', 1], ['Mobile', 2]] as const) {
+      await page.getByRole('button', { name: `${device} preview`, exact: true }).click();
+      await page.getByRole('button', { name: 'Arrange', exact: true }).click();
+      for (let i = 0; i < moves; i++) await page.locator('.visual-site-editor__canvas').getByRole('button', { name: 'Move Name', exact: true }).press('Shift+ArrowDown');
+      await page.getByRole('button', { name: 'Done', exact: true }).click();
+    }
     await openAdminSection(page, 'Theme');
     await openAdminSection(page, 'Page');
     await expect(page.locator('#profile-name')).toHaveValue('Draft across screens');
     await saveEditorChanges(page);
+    await expect(contentSaveButton(page)).toBeHidden();
+    const positions: Record<string, string | null> = {};
+    for (const device of ['Desktop', 'Mobile']) {
+      await page.getByRole('button', { name: `${device} preview`, exact: true }).click();
+      positions[device] = await page.locator('.visual-site-editor__canvas [data-profile-layout-item="name"]').getAttribute('data-profile-layout-position');
+    }
     await openAdminSection(page, 'Theme');
     await openAdminSection(page, 'Page');
     await expect(page.locator('#profile-name')).toHaveValue('Draft across screens');
     await expect(page.locator('.visual-site-editor__canvas').getByText('Draft across screens', { exact: true })).toBeVisible();
     await page.reload();
     await expect(page.locator('#profile-name')).toHaveValue('Draft across screens');
+    await expect(contentSaveButton(page)).toBeHidden();
+    for (const device of ['Desktop', 'Mobile']) {
+      await page.getByRole('button', { name: `${device} preview`, exact: true }).click();
+      await expect(page.locator('.visual-site-editor__canvas [data-profile-layout-item="name"]')).toHaveAttribute('data-profile-layout-position', positions[device]!);
+    }
   } finally { await restore(); }
 });
 

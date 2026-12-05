@@ -1,7 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { clearSubmittedDrafts, rebaseDraft, rebaseLinkDrafts, rebaseLinkPreviews } from './editor-draft-state';
+import { clearSubmittedDrafts, draftsEqual, rebaseDraft, rebaseLinkDrafts, rebaseLinkPreviews } from './editor-draft-state';
 
 describe('saved editor snapshots', () => {
+  it('ignores reordered layout keys while retaining meaningful layout and card-order changes', () => {
+    const before = { name: 'Page', appearance: { layouts: { desktop: { positions: { name: { x: 0, y: 8 }, work: { x: 0, y: 100 } } } } } };
+    const reordered = { appearance: { layouts: { desktop: { positions: { work: { y: 100, x: 0 }, name: { y: 8, x: 0 } } } } }, name: 'Page', avatar: undefined };
+    expect(draftsEqual(before, reordered)).toBe(true);
+    expect(rebaseDraft(before, reordered, { ...before, name: 'Canonical page' }).name).toBe('Canonical page');
+    expect(draftsEqual(before, { ...before, name: 'Changed' })).toBe(false);
+    expect(draftsEqual({ y: 8 }, { y: 16 })).toBe(false);
+    expect(draftsEqual(['one', 'two'], ['two', 'one'])).toBe(false);
+    expect(draftsEqual([], {})).toBe(false);
+  });
+
   it('accepts uploaded paths while retaining a later bio and both viewport layouts', () => {
     const before = { avatar: 'blob:logo', bio: '', appearance: { layouts: { desktop: { y: 8 }, mobile: { y: 16 } } } };
     const current = { ...before, bio: 'Typed while saving', appearance: { layouts: { desktop: { y: 8 }, mobile: { y: 24 } } } };

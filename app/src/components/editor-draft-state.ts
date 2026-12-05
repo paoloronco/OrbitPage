@@ -1,7 +1,19 @@
 import type { LinkData } from './LinkCard';
 
-export const draftsEqual = (left: unknown, right: unknown) => JSON.stringify(left) === JSON.stringify(right);
 const record = (value: unknown): value is Record<string, unknown> => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+
+/** JSON object key order is not a draft change; array order remains meaningful. */
+export function draftsEqual(left: unknown, right: unknown): boolean {
+  if (left === right) return true;
+  if (Array.isArray(left) && Array.isArray(right)) {
+    return left.length === right.length && left.every((value, index) => draftsEqual(value, right[index]));
+  }
+  if (record(left) && record(right)) {
+    const keys = new Set([...Object.keys(left), ...Object.keys(right)]);
+    return [...keys].every(key => draftsEqual(left[key], right[key]));
+  }
+  return false;
+}
 
 /** Apply a saved response without replacing changes made since its snapshot. */
 export function rebaseDraft<T>(baseline: T, current: T, saved: T): T {
