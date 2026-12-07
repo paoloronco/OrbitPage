@@ -54,12 +54,16 @@ const OrbitPageProfileLayoutSpansSchema = z.object(
   ) as Record<OrbitPageProfileLayoutItem, z.ZodOptional<z.ZodUnion<[z.ZodLiteral<1>, z.ZodLiteral<2>]>>>
 ).strict();
 
-const OrbitPageProfileLayoutRectSchema = z.object({
+const profileLayoutRectSchema = (minimumWidth: number) => z.object({
   x: z.number().finite().min(0).max(100),
   y: z.number().finite().min(0).max(1_600),
-  width: z.number().finite().min(12).max(100),
+  width: z.number().finite().min(minimumWidth).max(100),
   height: z.number().finite().min(24).max(600)
 }).strict().refine((rect) => rect.x + rect.width <= 100.01, "Profile layout items must stay inside the canvas.");
+const OrbitPageProfileLayoutRectSchema = profileLayoutRectSchema(12);
+// Images have an absolute pixel minimum in the renderer; 56px can be less than
+// 12% of a desktop canvas. Text keeps its existing percentage minimum.
+const OrbitPageProfileAvatarRectSchema = profileLayoutRectSchema(1);
 
 const OrbitPageCardLayoutRectSchema = z.object({
   x: z.number().finite().min(0).max(100),
@@ -70,7 +74,7 @@ const OrbitPageCardLayoutRectSchema = z.object({
 
 const OrbitPageProfileLayoutPositionsSchema = z.object(
   Object.fromEntries(
-    ORBITPAGE_PROFILE_LAYOUT_ITEMS.map((item) => [item, OrbitPageProfileLayoutRectSchema.optional()])
+    ORBITPAGE_PROFILE_LAYOUT_ITEMS.map((item) => [item, (item === 'avatar' ? OrbitPageProfileAvatarRectSchema : OrbitPageProfileLayoutRectSchema).optional()])
   ) as Record<OrbitPageProfileLayoutItem, z.ZodOptional<typeof OrbitPageProfileLayoutRectSchema>>
 ).strict();
 

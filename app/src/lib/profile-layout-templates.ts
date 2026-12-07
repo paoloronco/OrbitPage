@@ -26,8 +26,8 @@ export function createProfileLayoutTemplate(template: ProfileLayoutTemplate, pro
   const details = profile.appearance?.profileDetails;
   const socialCount = ORBITPAGE_SOCIAL_PLATFORMS.filter(id => resolveSafePublicHref(normalizeProfileSocialHref(id, profile.socialLinks?.[id] || ''))).length;
   const side = avatar && width >= 300 && template !== 'centered';
-  const avatarSize = Math.min(192, Math.max(width * .12, Math.min(template === 'compact' ? 72 : 112, width)));
-  const sideWidth = Math.max(width * .12, avatarSize);
+  const avatarSize = Math.min(template === 'compact' ? 72 : 112, width);
+  const sideWidth = avatarSize;
   const sideGap = side ? 16 : 0;
   const textWidth = side ? width - sideWidth - sideGap : width;
   const textX = side && template !== 'portrait-right' ? sideWidth + sideGap : 0;

@@ -741,6 +741,8 @@ export const AdminView = ({
       onProfilePreview={setPreviewProfile}
       onSaveStateChange={siteSave.registerProfile}
       onTemplateSaved={siteSave.recordSave}
+      layoutViewport={visualPreviewDevice}
+      arranging={visualLayoutEditing}
       profileLayoutCommand={visualProfileLayoutCommand}
       cardLayoutCommand={visualCardLayoutCommand}
       onEditingComplete={() => setVisualLayoutEditing(false)}

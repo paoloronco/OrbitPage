@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { openAuthenticatedAdmin, saveEditorChanges } from "./helpers";
+import { E2E_ADMIN_PASSWORD, openAuthenticatedAdmin, preservePageData, saveEditorChanges } from "./helpers";
 
 test("persists the profile image size and renders it exactly on the public page", async ({ browserName, page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -48,4 +48,44 @@ test("persists the profile image size and renders it exactly on the public page"
   await expect(page.getByRole("slider", { name: "Profile image size" })).toHaveAttribute("aria-valuenow", "192");
   await expect(border).not.toBeChecked();
   await expect(borderColor).toHaveCount(0);
+});
+
+test('Size updates the arranged image box after Reset and templates, including small images on wide canvases', async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 1600, height: 1000 });
+  await openAuthenticatedAdmin(page);
+  const restore = await preservePageData(page);
+  try {
+    const { token } = await (await page.request.post('/api/auth/login', { data: { password: E2E_ADMIN_PASSWORD } })).json();
+    const headers = { Authorization: `Bearer ${token}` };
+    const profile = await (await page.request.get('/api/profile', { headers })).json();
+    expect((await page.request.put('/api/profile', { headers, data: { ...profile,
+      name: 'Fictional layout check', avatar: '/brand/orbitpage-mark-192.png', showAvatar: true,
+      appearance: { avatarSize: 112, profileDetails: { primary: 'Designer', secondary: 'Turin' },
+        cardLayouts: { desktop: { positions: { 'orbitpage-profile': { x: 0, y: 0, width: 100, height: 400 } }, height: 400 } },
+      },
+    } })).ok()).toBe(true);
+    expect((await page.request.put('/api/links', { headers, data: [] })).ok()).toBe(true);
+    await page.reload();
+    const arrange = page.getByRole('button', { name: 'Arrange', exact: true });
+    const slider = page.getByRole('slider', { name: 'Profile image size', exact: true });
+    const image = page.locator('.visual-site-editor__canvas .profile-card__avatar');
+    const bounds = page.locator('.visual-site-editor__canvas [data-profile-layout-item="avatar"]');
+    for (const action of ['Reset profile arrangement', 'Compact']) {
+      await arrange.click();
+      await page.getByRole('button', { name: action, exact: true }).click();
+      if (action === 'Compact') await expect(page.getByText('Desktop arrangement saved.', { exact: true })).toBeVisible();
+      for (const size of [56, 192]) {
+        if (await arrange.isVisible()) await arrange.click();
+        await slider.press(size === 56 ? 'Home' : 'End');
+        await expect(slider).toHaveAttribute('aria-valuenow', String(size));
+        await expect.poll(() => image.evaluate(node => Number.parseFloat(getComputedStyle(node).height))).toBeCloseTo(size, 0);
+        expect(Number((await bounds.getAttribute('data-profile-layout-position'))!.split(',')[3])).toBe(size);
+        await saveEditorChanges(page);
+        await page.reload();
+        await expect(slider).toHaveAttribute('aria-valuenow', String(size));
+        await expect.poll(() => image.evaluate(node => Number.parseFloat(getComputedStyle(node).height))).toBeCloseTo(size, 0);
+      }
+    }
+  } finally { await restore(); }
 });

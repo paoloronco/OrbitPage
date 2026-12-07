@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 /* One stylesheet owns the cascade in both the self-hosted and embedded editor. */
 @import './components/profile-save-overlay.css';
+@import './components/profile-layout-templates.css';
 @import './components/menu-editor-redesign.css';
 @import './components/newsletter-workspace.css';
 @import './components/team-workspace.css';

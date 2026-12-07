@@ -51,19 +51,31 @@ const finite = (value: number | undefined, fallback: number) => Number.isFinite(
 
 export function fitProfileAvatar(rect: ProfileLayoutRect, canvasWidth: number): ProfileLayoutRect {
   if (!(canvasWidth > 0)) return rect;
-  const maximum = Math.min(192, (100 - rect.x) * canvasWidth / 100);
-  const minimum = Math.min(maximum, Math.max(56, canvasWidth * .12));
+  const maximum = Math.min(192, canvasWidth);
+  const minimum = Math.min(maximum, 56);
   const size = Math.round(clamp(Math.min(rect.width * canvasWidth / 100, rect.height), minimum, maximum));
-  return { ...rect, width: round(size / canvasWidth * 100), height: size };
+  const width = round(size / canvasWidth * 100);
+  return { ...rect, x: round(Math.min(rect.x, 100 - width)), width, height: size };
 }
 
 export function resizeProfileAvatar(rect: ProfileLayoutRect, dx: number, dy: number, canvasWidth: number): ProfileLayoutRect {
   if (!(canvasWidth > 0)) return rect;
   const delta = Math.abs(dx) >= Math.abs(dy) ? dx : dy;
   const maximum = Math.min(192, (100 - rect.x) * canvasWidth / 100);
-  const minimum = Math.min(maximum, Math.max(56, canvasWidth * .12));
-  const size = Math.round(clamp(rect.height + delta, minimum, maximum));
+  const minimum = Math.min(maximum, 56);
+  const size = Math.min(maximum, Math.round(clamp(rect.height + delta, minimum, maximum)));
   return { ...rect, width: round(size / canvasWidth * 100), height: size };
+}
+
+export function setProfileAvatarSize(layout: ProfileLayout, size: number, canvasWidth: number): NormalizedProfileLayout {
+  const normalized = normalizeProfileLayout(layout);
+  if (!(canvasWidth > 0)) return normalized;
+  const height = Math.min(canvasWidth, clamp(size, 56, 192));
+  const width = round(height / canvasWidth * 100);
+  return updateProfileLayoutItem(normalized, 'avatar', {
+    ...normalized.positions.avatar, width, height,
+    x: Math.min(normalized.positions.avatar.x, 100 - width),
+  });
 }
 
 export function snapProfileLayoutRect(rect: ProfileLayoutRect, mode: "move" | "resize", canvasWidth: number): ProfileLayoutRect {
@@ -73,13 +85,13 @@ export function snapProfileLayoutRect(rect: ProfileLayoutRect, mode: "move" | "r
     : { ...rect, width: snapX(rect.width), height: Math.round(rect.height / 8) * 8 };
 }
 
-function normalizeRect(candidate: Partial<ProfileLayoutRect> | undefined, fallback: ProfileLayoutRect): ProfileLayoutRect {
-  const width = round(clamp(finite(candidate?.width, fallback.width), 12, 100));
+function normalizeRect(candidate: Partial<ProfileLayoutRect> | undefined, fallback: ProfileLayoutRect, minimumWidth = 12): ProfileLayoutRect {
+  const width = round(clamp(finite(candidate?.width, fallback.width), minimumWidth, 100));
   return {
     x: round(clamp(finite(candidate?.x, fallback.x), 0, 100 - width)),
     y: Math.round(clamp(finite(candidate?.y, fallback.y), 0, 1_600)),
     width,
-    height: Math.round(clamp(finite(candidate?.height, fallback.height), 24, 600)),
+    height: (minimumWidth === 1 ? round : Math.round)(clamp(finite(candidate?.height, fallback.height), 24, 600)),
   };
 }
 
@@ -117,7 +129,7 @@ export function normalizeProfileLayout(layout?: ProfileLayout | null): Normalize
   const base = layout && !layout.positions ? migrateGridLayout(layout) : DEFAULT_PROFILE_LAYOUT;
   const positions = Object.fromEntries(ORBITPAGE_PROFILE_LAYOUT_ITEMS.map((item) => [
     item,
-    normalizeRect(layout?.positions?.[item], base.positions[item]),
+    normalizeRect(layout?.positions?.[item], base.positions[item], item === 'avatar' ? 1 : 12),
   ])) as NormalizedProfileLayout["positions"];
   const alignments = Object.fromEntries(ORBITPAGE_PROFILE_LAYOUT_ITEMS.map((item) => [
     item,
@@ -134,9 +146,13 @@ export function normalizeProfileLayout(layout?: ProfileLayout | null): Normalize
 export function normalizeVisibleProfileLayout(
   layout: ProfileLayout | null | undefined,
   visibleItems: ProfileLayoutItem[],
+  avatarSize?: number,
 ): NormalizedProfileLayout {
   const normalized = normalizeProfileLayout(layout);
   const visible = new Set(visibleItems);
+  if (!layout?.positions?.avatar && Number.isFinite(avatarSize)) {
+    normalized.positions.avatar = { ...normalized.positions.avatar, height: clamp(avatarSize!, 56, 192) };
+  }
 
   if (!layout?.positions) {
     const rows = [...new Set(ORBITPAGE_PROFILE_LAYOUT_ITEMS.filter((item) => visible.has(item))
@@ -164,9 +180,15 @@ export function fitVisibleProfileLayout(
   heights: Record<string, number>,
   minimumWidths: Record<string, number> = {},
   canvasWidth = 0,
+  fallbackAvatarSize?: number,
 ): NormalizedProfileLayout {
   const positions = Object.fromEntries(visibleItems.map(id => {
-    const rect = id === 'avatar' ? fitProfileAvatar(layout.positions[id], canvasWidth) : layout.positions[id];
+    const original = layout.positions[id];
+    const imageWidth = fallbackAvatarSize && canvasWidth > 0 ? fallbackAvatarSize / canvasWidth * 100 : 0;
+    const source = id === 'avatar' && imageWidth ? { ...original,
+      x: original.x + (original.width - imageWidth) / 2, width: imageWidth, height: fallbackAvatarSize!,
+    } : original;
+    const rect = id === 'avatar' ? fitProfileAvatar(source, canvasWidth) : source;
     const width = Math.min(100, Math.max(rect.width, minimumWidths[id] || 0));
     return [id, { ...rect, width, x: Math.min(rect.x, 100 - width) }];
   }));
@@ -221,7 +243,7 @@ export function updateProfileLayoutItem(
   rect: ProfileLayoutRect,
 ): NormalizedProfileLayout {
   const normalized = normalizeProfileLayout(layout);
-  const nextRect = normalizeRect(rect, normalized.positions[item]);
+  const nextRect = normalizeRect(rect, normalized.positions[item], item === 'avatar' ? 1 : 12);
   const positions = { ...normalized.positions, [item]: nextRect };
   const contentHeight = Math.max(...Object.values(positions).map((position) => position.y + position.height));
   return { positions, alignments: normalized.alignments, height: Math.round(clamp(Math.max(160, contentHeight), 160, 2_000)) };

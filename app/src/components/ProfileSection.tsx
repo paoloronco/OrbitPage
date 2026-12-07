@@ -40,7 +40,7 @@ import { RASTER_IMAGE_ACCEPT } from "@/lib/media-validation";
 import { optimizeImageForUpload } from "@/lib/image-upload";
 import type { ThemeConfig } from "@/lib/theme";
 import { resolveProfileSurfaceOpacity, type ProfileAppearance } from "@/lib/profile-appearance";
-import type { ProfileLayoutViewport } from "@/lib/profile-layout";
+import { setProfileAvatarSize, type ProfileLayout, type ProfileLayoutItem, type ProfileLayoutViewport } from "@/lib/profile-layout";
 import type { CardLayout } from "@/lib/card-layout";
 import { uploadApi } from "@/lib/api-client";
 import type { EditorSeoAccess } from "@/lib/editor-capabilities";
@@ -81,6 +81,8 @@ interface ProfileSectionProps {
   visualMode?: boolean;
   onSaveStateChange?: RegisterEditorSave;
   onTemplateSaved?: (undo: () => Promise<void>) => void;
+  layoutViewport?: ProfileLayoutViewport;
+  arranging?: boolean;
 }
 
 type ProfilePreset = NonNullable<ProfileAppearance["profilePreset"]>;
@@ -199,6 +201,8 @@ export const ProfileSection = ({
   onEditingComplete,
   onSaveStateChange,
   onTemplateSaved,
+  layoutViewport = 'desktop',
+  arranging = false,
   pageTypeEditable = true,
   visualMode = false,
 }: ProfileSectionProps) => {
@@ -216,6 +220,8 @@ export const ProfileSection = ({
   const [isReverting, setIsReverting] = useState(false);
   const [savedNotice, setSavedNotice] = useState<SavedProfileNotice | null>(null);
   const [uploadError, setUploadError] = useState<string | null>(null);
+  const [arrangedAvatarSize, setArrangedAvatarSize] = useState<number | null>(null);
+  const sectionRef = useRef<HTMLDivElement>(null);
   const logoInputRef = useRef<HTMLInputElement>(null);
   const faviconInputRef = useRef<HTMLInputElement>(null);
   const cardBackgroundInputRef = useRef<HTMLInputElement>(null);
@@ -225,6 +231,7 @@ export const ProfileSection = ({
   const latestDraftRef = useRef(draft);
   latestDraftRef.current = draft;
   const savedNoticeTimerRef = useRef<number | null>(null);
+  const avatarSize = arrangedAvatarSize ?? draft.appearance?.avatarSize ?? 112;
   const seoLocked = seoAccess === "none";
   const preset = PROFILE_PRESETS.find((item) => item.id === (draft.appearance?.profilePreset || "creator")) || PROFILE_PRESETS[0];
   const localPreset = (item: typeof PROFILE_PRESETS[number]) => item.id === "creator" ? {
@@ -264,6 +271,17 @@ export const ProfileSection = ({
   useEffect(() => {
     onProfilePreview?.(draft);
   }, [draft, onProfilePreview]);
+
+  useEffect(() => {
+    const image = sectionRef.current?.closest('.visual-site-editor')?.querySelector<HTMLElement>('.profile-card__layout .profile-card__avatar');
+    if (!image) { setArrangedAvatarSize(null); return; }
+    const measure = () => setArrangedAvatarSize(Math.round(Number.parseFloat(getComputedStyle(image).height)));
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(image);
+    return () => observer.disconnect();
+  }, [arranging, layoutViewport, draft.showAvatar, draft.appearance?.layout, draft.appearance?.layouts]);
 
   useEffect(() => {
     if (!consumeEditorCommand(profileLayoutCommand) || !profileLayoutCommand) return;
@@ -349,6 +367,31 @@ export const ProfileSection = ({
 
   const updateAppearance = (updates: Partial<ProfileAppearance>) => {
     setDraft((current) => ({ ...current, appearance: { ...current.appearance, ...updates } }));
+  };
+
+  const updateAvatarSize = (size: number) => {
+    // Measure the rendered sibling preview so both Size and Arrange operate on
+    // the same fitted geometry, including legacy layouts and preview scaling.
+    const canvas = sectionRef.current?.closest('.visual-site-editor')?.querySelector<HTMLElement>('.profile-card__layout');
+    const canvasWidth = canvas ? Number.parseFloat(getComputedStyle(canvas).width) : 0;
+    const positions: NonNullable<ProfileLayout['positions']> = {};
+    const alignments: NonNullable<ProfileLayout['alignments']> = {};
+    canvas?.querySelectorAll<HTMLElement>('[data-profile-layout-item]').forEach(element => {
+      const id = element.dataset.profileLayoutItem as ProfileLayoutItem;
+      const values = element.dataset.profileLayoutPosition?.split(',').map(Number);
+      if (!values || values.length !== 4 || !values.every(Number.isFinite)) return;
+      const [x, y, width, height] = values;
+      positions[id] = { x, y, width, height };
+      const alignment = element.dataset.profileLayoutAlign;
+      if (alignment === 'left' || alignment === 'center' || alignment === 'right') alignments[id] = alignment;
+    });
+    setDraft(current => ({ ...current, appearance: {
+      ...current.appearance,
+      avatarSize: size,
+      ...(positions.avatar && canvasWidth > 0 ? { layouts: { ...current.appearance?.layouts,
+        [layoutViewport]: setProfileAvatarSize({ positions, alignments }, size, canvasWidth),
+      } } : {}),
+    } }));
   };
 
   const updateProfileDetail = (key: "primary" | "secondary", value: string) => {
@@ -543,7 +586,7 @@ export const ProfileSection = ({
   };
 
   return (
-    <div className="admin-profile-section space-y-5" data-onboarding="profile-card">
+    <div ref={sectionRef} className="admin-profile-section space-y-5" data-onboarding="profile-card">
       <div className="admin-profile-workspace">
         <div className="admin-profile-flow">
           {pageTypeEditable && <section className="admin-profile-chapter">
@@ -611,8 +654,8 @@ export const ProfileSection = ({
                     </div>
 
                     <div className="admin-profile-slider-field max-w-full md:max-w-44">
-                      <div className="flex items-center justify-between gap-3"><Label htmlFor="profile-avatar-size" className="text-xs text-slate-600">{tr("Size", "Dimensione")}</Label><span className="text-xs font-semibold tabular-nums text-slate-600">{draft.appearance?.avatarSize ?? 112}px</span></div>
-                      <Slider id="profile-avatar-size" className="admin-profile-compact-slider mt-3" min={56} max={192} step={4} size="small" value={[draft.appearance?.avatarSize ?? 112]} valueLabelFormat={(avatarSize) => `${avatarSize}px`} onValueChange={([avatarSize]) => updateAppearance({ avatarSize })} aria-label={tr("Profile image size", "Dimensione immagine profilo")} />
+                      <div className="flex items-center justify-between gap-3"><Label htmlFor="profile-avatar-size" className="text-xs text-slate-600">{tr("Size", "Dimensione")}</Label><span className="text-xs font-semibold tabular-nums text-slate-600">{avatarSize}px</span></div>
+                      <Slider id="profile-avatar-size" className="admin-profile-compact-slider mt-3" min={56} max={192} step={4} size="small" value={[avatarSize]} valueLabelFormat={(size) => `${size}px`} onValueChange={([size]) => updateAvatarSize(size)} aria-label={tr("Profile image size", "Dimensione immagine profilo")} />
                     </div>
                     <div className="space-y-3 border-t border-slate-200 pt-4">
                       <div className="flex items-center justify-between gap-3"><p className="text-sm font-semibold">{tr("Image border", "Bordo immagine")}</p><Switch aria-label={tr("Image border", "Bordo immagine")} checked={draft.appearance?.avatarBorderEnabled !== false} onCheckedChange={(avatarBorderEnabled) => updateAppearance({ avatarBorderEnabled })} /></div>

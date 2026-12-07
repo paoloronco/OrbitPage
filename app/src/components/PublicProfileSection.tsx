@@ -159,7 +159,8 @@ export const PublicProfileSection = ({
     ...(profileDetails?.secondary ? ["location" as const] : []),
     ...(hasSocialLinks ? ["socials" as const] : []),
   ], [avatarVisible, displayName, hasSocialLinks, profileDetails?.primary, profileDetails?.secondary]);
-  const savedLayout = useMemo(() => normalizeVisibleProfileLayout(rawLayout, visibleLayoutItems), [rawLayout, visibleLayoutItems]);
+  const defaultAvatarSize = profile.appearance?.avatarSize ?? 112;
+  const savedLayout = useMemo(() => normalizeVisibleProfileLayout(rawLayout, visibleLayoutItems, defaultAvatarSize), [rawLayout, visibleLayoutItems, defaultAvatarSize]);
   const [workingLayout, setWorkingLayout] = useState(savedLayout);
   const [activeItem, setActiveItem] = useState<ProfileLayoutItem | null>(null);
   const [selectedItem, setSelectedItem] = useState<ProfileLayoutItem | null>(null);
@@ -177,7 +178,8 @@ export const PublicProfileSection = ({
   const minimumWidths = useMemo(() => Object.fromEntries(Object.entries(wordMetrics.items).map(([id, metrics]) => [id,
     wordMetrics.canvasWidth ? Math.min(100, Math.ceil((metrics.width + metrics.reserve + 1) / wordMetrics.canvasWidth * 10_000) / 100) : 12,
   ])), [wordMetrics]);
-  const layout = useMemo(() => fitVisibleProfileLayout(baseLayout, visibleLayoutItems, contentHeights, minimumWidths, wordMetrics.canvasWidth), [baseLayout, contentHeights, minimumWidths, visibleLayoutItems, wordMetrics.canvasWidth]);
+  const fallbackAvatarSize = rawLayout?.positions?.avatar ? undefined : defaultAvatarSize;
+  const layout = useMemo(() => fitVisibleProfileLayout(baseLayout, visibleLayoutItems, contentHeights, minimumWidths, wordMetrics.canvasWidth, fallbackAvatarSize), [baseLayout, contentHeights, minimumWidths, visibleLayoutItems, wordMetrics.canvasWidth, fallbackAvatarSize]);
   const compactNameMatch = layout.positions.name.width <= 50 && displayName.match(/^(.*)\s+(\S+)$/);
   const nameLines = compactNameMatch ? [compactNameMatch[1], compactNameMatch[2]] : [displayName];
 
@@ -311,7 +313,7 @@ export const PublicProfileSection = ({
     const itemElement = canvas?.querySelector<HTMLElement>(`[data-profile-layout-item="${item}"]`);
     const contentElement = itemElement?.querySelector<HTMLElement>(".profile-card__layout-content");
     return {
-      width: item === "avatar" && canvas ? Math.max(12, 56 / Number.parseFloat(getComputedStyle(canvas).width) * 100) : Math.max(12, minimumWidths[item] || 0),
+      width: item === "avatar" && canvas ? Math.max(1, 56 / Number.parseFloat(getComputedStyle(canvas).width) * 100) : Math.max(12, minimumWidths[item] || 0),
       height: item === "avatar" ? 56 : Math.max(24, measureProfileItemHeight(contentElement)),
     };
   };

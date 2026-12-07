@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { OrbitPageProfileLayoutSchema } from '@orbitpage/page-schema';
 import {
   DEFAULT_PROFILE_LAYOUT,
   normalizeProfileLayout,
@@ -10,9 +11,32 @@ import {
   snapProfileLayoutRect,
   resizeProfileAvatar,
   fitProfileAvatar,
+  setProfileAvatarSize,
 } from "./profile-layout";
 
 describe("profile layout", () => {
+  it('keeps the configured image size when entering Arrange before a custom image box exists', () => {
+    const base = normalizeVisibleProfileLayout(undefined, ['avatar', 'name'], 192);
+    expect(base.positions.name.y).toBe(208);
+    expect(fitVisibleProfileLayout(base, ['avatar', 'name'], {}, {}, 400, 192).positions.avatar).toEqual({ x: 26, y: 0, width: 48, height: 192 });
+    expect(normalizeVisibleProfileLayout({ positions: { avatar: { x: 0, y: 0, width: 18, height: 72 } } }, ['avatar'], 192).positions.avatar.height).toBe(72);
+  });
+  it('uses the same 56–192px image geometry for Size and handles on wide canvases', () => {
+    for (const canvasWidth of [320, 640, 1000]) for (const size of [56, 112, 160, 192]) {
+      const current = normalizeProfileLayout({ positions: { avatar: { x: 80, y: 8, width: 20, height: 72 } } });
+      const updated = setProfileAvatarSize(current, size, canvasWidth);
+      const rect = updated.positions.avatar;
+      expect(rect.height).toBe(size);
+      expect(rect.width * canvasWidth / 100).toBeCloseTo(size, 0);
+      expect(rect.x + rect.width).toBeLessThanOrEqual(100.01);
+      expect(OrbitPageProfileLayoutSchema.safeParse(updated).success).toBe(true);
+      expect(normalizeProfileLayout(updated).positions.avatar).toEqual(rect);
+      expect(fitProfileAvatar(rect, canvasWidth)).toEqual(rect);
+      expect(updated.positions.name).toEqual(current.positions.name);
+      expect(resizeProfileAvatar(rect, -500, 0, canvasWidth).height).toBe(56);
+    }
+    expect(OrbitPageProfileLayoutSchema.safeParse({ positions: { name: { x: 0, y: 0, width: 5.6, height: 56 } } }).success).toBe(false);
+  });
   it('repairs portrait-shaped legacy avatar boxes to their visible square', () => {
     const rect = fitProfileAvatar({ x: 0, y: 8, width: 48, height: 600 }, 320);
     expect(rect.height).toBe(154);

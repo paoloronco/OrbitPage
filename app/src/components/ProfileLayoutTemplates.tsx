@@ -2,7 +2,6 @@ import { useRef, useState, type CSSProperties, type RefObject } from 'react';
 import { createProfileLayoutTemplate, PROFILE_LAYOUT_TEMPLATES, type ProfileLayoutTemplate, type TemplateProfile } from '@/lib/profile-layout-templates';
 import type { ProfileLayout } from '@/lib/profile-layout';
 import { useAppI18n } from '@/lib/i18n';
-import './profile-layout-templates.css';
 
 export function ProfileLayoutTemplates({ profile, canvasRef, onApply, disabled = false }: {
   profile: TemplateProfile;
