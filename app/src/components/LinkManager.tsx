@@ -1265,7 +1265,7 @@ export const LinkManager = ({
                         <span className="admin-content-quick-add__icon" data-service-brand-tile={item.brand || undefined}>
                           {item.brand
                             ? <ServiceBrandIcon provider={item.brand} className="h-5 w-5" />
-                            : ItemIcon && null}
+                            : ItemIcon && <ItemIcon className="h-5 w-5" aria-hidden="true" />}
                         </span>
                         <span>{item.title}</span>
                         {item.badge && <small>{item.badge}</small>}
