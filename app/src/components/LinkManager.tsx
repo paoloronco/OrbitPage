@@ -52,6 +52,7 @@ interface LinkManagerProps {
   mobilePreviewActive?: boolean;
   onMoveMobileCard?: (id: string, direction: -1 | 1) => Promise<void>;
   onSaveStateChange?: RegisterEditorSave;
+  hideHeading?: boolean;
 }
 
 type BlockLibraryCategoryId = "essential" | "services" | "structure" | "media" | "engagement";
@@ -107,6 +108,7 @@ export const LinkManager = ({
   mobilePreviewActive = false,
   onMoveMobileCard,
   onSaveStateChange,
+  hideHeading = false,
 }: LinkManagerProps) => {
   const { tr } = useAppI18n();
   const [busy, setBusy] = useState(false);
@@ -1032,28 +1034,28 @@ export const LinkManager = ({
       )}
 
       {!visualMode && <div className="admin-link-toolbar" data-onboarding="links-toolbar">
-        <div className="min-w-0">
+        {(!hideHeading || hasUnsavedChanges || saveError) && <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-lg font-semibold text-slate-950">
+              {!hideHeading && <h2 className="text-lg font-semibold text-slate-950">
                 {focusedLink
                   ? focusedLink.title || tr("Selected content block", "Blocco contenuto selezionato")
                   : tr("Content block", "Blocco contenuto")}
-              </h2>
+              </h2>}
               {hasUnsavedChanges && <span className="admin-dirty-badge">{tr("Unsaved changes", "Modifiche non salvate")}</span>}
           </div>
-          <p className="mt-1 text-sm text-slate-600">
+          {!hideHeading && <p className="mt-1 text-sm text-slate-600">
             {focusedLink
               ? tr("Edit the selected card.", "Modifica la card selezionata.")
               : workingLinks.length === 0
                 ? tr("Start with a block, then arrange your public page.", "Inizia con un blocco, poi organizza la pagina pubblica.")
                 : `${workingLinks.length}${maxBlocks !== undefined && maxBlocks !== null ? ` ${tr("of", "di")} ${maxBlocks}` : ""} ${tr("blocks", "blocchi")}`}
-          </p>
+          </p>}
           {saveError && (
             <p className="mt-2 text-sm font-medium text-red-600" role="alert">
               {saveError}
             </p>
           )}
-        </div>
+        </div>}
 
         <div className="admin-link-actions">
           {isFullEdit && !focusedLink && (

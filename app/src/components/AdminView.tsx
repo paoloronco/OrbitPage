@@ -722,7 +722,7 @@ export const AdminView = ({
         ? tr("Menu", "Menu")
         : visualSection === "shop"
           ? tr("Shop", "Shop")
-          : tr("Additional pages", "Pagine aggiuntive");
+          : tr("Pages", "Pagine");
   const visualInspectorDescription = visualSection === "profile"
     ? tr("Name, image, bio, social presence and page details.", "Nome, immagine, bio, presenza social e dettagli della pagina.")
     : visualSection === "links"
@@ -1055,8 +1055,9 @@ export const AdminView = ({
                 onDeviceChange={setVisualPreviewDevice}
                 layoutEditing={visualLayoutEditing}
                 onLayoutEditingChange={setVisualLayoutEditing}
-                previewHint={visualSection === "pages" && previewSubpage
-                  ? tr(`Preview: ${previewSubpage.page.title}`, `Anteprima: ${previewSubpage.page.title}`)
+                previewHint={visualSection === "pages"
+                  ? previewSubpage ? tr(`Preview: ${previewSubpage.page.title}`, `Anteprima: ${previewSubpage.page.title}`)
+                    : tr("Main page preview", "Anteprima pagina principale")
                   : undefined}
                 renderPreview={visualSection === "pages" && previewSubpage ? ((device) => (
                   <LivePreview

@@ -107,7 +107,7 @@ export function VisualSiteEditor({
   ));
   const [previewVisible, setPreviewVisible] = useState(true);
   const canvasRef = useRef<HTMLDivElement>(null);
-  const previewEnabled = section === "menu" || section === "pages" ? Boolean(renderPreview) : section !== "shop";
+  const previewEnabled = section === "menu" ? Boolean(renderPreview) : section !== "shop";
   const previewCanCollapse = !layoutEditing && isPhone && previewEnabled && section !== "menu" && section !== "links";
   const Inspector = previewEnabled || section === "menu" || section === "pages" ? "aside" : "section";
   const sections: VisualSectionItem[] = [

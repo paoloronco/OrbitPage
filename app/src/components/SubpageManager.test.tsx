@@ -23,6 +23,9 @@ describe("additional pages workspace", () => {
     expect(html).not.toContain("Site editor / Pages");
     expect(html).not.toContain("Give a topic, service or campaign its own URL.");
     expect(html).not.toContain("Your main page is always available.");
+    expect(html).not.toContain("Additional pages");
+    expect(html).not.toContain("pages used");
+    expect(html).toContain('subpage-add-page admin-content-start__primary');
   });
 
   it("shows a single-page workflow with the selected page and its public state", () => {
@@ -41,11 +44,12 @@ describe("additional pages workspace", () => {
       />,
     );
 
-    expect(html).toContain('<h2 class="visual-site-editor__title">Additional pages</h2>');
-    expect(html).toContain('class="subpage-page-grid"');
+    expect(html).toContain('<ul class="subpage-page-grid">');
     expect(html).toContain('aria-current="page"');
     expect(html).toContain("Page settings");
-    expect(html).toContain("Build this page");
+    expect(html).toContain("Page content");
+    expect(html).not.toContain("01 / Setup");
+    expect(html).not.toContain("02 / Content");
     expect(html).toContain("https://example.com/paolo/services");
     expect(html).toContain("Hidden");
     expect(html).toContain('title="Publish this page before opening its public URL"');

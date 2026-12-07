@@ -99,14 +99,14 @@ Use the [Menu](./menu.md#preview-and-navigation) guide for the complete steps.
 
 ## Additional pages
 
-Use **Content > Pages** for destinations that need their own URL and block list, such as services, an event program, or a portfolio section. Every subpage has:
+Use **Site editor > Pages** for destinations that need their own URL and block list, such as services, an event program, or a portfolio section. Every subpage has:
 
 - a unique lowercase slug made from letters, numbers, and hyphens;
 - a title and short description;
 - its own ordered blocks;
 - a Published or Hidden state.
 
-The main page is permanent. The self-hosted edition has no plan-based page quota. **Add page** creates a hidden draft, so it is not public until you publish it. Choose an additional page from the page cards, complete **Page settings**, then add blocks under **Build this page**. Its live preview appears only after a page exists and follows the selected page. Subpages reuse the installation's profile and theme, while their title, description, and blocks remain independent. Their blocks follow the profile in normal vertical order; the main page's custom card positions apply only to the main page.
+The main page is permanent. The self-hosted edition has no plan-based page quota. Pages uses the same workspace as Page and Content: a large preview on the left and editing controls on the right, stacked on phones. The full-width **Add page** action creates a hidden draft. The compact page hierarchy shows its URL, publication state and current selection. Complete **Page settings**, then add blocks under **Page content**. The preview follows the selected page and shows the main page before an additional page exists. Subpages reuse the installation's profile and theme, while their title, description, and blocks remain independent. Their blocks follow the profile in normal vertical order; the main page's custom card positions apply only to the main page.
 
 Select **Save settings** after changing the slug, title, description, or publication state. Select **Save** in the content toolbar after editing or reordering blocks; this also saves any pending page settings. If blocks have unsaved changes, save them before using **Save settings**. Switching pages asks for confirmation before discarding unsaved work. Deleting a subpage removes its public URL.
 

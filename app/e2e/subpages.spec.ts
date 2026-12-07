@@ -12,7 +12,7 @@ test('edits and previews the selected additional page, then publishes its conten
     await existingPage.click();
   } else {
     if (await manager.locator('button.subpage-page-card').count() === 0) {
-      await expect(canvas).toHaveCount(0);
+      await expect(canvas).toBeVisible();
     }
     await manager.getByRole('button', { name: 'Add page', exact: true }).click();
   }

@@ -221,7 +221,7 @@ describe("VisualSiteEditor", () => {
     expect(onSelect).toHaveBeenNthCalledWith(2, "links", "card-2");
   });
 
-  it("shows Pages preview only when a selected additional page supplies it", () => {
+  it("keeps the shared preview layout before and after selecting an additional page", () => {
     const props = {
       profile: { name: "Main page", bio: "", avatar: "" },
       links: [],
@@ -229,7 +229,7 @@ describe("VisualSiteEditor", () => {
       publicPageHref: "/orbitpage",
       showOrbitPageBadge: true,
       section: "pages" as const,
-      inspectorTitle: "Additional pages",
+      inspectorTitle: "Pages",
       inspectorDescription: "Edit pages",
       inspector: <div>Page workspace</div>,
       onSelect: vi.fn(),
@@ -239,8 +239,8 @@ describe("VisualSiteEditor", () => {
     const withoutPage = renderToStaticMarkup(<VisualSiteEditor {...props} />);
     const withPage = renderToStaticMarkup(<VisualSiteEditor {...props} renderPreview={() => <div>Selected subpage preview</div>} />);
 
-    expect(withoutPage).toContain("visual-site-editor--inspector-only");
-    expect(withoutPage).not.toContain("visual-site-editor__canvas");
+    expect(withoutPage).toContain("visual-site-editor--preview-visible");
+    expect(withoutPage).toContain("visual-site-editor__canvas");
     expect(withPage).toContain("Selected subpage preview");
     expect(withPage).not.toContain("Selected element");
   });

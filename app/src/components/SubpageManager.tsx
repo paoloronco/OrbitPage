@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { normalizeOrbitPageSubpageSlug } from "@orbitpage/page-schema";
-import { Files } from "lucide-react";
+import { Files, House } from "lucide-react";
 import { createClientId } from "@/lib/client-id";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -14,6 +14,7 @@ import type { ThemeConfig } from "@/lib/theme";
 import type { InternalDestinationOption } from "@/lib/link-blocks";
 import type { LinkData } from "./LinkCard";
 import { LinkManager } from "./LinkManager";
+import { useAppI18n } from "@/lib/i18n";
 
 export type EditorSubpage = Omit<SubpageItem, "links"> & { links: LinkData[] };
 
@@ -40,10 +41,10 @@ function slugify(value: string) {
     .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48);
 }
 
-function newPage(): EditorSubpage {
+function newPage(title = "Untitled page"): EditorSubpage {
   const now = new Date().toISOString();
   return {
-    id: createClientId(), slug: "new-page", title: "Untitled page", description: "", links: [],
+    id: createClientId(), slug: "new-page", title, description: "", links: [],
     enabled: false, createdAt: now, updatedAt: now,
   };
 }
@@ -53,6 +54,7 @@ export function SubpageManager({
   schedulingEnabled, videoUploadsEnabled, maxVideoUploadBytes, managePlanHref,
   internalDestinations = [],
 }: Props) {
+  const { tr } = useAppI18n();
   const { toast } = useToast();
   const [selectedId, setSelectedId] = useState(pages[0]?.id || "");
   const [draft, setDraft] = useState<EditorSubpage | null>(pages[0] || null);
@@ -121,7 +123,7 @@ export function SubpageManager({
       });
       return;
     }
-    const page = newPage();
+    const page = newPage(tr("Untitled page", "Pagina senza titolo"));
     let suffix = 2;
     while (pages.some((item) => item.slug === page.slug)) page.slug = `new-page-${suffix++}`;
     pendingSelectionId.current = page.id;
@@ -186,39 +188,28 @@ export function SubpageManager({
 
   return (
     <div className="subpage-manager">
-      <header className="subpage-overview">
-        <div>
-          <h2 className="visual-site-editor__title">Additional pages</h2>
-        </div>
-        <div className="subpage-overview-actions">
-          <span className="subpage-count">{pages.length + 1}{maxPages ? ` / ${maxPages}` : ""} pages used</span>
-          <Button type="button" onClick={addPage} disabled={busy || pageLimitReached || editMode === "view"}>
-             Add page
-          </Button>
-        </div>
-      </header>
+      <Button className="subpage-add-page admin-content-start__primary h-auto" type="button" onClick={addPage} disabled={busy || pageLimitReached || editMode === "view"}>
+        {tr("Add page", "Aggiungi pagina")}
+      </Button>
 
-      <section className="subpage-collection" aria-label="Your pages">
-        <div className="subpage-collection-heading">
-          <h3>Your pages</h3>
-        </div>
-        <div className="subpage-page-grid">
-          <div className="subpage-page-card subpage-page-card--main">
-            <Files className="h-5 w-5" aria-hidden="true" />
-            <span className="subpage-page-card-copy"><strong>Main page</strong><small>{publicPageHref.replace(/^https?:\/\//, "")}</small></span>
-            <span className="subpage-page-status">Home</span>
-          </div>
-          <div className="subpage-page-children">
+      <nav className="subpage-collection" aria-label={tr("Your pages", "Le tue pagine")}>
+        <ul className="subpage-page-grid">
+          <li>
+            <div className="subpage-page-card subpage-page-card--main">
+              <House className="h-4 w-4" aria-hidden="true" />
+              <span className="subpage-page-card-copy"><strong>{tr("Main page", "Pagina principale")}</strong><small>/</small></span>
+              <span className="subpage-page-status">{tr("Home", "Home")}</span>
+            </div>
+            <ul className="subpage-page-children">
             {activeDestinations.map((destination) => (
-              <div className="subpage-page-card subpage-page-card--destination" key={destination.id}>
+              <li className="subpage-page-card subpage-page-card--destination" key={destination.id}>
                 <Files className="h-5 w-5" aria-hidden="true" />
                 <span className="subpage-page-card-copy"><strong>{destination.title}</strong><small>{destination.path}</small></span>
-                <span className="subpage-page-status is-live">Live</span>
-              </div>
+                <span className="subpage-page-status is-live">{tr("Live", "Online")}</span>
+              </li>
             ))}
             {pages.map((page) => (
-              <button
-                key={page.id}
+              <li key={page.id}><button
                 type="button"
                 aria-current={page.id === selected?.id ? "page" : undefined}
                 className={`subpage-page-card ${page.id === selected?.id ? "is-active" : ""}`}
@@ -227,58 +218,60 @@ export function SubpageManager({
               >
                 <Files className="h-5 w-5" aria-hidden="true" />
                 <span className="subpage-page-card-copy"><strong>{page.title}</strong><small>/{page.slug}</small></span>
-                <span className={`subpage-page-status ${page.enabled ? "is-live" : ""}`}>{page.enabled ? "Live" : "Hidden"}</span>
-              </button>
+                <span className={`subpage-page-status ${page.enabled ? "is-live" : ""}`}>{page.enabled ? tr("Live", "Online") : tr("Hidden", "Nascosta")}</span>
+              </button></li>
             ))}
-          </div>
-        </div>
+            </ul>
+          </li>
+        </ul>
         {pageLimitReached && (
           <Card className="subpage-upgrade-note">
             <span>Page limit reached. Your main page counts toward the limit.</span>
             <a href={managePlanHref || "/dashboard/billing"} target="_top">Compare plans</a>
           </Card>
         )}
-      </section>
+      </nav>
 
       {draft && (
         <div className="subpage-workspace">
           <section className="subpage-details-panel" aria-labelledby="subpage-details-title">
             <div className="subpage-section-heading">
-              <div><span className="admin-kicker">01 / Setup</span><h3 id="subpage-details-title">Page settings</h3><p>Give this page a clear name and URL, then choose when it becomes public.</p></div>
-              <span className={`subpage-page-status ${selected?.enabled ? "is-live" : ""}`}>{selected?.enabled ? "Live" : "Hidden"}</span>
+              <h3 id="subpage-details-title">{tr("Page settings", "Impostazioni pagina")}</h3>
+              <span className={`subpage-page-status ${selected?.enabled ? "is-live" : ""}`}>{selected?.enabled ? tr("Live", "Online") : tr("Hidden", "Nascosta")}</span>
             </div>
             <div className="subpage-public-url">
-              <div><span>Public URL</span><code>{pageUrl}</code>{draft.slug !== selected?.slug && <small>Save the new slug to update this URL.</small>}</div>
+              <div><span>{tr("Public URL", "Link pubblico")}</span><code>{pageUrl}</code>{draft.slug !== selected?.slug && <small>{tr("Save the new slug to update this URL.", "Salva il nuovo percorso per aggiornare il link.")}</small>}</div>
               <div className="subpage-url-actions">
-                <Button aria-label="Copy public URL" type="button" variant="outline" size="sm" onClick={copyPageUrl}> Copy</Button>
+                <Button aria-label={tr("Copy public URL", "Copia link pubblico")} type="button" variant="outline" size="sm" onClick={copyPageUrl}>{tr("Copy", "Copia")}</Button>
                 {selected?.enabled
-                  ? <Button asChild variant="outline" size="sm"><a href={pageUrl} target="_blank" rel="noreferrer"> Open</a></Button>
-                  : <Button type="button" variant="outline" size="sm" disabled title="Publish this page before opening its public URL"> Open</Button>}
+                  ? <Button asChild variant="outline" size="sm"><a href={pageUrl} target="_blank" rel="noreferrer">{tr("Open", "Apri")}</a></Button>
+                  : <Button type="button" variant="outline" size="sm" disabled title={tr("Publish this page before opening its public URL", "Pubblica la pagina per aprire il link pubblico")}>{tr("Open", "Apri")}</Button>}
               </div>
             </div>
             <div className="subpage-details-grid">
-              <div className="subpage-field"><Label htmlFor="subpage-title">Page title</Label><Input id="subpage-title" value={draft.title} onChange={(event) => setDraft({ ...draft, title: event.target.value.slice(0, 80) })} disabled={editMode === "view"} /><small>Shown on the page and in your page list.</small></div>
-              <div className="subpage-field"><Label htmlFor="subpage-slug">URL slug</Label><div className="subpage-slug-field"><span>/</span><Input id="subpage-slug" value={draft.slug} onChange={(event) => setDraft({ ...draft, slug: slugify(event.target.value) })} disabled={editMode === "view"} /></div><small>Short, unique and easy to share.</small></div>
-              <div className="subpage-field subpage-description-field"><Label htmlFor="subpage-description">Description <span>(optional)</span></Label><Textarea id="subpage-description" value={draft.description} onChange={(event) => setDraft({ ...draft, description: event.target.value.slice(0, 240) })} disabled={editMode === "view"} /><small>{draft.description.length} / 240 characters</small></div>
+              <div className="subpage-field"><Label htmlFor="subpage-title">{tr("Page title", "Titolo pagina")}</Label><Input id="subpage-title" value={draft.title} onChange={(event) => setDraft({ ...draft, title: event.target.value.slice(0, 80) })} disabled={editMode === "view"} /></div>
+              <div className="subpage-field"><Label htmlFor="subpage-slug">{tr("URL slug", "Percorso URL")}</Label><div className="subpage-slug-field"><span>/</span><Input id="subpage-slug" value={draft.slug} onChange={(event) => setDraft({ ...draft, slug: slugify(event.target.value) })} disabled={editMode === "view"} /></div></div>
+              <div className="subpage-field subpage-description-field"><Label htmlFor="subpage-description">{tr("Description", "Descrizione")} <span>{tr("(optional)", "(facoltativa)")}</span></Label><Textarea id="subpage-description" value={draft.description} onChange={(event) => setDraft({ ...draft, description: event.target.value.slice(0, 240) })} disabled={editMode === "view"} maxLength={240} /></div>
             </div>
             <div className="subpage-details-footer">
               <div className="subpage-visibility">
                 <button type="button" className={`subpage-publish-toggle ${draft.enabled ? "is-active" : ""}`} onClick={() => setDraft({ ...draft, enabled: !draft.enabled })} aria-pressed={draft.enabled} disabled={busy || editMode === "view"}>
-                  <span aria-hidden="true" /> {draft.enabled ? "Published" : "Hidden"}
+                  <span aria-hidden="true" /> {draft.enabled ? tr("Published", "Pubblicata") : tr("Hidden", "Nascosta")}
                 </button>
-                <small>{draft.enabled ? "Anyone with the link can view this page after you save." : "Only you can edit this page until you publish it."}</small>
+                <small>{draft.enabled ? tr("Anyone with the link can view this page after you save.", "Dopo il salvataggio, chi ha il link può vedere questa pagina.") : tr("Only you can edit this page until you publish it.", "La pagina resta privata finché non la pubblichi.")}</small>
               </div>
               <div className="subpage-detail-actions">
-                <Button type="button" variant="outline" onClick={removePage} disabled={busy || editMode === "view"}> Delete</Button>
-                <Button type="button" onClick={saveDetails} disabled={!detailsDirty || blocksDirty || busy || editMode === "view"}> Save settings</Button>
+                <Button type="button" variant="ghost" onClick={removePage} disabled={busy || editMode === "view"}>{tr("Delete", "Elimina")}</Button>
+                <Button type="button" onClick={saveDetails} disabled={!detailsDirty || blocksDirty || busy || editMode === "view"}>{tr("Save settings", "Salva impostazioni")}</Button>
               </div>
             </div>
-            {blocksDirty && <p className="subpage-save-hint" role="status">Save your content cards first. That will also save any pending page settings.</p>}
+            {blocksDirty && <p className="subpage-save-hint" role="status">{tr("Save your content cards first. That will also save any pending page settings.", "Salva i contenuti per conservare anche le impostazioni modificate.")}</p>}
           </section>
 
           <section className="subpage-content-panel" aria-labelledby="subpage-content-title">
-            <div className="subpage-section-heading"><div><span className="admin-kicker">02 / Content</span><h3 id="subpage-content-title">Build this page</h3><p>Add and arrange content cards below. Save them using the button in the content toolbar.</p></div></div>
+            <div className="subpage-section-heading"><h3 id="subpage-content-title">{tr("Page content", "Contenuti della pagina")}</h3></div>
             <LinkManager
+              hideHeading
               key={draft.id}
               links={draft.links}
               theme={theme}
