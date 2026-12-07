@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ComponentType } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from "react";
 import { createPortal } from "react-dom";
 import {
   BriefcaseBusiness,
@@ -40,12 +40,14 @@ import { RASTER_IMAGE_ACCEPT } from "@/lib/media-validation";
 import { optimizeImageForUpload } from "@/lib/image-upload";
 import type { ThemeConfig } from "@/lib/theme";
 import { resolveProfileSurfaceOpacity, type ProfileAppearance } from "@/lib/profile-appearance";
-import type { ProfileLayout, ProfileLayoutViewport } from "@/lib/profile-layout";
+import type { ProfileLayoutViewport } from "@/lib/profile-layout";
 import type { CardLayout } from "@/lib/card-layout";
 import { uploadApi } from "@/lib/api-client";
 import type { EditorSeoAccess } from "@/lib/editor-capabilities";
 import { useAppI18n } from "@/lib/i18n";
 import { rebaseDraft, draftsEqual } from './editor-draft-state';
+import { consumeEditorCommand, type ProfileLayoutCommand } from './editor-command';
+import { withDesktopProfileLayout } from '@/lib/profile-layout-templates';
 import { useEditorSaveParticipant, type RegisterEditorSave } from './site-editor-save-state';
 
 interface ProfileData {
@@ -73,12 +75,13 @@ interface ProfileSectionProps {
   seoAccess?: EditorSeoAccess;
   managePlanHref?: string;
   orbitPageBadgeEditable?: boolean;
-  profileLayoutCommand?: { id: number; layout: ProfileLayout; viewport: ProfileLayoutViewport } | null;
+  profileLayoutCommand?: ProfileLayoutCommand | null;
   cardLayoutCommand?: { id: number; layout: CardLayout | null; viewport: ProfileLayoutViewport } | null;
   onEditingComplete?: () => void;
   pageTypeEditable?: boolean;
   visualMode?: boolean;
   onSaveStateChange?: RegisterEditorSave;
+  onTemplateSaved?: (undo: () => Promise<void>) => void;
 }
 
 type ProfilePreset = NonNullable<ProfileAppearance["profilePreset"]>;
@@ -196,6 +199,7 @@ export const ProfileSection = ({
   cardLayoutCommand,
   onEditingComplete,
   onSaveStateChange,
+  onTemplateSaved,
   pageTypeEditable = true,
   visualMode = false,
 }: ProfileSectionProps) => {
@@ -217,11 +221,10 @@ export const ProfileSection = ({
   const faviconInputRef = useRef<HTMLInputElement>(null);
   const cardBackgroundInputRef = useRef<HTMLInputElement>(null);
   const syncedProfileRef = useRef(profile);
+  const saveLockedRef = useRef(false);
   const latestDraftRef = useRef(draft);
   latestDraftRef.current = draft;
   const savedNoticeTimerRef = useRef<number | null>(null);
-  const appliedLayoutCommandRef = useRef(0);
-  const appliedCardLayoutCommandRef = useRef(0);
   const seoLocked = seoAccess === "none";
   const preset = PROFILE_PRESETS.find((item) => item.id === (draft.appearance?.profilePreset || "creator")) || PROFILE_PRESETS[0];
   const localPreset = (item: typeof PROFILE_PRESETS[number]) => item.id === "creator" ? {
@@ -252,6 +255,27 @@ export const ProfileSection = ({
     [draft, pendingCardBackgroundFile, pendingFaviconFile, pendingLogoFile, profile],
   );
 
+  const persistLayoutTemplate = useCallback(async (command: ProfileLayoutCommand) => {
+    if (saveLockedRef.current) { command.onComplete?.(false); return; }
+    saveLockedRef.current = true;
+    setIsSaving(true);
+    setUploadError(null);
+    // Persist from the saved snapshot; unrelated fields and uploads stay drafts.
+    const previous = cloneProfile(syncedProfileRef.current);
+    const next = withDesktopProfileLayout(previous, command.layout);
+    try {
+      await onProfileUpdate(next);
+      onTemplateSaved?.(async () => { await onProfileUpdate(previous); });
+      command.onComplete?.(true);
+    } catch (error) {
+      setUploadError(error instanceof Error ? error.message : tr('The arrangement could not be saved.', 'Impossibile salvare la disposizione.'));
+      command.onComplete?.(false);
+    } finally {
+      saveLockedRef.current = false;
+      setIsSaving(false);
+    }
+  }, [onProfileUpdate, onTemplateSaved, tr]);
+
   useEffect(() => {
     const previous = syncedProfileRef.current;
     syncedProfileRef.current = profile;
@@ -263,8 +287,7 @@ export const ProfileSection = ({
   }, [draft, onProfilePreview]);
 
   useEffect(() => {
-    if (!profileLayoutCommand || profileLayoutCommand.id === appliedLayoutCommandRef.current) return;
-    appliedLayoutCommandRef.current = profileLayoutCommand.id;
+    if (!consumeEditorCommand(profileLayoutCommand) || !profileLayoutCommand) return;
     setDraft((current) => ({
       ...current,
       appearance: {
@@ -275,11 +298,11 @@ export const ProfileSection = ({
         },
       },
     }));
-  }, [profileLayoutCommand]);
+    if (profileLayoutCommand.persist && profileLayoutCommand.viewport === 'desktop') void persistLayoutTemplate(profileLayoutCommand);
+  }, [profileLayoutCommand, persistLayoutTemplate]);
 
   useEffect(() => {
-    if (!cardLayoutCommand || cardLayoutCommand.id === appliedCardLayoutCommandRef.current) return;
-    appliedCardLayoutCommandRef.current = cardLayoutCommand.id;
+    if (!consumeEditorCommand(cardLayoutCommand) || !cardLayoutCommand) return;
     setDraft((current) => ({
       ...current,
       appearance: {
@@ -384,7 +407,8 @@ export const ProfileSection = ({
 
   const handleSave = async () => {
     if (!isDirty) return;
-    if (isSaving) return false;
+    if (saveLockedRef.current) return false;
+    saveLockedRef.current = true;
     const submittedDraft = draft;
     const previousProfile = cloneProfile(profile);
     setUploadError(null);
@@ -428,12 +452,14 @@ export const ProfileSection = ({
       setUploadError(error instanceof Error ? error.message : "The page profile could not be saved.");
       return false;
     } finally {
+      saveLockedRef.current = false;
       setIsSaving(false);
     }
   };
 
   const restoreSavedProfile = async (value: ProfileData) => {
-    if (isReverting) return false;
+    if (saveLockedRef.current) return false;
+    saveLockedRef.current = true;
     const previousProfile = cloneProfile(value);
     setUploadError(null);
     setIsReverting(true);
@@ -452,6 +478,7 @@ export const ProfileSection = ({
       setUploadError(error instanceof Error ? error.message : "The previous page version could not be restored.");
       return false;
     } finally {
+      saveLockedRef.current = false;
       setIsReverting(false);
     }
   };
@@ -459,6 +486,7 @@ export const ProfileSection = ({
   const handleRevertSavedProfile = () => savedNotice ? restoreSavedProfile(savedNotice.previousProfile) : undefined;
 
   const resetDraft = () => {
+    if (saveLockedRef.current) return;
     setDraft(profile);
     setPendingLogoFile(null);
     setPendingFaviconFile(null);

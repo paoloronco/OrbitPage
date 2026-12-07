@@ -5,6 +5,7 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react"
 import { SiteEditorSaveControls } from './SiteEditorSaveControls';
 import { useSiteEditorSave } from './site-editor-save-state';
 import { rebaseDraft, rebaseLinkDrafts } from './editor-draft-state';
+import type { ProfileLayoutCommand } from './editor-command';
 import { ProfileSection } from "./ProfileSection";
 import { LinkManager } from "./LinkManager";
 import { LinkData } from "./LinkCard";
@@ -269,7 +270,7 @@ export const AdminView = ({
     typeof window !== "undefined" && window.matchMedia("(min-width: 900px)").matches ? "desktop" : "mobile"
   ));
   const [visualEditRequest, setVisualEditRequest] = useState(0);
-  const [visualProfileLayoutCommand, setVisualProfileLayoutCommand] = useState<{ id: number; layout: ProfileLayout; viewport: ProfileLayoutViewport } | null>(null);
+  const [visualProfileLayoutCommand, setVisualProfileLayoutCommand] = useState<ProfileLayoutCommand | null>(null);
   const [visualCardLayoutCommand, setVisualCardLayoutCommand] = useState<{ id: number; layout: CardLayout | null; viewport: ProfileLayoutViewport } | null>(null);
   const [visualLayoutEditing, setVisualLayoutEditing] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
@@ -593,6 +594,11 @@ export const AdminView = ({
     setVisualProfileLayoutCommand((current) => ({ id: (current?.id || 0) + 1, layout, viewport }));
   };
 
+  const applyVisualProfileTemplate = (layout: ProfileLayout): Promise<boolean> => {
+    if (siteSave.busy) return Promise.resolve(false);
+    return new Promise(resolve => setVisualProfileLayoutCommand(current => ({ id: (current?.id || 0) + 1, layout, viewport: 'desktop', persist: true, onComplete: resolve })));
+  };
+
   const updateVisualCardLayout = (layout: CardLayout | null, viewport: ProfileLayoutViewport) => {
     setVisualCardLayoutCommand((current) => ({ id: (current?.id || 0) + 1, layout, viewport }));
   };
@@ -734,6 +740,7 @@ export const AdminView = ({
       onProfileUpdate={onProfileUpdate}
       onProfilePreview={setPreviewProfile}
       onSaveStateChange={siteSave.registerProfile}
+      onTemplateSaved={siteSave.recordSave}
       profileLayoutCommand={visualProfileLayoutCommand}
       cardLayoutCommand={visualCardLayoutCommand}
       onEditingComplete={() => setVisualLayoutEditing(false)}
@@ -1040,6 +1047,8 @@ export const AdminView = ({
                 pagesStatus={firstEnabledSubpage ? "active" : "inactive"}
                 onSelect={selectVisualSection}
                 onProfileLayoutChange={canEditProfile ? updateVisualProfileLayout : undefined}
+                onProfileTemplateApply={canEditProfile ? applyVisualProfileTemplate : undefined}
+                saveBusy={siteSave.busy}
                 onCardLayoutChange={canEditProfile ? updateVisualCardLayout : undefined}
                 onDeviceChange={setVisualPreviewDevice}
                 layoutEditing={visualLayoutEditing}

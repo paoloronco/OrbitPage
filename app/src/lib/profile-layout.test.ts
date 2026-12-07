@@ -8,9 +8,30 @@ import {
   updateProfileLayoutAlignment,
   updateProfileLayoutItem,
   snapProfileLayoutRect,
+  resizeProfileAvatar,
+  fitProfileAvatar,
 } from "./profile-layout";
 
 describe("profile layout", () => {
+  it('repairs portrait-shaped legacy avatar boxes to their visible square', () => {
+    const rect = fitProfileAvatar({ x: 0, y: 8, width: 48, height: 600 }, 320);
+    expect(rect.height).toBe(154);
+    expect(rect.width * 3.2).toBeCloseTo(rect.height, 0);
+    expect(rect.x).toBe(0);
+    expect(rect.y).toBe(8);
+  });
+  it('shrinks avatars from either axis independently of the appearance slider', () => {
+    const start = { x: 10, y: 4, width: 40, height: 160 };
+    for (const [dx, dy] of [[-80, 0], [0, -80], [-80, -80]]) {
+      const rect = resizeProfileAvatar(start, dx, dy, 400);
+      expect(rect.height).toBe(80);
+      expect(rect.width).toBe(20);
+    }
+    expect(resizeProfileAvatar(start, -500, -500, 400).height).toBe(56);
+    const bounded = resizeProfileAvatar({ ...start, x: 80, width: 20, height: 80 }, 200, 200, 400);
+    expect(bounded.width).toBe(20);
+    expect(bounded.height).toBe(80);
+  });
   it("fits complete words inside the canvas and reflows newly intersecting neighbors", () => {
     const saved = normalizeVisibleProfileLayout({ positions: {
       name: { x: 70, y: 0, width: 30, height: 64 },
@@ -18,7 +39,7 @@ describe("profile layout", () => {
     } }, ["name", "location"]);
     const fitted = fitVisibleProfileLayout(saved, ["name", "location"], {}, { name: 65, location: 55 });
     expect(fitted.positions.name).toMatchObject({ x: 35, width: 65 });
-    expect(fitted.positions.location).toMatchObject({ x: 0, width: 55, y: 88 });
+    expect(fitted.positions.location).toMatchObject({ x: 0, width: 55, y: 70 });
     expect(fitVisibleProfileLayout(fitted, ["name", "location"], {}, { name: 65, location: 55 })).toEqual(fitted);
     expect(saved.positions.name.width).toBe(30);
   });

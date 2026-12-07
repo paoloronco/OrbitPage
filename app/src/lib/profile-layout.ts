@@ -49,6 +49,23 @@ const clamp = (value: number, minimum: number, maximum: number) => Math.min(maxi
 const round = (value: number) => Math.round(value * 100) / 100;
 const finite = (value: number | undefined, fallback: number) => Number.isFinite(value) ? Number(value) : fallback;
 
+export function fitProfileAvatar(rect: ProfileLayoutRect, canvasWidth: number): ProfileLayoutRect {
+  if (!(canvasWidth > 0)) return rect;
+  const maximum = Math.min(192, (100 - rect.x) * canvasWidth / 100);
+  const minimum = Math.min(maximum, Math.max(56, canvasWidth * .12));
+  const size = Math.round(clamp(Math.min(rect.width * canvasWidth / 100, rect.height), minimum, maximum));
+  return { ...rect, width: round(size / canvasWidth * 100), height: size };
+}
+
+export function resizeProfileAvatar(rect: ProfileLayoutRect, dx: number, dy: number, canvasWidth: number): ProfileLayoutRect {
+  if (!(canvasWidth > 0)) return rect;
+  const delta = Math.abs(dx) >= Math.abs(dy) ? dx : dy;
+  const maximum = Math.min(192, (100 - rect.x) * canvasWidth / 100);
+  const minimum = Math.min(maximum, Math.max(56, canvasWidth * .12));
+  const size = Math.round(clamp(rect.height + delta, minimum, maximum));
+  return { ...rect, width: round(size / canvasWidth * 100), height: size };
+}
+
 export function snapProfileLayoutRect(rect: ProfileLayoutRect, mode: "move" | "resize", canvasWidth: number): ProfileLayoutRect {
   const snapX = (value: number) => round(Math.round(value * canvasWidth / 100 / 8) * 8 / canvasWidth * 100);
   return mode === "move"
@@ -146,9 +163,10 @@ export function fitVisibleProfileLayout(
   visibleItems: ProfileLayoutItem[],
   heights: Record<string, number>,
   minimumWidths: Record<string, number> = {},
+  canvasWidth = 0,
 ): NormalizedProfileLayout {
   const positions = Object.fromEntries(visibleItems.map(id => {
-    const rect = layout.positions[id];
+    const rect = id === 'avatar' ? fitProfileAvatar(layout.positions[id], canvasWidth) : layout.positions[id];
     const width = Math.min(100, Math.max(rect.width, minimumWidths[id] || 0));
     return [id, { ...rect, width, x: Math.min(rect.x, 100 - width) }];
   }));
@@ -169,8 +187,10 @@ export function fitVisibleProfileLayout(
     };
     delete positions.location;
   }
+  // Avatar bounds are geometry, not an old stretched content measurement.
+  const contentHeights = { ...heights, avatar: positions.avatar?.height || 0 };
   const fitted = fitCardLayoutHeights({ positions, height: layout.height }, sharedDetailRow
-    ? { ...heights, work: Math.max(heights.work || 0, heights.location || 0) } : heights);
+    ? { ...contentHeights, work: Math.max(heights.work || 0, heights.location || 0) } : contentHeights, true, false, 0, 6);
   if (sharedDetailRow) {
     const y = fitted.positions.work.y;
     fitted.positions.work = { ...work, y, height: Math.max(work.height, heights.work || 0) };

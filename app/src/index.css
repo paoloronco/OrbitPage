@@ -1150,6 +1150,7 @@ html:has(.orbitpage-admin) {
     min-height: var(--profile-layout-item-height, 36px);
     min-width: 0;
     place-items: stretch;
+    align-content: start;
   }
 
   .profile-card__layout-content {
@@ -1203,10 +1204,14 @@ html:has(.orbitpage-admin) {
 
   .profile-card .profile-card__layout-item--avatar .profile-card__avatar {
     aspect-ratio: 1;
-    max-width: min(100%, var(--public-profile-avatar-max, 192px));
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100%;
     max-height: 100%;
-    height: auto !important;
   }
+
+  .profile-card__layout-item--avatar { height: var(--profile-layout-item-height); }
+  .profile-card__layout-item--avatar .profile-card__layout-content { height: 100%; }
 
   .profile-card__layout-item--avatar .profile-card__avatar-slot {
     width: 100%;

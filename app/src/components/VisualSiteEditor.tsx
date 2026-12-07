@@ -1,4 +1,5 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ProfileLayoutTemplates } from './ProfileLayoutTemplates';
 import {
   Edit,
   Files,
@@ -60,6 +61,8 @@ interface VisualSiteEditorProps {
   pagesStatus?: VisualSectionItem["status"];
   onSelect: (section: VisualSiteEditorSection, linkId?: string) => void;
   onProfileLayoutChange?: (layout: ProfileLayout, viewport: ProfileLayoutViewport) => void;
+  onProfileTemplateApply?: (layout: ProfileLayout) => Promise<boolean>;
+  saveBusy?: boolean;
   onCardLayoutChange?: (layout: CardLayout | null, viewport: ProfileLayoutViewport) => void;
   onDeviceChange?: (device: PreviewDevice) => void;
   layoutEditing: boolean;
@@ -85,6 +88,8 @@ export function VisualSiteEditor({
   pagesStatus = "inactive",
   onSelect,
   onProfileLayoutChange,
+  onProfileTemplateApply,
+  saveBusy,
   onCardLayoutChange,
   onDeviceChange,
   layoutEditing,
@@ -101,6 +106,7 @@ export function VisualSiteEditor({
     typeof window !== "undefined" && window.matchMedia(PHONE_MEDIA_QUERY).matches
   ));
   const [previewVisible, setPreviewVisible] = useState(true);
+  const canvasRef = useRef<HTMLDivElement>(null);
   const previewEnabled = section === "menu" || section === "pages" ? Boolean(renderPreview) : section !== "shop";
   const previewCanCollapse = !layoutEditing && isPhone && previewEnabled && section !== "menu" && section !== "links";
   const Inspector = previewEnabled || section === "menu" || section === "pages" ? "aside" : "section";
@@ -234,6 +240,7 @@ export function VisualSiteEditor({
           data-device={device}
           hidden={previewCanCollapse && !previewVisible}
           id="visual-site-editor-preview"
+          ref={canvasRef}
         >
           <div className="visual-site-editor__canvas-note">
             <MousePointerClick aria-hidden="true" size={15} />
@@ -255,6 +262,7 @@ export function VisualSiteEditor({
               theme={theme}
             />
           )}
+          {!isPhone && device === 'desktop' && layoutEditing && section === 'profile' && onProfileTemplateApply && <ProfileLayoutTemplates profile={profile} canvasRef={canvasRef} onApply={onProfileTemplateApply} disabled={saveBusy} />}
         </div>}
 
         <Inspector className="visual-site-editor__inspector" aria-label={inspectorTitle}>

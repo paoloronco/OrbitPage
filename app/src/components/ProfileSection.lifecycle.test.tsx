@@ -1,0 +1,128 @@
+import type { ReactElement, ReactNode } from 'react';
+import { beforeEach, expect, it, vi } from 'vitest';
+import { defaultTheme } from '@/lib/theme';
+
+// Exercise the real component's state/effects and save handlers without a DOM.
+// Browser verification covers rendering and pointer behavior separately.
+const hooks = vi.hoisted(() => ({
+  slots: [] as unknown[], cursor: 0, changed: false,
+  effects: [] as Array<() => unknown>,
+  participant: null as null | { dirty: boolean; busy: boolean; save: () => Promise<(() => Promise<void>) | false | undefined>; revert: () => void },
+}));
+vi.mock('react', async importOriginal => ({
+  ...await importOriginal<typeof import('react')>(),
+  useState: (initial: unknown) => {
+    const index = hooks.cursor++;
+    if (!(index in hooks.slots)) hooks.slots[index] = typeof initial === 'function' ? initial() : initial;
+    return [hooks.slots[index], (next: unknown) => {
+      const value = typeof next === 'function' ? next(hooks.slots[index]) : next;
+      if (!Object.is(value, hooks.slots[index])) { hooks.slots[index] = value; hooks.changed = true; }
+    }];
+  },
+  useRef: (initial: unknown) => {
+    const index = hooks.cursor++;
+    return hooks.slots[index] ||= { current: initial };
+  },
+  useMemo: (callback: () => unknown) => callback(),
+  useCallback: (callback: unknown) => callback,
+  useEffect: (callback: () => unknown, dependencies: unknown[]) => {
+    const index = hooks.cursor++;
+    const previous = hooks.slots[index] as unknown[] | undefined;
+    if (!previous || dependencies.some((value, i) => !Object.is(value, previous[i]))) hooks.effects.push(callback);
+    hooks.slots[index] = dependencies;
+  },
+}));
+vi.mock('@/lib/i18n', () => ({ useAppI18n: () => ({ tr: (english: string) => english }) }));
+vi.mock('./site-editor-save-state', () => ({ useEditorSaveParticipant: (_register: unknown, value: typeof hooks.participant) => { hooks.participant = value; } }));
+import { ProfileSection } from './ProfileSection';
+import type { ProfileLayoutCommand } from './editor-command';
+
+const layout = (y: number) => ({ positions: { name: { x: 0, y, width: 100, height: 64 } }, height: 240 });
+const initialProfile = () => ({ name: 'Saved name', bio: '', avatar: '', appearance: { layouts: { desktop: layout(0), mobile: layout(16) } } });
+function mount() {
+  const props: Parameters<typeof ProfileSection>[0] = {
+    profile: initialProfile(), theme: defaultTheme, onProfileUpdate: vi.fn(async next => { props.profile = next; }),
+    onSaveStateChange: () => {},
+  };
+  let tree: ReactNode;
+  const render = () => {
+    for (let count = 0; count < 30; count++) {
+      hooks.cursor = 0; hooks.changed = false;
+      tree = ProfileSection(props);
+      const effects = hooks.effects.splice(0);
+      effects.forEach(effect => effect());
+      if (!hooks.changed) return;
+    }
+    throw new Error('Unstable component effects');
+  };
+  const find = (node: ReactNode, id: string): ReactElement<{ onChange: (event: { target: { value: string } }) => void; value: string }> | undefined => {
+    if (Array.isArray(node)) return node.map(child => find(child, id)).find(Boolean);
+    if (!node || typeof node !== 'object' || !('props' in node)) return;
+    const element = node as ReactElement<{ id?: string; children?: ReactNode; onChange: (event: { target: { value: string } }) => void; value: string }>;
+    return element.props.id === id ? element : find(element.props.children, id);
+  };
+  const name = (value: string) => { find(tree, 'profile-name')!.props.onChange({ target: { value } }); render(); };
+  const draft = () => find(tree, 'profile-name')!.props.value;
+  render();
+  return { props, render, name, draft, remount: () => { hooks.slots = []; render(); } };
+}
+beforeEach(() => { hooks.slots = []; hooks.cursor = 0; hooks.changed = false; hooks.effects = []; hooks.participant = null; });
+
+it('Save and undo restore complete snapshots across both viewport layouts', async () => {
+  const app = mount(); const original = structuredClone(app.props.profile);
+  app.name('First saved name');
+  app.props.profileLayoutCommand = { id: 1, layout: layout(80), viewport: 'desktop' }; app.render();
+  const undo = await hooks.participant!.save(); app.render();
+  expect(app.props.profile).toEqual({ ...original, name: 'First saved name', appearance: { layouts: { ...original.appearance!.layouts, desktop: layout(80) } } });
+  expect(hooks.participant!.dirty).toBe(false);
+  if (typeof undo !== 'function') throw new Error('Missing undo');
+  await undo(); app.render();
+  expect(app.props.profile).toEqual(original); expect(app.draft()).toBe(original.name);
+  expect(hooks.participant!.dirty).toBe(false);
+});
+
+it('Revert followed by remount cannot replay a stale Arrange command into the saved snapshot', async () => {
+  const app = mount(); const original = structuredClone(app.props.profile);
+  app.props.profileLayoutCommand = { id: 1, layout: layout(96), viewport: 'desktop' }; app.render();
+  app.name('Unsaved name');
+  hooks.participant!.revert(); app.render(); app.remount();
+  expect(app.draft()).toBe(original.name); expect(hooks.participant!.dirty).toBe(false);
+  expect(await hooks.participant!.save()).toBeUndefined();
+  expect(app.props.onProfileUpdate).not.toHaveBeenCalled();
+});
+
+it('preserves edits made while Save is in flight and prevents a concurrent revert', async () => {
+  const app = mount(); let complete!: () => void;
+  app.props.onProfileUpdate = vi.fn(next => new Promise<void>(resolve => { complete = () => { app.props.profile = next; resolve(); }; }));
+  app.name('Submitted'); const saving = hooks.participant!.save(); app.render();
+  app.name('Later typing'); hooks.participant!.revert(); app.render();
+  expect(app.draft()).toBe('Later typing');
+  complete(); await saving; app.render();
+  expect(app.props.profile.name).toBe('Submitted'); expect(app.draft()).toBe('Later typing'); expect(hooks.participant!.dirty).toBe(true);
+});
+
+it('keeps the complete draft after a failed Save', async () => {
+  const app = mount(); app.props.onProfileUpdate = vi.fn(async () => { throw new Error('offline'); });
+  app.name('Retry me'); expect(await hooks.participant!.save()).toBe(false); app.render();
+  expect(app.draft()).toBe('Retry me'); expect(hooks.participant!.dirty).toBe(true); expect(app.props.profile.name).toBe('Saved name');
+});
+
+it.each([true, false])('template autosave preserves unrelated drafts and handles success=%s', async success => {
+  const app = mount(); const original = structuredClone(app.props.profile); app.name('Unsaved text');
+  const complete = vi.fn();
+  const saved = vi.fn(); app.props.onTemplateSaved = saved;
+  app.props.onProfileUpdate = vi.fn(async next => { if (!success) throw new Error('offline'); app.props.profile = next; });
+  const command: ProfileLayoutCommand = { id: 1, layout: layout(48), viewport: 'desktop', persist: true, onComplete: complete };
+  app.props.profileLayoutCommand = command; app.render();
+  await Promise.resolve(); app.render();
+  expect(complete).toHaveBeenCalledWith(success);
+  expect(saved).toHaveBeenCalledTimes(success ? 1 : 0);
+  expect(app.props.onProfileUpdate).toHaveBeenCalledWith({ ...original, appearance: { layouts: { ...original.appearance!.layouts, desktop: layout(48) } } });
+  expect(app.draft()).toBe('Unsaved text'); expect(hooks.participant!.dirty).toBe(true);
+  expect(app.props.profile).toEqual(success ? { ...original, appearance: { layouts: { ...original.appearance!.layouts, desktop: layout(48) } } } : original);
+  if (success) {
+    await saved.mock.calls[0][0](); app.render();
+    expect(app.props.profile).toEqual(original);
+    expect(app.draft()).toBe('Unsaved text');
+  }
+});

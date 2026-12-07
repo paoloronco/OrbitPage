@@ -286,7 +286,7 @@ export function moveMobileCard(
 }
 
 // Preserve saved gaps and columns; repair older overlapping layouts without changing saved data.
-export function fitCardLayoutHeights(layout: NormalizedCardLayout, heights: Record<string, number>, moveFollowing = true, fitProfileHeight = false, minimumGap = 0): NormalizedCardLayout {
+export function fitCardLayoutHeights(layout: NormalizedCardLayout, heights: Record<string, number>, moveFollowing = true, fitProfileHeight = false, minimumGap = 0, collisionGap = CARD_GAP): NormalizedCardLayout {
   const positions: Record<string, CardLayoutRect> = {};
   const ordered = Object.entries(layout.positions).sort(([, a], [, b]) => a.y - b.y);
   for (const [id, rect] of ordered) {
@@ -310,7 +310,7 @@ export function fitCardLayoutHeights(layout: NormalizedCardLayout, heights: Reco
     if (moveFollowing) {
       for (const previous of Object.values(positions).sort((a, b) => a.y - b.y)) {
         const clearance = { ...previous, y: previous.y - minimumGap, height: previous.height + minimumGap * 2 };
-        if (overlaps(fitted, clearance)) fitted.y = previous.y + previous.height + Math.max(CARD_GAP, minimumGap);
+        if (overlaps(fitted, clearance)) fitted.y = previous.y + previous.height + Math.max(collisionGap, minimumGap);
       }
     }
     positions[id] = fitted;

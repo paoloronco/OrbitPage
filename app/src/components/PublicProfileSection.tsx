@@ -25,6 +25,7 @@ import {
   normalizeVisibleProfileLayout,
   fitVisibleProfileLayout,
   compactProfileLayoutContent,
+  resizeProfileAvatar,
   updateProfileLayoutAlignment,
   updateProfileLayoutItem,
   type NormalizedProfileLayout,
@@ -176,7 +177,7 @@ export const PublicProfileSection = ({
   const minimumWidths = useMemo(() => Object.fromEntries(Object.entries(wordMetrics.items).map(([id, metrics]) => [id,
     wordMetrics.canvasWidth ? Math.min(100, Math.ceil((metrics.width + metrics.reserve + 1) / wordMetrics.canvasWidth * 10_000) / 100) : 12,
   ])), [wordMetrics]);
-  const layout = useMemo(() => fitVisibleProfileLayout(baseLayout, visibleLayoutItems, contentHeights, minimumWidths), [baseLayout, contentHeights, minimumWidths, visibleLayoutItems]);
+  const layout = useMemo(() => fitVisibleProfileLayout(baseLayout, visibleLayoutItems, contentHeights, minimumWidths, wordMetrics.canvasWidth), [baseLayout, contentHeights, minimumWidths, visibleLayoutItems, wordMetrics.canvasWidth]);
   const compactNameMatch = layout.positions.name.width <= 50 && displayName.match(/^(.*)\s+(\S+)$/);
   const nameLines = compactNameMatch ? [compactNameMatch[1], compactNameMatch[2]] : [displayName];
 
@@ -309,10 +310,9 @@ export const PublicProfileSection = ({
     const canvas = layoutRef.current;
     const itemElement = canvas?.querySelector<HTMLElement>(`[data-profile-layout-item="${item}"]`);
     const contentElement = itemElement?.querySelector<HTMLElement>(".profile-card__layout-content");
-    const avatarSize = Math.min(192, Math.max(56, profile.appearance?.avatarSize ?? 112));
     return {
-      width: item === "avatar" && canvas ? Math.min(100, avatarSize / Number.parseFloat(getComputedStyle(canvas).width) * 100) : Math.max(12, minimumWidths[item] || 0),
-      height: item === "avatar" ? avatarSize : Math.max(24, measureProfileItemHeight(contentElement)),
+      width: item === "avatar" && canvas ? Math.max(12, 56 / Number.parseFloat(getComputedStyle(canvas).width) * 100) : Math.max(12, minimumWidths[item] || 0),
+      height: item === "avatar" ? 56 : Math.max(24, measureProfileItemHeight(contentElement)),
     };
   };
 
@@ -366,7 +366,7 @@ export const PublicProfileSection = ({
     const deltaY = (event.clientY - gesture.startY) / gesture.scale;
     const rect = gesture.mode === "move"
       ? { ...gesture.startRect, x: gesture.startRect.x + deltaX, y: gesture.startRect.y + deltaY }
-      : {
+      : gesture.item === 'avatar' ? resizeProfileAvatar(gesture.startRect, (event.clientX - gesture.startX) / gesture.scale, deltaY, gesture.bounds.width / gesture.scale) : {
           ...gesture.startRect,
           width: Math.max(gesture.minimumWidth, gesture.startRect.width + deltaX),
           height: Math.max(gesture.minimumHeight, gesture.startRect.height + deltaY),
@@ -387,7 +387,7 @@ export const PublicProfileSection = ({
       6 / gesture.scale,
     );
     // A guide must not turn a clear gap into a collision that pushes a neighbor away.
-    const useSnap = !event.altKey && (hasCardLayoutOverlap(positions, gesture.item, gridRect)
+    const useSnap = gesture.item !== 'avatar' && !event.altKey && (hasCardLayoutOverlap(positions, gesture.item, gridRect)
       || !hasCardLayoutOverlap(positions, gesture.item, snapped.rect));
     const candidate = useSnap ? snapped.rect : gridRect;
     const bounded = gesture.mode === "resize" ? { ...candidate, width: Math.max(gesture.minimumWidth, candidate.width) } : candidate;
@@ -400,7 +400,7 @@ export const PublicProfileSection = ({
     gesture.rejected = !pendingLayoutRef.current;
     setGuides(useSnap ? snapped.guides : {});
     if (pendingLayoutRef.current) {
-      if (gesture.mode === "resize") {
+      if (gesture.mode === "resize" && gesture.item !== 'avatar') {
         flushSync(() => applyWorkingLayout(pendingLayoutRef.current!));
         const element = layoutRef.current?.querySelector<HTMLElement>(`[data-profile-layout-item="${gesture.item}"] .profile-card__layout-content`);
         const height = measureProfileItemHeight(element);
@@ -446,7 +446,7 @@ export const PublicProfileSection = ({
     if (!next) { warnOverlap(); return; }
     flushSync(() => applyWorkingLayout(next!));
     const element = layoutRef.current?.querySelector<HTMLElement>(`[data-profile-layout-item="${item}"] .profile-card__layout-content`);
-    const height = measureProfileItemHeight(element);
+    const height = item === 'avatar' ? next.positions.avatar.height : measureProfileItemHeight(element);
     next = safeProfileLayoutUpdate(next, item, { ...next.positions[item], height: Math.max(next.positions[item].height, height) }, visibleLayoutItems);
     if (!next) { applyWorkingLayout(layout); warnOverlap(); return; }
     applyWorkingLayout(next);
@@ -481,6 +481,13 @@ export const PublicProfileSection = ({
     const step = event.shiftKey ? 8 : 1;
     const dx = step / Number.parseFloat(getComputedStyle(layoutRef.current!).width) * 100;
     const minimumSize = minimumItemSize(item);
+    if (item === 'avatar') {
+      commitKeyboardChange(item, resizeProfileAvatar(rect,
+        event.key === 'ArrowLeft' ? -step : event.key === 'ArrowRight' ? step : 0,
+        event.key === 'ArrowUp' ? -step : event.key === 'ArrowDown' ? step : 0,
+        Number.parseFloat(getComputedStyle(layoutRef.current!).width)));
+      return;
+    }
     commitKeyboardChange(item, {
       ...rect,
       width: Math.min(100 - rect.x, Math.max(minimumSize.width, rect.width + (event.key === "ArrowLeft" ? -dx : event.key === "ArrowRight" ? dx : 0))),

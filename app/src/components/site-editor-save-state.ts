@@ -38,6 +38,10 @@ export function useSiteEditorSave() {
   const registerProfile = useCallback<RegisterEditorSave>(value => register('profile', value), [register]);
   const registerLinks = useCallback<RegisterEditorSave>(value => register('links', value), [register]);
   const registerTheme = useCallback<RegisterEditorSave>(value => register('theme', value), [register]);
+  const recordSave = useCallback((action: Undo) => {
+    setError(false);
+    setNotice({ id: Date.now(), undo: [action], partial: false });
+  }, []);
   const save = useCallback(async () => {
     if (locked.current || Object.values(participants.current).some(value => value?.busy)) return false;
     locked.current = true; setSaving(true); setError(false); setNotice(null);
@@ -78,7 +82,7 @@ export function useSiteEditorSave() {
     const timer = window.setTimeout(() => setNotice(null), 10_000);
     return () => window.clearTimeout(timer);
   }, [notice]);
-  return { registerProfile, registerLinks, registerTheme, save, revert, undo, notice, error,
+  return { registerProfile, registerLinks, registerTheme, recordSave, save, revert, undo, notice, error,
     busy: saving || Object.values(flags).some(value => value?.busy),
     dirty: Object.values(flags).some(value => value?.dirty) };
 }
