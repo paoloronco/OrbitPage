@@ -64,8 +64,13 @@ function mount(initial: Parameters<typeof ProfileSection>[0]['profile'] = initia
   const field = (id: string, value: string) => { find(tree, id)!.props.onChange({ target: { value } }); render(); };
   const name = (value: string) => field('profile-name', value);
   const draft = () => find(tree, 'profile-name')!.props.value;
+  const sizeControl = () => find(tree, 'profile-avatar-size') as unknown as ReactElement<{ value: number[]; onValueChange: (value: number[]) => void }>;
+  const canvas = (value: unknown) => {
+    (tree as ReactElement & { ref: { current: unknown } }).ref.current = { closest: () => ({ querySelector: () => value }) };
+    props.arranging = true; render();
+  };
   render();
-  return { props, render, name, field, draft, remount: () => { hooks.slots = []; render(); } };
+  return { props, render, name, field, draft, sizeControl, canvas, remount: () => { hooks.slots = []; render(); } };
 }
 beforeEach(() => { hooks.slots = []; hooks.cursor = 0; hooks.changed = false; hooks.effects = []; hooks.participant = null; });
 
@@ -106,6 +111,27 @@ it('keeps the complete draft after a failed Save', async () => {
   const app = mount(); app.props.onProfileUpdate = vi.fn(async () => { throw new Error('offline'); });
   app.name('Retry me'); expect(await hooks.participant!.save()).toBe(false); app.render();
   expect(app.draft()).toBe('Retry me'); expect(hooks.participant!.dirty).toBe(true); expect(app.props.profile.name).toBe('Saved name');
+});
+
+it('does not feed a lagging preview measurement back into eight consecutive Size steps', () => {
+  vi.stubGlobal('getComputedStyle', () => ({ width: '1000px', height: '192px' }));
+  try {
+    const initial = initialProfile();
+    const avatar = { x: 0, y: 0, width: 19.2, height: 192 };
+    const app = mount({ ...initial, appearance: { ...initial.appearance, avatarSize: 192,
+      layouts: { ...initial.appearance.layouts, desktop: { positions: { avatar }, height: 240 } },
+    } });
+    // Keep the rendered snapshot at 192 to model a frame still waiting to paint.
+    app.canvas({ getBoundingClientRect: () => ({ width: 1000 }), querySelectorAll: () => [{ dataset: {
+      profileLayoutItem: 'avatar', profileLayoutPosition: '0,0,19.2,192', profileLayoutAlign: 'center',
+    } }] });
+    expect(app.sizeControl()!.props.value).toEqual([192]);
+    for (let step = 0; step < 8; step++) {
+      const current = app.sizeControl()!.props;
+      current.onValueChange([current.value[0] - 4]); app.render();
+    }
+    expect(app.sizeControl()!.props.value).toEqual([160]);
+  } finally { vi.unstubAllGlobals(); }
 });
 
 it.each([true, false])('template uses the same profile snapshot/save/undo path and handles success=%s', async success => {

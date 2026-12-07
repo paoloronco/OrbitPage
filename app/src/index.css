@@ -2905,6 +2905,7 @@ html:has(.orbitpage-admin) {
   }
 
   .admin-live-preview__scroll {
+    scrollbar-gutter: stable;
     scrollbar-width: thin;
     scrollbar-color: rgb(148 163 184 / 0.7) transparent;
   }

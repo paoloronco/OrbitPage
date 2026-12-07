@@ -40,7 +40,7 @@ import { RASTER_IMAGE_ACCEPT } from "@/lib/media-validation";
 import { optimizeImageForUpload } from "@/lib/image-upload";
 import type { ThemeConfig } from "@/lib/theme";
 import { resolveProfileSurfaceOpacity, type ProfileAppearance } from "@/lib/profile-appearance";
-import { setProfileAvatarSize, type ProfileLayout, type ProfileLayoutItem, type ProfileLayoutViewport } from "@/lib/profile-layout";
+import { fitProfileAvatar, setProfileAvatarSize, type ProfileLayout, type ProfileLayoutItem, type ProfileLayoutViewport } from "@/lib/profile-layout";
 import type { CardLayout } from "@/lib/card-layout";
 import { uploadApi } from "@/lib/api-client";
 import type { EditorSeoAccess } from "@/lib/editor-capabilities";
@@ -220,7 +220,7 @@ export const ProfileSection = ({
   const [isReverting, setIsReverting] = useState(false);
   const [savedNotice, setSavedNotice] = useState<SavedProfileNotice | null>(null);
   const [uploadError, setUploadError] = useState<string | null>(null);
-  const [arrangedAvatarSize, setArrangedAvatarSize] = useState<number | null>(null);
+  const [profileCanvasWidth, setProfileCanvasWidth] = useState(0);
   const sectionRef = useRef<HTMLDivElement>(null);
   const logoInputRef = useRef<HTMLInputElement>(null);
   const faviconInputRef = useRef<HTMLInputElement>(null);
@@ -231,7 +231,9 @@ export const ProfileSection = ({
   const latestDraftRef = useRef(draft);
   latestDraftRef.current = draft;
   const savedNoticeTimerRef = useRef<number | null>(null);
-  const avatarSize = arrangedAvatarSize ?? draft.appearance?.avatarSize ?? 112;
+  const imageRect = (draft.appearance?.layouts?.[layoutViewport] || draft.appearance?.layout)?.positions?.avatar;
+  const avatarSize = imageRect && profileCanvasWidth > 0
+    ? Math.round(fitProfileAvatar(imageRect, profileCanvasWidth).height) : draft.appearance?.avatarSize ?? 112;
   const seoLocked = seoAccess === "none";
   const preset = PROFILE_PRESETS.find((item) => item.id === (draft.appearance?.profilePreset || "creator")) || PROFILE_PRESETS[0];
   const localPreset = (item: typeof PROFILE_PRESETS[number]) => item.id === "creator" ? {
@@ -273,15 +275,19 @@ export const ProfileSection = ({
   }, [draft, onProfilePreview]);
 
   useEffect(() => {
-    const image = sectionRef.current?.closest('.visual-site-editor')?.querySelector<HTMLElement>('.profile-card__layout .profile-card__avatar');
-    if (!image) { setArrangedAvatarSize(null); return; }
-    const measure = () => setArrangedAvatarSize(Math.round(Number.parseFloat(getComputedStyle(image).height)));
+    const canvas = sectionRef.current?.closest('.visual-site-editor')?.querySelector<HTMLElement>('.profile-card__layout');
+    if (!canvas) { setProfileCanvasWidth(0); return; }
+    const measure = () => {
+      if (canvas.getBoundingClientRect().width <= 0) return;
+      const width = Number.parseFloat(getComputedStyle(canvas).width);
+      if (width > 0) setProfileCanvasWidth(width);
+    };
     measure();
     if (typeof ResizeObserver === 'undefined') return;
     const observer = new ResizeObserver(measure);
-    observer.observe(image);
+    observer.observe(canvas);
     return () => observer.disconnect();
-  }, [arranging, layoutViewport, draft.showAvatar, draft.appearance?.layout, draft.appearance?.layouts]);
+  }, [arranging, layoutViewport, draft.showAvatar, profile.appearance?.layout, profile.appearance?.layouts]);
 
   useEffect(() => {
     if (!consumeEditorCommand(profileLayoutCommand) || !profileLayoutCommand) return;
@@ -373,7 +379,8 @@ export const ProfileSection = ({
     // Measure the rendered sibling preview so both Size and Arrange operate on
     // the same fitted geometry, including legacy layouts and preview scaling.
     const canvas = sectionRef.current?.closest('.visual-site-editor')?.querySelector<HTMLElement>('.profile-card__layout');
-    const canvasWidth = canvas ? Number.parseFloat(getComputedStyle(canvas).width) : 0;
+    const measuredWidth = canvas && canvas.getBoundingClientRect().width > 0 ? Number.parseFloat(getComputedStyle(canvas).width) : 0;
+    const canvasWidth = measuredWidth > 0 ? measuredWidth : profileCanvasWidth;
     const positions: NonNullable<ProfileLayout['positions']> = {};
     const alignments: NonNullable<ProfileLayout['alignments']> = {};
     canvas?.querySelectorAll<HTMLElement>('[data-profile-layout-item]').forEach(element => {
@@ -389,7 +396,7 @@ export const ProfileSection = ({
       ...current.appearance,
       avatarSize: size,
       ...(positions.avatar && canvasWidth > 0 ? { layouts: { ...current.appearance?.layouts,
-        [layoutViewport]: setProfileAvatarSize({ positions, alignments }, size, canvasWidth),
+        [layoutViewport]: setProfileAvatarSize(current.appearance?.layouts?.[layoutViewport] || current.appearance?.layout || {}, size, canvasWidth, { positions, alignments }),
       } } : {}),
     } }));
   };

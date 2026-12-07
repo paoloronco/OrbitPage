@@ -49,13 +49,14 @@ const clamp = (value: number, minimum: number, maximum: number) => Math.min(maxi
 const round = (value: number) => Math.round(value * 100) / 100;
 const finite = (value: number | undefined, fallback: number) => Number.isFinite(value) ? Number(value) : fallback;
 
-export function fitProfileAvatar(rect: ProfileLayoutRect, canvasWidth: number): ProfileLayoutRect {
+export function fitProfileAvatar(rect: ProfileLayoutRect, canvasWidth: number, alignment: ProfileLayoutAlignment = 'center'): ProfileLayoutRect {
   if (!(canvasWidth > 0)) return rect;
   const maximum = Math.min(192, canvasWidth);
   const minimum = Math.min(maximum, 56);
   const size = Math.round(clamp(Math.min(rect.width * canvasWidth / 100, rect.height), minimum, maximum));
   const width = round(size / canvasWidth * 100);
-  return { ...rect, x: round(Math.min(rect.x, 100 - width)), width, height: size };
+  const offset = (rect.width - width) * (alignment === 'left' ? 0 : alignment === 'right' ? 1 : .5);
+  return { ...rect, x: round(clamp(rect.x + offset, 0, 100 - width)), width, height: size };
 }
 
 export function resizeProfileAvatar(rect: ProfileLayoutRect, dx: number, dy: number, canvasWidth: number): ProfileLayoutRect {
@@ -67,8 +68,12 @@ export function resizeProfileAvatar(rect: ProfileLayoutRect, dx: number, dy: num
   return { ...rect, width: round(size / canvasWidth * 100), height: size };
 }
 
-export function setProfileAvatarSize(layout: ProfileLayout, size: number, canvasWidth: number): NormalizedProfileLayout {
-  const normalized = normalizeProfileLayout(layout);
+export function setProfileAvatarSize(layout: ProfileLayout, size: number, canvasWidth: number, fitted?: ProfileLayout): NormalizedProfileLayout {
+  const baseline = normalizeProfileLayout(layout);
+  const normalized = normalizeProfileLayout({ ...baseline,
+    positions: { ...baseline.positions, ...fitted?.positions },
+    alignments: { ...baseline.alignments, ...fitted?.alignments },
+  });
   if (!(canvasWidth > 0)) return normalized;
   const height = Math.min(canvasWidth, clamp(size, 56, 192));
   const width = round(height / canvasWidth * 100);
@@ -188,7 +193,7 @@ export function fitVisibleProfileLayout(
     const source = id === 'avatar' && imageWidth ? { ...original,
       x: original.x + (original.width - imageWidth) / 2, width: imageWidth, height: fallbackAvatarSize!,
     } : original;
-    const rect = id === 'avatar' ? fitProfileAvatar(source, canvasWidth) : source;
+    const rect = id === 'avatar' ? fitProfileAvatar(source, canvasWidth, layout.alignments.avatar) : source;
     const width = Math.min(100, Math.max(rect.width, minimumWidths[id] || 0));
     return [id, { ...rect, width, x: Math.min(rect.x, 100 - width) }];
   }));

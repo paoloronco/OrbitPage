@@ -60,7 +60,8 @@ test('Size updates the arranged image box after Reset and templates, including s
     const headers = { Authorization: `Bearer ${token}` };
     const profile = await (await page.request.get('/api/profile', { headers })).json();
     expect((await page.request.put('/api/profile', { headers, data: { ...profile,
-      name: 'Fictional layout check', avatar: '/brand/orbitpage-mark-192.png', showAvatar: true,
+      name: 'Alessandra Maria Vittoria Bianchi Rossi', bio: 'A fictional profile for layout verification.',
+      avatar: '/brand/orbitpage-mark-192.png', showAvatar: true,
       appearance: { avatarSize: 112, profileDetails: { primary: 'Designer', secondary: 'Turin' },
         cardLayouts: { desktop: { positions: { 'orbitpage-profile': { x: 0, y: 0, width: 100, height: 400 } }, height: 400 } },
       },
@@ -87,5 +88,26 @@ test('Size updates the arranged image box after Reset and templates, including s
         await expect.poll(() => image.evaluate(node => Number.parseFloat(getComputedStyle(node).height))).toBeCloseTo(size, 0);
       }
     }
+    for (let index = 0; index < 8; index += 1) await slider.press('ArrowLeft');
+    await expect(slider).toHaveAttribute('aria-valuenow', '160');
+    await expect.poll(() => image.evaluate(node => Number.parseFloat(getComputedStyle(node).height))).toBeCloseTo(160, 0);
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.getByRole('button', { name: 'Mobile preview', exact: true }).click();
+    await slider.press('End');
+    await saveEditorChanges(page);
+    await page.reload();
+    await expect(slider).toHaveAttribute('aria-valuenow', '192');
+    await expect.poll(() => image.evaluate(node => Number.parseFloat(getComputedStyle(node).height))).toBeCloseTo(192, 0);
+    const samples = await image.evaluate(async node => {
+      const measurements: number[][] = [];
+      const start = performance.now();
+      while (performance.now() - start < 2000) {
+        await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+        measurements.push([Number.parseFloat(getComputedStyle(node).height), node.closest('.profile-card')!.getBoundingClientRect().width]);
+      }
+      return measurements;
+    });
+    for (const index of [0, 1]) expect(Math.max(...samples.map(row => row[index])) - Math.min(...samples.map(row => row[index]))).toBeLessThan(.05);
   } finally { await restore(); }
 });

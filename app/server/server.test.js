@@ -1170,6 +1170,24 @@ describe('API Endpoints', () => {
     expect(vi.mocked(dbRun).mock.calls[0][1][10]).toBe(1);
   });
 
+  it.each([1, 5.6])('PUT /api/profile accepts small avatar percentages on wide canvases (%s)', async (width) => {
+    vi.mocked(dbGet).mockResolvedValueOnce({ id: 1, appearance: '{}' });
+    vi.mocked(dbRun).mockResolvedValueOnce({ changes: 1 });
+    const avatar = { x: 0, y: 0, width, height: 56 };
+    const response = await request(app).put('/api/profile').send({ name: 'Fictional page', bio: '', avatar: '', social_links: {},
+      appearance: { layouts: { desktop: { positions: { avatar }, height: 160 } } },
+    });
+    expect(response.status).toBe(200);
+    expect(JSON.parse(vi.mocked(dbRun).mock.calls[0][1][17]).layouts.desktop.positions.avatar).toEqual(avatar);
+  });
+
+  it('PUT /api/profile still rejects text boxes narrower than their minimum', async () => {
+    const response = await request(app).put('/api/profile').send({ name: 'Fictional page', bio: '', avatar: '', social_links: {},
+      appearance: { layouts: { desktop: { positions: { name: { x: 0, y: 0, width: 5.6, height: 56 } }, height: 160 } } },
+    });
+    expect(response.status).toBe(400);
+  });
+
   it('PUT /api/profile persists visual profile and card layouts', async () => {
     vi.mocked(dbGet).mockResolvedValueOnce({ id: 1, appearance: '{}' });
     vi.mocked(dbRun).mockResolvedValueOnce({ changes: 1 });

@@ -15,6 +15,33 @@ import {
 } from "./profile-layout";
 
 describe("profile layout", () => {
+  it('tightens legacy image slots around their visible alignment without leaving the canvas', () => {
+    const rect = DEFAULT_PROFILE_LAYOUT.positions.avatar;
+    expect(fitProfileAvatar(rect, 1000)).toEqual({ x: 44.4, y: 0, width: 11.2, height: 112 });
+    expect(fitProfileAvatar(rect, 1000, 'left').x).toBe(35);
+    expect(fitProfileAvatar(rect, 1000, 'right').x).toBe(53.8);
+    expect(fitProfileAvatar({ ...rect, x: -10, width: 48, height: 192 }, 300).x).toBe(0);
+  });
+  it('keeps hidden positions and alignment while resizing from fitted visible geometry', () => {
+    const saved = normalizeProfileLayout({ positions: {
+      avatar: { x: 0, y: 0, width: 20, height: 112 },
+      name: { x: 30, y: 0, width: 70, height: 64 },
+      work: { x: 64, y: 420, width: 30, height: 56 },
+      location: { x: 12, y: 700, width: 60, height: 80 },
+    }, alignments: { work: 'right', location: 'left' } });
+    const fitted = { positions: { name: { ...saved.positions.name, y: 96 } } };
+    const resized = setProfileAvatarSize(saved, 56, 1000, fitted);
+    expect(resized.positions.name.y).toBe(96);
+    expect(resized.positions.work).toEqual(saved.positions.work);
+    expect(resized.positions.location).toEqual(saved.positions.location);
+    expect(resized.alignments.work).toBe('right');
+    expect(resized.alignments.location).toBe('left');
+    const legacy = setProfileAvatarSize({ order: ['work', 'avatar', 'name', 'location'], spans: { avatar: 1, name: 1 }, gap: 12 }, 56, 1000, {
+      positions: { avatar: { x: 0, y: 52, width: 11.2, height: 112 } },
+    });
+    expect(legacy.positions.work.y).toBe(0);
+    expect(legacy.positions.location.y).toBe(176);
+  });
   it('keeps the configured image size when entering Arrange before a custom image box exists', () => {
     const base = normalizeVisibleProfileLayout(undefined, ['avatar', 'name'], 192);
     expect(base.positions.name.y).toBe(208);

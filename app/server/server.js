@@ -3263,12 +3263,14 @@ app.get('/api/profile', optionalAuthenticateToken, async (req, res) => {
 const SocialLinksSchema = z.record(z.string(), z.string().max(2048)).optional().default({});
 const ProfileColorSchema = z.string().regex(/^#[0-9a-fA-F]{6}$/);
 const ProfileLayoutItemSchema = z.enum(['avatar', 'name', 'work', 'location', 'socials', 'bio']);
-const ProfileLayoutRectSchema = z.object({
+const profileLayoutRectSchema = (minimumWidth) => z.object({
   x: z.number().min(0).max(100),
   y: z.number().min(0).max(1600),
-  width: z.number().min(12).max(100),
+  width: z.number().min(minimumWidth).max(100),
   height: z.number().min(24).max(600),
 }).strip().refine((rect) => rect.x + rect.width <= 100.01);
+const ProfileLayoutRectSchema = profileLayoutRectSchema(12);
+const ProfileAvatarLayoutRectSchema = profileLayoutRectSchema(1);
 const ProfileLayoutSchema = z.object({
   order: z.array(ProfileLayoutItemSchema).max(6).refine((items) => new Set(items).size === items.length).optional(),
   spans: z.object({
@@ -3281,7 +3283,7 @@ const ProfileLayoutSchema = z.object({
   }).strip().optional(),
   gap: z.number().int().min(0).max(32).optional(),
   positions: z.object({
-    avatar: ProfileLayoutRectSchema.optional(),
+    avatar: ProfileAvatarLayoutRectSchema.optional(),
     name: ProfileLayoutRectSchema.optional(),
     work: ProfileLayoutRectSchema.optional(),
     location: ProfileLayoutRectSchema.optional(),
