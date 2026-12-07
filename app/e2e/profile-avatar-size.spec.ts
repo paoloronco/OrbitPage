@@ -104,7 +104,9 @@ test('Size updates the arranged image box after Reset and templates, including s
       const start = performance.now();
       while (performance.now() - start < 2000) {
         await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
-        measurements.push([Number.parseFloat(getComputedStyle(node).height), node.closest('.profile-card')!.getBoundingClientRect().width]);
+        // Compare logical CSS pixels for both elements: the preview frame's
+        // entrance scale can still animate independently of layout stability.
+        measurements.push([Number.parseFloat(getComputedStyle(node).height), Number.parseFloat(getComputedStyle(node.closest('.profile-card')!).width)]);
       }
       return measurements;
     });
