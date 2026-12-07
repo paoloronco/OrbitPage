@@ -2,6 +2,7 @@
 
 [All languages](../README.md)
 
+- 2026-12-07 — [Hoe portretfotografen bezoekers kunnen laten nagaan wie hun pagina beheert](./portrait-photographers-verify-who-runs-page.md)
 - 2026-12-04 — [Maak een kleine digitale productcatalogus gebruiksvriendelijker op een telefoon](./mobile-friendly-digital-product-catalogue.md)
 - 2026-11-30 — [Zorg dat een geprinte QR-code werkt voor de release en liveoptredens van een muzikant](./musician-printed-qr-code-release-live-dates.md)
 - 2026-11-26 — [Maak een pagina met buurtactiviteiten makkelijker te gebruiken op een telefoon](./community-activities-page-phone-accessibility.md)
