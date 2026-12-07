@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { OrbitPageProfileLayoutSchema, ORBITPAGE_SOCIAL_PLATFORMS } from '@orbitpage/page-schema';
 import { hasCardLayoutOverlap } from './card-layout';
-import { createProfileLayoutTemplate, PROFILE_LAYOUT_TEMPLATES, withDesktopProfileLayout } from './profile-layout-templates';
+import { createProfileLayoutTemplate, PROFILE_LAYOUT_TEMPLATES } from './profile-layout-templates';
 
 describe('profile arrangement templates', () => {
   for (const template of PROFILE_LAYOUT_TEMPLATES) {
@@ -23,16 +23,6 @@ describe('profile arrangement templates', () => {
       }
     });
   }
-  it('changes only the desktop profile layout and leaves both snapshots intact', () => {
-    const saved = { name: 'Saved', appearance: { avatarSize: 160, layouts: { mobile: { height: 200 } }, cardLayouts: { desktop: { height: 500 } } } };
-    const before = structuredClone(saved);
-    const layout = { positions: { name: { x: 0, y: 0, width: 100, height: 40 } }, height: 160 };
-    const next = withDesktopProfileLayout(saved, layout);
-    expect(saved).toEqual(before);
-    expect(next).toEqual({ ...before, appearance: { ...before.appearance, layouts: { ...before.appearance.layouts, desktop: layout } } });
-    expect(next.appearance.layouts.mobile).toBe(saved.appearance.layouts.mobile);
-    expect(next.appearance.cardLayouts).toBe(saved.appearance.cardLayouts);
-  });
   it('does not reserve social space for unsupported or unsafe links', () => {
     const result = createProfileLayoutTemplate('centered', { name: '', avatar: '', socialLinks: { unsupported: 'example', github: 'javascript:alert(1)' } }, { width: 400, textHeight: () => 38 });
     expect(result.positions).toEqual({});

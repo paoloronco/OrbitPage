@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from "react";
+import { useEffect, useMemo, useRef, useState, type ComponentType } from "react";
 import { createPortal } from "react-dom";
 import {
   BriefcaseBusiness,
@@ -47,7 +47,6 @@ import type { EditorSeoAccess } from "@/lib/editor-capabilities";
 import { useAppI18n } from "@/lib/i18n";
 import { rebaseDraft, draftsEqual } from './editor-draft-state';
 import { consumeEditorCommand, type ProfileLayoutCommand } from './editor-command';
-import { withDesktopProfileLayout } from '@/lib/profile-layout-templates';
 import { useEditorSaveParticipant, type RegisterEditorSave } from './site-editor-save-state';
 
 interface ProfileData {
@@ -222,6 +221,7 @@ export const ProfileSection = ({
   const cardBackgroundInputRef = useRef<HTMLInputElement>(null);
   const syncedProfileRef = useRef(profile);
   const saveLockedRef = useRef(false);
+  const saveTemplateRef = useRef<(snapshot: ProfileData) => Promise<(() => Promise<void>) | false | undefined>>();
   const latestDraftRef = useRef(draft);
   latestDraftRef.current = draft;
   const savedNoticeTimerRef = useRef<number | null>(null);
@@ -255,27 +255,6 @@ export const ProfileSection = ({
     [draft, pendingCardBackgroundFile, pendingFaviconFile, pendingLogoFile, profile],
   );
 
-  const persistLayoutTemplate = useCallback(async (command: ProfileLayoutCommand) => {
-    if (saveLockedRef.current) { command.onComplete?.(false); return; }
-    saveLockedRef.current = true;
-    setIsSaving(true);
-    setUploadError(null);
-    // Persist from the saved snapshot; unrelated fields and uploads stay drafts.
-    const previous = cloneProfile(syncedProfileRef.current);
-    const next = withDesktopProfileLayout(previous, command.layout);
-    try {
-      await onProfileUpdate(next);
-      onTemplateSaved?.(async () => { await onProfileUpdate(previous); });
-      command.onComplete?.(true);
-    } catch (error) {
-      setUploadError(error instanceof Error ? error.message : tr('The arrangement could not be saved.', 'Impossibile salvare la disposizione.'));
-      command.onComplete?.(false);
-    } finally {
-      saveLockedRef.current = false;
-      setIsSaving(false);
-    }
-  }, [onProfileUpdate, onTemplateSaved, tr]);
-
   useEffect(() => {
     const previous = syncedProfileRef.current;
     syncedProfileRef.current = profile;
@@ -288,7 +267,8 @@ export const ProfileSection = ({
 
   useEffect(() => {
     if (!consumeEditorCommand(profileLayoutCommand) || !profileLayoutCommand) return;
-    setDraft((current) => ({
+    const current = latestDraftRef.current;
+    const nextDraft = {
       ...current,
       appearance: {
         ...current.appearance,
@@ -297,9 +277,17 @@ export const ProfileSection = ({
           [profileLayoutCommand.viewport]: profileLayoutCommand.layout,
         },
       },
-    }));
-    if (profileLayoutCommand.persist && profileLayoutCommand.viewport === 'desktop') void persistLayoutTemplate(profileLayoutCommand);
-  }, [profileLayoutCommand, persistLayoutTemplate]);
+    };
+    setDraft(nextDraft);
+    if (profileLayoutCommand.persist && profileLayoutCommand.viewport === 'desktop') {
+      // The template is computed from this draft's visible content. Save that
+      // exact snapshot through the normal upload/save/undo path as one unit.
+      void saveTemplateRef.current!(nextDraft).then(result => {
+        if (result) onTemplateSaved?.(result);
+        profileLayoutCommand.onComplete?.(result !== false);
+      });
+    }
+  }, [profileLayoutCommand, onTemplateSaved]);
 
   useEffect(() => {
     if (!consumeEditorCommand(cardLayoutCommand) || !cardLayoutCommand) return;
@@ -405,16 +393,16 @@ export const ProfileSection = ({
     }
   };
 
-  const handleSave = async () => {
-    if (!isDirty) return;
+  const handleSave = async (snapshot?: ProfileData, keepArranging = false) => {
+    if (!snapshot && !isDirty) return;
     if (saveLockedRef.current) return false;
     saveLockedRef.current = true;
-    const submittedDraft = draft;
+    const submittedDraft = snapshot || draft;
     const previousProfile = cloneProfile(profile);
     setUploadError(null);
     setIsSaving(true);
     try {
-      let nextProfile = { ...draft };
+      let nextProfile = { ...submittedDraft };
       if (pendingLogoFile) {
         const uploaded = await uploadApi.uploadImage(pendingLogoFile, "profile-logo");
         const faviconFollowsLogo = !profile.favicon || profile.favicon === profile.avatar;
@@ -446,7 +434,7 @@ export const ProfileSection = ({
       setPendingCardBackgroundPreviewUrl(current => current === pendingCardBackgroundPreviewUrl ? null : current);
       setFaviconDialogOpen(false);
       if (!onSaveStateChange) showSavedNotice(previousProfile);
-      if (draftsEqual(latestDraftRef.current, submittedDraft)) onEditingComplete?.();
+      if (!keepArranging && draftsEqual(latestDraftRef.current, submittedDraft)) onEditingComplete?.();
       return async () => { if (!await restoreSavedProfile(previousProfile)) throw new Error('The previous page version could not be restored.'); };
     } catch (error) {
       setUploadError(error instanceof Error ? error.message : "The page profile could not be saved.");
@@ -456,6 +444,7 @@ export const ProfileSection = ({
       setIsSaving(false);
     }
   };
+  saveTemplateRef.current = snapshot => handleSave(snapshot, true);
 
   const restoreSavedProfile = async (value: ProfileData) => {
     if (saveLockedRef.current) return false;
@@ -888,7 +877,7 @@ export const ProfileSection = ({
               <Button type="button" variant="outline" size="sm" onClick={resetDraft} disabled={isSaving}>
                  {tr("Revert", "Ripristina")}
               </Button>
-              <Button type="button" size="sm" onClick={handleSave} disabled={isSaving}>
+              <Button type="button" size="sm" onClick={() => void handleSave()} disabled={isSaving}>
                 {isSaving ? <OrbitLoader size={16} state="composing" /> : null}
                 {isSaving ? tr("Saving", "Salvataggio") : tr("Save", "Salva")}
               </Button>
@@ -929,7 +918,7 @@ export const ProfileSection = ({
           <input ref={faviconInputRef} type="file" accept={RASTER_IMAGE_ACCEPT} className="hidden" onChange={(event) => { const file = event.target.files?.[0]; if (file) void prepareImage(file, "favicon"); event.target.value = ""; }} />
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => setFaviconDialogOpen(false)}>{tr("Close", "Chiudi")}</Button>
-            <Button type="button" onClick={handleSave} disabled={!isDirty || isSaving}>{isSaving && <OrbitLoader size={16} state="composing" />}{isSaving ? tr("Saving", "Salvataggio") : tr("Save favicon", "Salva favicon")}</Button>
+            <Button type="button" onClick={() => void handleSave()} disabled={!isDirty || isSaving}>{isSaving && <OrbitLoader size={16} state="composing" />}{isSaving ? tr("Saving", "Salvataggio") : tr("Save favicon", "Salva favicon")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

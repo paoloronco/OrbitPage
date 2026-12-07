@@ -39,9 +39,9 @@ import type { ProfileLayoutCommand } from './editor-command';
 
 const layout = (y: number) => ({ positions: { name: { x: 0, y, width: 100, height: 64 } }, height: 240 });
 const initialProfile = () => ({ name: 'Saved name', bio: '', avatar: '', appearance: { layouts: { desktop: layout(0), mobile: layout(16) } } });
-function mount() {
+function mount(initial: Parameters<typeof ProfileSection>[0]['profile'] = initialProfile()) {
   const props: Parameters<typeof ProfileSection>[0] = {
-    profile: initialProfile(), theme: defaultTheme, onProfileUpdate: vi.fn(async next => { props.profile = next; }),
+    profile: initial, theme: defaultTheme, onProfileUpdate: vi.fn(async next => { props.profile = next; }),
     onSaveStateChange: () => {},
   };
   let tree: ReactNode;
@@ -61,10 +61,11 @@ function mount() {
     const element = node as ReactElement<{ id?: string; children?: ReactNode; onChange: (event: { target: { value: string } }) => void; value: string }>;
     return element.props.id === id ? element : find(element.props.children, id);
   };
-  const name = (value: string) => { find(tree, 'profile-name')!.props.onChange({ target: { value } }); render(); };
+  const field = (id: string, value: string) => { find(tree, id)!.props.onChange({ target: { value } }); render(); };
+  const name = (value: string) => field('profile-name', value);
   const draft = () => find(tree, 'profile-name')!.props.value;
   render();
-  return { props, render, name, draft, remount: () => { hooks.slots = []; render(); } };
+  return { props, render, name, field, draft, remount: () => { hooks.slots = []; render(); } };
 }
 beforeEach(() => { hooks.slots = []; hooks.cursor = 0; hooks.changed = false; hooks.effects = []; hooks.participant = null; });
 
@@ -107,22 +108,39 @@ it('keeps the complete draft after a failed Save', async () => {
   expect(app.draft()).toBe('Retry me'); expect(hooks.participant!.dirty).toBe(true); expect(app.props.profile.name).toBe('Saved name');
 });
 
-it.each([true, false])('template autosave preserves unrelated drafts and handles success=%s', async success => {
-  const app = mount(); const original = structuredClone(app.props.profile); app.name('Unsaved text');
+it.each([true, false])('template uses the same profile snapshot/save/undo path and handles success=%s', async success => {
+  const app = mount(); const original = structuredClone(app.props.profile); app.name('Edited text');
   const complete = vi.fn();
   const saved = vi.fn(); app.props.onTemplateSaved = saved;
   app.props.onProfileUpdate = vi.fn(async next => { if (!success) throw new Error('offline'); app.props.profile = next; });
   const command: ProfileLayoutCommand = { id: 1, layout: layout(48), viewport: 'desktop', persist: true, onComplete: complete };
   app.props.profileLayoutCommand = command; app.render();
-  await Promise.resolve(); app.render();
+  await Promise.resolve(); await Promise.resolve(); app.render();
   expect(complete).toHaveBeenCalledWith(success);
   expect(saved).toHaveBeenCalledTimes(success ? 1 : 0);
-  expect(app.props.onProfileUpdate).toHaveBeenCalledWith({ ...original, appearance: { layouts: { ...original.appearance!.layouts, desktop: layout(48) } } });
-  expect(app.draft()).toBe('Unsaved text'); expect(hooks.participant!.dirty).toBe(true);
-  expect(app.props.profile).toEqual(success ? { ...original, appearance: { layouts: { ...original.appearance!.layouts, desktop: layout(48) } } } : original);
+  const submitted = { ...original, name: 'Edited text', appearance: { layouts: { ...original.appearance!.layouts, desktop: layout(48) } } };
+  expect(app.props.onProfileUpdate).toHaveBeenCalledWith(submitted);
+  expect(app.draft()).toBe('Edited text'); expect(hooks.participant!.dirty).toBe(!success);
+  expect(app.props.profile).toEqual(success ? submitted : original);
   if (success) {
     await saved.mock.calls[0][0](); app.render();
     expect(app.props.profile).toEqual(original);
-    expect(app.draft()).toBe('Unsaved text');
+    expect(app.draft()).toBe(original.name);
   }
+});
+
+it('saves the identity used to calculate a template, so removed details cannot return after reload', async () => {
+  const initial = initialProfile();
+  const app = mount({ ...initial, appearance: { ...initial.appearance, profileDetails: { primary: 'Product designer', secondary: 'Turin' } } });
+  app.name('Alessandra Maria Vittoria Bianchi Rossi');
+  app.field('profile-primary-detail', ''); app.field('profile-secondary-detail', '');
+  const complete = vi.fn();
+  app.props.profileLayoutCommand = { id: 1, layout: layout(0), viewport: 'desktop', persist: true, onComplete: complete }; app.render();
+  await Promise.resolve(); await Promise.resolve(); app.render();
+  expect(complete).toHaveBeenCalledWith(true);
+  expect(app.props.profile.name).toBe('Alessandra Maria Vittoria Bianchi Rossi');
+  expect(app.props.profile.appearance!.profileDetails).toEqual({ primary: '', secondary: '' });
+  const saved = structuredClone(app.props.profile); app.remount();
+  expect(app.props.profile).toEqual(saved); expect(hooks.participant!.dirty).toBe(false);
+  expect(app.draft()).toBe(saved.name);
 });

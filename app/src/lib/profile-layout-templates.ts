@@ -18,11 +18,6 @@ export type ProfileTemplateMetrics = {
   textHeight: (text: string, width: number, item: 'name' | 'work' | 'location') => number;
 };
 
-/** Templates own coordinates, never the profile's content, styling or mobile layout. */
-export function withDesktopProfileLayout<T extends { appearance?: ProfileAppearance }>(profile: T, layout: ProfileLayout): T {
-  return { ...profile, appearance: { ...profile.appearance, layouts: { ...profile.appearance?.layouts, desktop: layout } } };
-}
-
 export function createProfileLayoutTemplate(template: ProfileLayoutTemplate, profile: TemplateProfile, metrics: ProfileTemplateMetrics): ProfileLayout {
   const width = Math.max(56, metrics.width);
   const positions: Partial<Record<ProfileLayoutItem, ProfileLayoutRect>> = {};

@@ -52,7 +52,7 @@ export function ProfileLayoutTemplates({ profile, canvasRef, onApply, disabled =
   return <section className="profile-layout-templates" aria-label={tr('Profile arrangements', 'Disposizioni profilo')} aria-busy={status === 'saving'}>
     <div className="profile-layout-templates__heading">
       <strong>{tr('Profile arrangements', 'Disposizioni profilo')}</strong>
-      <span>{tr('Choose a layout. Saved automatically for desktop.', 'Scegli una disposizione. Salvataggio automatico per desktop.')}</span>
+      <span>{tr('Choose a layout. Saves profile edits and desktop arrangement.', 'Scegli una disposizione. Salva le modifiche al profilo e il layout desktop.')}</span>
     </div>
     <div className="profile-layout-templates__options">
       {PROFILE_LAYOUT_TEMPLATES.map(template => <button key={template} type="button" disabled={disabled || status === 'saving'} onClick={() => void apply(template)}>
