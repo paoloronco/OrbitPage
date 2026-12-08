@@ -89,6 +89,7 @@ describe("additional pages workspace", () => {
     expect(html).toContain("Menu");
     expect(html).toContain("/menu");
     expect(html).toContain('class="subpage-block-list"');
+    expect(html).toContain('Welcome home');
     expect(html.indexOf('Welcome home')).toBeLessThan(html.indexOf('>Menu<'));
     expect(html).toMatch(/>Events<.*?<\/button><ul class="subpage-block-list">.*?>Event agenda<.*?<\/ul><\/li>/);
     expect(html).toMatch(/>Services<.*?<\/button><ul class="subpage-block-list">.*?>Consulting<.*?>Hidden<.*?<\/ul><\/li>/);

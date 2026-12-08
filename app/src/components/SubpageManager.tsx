@@ -235,19 +235,25 @@ export function SubpageManager({
                 <span className="subpage-page-status is-live">{tr("Live", "Online")}</span>
               </li>
             ))}
-            {pages.map((page) => (
-              <li key={page.id}><button
-                type="button"
-                aria-current={page.id === selected?.id ? "page" : undefined}
-                className={`subpage-page-card ${page.id === selected?.id ? "is-active" : ""}`}
-                onClick={() => selectPage(page.id)}
-                disabled={busy}
-              >
-                <Files className="h-5 w-5" aria-hidden="true" />
-                <span className="subpage-page-card-copy"><strong>{page.id === draft?.id ? draft.title : page.title}</strong><small>/{page.id === draft?.id ? draft.slug : page.slug}</small></span>
-                <span className={`subpage-page-status ${page.enabled ? "is-live" : ""}`}>{page.enabled ? tr("Live", "Online") : tr("Hidden", "Nascosta")}</span>
-              </button>{renderBlocks(page.id === draft?.id ? previewLinks : page.links)}</li>
-            ))}
+            {pages.map((page) => {
+              const currentPage = page.id === draft?.id ? draft : page;
+              return (
+                <li key={page.id}>
+                  <button
+                    type="button"
+                    aria-current={page.id === selected?.id ? "page" : undefined}
+                    className={`subpage-page-card ${page.id === selected?.id ? "is-active" : ""}`}
+                    onClick={() => selectPage(page.id)}
+                    disabled={busy}
+                  >
+                    <Files className="h-5 w-5" aria-hidden="true" />
+                    <span className="subpage-page-card-copy"><strong>{currentPage.title}</strong><small>/{currentPage.slug}</small></span>
+                    <span className={`subpage-page-status ${currentPage.enabled ? "is-live" : ""}`}>{currentPage.enabled ? tr("Live", "Online") : tr("Hidden", "Nascosta")}</span>
+                  </button>
+                  {renderBlocks(page.id === draft?.id ? previewLinks : page.links)}
+                </li>
+              );
+            })}
             </ul>
           </li>
         </ul>
