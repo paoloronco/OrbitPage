@@ -51,7 +51,6 @@ export function ProfileLayoutTemplates({ profile, canvasRef, onApply, disabled =
   return <section className="profile-layout-templates" aria-label={tr('Profile arrangements', 'Disposizioni profilo')} aria-busy={status === 'saving'}>
     <div className="profile-layout-templates__heading">
       <strong>{tr('Profile arrangements', 'Disposizioni profilo')}</strong>
-      <span>{tr('Choose a layout. Saves profile edits and desktop arrangement.', 'Scegli una disposizione. Salva le modifiche al profilo e il layout desktop.')}</span>
     </div>
     <div className="profile-layout-templates__options">
       {PROFILE_LAYOUT_TEMPLATES.map(template => <button key={template} type="button" disabled={disabled || status === 'saving'} onClick={() => void apply(template)}>
@@ -65,6 +64,6 @@ export function ProfileLayoutTemplates({ profile, canvasRef, onApply, disabled =
         <span>{labels[template]}</span>
       </button>)}
     </div>
-    <p role="status" aria-live="polite">{status === 'saving' ? tr('Saving arrangement…', 'Salvataggio disposizione…') : status === 'saved' ? tr('Desktop arrangement saved.', 'Disposizione desktop salvata.') : status === 'error' ? tr('Arrangement not saved. Your draft is preserved; retry or use Save.', 'Disposizione non salvata. La bozza è conservata: riprova o usa Salva.') : tr('Your image, text and links stay unchanged.', 'Immagine, testi e link restano invariati.')}</p>
+    {status !== 'saved' && <p role="status" aria-live="polite">{status === 'saving' ? tr('Saving arrangement…', 'Salvataggio disposizione…') : status === 'error' ? tr('Arrangement not saved. Your draft is preserved; retry or use Save.', 'Disposizione non salvata. La bozza è conservata: riprova o usa Salva.') : tr('Your image, text and links stay unchanged.', 'Immagine, testi e link restano invariati.')}</p>}
   </section>;
 }
