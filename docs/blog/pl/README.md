@@ -2,6 +2,7 @@
 
 [All languages](../README.md)
 
+- 2026-12-07 — [Jak fotografowie portretowi mogą pomóc odwiedzającym sprawdzić, kto prowadzi ich stronę](./portrait-photographers-verify-who-runs-page.md)
 - 2026-12-04 — [Ułatw korzystanie z niewielkiego cyfrowego katalogu produktów na telefonie](./mobile-friendly-digital-product-catalogue.md)
 - 2026-11-30 — [Spraw, by drukowany kod QR promował wydawnictwo muzyka i nadchodzące koncerty](./musician-printed-qr-code-release-live-dates.md)
 - 2026-11-26 — [Ułatw korzystanie ze strony wydarzeń społecznościowych na telefonie](./community-activities-page-phone-accessibility.md)

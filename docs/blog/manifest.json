@@ -2,6 +2,118 @@
   "version": 1,
   "articles": [
     {
+      "slug": "portrait-photographers-verify-who-runs-page",
+      "locale": "ar",
+      "title": "كيف يمكن لمصوري البورتريه مساعدة الزوار على التحقق ممن يدير صفحتهم",
+      "published": "2026-12-07",
+      "revision": "7a5589762a6c66e1fd436991ad43fd3af13377960f724ba9795f25ae2459453d",
+      "sha256": "ab6fc1900fe06cf5bcc12381f6df323151f8f2aab9ec01590d65bbea56341bb9"
+    },
+    {
+      "slug": "portrait-photographers-verify-who-runs-page",
+      "locale": "de",
+      "title": "Wie Porträtfotografen Besuchern helfen können, zu überprüfen, wer ihre Seite betreibt",
+      "published": "2026-12-07",
+      "revision": "7892353de16827e5ceabe158487406cd8a28b1525bb4bbc24f8004960a886879",
+      "sha256": "e3a68bd715a6afdf8d034b08d5884f312c1be9ade64a515fd22a2567bbda029c"
+    },
+    {
+      "slug": "portrait-photographers-verify-who-runs-page",
+      "locale": "en",
+      "title": "How Portrait Photographers Can Help Visitors Verify Who Runs Their Page",
+      "published": "2026-12-07",
+      "revision": "b07520b32d75d69c50045810183590d62f927b3b1e799380f8de0f9a04da74bf",
+      "sha256": "47d7a0e90c131a98d6aca0c94eeb488656084e6a51aea920b5c3fdf4f8a871da"
+    },
+    {
+      "slug": "portrait-photographers-verify-who-runs-page",
+      "locale": "es",
+      "title": "Cómo pueden los fotógrafos de retratos ayudar a los visitantes a verificar quién gestiona su página",
+      "published": "2026-12-07",
+      "revision": "31ad83e20197f2e51734af4c489d3eed175b537b914a32421cb00e5520bf0ffe",
+      "sha256": "f06ccf9ce2d770a7ed8c18ccc88e302052451e20f27236fb43739590170c1989"
+    },
+    {
+      "slug": "portrait-photographers-verify-who-runs-page",
+      "locale": "fr",
+      "title": "Comment les photographes de portrait peuvent aider les visiteurs à vérifier qui gère leur page",
+      "published": "2026-12-07",
+      "revision": "0a2fd8af2cff0ec0f01f2823856035d2d02601f7cf57e8b8d1016508a8b09619",
+      "sha256": "fa97f9fdd51e752ff79a63b7ac2a5240384c8a2ab4f144aa1bcc67587655cd24"
+    },
+    {
+      "slug": "portrait-photographers-verify-who-runs-page",
+      "locale": "it",
+      "title": "Come i fotografi di ritratto possono aiutare i visitatori a verificare chi gestisce la loro pagina",
+      "published": "2026-12-07",
+      "revision": "0f8b7b3bc2e2ba9a527aa04ba6c8d2e1f6d2178833957d2d7646ba2bb73d6b3c",
+      "sha256": "f115315f0e0a93287749d7b30aa2e2d7a709fb06c23dfb698ce73193e4334cb9"
+    },
+    {
+      "slug": "portrait-photographers-verify-who-runs-page",
+      "locale": "ja",
+      "title": "ポートレート写真家が、自分のページの運営者を訪問者に確認してもらう方法",
+      "published": "2026-12-07",
+      "revision": "c1902e8b2f264ebe3aeee7d5a90887ebe74ed93838366ee35104ef13a150b3f7",
+      "sha256": "4cbc707b6656f9f5c7012071924afdd5ebfbf08a272bb861c34b73e95dfc786a"
+    },
+    {
+      "slug": "portrait-photographers-verify-who-runs-page",
+      "locale": "ko",
+      "title": "인물 사진작가가 방문자에게 페이지 운영자를 확인하도록 돕는 방법",
+      "published": "2026-12-07",
+      "revision": "3d0298b64a3656ef14bb227f9545f3cf60b6257541924189da5941cca21f373b",
+      "sha256": "9d0bed39fb2c130ef7ca7d1ca9acd82953fdd22e2024b331564e3c0f3f5dd156"
+    },
+    {
+      "slug": "portrait-photographers-verify-who-runs-page",
+      "locale": "nl",
+      "title": "Hoe portretfotografen bezoekers kunnen laten nagaan wie hun pagina beheert",
+      "published": "2026-12-07",
+      "revision": "ae7c7ec0ea52e9360cdbd1a163769e39e7912764fef2f8fe16f43c321f39645f",
+      "sha256": "aa6eab7fbd1ee8c1130728e3ab285a2d2fe519949f3f20108f9983fdf66f41e5"
+    },
+    {
+      "slug": "portrait-photographers-verify-who-runs-page",
+      "locale": "pl",
+      "title": "Jak fotografowie portretowi mogą pomóc odwiedzającym sprawdzić, kto prowadzi ich stronę",
+      "published": "2026-12-07",
+      "revision": "810f3b4fb3a7cb1aa05aac2342815253c2e0d71e48b6749fdaa30dac58a913ab",
+      "sha256": "9f44a814c24baef3ff5c46f769c5870ccc91c6aab5a62e9bcff056981e0a7627"
+    },
+    {
+      "slug": "portrait-photographers-verify-who-runs-page",
+      "locale": "pt",
+      "title": "Como fotógrafos de retrato podem ajudar os visitantes a verificar quem administra a página",
+      "published": "2026-12-07",
+      "revision": "0ffa094d790015c855f99c3d8767d66accd9dbd4258e2355978fcaa24193462a",
+      "sha256": "098a016e1d4405683bc90cb56b7da9d2295494d8569826a583d01089902ed85d"
+    },
+    {
+      "slug": "portrait-photographers-verify-who-runs-page",
+      "locale": "ru",
+      "title": "Как портретным фотографам помочь посетителям убедиться, кто управляет их страницей",
+      "published": "2026-12-07",
+      "revision": "b04362329cd646d9b7e1eb83b25f19c8973b84ecdaae6f4b12b8550a77f8ccc3",
+      "sha256": "f1ee1657e3625d8d288c52bb3e7dad9eb2c6c88a4fd4b71d718bdf671407ff11"
+    },
+    {
+      "slug": "portrait-photographers-verify-who-runs-page",
+      "locale": "tr",
+      "title": "Portre Fotoğrafçıları, Ziyaretçilerin Sayfalarını Kimin Yönettiğini Doğrulamasına Nasıl Yardımcı Olabilir?",
+      "published": "2026-12-07",
+      "revision": "0cfea91a3f5bcff2a436ece00a94372ed4dce713c0821b916e9a765493881519",
+      "sha256": "f570303dbf69b2452b678251b6c4a8779ca5bfa3cea7b00c8f42b645c9dedf69"
+    },
+    {
+      "slug": "portrait-photographers-verify-who-runs-page",
+      "locale": "zh",
+      "title": "人像摄影师如何帮助访客确认页面的运营者",
+      "published": "2026-12-07",
+      "revision": "65a2c8f5ed0229f59a487e858de3a2d2c472c522ec03da7fa519334a2cea8403",
+      "sha256": "8ef4604bcb0ac95fb6c558ad0cb7d571f400b5b8112462aface807c0b0b9d1c5"
+    },
+    {
       "slug": "mobile-friendly-digital-product-catalogue",
       "locale": "ar",
       "title": "اجعل كتالوج منتجات رقميًا صغيرًا أسهل استخدامًا على الهاتف",

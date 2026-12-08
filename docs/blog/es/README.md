@@ -2,6 +2,7 @@
 
 [All languages](../README.md)
 
+- 2026-12-07 — [Cómo pueden los fotógrafos de retratos ayudar a los visitantes a verificar quién gestiona su página](./portrait-photographers-verify-who-runs-page.md)
 - 2026-12-04 — [Haz que un pequeño catálogo digital de productos sea más fácil de usar en el teléfono](./mobile-friendly-digital-product-catalogue.md)
 - 2026-11-30 — [Haz que un código QR impreso funcione para el lanzamiento y las fechas en vivo de un músico](./musician-printed-qr-code-release-live-dates.md)
 - 2026-11-26 — [Haz que una página de actividades comunitarias sea más fácil de usar desde el teléfono](./community-activities-page-phone-accessibility.md)

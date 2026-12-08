@@ -2,6 +2,7 @@
 
 [All languages](../README.md)
 
+- 2026-12-07 — [人像摄影师如何帮助访客确认页面的运营者](./portrait-photographers-verify-who-runs-page.md)
 - 2026-12-04 — [让小型数字产品目录更便于在手机上使用](./mobile-friendly-digital-product-catalogue.md)
 - 2026-11-30 — [让印刷二维码助力音乐人的新作品发行与现场演出](./musician-printed-qr-code-release-live-dates.md)
 - 2026-11-26 — [让社区活动页面在手机上更易使用](./community-activities-page-phone-accessibility.md)
