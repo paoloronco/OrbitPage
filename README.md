@@ -26,6 +26,7 @@
   <a href="#quick-start">Quick start</a> ·
   <a href="#dashboard-workspaces">Dashboard</a> ·
   <a href="./docs/README.md">Documentation</a> ·
+  <a href="./CHANGELOG.md">Changelog</a> ·
   <a href="https://github.com/paoloronco/orbitpage-chatgpt-app">ChatGPT app</a> ·
   <a href="./CONTRIBUTING.md">Contributing</a> ·
   <a href="./SECURITY.md">Security</a>
