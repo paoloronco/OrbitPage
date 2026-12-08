@@ -800,6 +800,7 @@ export const AdminView = ({
   ) : visualSection === "pages" ? (
     <SubpageManager
       pages={subpages}
+      mainPageLinks={links}
       theme={previewTheme}
       publicPageHref={publicPageHref}
       onPagesUpdate={onSubpagesUpdate}

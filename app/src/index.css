@@ -5637,6 +5637,12 @@ html:has(.orbitpage-admin) {
 .subpage-page-grid, .subpage-page-children { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .subpage-page-children { margin: 6px 0 0 14px; padding-left: 12px; border-left: 1px solid var(--admin-line, #dbe2ec); }
 .subpage-page-children:empty { display: none; }
+.subpage-block-list { display: grid; gap: 2px; margin: 3px 0 8px 18px; padding: 0 0 0 12px; border-left: 1px solid var(--admin-line, #dbe2ec); list-style: none; }
+.subpage-page-children > li > .subpage-block-list:first-child { margin-left: 0; padding-left: 10px; border-left: 0; }
+.subpage-block-row { display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 4px 8px; color: var(--admin-secondary-copy, #586a84); font-size: 12px; }
+.subpage-block-row > svg { flex: 0 0 14px; width: 14px; height: 14px; color: #64748b; }
+.subpage-block-row > span { min-width: 0; overflow-wrap: anywhere; }
+.subpage-block-row > small { margin-left: auto; font-size: 10px; color: #64748b; }
 .subpage-page-grid li { min-width: 0; }
 .subpage-page-card { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; min-width: 0; min-height: 52px; padding: 9px 10px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--admin-secondary-copy, #586a84); font: inherit; text-align: left; }
 button.subpage-page-card { cursor: pointer; transition: background-color 160ms ease, border-color 160ms ease; }

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { normalizeOrbitPageSubpageSlug } from "@orbitpage/page-schema";
-import { Files, House } from "lucide-react";
+import { Files, House, Square, Type } from "lucide-react";
 import { createClientId } from "@/lib/client-id";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -21,6 +21,7 @@ export type EditorSubpage = Omit<SubpageItem, "links"> & { links: LinkData[] };
 
 type Props = {
   pages: EditorSubpage[];
+  mainPageLinks?: LinkData[];
   theme: ThemeConfig;
   publicPageHref: string;
   onPagesUpdate: (pages: EditorSubpage[]) => Promise<void>;
@@ -51,7 +52,7 @@ function newPage(title = "Untitled page"): EditorSubpage {
 }
 
 export function SubpageManager({
-  pages, theme, publicPageHref, onPagesUpdate, renderPreview, onPreviewChange, editMode, maxPages, maxBlocks, planName,
+  pages, mainPageLinks = [], theme, publicPageHref, onPagesUpdate, renderPreview, onPreviewChange, editMode, maxPages, maxBlocks, planName,
   schedulingEnabled, videoUploadsEnabled, maxVideoUploadBytes, managePlanHref,
   internalDestinations = [],
 }: Props) {
@@ -185,6 +186,17 @@ export function SubpageManager({
 
   const pageUrl = selected ? `${publicPageHref.replace(/\/$/, "")}/${selected.slug}` : publicPageHref;
   const activeDestinations = internalDestinations.filter((destination) => destination.path !== "/" && destination.kind !== "page");
+  const renderBlocks = (links: LinkData[]) => links.length > 0 && (
+    <ul className="subpage-block-list">
+      {links.map((link, index) => (
+        <li className="subpage-block-row" key={link.id}>
+          {link.type === 'heading' ? <Type aria-hidden="true" /> : <Square aria-hidden="true" />}
+          <span>{link.title.trim() || `${tr("Block", "Blocco")} ${index + 1}`}</span>
+          {link.isActive === false && <small>{tr("Hidden", "Nascosto")}</small>}
+        </li>
+      ))}
+    </ul>
+  );
   const copyPageUrl = async () => {
     try {
       await navigator.clipboard.writeText(pageUrl);
@@ -215,6 +227,7 @@ export function SubpageManager({
               <span className="subpage-page-status">{tr("Home", "Home")}</span>
             </div>
             <ul className="subpage-page-children">
+            {mainPageLinks.length > 0 && <li>{renderBlocks(mainPageLinks)}</li>}
             {activeDestinations.map((destination) => (
               <li className="subpage-page-card subpage-page-card--destination" key={destination.id}>
                 <Files className="h-5 w-5" aria-hidden="true" />
@@ -231,9 +244,9 @@ export function SubpageManager({
                 disabled={busy}
               >
                 <Files className="h-5 w-5" aria-hidden="true" />
-                <span className="subpage-page-card-copy"><strong>{page.title}</strong><small>/{page.slug}</small></span>
+                <span className="subpage-page-card-copy"><strong>{page.id === draft?.id ? draft.title : page.title}</strong><small>/{page.id === draft?.id ? draft.slug : page.slug}</small></span>
                 <span className={`subpage-page-status ${page.enabled ? "is-live" : ""}`}>{page.enabled ? tr("Live", "Online") : tr("Hidden", "Nascosta")}</span>
-              </button></li>
+              </button>{renderBlocks(page.id === draft?.id ? previewLinks : page.links)}</li>
             ))}
             </ul>
           </li>

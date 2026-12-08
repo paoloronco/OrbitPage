@@ -20,6 +20,7 @@ test('edits and previews the selected additional page, then publishes its conten
   await expect(canvas).toBeVisible();
   await manager.getByLabel('Page title').fill('Summer events');
   await manager.getByRole('tab', { name: 'Pages', exact: true }).click();
+  await expect(manager.locator('button.subpage-page-card[aria-current="page"]')).toContainText('Summer events');
   await manager.getByRole('tab', { name: 'Edit page', exact: true }).click();
   await expect(manager.getByLabel('Page title')).toHaveValue('Summer events');
   await manager.getByLabel('URL slug').fill('events');
@@ -45,6 +46,7 @@ test('edits and previews the selected additional page, then publishes its conten
   await page.getByPlaceholder('Link title').fill('Book a table');
   await page.getByPlaceholder('https://example.com', { exact: true }).fill('https://example.com/book');
   await manager.getByRole('tab', { name: 'Pages', exact: true }).click();
+  await expect(manager.locator('.subpage-block-row').filter({ hasText: 'Book a table' })).toBeVisible();
   await manager.getByRole('tab', { name: 'Edit page', exact: true }).click();
   await expect(page.getByPlaceholder('Link title')).toHaveValue('Book a table');
   await expect(canvas.getByRole('link', { name: 'Book a table' })).toBeVisible();
