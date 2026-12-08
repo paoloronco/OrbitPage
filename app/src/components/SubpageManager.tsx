@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { normalizeOrbitPageSubpageSlug } from "@orbitpage/page-schema";
 import { Files, House } from "lucide-react";
 import { createClientId } from "@/lib/client-id";
@@ -7,6 +7,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/components/ui/use-toast";
 import type { SubpageItem } from "@/lib/api-client";
 import type { LinkEditMode } from "@/lib/permissions";
@@ -61,6 +62,7 @@ export function SubpageManager({
   const [previewLinks, setPreviewLinks] = useState<LinkData[]>(pages[0]?.links || []);
   const [blocksDirty, setBlocksDirty] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [workspaceView, setWorkspaceView] = useState('pages');
   const pendingSelectionId = useRef<string | null>(null);
   const selected = useMemo(() => pages.find((page) => page.id === selectedId) || null, [pages, selectedId]);
   const detailsDirty = Boolean(draft && selected && (
@@ -89,6 +91,7 @@ export function SubpageManager({
     setDraft(selected);
     setPreviewLinks(selected?.links || []);
     setBlocksDirty(false);
+    if (!selected && !pendingSelectionId.current) setWorkspaceView('pages');
   }, [selected]);
 
   useEffect(() => {
@@ -99,8 +102,12 @@ export function SubpageManager({
 
   const canLeavePage = () => !hasUnsavedChanges || window.confirm("Discard unsaved changes on this page?");
   const selectPage = (id: string) => {
-    if (id === selected?.id || busy || !canLeavePage()) return;
-    setSelectedId(id);
+    if (busy) return;
+    if (id !== selected?.id) {
+      if (!canLeavePage()) return;
+      setSelectedId(id);
+    }
+    setWorkspaceView('editor');
   };
 
   const persist = async (nextPages: EditorSubpage[], message?: string) => {
@@ -130,6 +137,7 @@ export function SubpageManager({
     setSelectedId(page.id);
     try {
       await persist([...pages, page], "Draft page created");
+      setWorkspaceView('editor');
     } catch {
       pendingSelectionId.current = null;
       setSelectedId(selected?.id || "");
@@ -187,11 +195,17 @@ export function SubpageManager({
   };
 
   return (
-    <div className="subpage-manager">
-      <Button className="subpage-add-page admin-content-start__primary h-auto" type="button" onClick={addPage} disabled={busy || pageLimitReached || editMode === "view"}>
+    <div className="subpage-manager" style={{ '--subpage-content-background': theme.background } as CSSProperties}>
+      <Button className="subpage-add-page admin-content-start__primary" type="button" onClick={addPage} disabled={busy || pageLimitReached || editMode === "view"}>
         {tr("Add page", "Aggiungi pagina")}
       </Button>
 
+      <Tabs value={workspaceView} onValueChange={setWorkspaceView} className="subpage-sections">
+        <TabsList className="subpage-tabs" aria-label={tr("Pages workspace", "Gestione pagine")}>
+          <TabsTrigger value="pages">{tr("Pages", "Pagine")}</TabsTrigger>
+          <TabsTrigger value="editor" disabled={!draft}>{tr("Edit page", "Modifica pagina")}</TabsTrigger>
+        </TabsList>
+        <TabsContent value="pages" className="subpage-panel">
       <nav className="subpage-collection" aria-label={tr("Your pages", "Le tue pagine")}>
         <ul className="subpage-page-grid">
           <li>
@@ -231,13 +245,14 @@ export function SubpageManager({
           </Card>
         )}
       </nav>
+        </TabsContent>
 
+        <TabsContent value="editor" forceMount hidden={workspaceView !== 'editor'} className="subpage-panel">
       {draft && (
         <div className="subpage-workspace">
           <section className="subpage-details-panel" aria-labelledby="subpage-details-title">
             <div className="subpage-section-heading">
               <h3 id="subpage-details-title">{tr("Page settings", "Impostazioni pagina")}</h3>
-              <span className={`subpage-page-status ${selected?.enabled ? "is-live" : ""}`}>{selected?.enabled ? tr("Live", "Online") : tr("Hidden", "Nascosta")}</span>
             </div>
             <div className="subpage-public-url">
               <div><span>{tr("Public URL", "Link pubblico")}</span><code>{pageUrl}</code>{draft.slug !== selected?.slug && <small>{tr("Save the new slug to update this URL.", "Salva il nuovo percorso per aggiornare il link.")}</small>}</div>
@@ -295,6 +310,8 @@ export function SubpageManager({
           </section>
         </div>
       )}
+        </TabsContent>
+      </Tabs>
       {draft && renderPreview && <details className="subpage-preview-panel"><summary>Preview this page</summary>{renderPreview(draft, previewLinks)}</details>}
     </div>
   );

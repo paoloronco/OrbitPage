@@ -731,7 +731,7 @@ export const AdminView = ({
         ? tr("Manage navigation, categories and menu items.", "Gestisci navigazione, categorie ed elementi del menu.")
         : visualSection === "shop"
           ? tr("Manage the storefront shown from your OrbitPage.", "Gestisci lo shop mostrato dalla tua OrbitPage.")
-          : tr("Create and edit the other pages in your site.", "Crea e modifica le altre pagine del sito.");
+          : "";
 
   const profileInspector = (
     <ProfileSection

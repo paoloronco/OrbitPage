@@ -5625,8 +5625,14 @@ html:has(.orbitpage-admin) {
 
 .subpage-manager { container: subpage-manager / inline-size; display: grid; gap: 20px; min-width: 0; width: 100%; max-width: 100%; }
 .subpage-manager > *, .subpage-workspace > * { min-width: 0; }
-.orbitpage-admin .subpage-add-page { width: 100%; min-height: 48px; border-radius: 9px; background: var(--admin-accent, #3167ef); color: #fff; font-size: 14px; font-weight: 800; box-shadow: none; }
-.orbitpage-admin .subpage-add-page:hover { background: var(--admin-accent-strong, #2456d3); }
+.orbitpage-admin .subpage-add-page { width: 100%; }
+.orbitpage-admin .visual-site-editor--pages .visual-site-editor__title { color: var(--admin-accent, #3167ef); }
+.subpage-sections { min-width: 0; }
+.subpage-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; height: auto; padding: 3px; border: 0; border-radius: 8px; background: #f1f5fb; }
+.subpage-tabs [role="tab"] { min-width: 0; min-height: 34px; border: 0; font-size: 13px; }
+.subpage-tabs [role="tab"][data-state="active"] { background: #fff; color: var(--admin-accent, #3167ef); box-shadow: 0 1px 3px rgb(15 23 42 / 8%); }
+.subpage-panel { min-width: 0; margin-top: 18px; }
+.subpage-panel[hidden] { display: none; }
 .subpage-collection { min-width: 0; }
 .subpage-page-grid, .subpage-page-children { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .subpage-page-children { margin: 6px 0 0 14px; padding-left: 12px; border-left: 1px solid var(--admin-line, #dbe2ec); }
@@ -5647,9 +5653,9 @@ button.subpage-page-card:focus-visible { outline: 3px solid #6d94f3; outline-off
 .subpage-upgrade-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-top: 12px; padding: 10px; border: 0; border-radius: 8px; background: #fff7ed; color: #854d0e; font-size: 12px; box-shadow: none; }
 .subpage-upgrade-note a { color: #1d4ed8; font-weight: 750; }
 .subpage-workspace { display: grid; gap: 20px; min-width: 0; }
-.subpage-details-panel { min-width: 0; padding: 14px; border: 0; border-radius: 10px; background: #f6f8fc; }
+.subpage-details-panel { min-width: 0; padding: 0; border: 0; background: transparent; }
 .subpage-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-.subpage-section-heading h3 { margin: 0; color: var(--admin-ink, #111b2d); font-size: 14px; font-weight: 800; line-height: 1.35; }
+.orbitpage-admin .subpage-manager .subpage-section-heading h3 { margin: 0; padding-left: 9px; border-left: 3px solid var(--admin-accent, #3167ef); color: var(--admin-accent, #3167ef); font-size: 14px; font-weight: 800; line-height: 1.35; }
 .subpage-public-url { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; padding-bottom: 12px; border-bottom: 1px solid var(--admin-line, #dbe2ec); }
 .subpage-public-url > div:first-child { display: grid; min-width: 0; gap: 3px; flex: 1 1 160px; }
 .subpage-public-url span { color: #64748b; font-size: 11px; }
@@ -5678,6 +5684,7 @@ button.subpage-page-card:focus-visible { outline: 3px solid #6d94f3; outline-off
 .subpage-publish-toggle.is-active > span::after { transform: translateX(13px); }
 .subpage-content-panel { min-width: 0; padding-top: 18px; border-top: 1px solid var(--admin-line, #dbe2ec); }
 .subpage-content-panel .admin-link-manager { min-width: 0; }
+.subpage-content-panel .admin-link-list:not(.is-editing) { padding: 12px; border-radius: 8px; background: var(--subpage-content-background, #fff); }
 .subpage-content-panel .admin-link-toolbar { flex-wrap: wrap; gap: 8px; min-width: 0; padding: 0; border: 0; background: transparent; box-shadow: none; }
 .subpage-content-panel .admin-link-actions { flex-wrap: wrap; width: 100%; justify-content: flex-start; }
 .subpage-content-panel .admin-link-actions .admin-action { flex: 0 0 auto; }

@@ -19,6 +19,9 @@ test('edits and previews the selected additional page, then publishes its conten
 
   await expect(canvas).toBeVisible();
   await manager.getByLabel('Page title').fill('Summer events');
+  await manager.getByRole('tab', { name: 'Pages', exact: true }).click();
+  await manager.getByRole('tab', { name: 'Edit page', exact: true }).click();
+  await expect(manager.getByLabel('Page title')).toHaveValue('Summer events');
   await manager.getByLabel('URL slug').fill('events');
   await manager.locator('#subpage-description').fill('Dates, guests and booking details.');
   await expect(canvas.getByText('Summer events', { exact: true })).toBeVisible();
@@ -41,6 +44,9 @@ test('edits and previews the selected additional page, then publishes its conten
   await expect(manager.locator('.admin-block-editor-shell')).toBeVisible();
   await page.getByPlaceholder('Link title').fill('Book a table');
   await page.getByPlaceholder('https://example.com', { exact: true }).fill('https://example.com/book');
+  await manager.getByRole('tab', { name: 'Pages', exact: true }).click();
+  await manager.getByRole('tab', { name: 'Edit page', exact: true }).click();
+  await expect(page.getByPlaceholder('Link title')).toHaveValue('Book a table');
   await expect(canvas.getByRole('link', { name: 'Book a table' })).toBeVisible();
   if (await contentSaveButton(page).isEnabled()) {
     await contentSaveButton(page).click();
@@ -54,6 +60,7 @@ test('edits and previews the selected additional page, then publishes its conten
   }
   await manager.getByRole('button', { name: 'Add page', exact: true }).click();
   await expect(canvas.getByRole('heading', { name: 'Untitled page' })).toBeVisible();
+  await manager.getByRole('tab', { name: 'Pages', exact: true }).click();
   await manager.locator('button.subpage-page-card').filter({ hasText: 'Summer events' }).click();
   await expect(canvas.getByRole('heading', { name: 'Summer events' })).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });

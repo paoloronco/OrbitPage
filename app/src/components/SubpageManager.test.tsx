@@ -26,6 +26,10 @@ describe("additional pages workspace", () => {
     expect(html).not.toContain("Additional pages");
     expect(html).not.toContain("pages used");
     expect(html).toContain('subpage-add-page admin-content-start__primary');
+    expect(html).toContain('role="tablist"');
+    expect(html).toContain('aria-label="Pages workspace"');
+    expect(html).toContain('data-state="active"');
+    expect(html).toMatch(/disabled=""[^>]*>Edit page<\/button>/);
   });
 
   it("shows a single-page workflow with the selected page and its public state", () => {
@@ -48,6 +52,10 @@ describe("additional pages workspace", () => {
     expect(html).toContain('aria-current="page"');
     expect(html).toContain("Page settings");
     expect(html).toContain("Page content");
+    expect(html).toContain('role="tabpanel"');
+    expect(html).toContain('data-state="inactive"');
+    expect(html).toContain('hidden=""');
+    expect(html).toContain("Content editor");
     expect(html).not.toContain("01 / Setup");
     expect(html).not.toContain("02 / Content");
     expect(html).toContain("https://example.com/paolo/services");
