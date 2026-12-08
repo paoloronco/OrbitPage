@@ -3,7 +3,6 @@ import { ProfileLayoutTemplates } from './ProfileLayoutTemplates';
 import {
   Edit,
   Files,
-  GripVertical,
   Layout,
   type MaterialIcon,
   Menu as MenuIcon,
@@ -223,17 +222,6 @@ export function VisualSiteEditor({
         {headerAction}
       </div>}
 
-      {layoutEditing && (
-        <div className="visual-site-editor__layout-bar">
-          <span role="status">
-            <GripVertical aria-hidden="true" size={17} />
-            <strong>{device === "mobile" ? tr("Mobile layout", "Layout mobile") : tr("Desktop layout", "Layout desktop")}</strong>
-            <span>{tr("Move and resize cards freely with the handles. Arrow keys: 1 px; Shift: 10 px. Hold Shift while dragging to align.", "Sposta e ridimensiona liberamente le card dalle maniglie. Frecce: 1 px; Maiusc: 10 px. Tieni Maiusc durante il trascinamento per allineare.")}</span>
-            <span>{tr("Move profile elements freely; hold Shift while dragging to align. The bio stays below them.", "Sposta liberamente gli elementi del profilo; tieni Maiusc durante il trascinamento per allineare. La bio resta sotto.")}</span>
-          </span>
-        </div>
-      )}
-
       <div className={`visual-site-editor__workspace${previewCanCollapse && !previewVisible ? " visual-site-editor__workspace--preview-hidden" : ""}`}>
         {previewEnabled && <div
           className="visual-site-editor__canvas"
@@ -266,9 +254,9 @@ export function VisualSiteEditor({
         </div>}
 
         <Inspector className="visual-site-editor__inspector" aria-label={inspectorTitle}>
-          {previewEnabled && section !== "menu" && inspectorDescription && <header className="visual-site-editor__inspector-heading">
+          {previewEnabled && section !== "menu" && inspectorTitle && <header className="visual-site-editor__inspector-heading">
             <h2 className="visual-site-editor__title">{inspectorTitle}</h2>
-            <span>{inspectorDescription}</span>
+            {inspectorDescription && <span>{inspectorDescription}</span>}
             {section === "links" && <div className="visual-site-editor__inspector-heading-actions" data-orbitpage-content-header-slot="" />}
           </header>}
           <div className="visual-site-editor__inspector-body">{inspector}</div>

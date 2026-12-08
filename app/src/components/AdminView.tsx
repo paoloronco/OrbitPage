@@ -726,7 +726,7 @@ export const AdminView = ({
   const visualInspectorDescription = visualSection === "profile"
     ? tr("Name, image, bio, social presence and page details.", "Nome, immagine, bio, presenza social e dettagli della pagina.")
     : visualSection === "links"
-      ? `${links.length} ${tr("blocks", "blocchi")}`
+      ? ""
       : visualSection === "menu"
         ? tr("Manage navigation, categories and menu items.", "Gestisci navigazione, categorie ed elementi del menu.")
         : visualSection === "shop"
