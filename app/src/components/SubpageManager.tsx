@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { normalizeOrbitPageSubpageSlug } from "@orbitpage/page-schema";
 import { Files, House, Square, Type } from "lucide-react";
 import { createClientId } from "@/lib/client-id";
@@ -52,7 +53,7 @@ function newPage(title = "Untitled page"): EditorSubpage {
 }
 
 export function SubpageManager({
-  pages, mainPageLinks = [], theme, publicPageHref, onPagesUpdate, renderPreview, onPreviewChange, editMode, maxPages, maxBlocks, planName,
+  pages, theme, publicPageHref, onPagesUpdate, renderPreview, onPreviewChange, editMode, maxPages, maxBlocks, planName,
   schedulingEnabled, videoUploadsEnabled, maxVideoUploadBytes, managePlanHref,
   internalDestinations = [],
 }: Props) {
@@ -64,6 +65,8 @@ export function SubpageManager({
   const [blocksDirty, setBlocksDirty] = useState(false);
   const [busy, setBusy] = useState(false);
   const [workspaceView, setWorkspaceView] = useState('pages');
+  const [headerSlot, setHeaderSlot] = useState<HTMLElement | null>(null);
+  const managerRef = useRef<HTMLDivElement>(null);
   const pendingSelectionId = useRef<string | null>(null);
   const selected = useMemo(() => pages.find((page) => page.id === selectedId) || null, [pages, selectedId]);
   const detailsDirty = Boolean(draft && selected && (
@@ -75,6 +78,11 @@ export function SubpageManager({
   const pageLimitReached = maxPages !== undefined && maxPages !== null && pages.length + 1 >= maxPages;
   const hasUnsavedChanges = detailsDirty || blocksDirty;
   const previewPage = draft?.id === selected?.id ? draft : null;
+
+  useEffect(() => {
+    setHeaderSlot(managerRef.current?.closest('.visual-site-editor')
+      ?.querySelector<HTMLElement>('[data-orbitpage-pages-header-slot]') ?? null);
+  }, []);
 
   useEffect(() => {
     if (pendingSelectionId.current) {
@@ -206,8 +214,20 @@ export function SubpageManager({
     }
   };
 
+  const publicUrl = (
+    <div className="subpage-public-url" role="group" aria-label={tr("Public URL", "Link pubblico")}>
+      <button className="subpage-public-url-copy" aria-label={tr("Copy public URL", "Copia link pubblico")} title={pageUrl} type="button" onClick={copyPageUrl}>
+        <code>{pageUrl}</code>
+      </button>
+      {!selected || selected.enabled
+        ? <Button asChild className="subpage-url-open" variant="outline" size="sm"><a href={pageUrl} target="_blank" rel="noreferrer">{tr("Open", "Apri")}</a></Button>
+        : <Button className="subpage-url-open" type="button" variant="outline" size="sm" disabled title={tr("Publish this page before opening its public URL", "Pubblica la pagina per aprire il link pubblico")}>{tr("Open", "Apri")}</Button>}
+    </div>
+  );
+
   return (
-    <div className="subpage-manager" style={{ '--subpage-content-background': theme.background } as CSSProperties}>
+    <div ref={managerRef} className="subpage-manager" style={{ '--subpage-content-background': theme.background } as CSSProperties}>
+      {headerSlot ? createPortal(publicUrl, headerSlot) : publicUrl}
       <Button className="subpage-add-page admin-content-start__primary" type="button" onClick={addPage} disabled={busy || pageLimitReached || editMode === "view"}>
         {tr("Add page", "Aggiungi pagina")}
       </Button>
@@ -227,7 +247,6 @@ export function SubpageManager({
               <span className="subpage-page-status">{tr("Home", "Home")}</span>
             </div>
             <ul className="subpage-page-children">
-            {mainPageLinks.length > 0 && <li>{renderBlocks(mainPageLinks)}</li>}
             {activeDestinations.map((destination) => (
               <li className="subpage-page-card subpage-page-card--destination" key={destination.id}>
                 <Files className="h-5 w-5" aria-hidden="true" />
@@ -269,19 +288,8 @@ export function SubpageManager({
         <TabsContent value="editor" forceMount hidden={workspaceView !== 'editor'} className="subpage-panel">
       {draft && (
         <div className="subpage-workspace">
-          <section className="subpage-details-panel" aria-labelledby="subpage-details-title">
-            <div className="subpage-section-heading">
-              <h3 id="subpage-details-title">{tr("Page settings", "Impostazioni pagina")}</h3>
-            </div>
-            <div className="subpage-public-url">
-              <div><span>{tr("Public URL", "Link pubblico")}</span><code>{pageUrl}</code>{draft.slug !== selected?.slug && <small>{tr("Save the new slug to update this URL.", "Salva il nuovo percorso per aggiornare il link.")}</small>}</div>
-              <div className="subpage-url-actions">
-                <Button aria-label={tr("Copy public URL", "Copia link pubblico")} type="button" variant="outline" size="sm" onClick={copyPageUrl}>{tr("Copy", "Copia")}</Button>
-                {selected?.enabled
-                  ? <Button asChild variant="outline" size="sm"><a href={pageUrl} target="_blank" rel="noreferrer">{tr("Open", "Apri")}</a></Button>
-                  : <Button type="button" variant="outline" size="sm" disabled title={tr("Publish this page before opening its public URL", "Pubblica la pagina per aprire il link pubblico")}>{tr("Open", "Apri")}</Button>}
-              </div>
-            </div>
+          <section className="subpage-details-panel" aria-label={tr("Page details", "Dettagli pagina")}>
+            {draft.slug !== selected?.slug && <p className="subpage-save-hint" role="status">{tr("Save the new slug to update this URL.", "Salva il nuovo percorso per aggiornare il link.")}</p>}
             <div className="subpage-details-grid">
               <div className="subpage-field"><Label htmlFor="subpage-title">{tr("Page title", "Titolo pagina")}</Label><Input id="subpage-title" value={draft.title} onChange={(event) => setDraft({ ...draft, title: event.target.value.slice(0, 80) })} disabled={editMode === "view"} /></div>
               <div className="subpage-field"><Label htmlFor="subpage-slug">{tr("URL slug", "Percorso URL")}</Label><div className="subpage-slug-field"><span>/</span><Input id="subpage-slug" value={draft.slug} onChange={(event) => setDraft({ ...draft, slug: slugify(event.target.value) })} disabled={editMode === "view"} /></div></div>

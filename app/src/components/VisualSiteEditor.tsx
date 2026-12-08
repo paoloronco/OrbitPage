@@ -258,6 +258,7 @@ export function VisualSiteEditor({
             <h2 className="visual-site-editor__title">{inspectorTitle}</h2>
             {inspectorDescription && <span>{inspectorDescription}</span>}
             {section === "links" && <div className="visual-site-editor__inspector-heading-actions" data-orbitpage-content-header-slot="" />}
+            {section === "pages" && <div className="visual-site-editor__inspector-heading-actions" data-orbitpage-pages-header-slot="" />}
           </header>}
           <div className="visual-site-editor__inspector-body">{inspector}</div>
         </Inspector>

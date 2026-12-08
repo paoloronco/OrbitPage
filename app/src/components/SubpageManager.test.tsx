@@ -50,7 +50,7 @@ describe("additional pages workspace", () => {
 
     expect(html).toContain('<ul class="subpage-page-grid">');
     expect(html).toContain('aria-current="page"');
-    expect(html).toContain("Page settings");
+    expect(html).not.toContain("Page settings");
     expect(html).toContain("Page content");
     expect(html).toContain('role="tabpanel"');
     expect(html).toContain('data-state="inactive"');
@@ -59,6 +59,7 @@ describe("additional pages workspace", () => {
     expect(html).not.toContain("01 / Setup");
     expect(html).not.toContain("02 / Content");
     expect(html).toContain("https://example.com/paolo/services");
+    expect(html.indexOf('https://example.com/paolo/services')).toBeLessThan(html.indexOf('subpage-add-page'));
     expect(html).toContain("Hidden");
     expect(html).toContain('title="Publish this page before opening its public URL"');
   });
@@ -89,8 +90,7 @@ describe("additional pages workspace", () => {
     expect(html).toContain("Menu");
     expect(html).toContain("/menu");
     expect(html).toContain('class="subpage-block-list"');
-    expect(html).toContain('Welcome home');
-    expect(html.indexOf('Welcome home')).toBeLessThan(html.indexOf('>Menu<'));
+    expect(html).not.toContain('Welcome home');
     expect(html).toMatch(/>Events<.*?<\/button><ul class="subpage-block-list">.*?>Event agenda<.*?<\/ul><\/li>/);
     expect(html).toMatch(/>Services<.*?<\/button><ul class="subpage-block-list">.*?>Consulting<.*?>Hidden<.*?<\/ul><\/li>/);
   });
