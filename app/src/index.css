@@ -7879,6 +7879,12 @@ html[dir="rtl"] .admin-dashboard-language select { padding: 0 0 0 15px; }
   box-shadow: 0 2px 8px rgb(15 23 42 / 4%);
 }
 
+.admin-theme-preset-card[data-selected="true"],
+.admin-theme-card-preset[data-selected="true"] {
+  border-color: #3167ef;
+  box-shadow: 0 0 0 2px #3167ef;
+}
+
 .admin-theme-mockup--compact {
   height: 112px !important;
 }

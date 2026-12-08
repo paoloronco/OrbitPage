@@ -4,6 +4,7 @@ import {
   DEFAULT_ORBITPAGE_THEME,
   DEFAULT_ORBITPAGE_CONSENT_CONFIG,
   OrbitPageValidationError,
+  OrbitPageProfileAppearanceSchema,
   ORBITPAGE_CARD_PRESETS,
   ORBITPAGE_PROFILE_CARD_LAYOUT_ID,
   ORBITPAGE_THEME_PRESETS,
@@ -20,6 +21,15 @@ import {
   parseOrbitPageConsentConfig,
   isOrbitPageThemePresetConfiguration,
 } from '@orbitpage/page-schema';
+
+it('roundtrips optional arrangement selection and rejects unknown template IDs', () => {
+  for (const layoutTemplate of ['centered', 'portrait-left', 'portrait-right', 'compact', null]) {
+    const appearance = { layoutTemplate, layouts: { desktop: { height: 240 } } };
+    expect(OrbitPageProfileAppearanceSchema.parse(JSON.parse(JSON.stringify(appearance)))).toEqual(appearance);
+  }
+  expect(OrbitPageProfileAppearanceSchema.parse({})).toEqual({});
+  expect(OrbitPageProfileAppearanceSchema.safeParse({ layoutTemplate: 'unknown' }).success).toBe(false);
+});
 import { themePresets } from './theme-presets';
 import { cardThemePresets } from './card-theme-presets';
 

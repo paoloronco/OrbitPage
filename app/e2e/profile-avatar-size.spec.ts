@@ -74,14 +74,8 @@ test('Size updates the arranged image box after Reset and templates, including s
     const bounds = page.locator('.visual-site-editor__canvas [data-profile-layout-item="avatar"]');
     for (const action of ['Reset profile arrangement', 'Compact']) {
       await arrange.click();
-      const templateSave = action === 'Compact'
-        ? page.waitForResponse(response => response.url().endsWith('/api/profile') && response.request().method() === 'PUT')
-        : null;
       await page.getByRole('button', { name: action, exact: true }).click();
-      if (templateSave) {
-        expect((await templateSave).ok()).toBe(true);
-        await expect(page.locator('.profile-layout-templates')).toHaveAttribute('aria-busy', 'false');
-      }
+      if (action === 'Compact') await expect(page.getByRole('button', { name: action, exact: true })).toHaveAttribute('aria-pressed', 'true');
       for (const size of [56, 192]) {
         if (await arrange.isVisible()) await arrange.click();
         await slider.press(size === 56 ? 'Home' : 'End');

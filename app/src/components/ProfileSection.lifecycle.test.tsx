@@ -134,22 +134,25 @@ it('does not feed a lagging preview measurement back into eight consecutive Size
   } finally { vi.unstubAllGlobals(); }
 });
 
-it.each([true, false])('template uses the same profile snapshot/save/undo path and handles success=%s', async success => {
+it.each([true, false])('templates stay local until Save, preserving the snapshot on success=%s', async success => {
   const app = mount(); const original = structuredClone(app.props.profile); app.name('Edited text');
-  const complete = vi.fn();
-  const saved = vi.fn(); app.props.onTemplateSaved = saved;
   app.props.onProfileUpdate = vi.fn(async next => { if (!success) throw new Error('offline'); app.props.profile = next; });
-  const command: ProfileLayoutCommand = { id: 1, layout: layout(48), viewport: 'desktop', persist: true, onComplete: complete };
-  app.props.profileLayoutCommand = command; app.render();
-  await Promise.resolve(); await Promise.resolve(); app.render();
-  expect(complete).toHaveBeenCalledWith(success);
-  expect(saved).toHaveBeenCalledTimes(success ? 1 : 0);
-  const submitted = { ...original, name: 'Edited text', appearance: { layouts: { ...original.appearance!.layouts, desktop: layout(48) } } };
+  for (const [index, template] of ['centered', 'portrait-left', 'compact'].entries()) {
+    app.props.profileLayoutCommand = { id: index + 1, layout: layout(48), viewport: 'desktop', template } as ProfileLayoutCommand;
+    app.render();
+  }
+  expect(app.props.onProfileUpdate).not.toHaveBeenCalled();
+  expect(app.props.profile).toEqual(original);
+  expect(hooks.participant!.dirty).toBe(true);
+  const undo = await hooks.participant!.save(); app.render();
+  const submitted = { ...original, name: 'Edited text', appearance: { layoutTemplate: 'compact', layouts: { ...original.appearance!.layouts, desktop: layout(48) } } };
+  expect(app.props.onProfileUpdate).toHaveBeenCalledTimes(1);
   expect(app.props.onProfileUpdate).toHaveBeenCalledWith(submitted);
   expect(app.draft()).toBe('Edited text'); expect(hooks.participant!.dirty).toBe(!success);
   expect(app.props.profile).toEqual(success ? submitted : original);
   if (success) {
-    await saved.mock.calls[0][0](); app.render();
+    expect(typeof undo).toBe('function');
+    await (undo as () => Promise<void>)(); app.render();
     expect(app.props.profile).toEqual(original);
     expect(app.draft()).toBe(original.name);
   }
@@ -160,13 +163,35 @@ it('saves the identity used to calculate a template, so removed details cannot r
   const app = mount({ ...initial, appearance: { ...initial.appearance, profileDetails: { primary: 'Product designer', secondary: 'Turin' } } });
   app.name('Alessandra Maria Vittoria Bianchi Rossi');
   app.field('profile-primary-detail', ''); app.field('profile-secondary-detail', '');
-  const complete = vi.fn();
-  app.props.profileLayoutCommand = { id: 1, layout: layout(0), viewport: 'desktop', persist: true, onComplete: complete }; app.render();
-  await Promise.resolve(); await Promise.resolve(); app.render();
-  expect(complete).toHaveBeenCalledWith(true);
+  app.props.profileLayoutCommand = { id: 1, layout: layout(0), viewport: 'desktop', template: 'compact' }; app.render();
+  expect(app.props.onProfileUpdate).not.toHaveBeenCalled();
+  await hooks.participant!.save(); app.render();
   expect(app.props.profile.name).toBe('Alessandra Maria Vittoria Bianchi Rossi');
   expect(app.props.profile.appearance!.profileDetails).toEqual({ primary: '', secondary: '' });
+  expect(app.props.profile.appearance!.layoutTemplate).toBe('compact');
   const saved = structuredClone(app.props.profile); app.remount();
   expect(app.props.profile).toEqual(saved); expect(hooks.participant!.dirty).toBe(false);
   expect(app.draft()).toBe(saved.name);
+});
+
+it('Revert discards a template and ignores obsolete autosave flags', () => {
+  const app = mount(); const original = structuredClone(app.props.profile);
+  app.props.profileLayoutCommand = { id: 1, layout: layout(48), viewport: 'desktop', template: 'portrait-right', persist: true } as ProfileLayoutCommand;
+  app.render();
+  expect(app.props.onProfileUpdate).not.toHaveBeenCalled();
+  expect(hooks.participant!.dirty).toBe(true);
+  hooks.participant!.revert(); app.render(); app.remount();
+  expect(app.props.profile).toEqual(original);
+  expect(hooks.participant!.dirty).toBe(false);
+});
+
+it('manual desktop changes clear the saved template while mobile changes preserve it', async () => {
+  const base = initialProfile();
+  const app = mount({ ...base, appearance: { ...base.appearance, layoutTemplate: 'compact' } });
+  app.props.profileLayoutCommand = { id: 1, layout: layout(24), viewport: 'mobile' }; app.render();
+  await hooks.participant!.save(); app.render();
+  expect(app.props.profile.appearance!.layoutTemplate).toBe('compact');
+  app.props.profileLayoutCommand = { id: 2, layout: layout(48), viewport: 'desktop' }; app.render();
+  await hooks.participant!.save(); app.render();
+  expect(app.props.profile.appearance!.layoutTemplate).toBeNull();
 });

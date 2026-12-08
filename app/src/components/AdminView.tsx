@@ -594,9 +594,9 @@ export const AdminView = ({
     setVisualProfileLayoutCommand((current) => ({ id: (current?.id || 0) + 1, layout, viewport }));
   };
 
-  const applyVisualProfileTemplate = (layout: ProfileLayout): Promise<boolean> => {
-    if (siteSave.busy) return Promise.resolve(false);
-    return new Promise(resolve => setVisualProfileLayoutCommand(current => ({ id: (current?.id || 0) + 1, layout, viewport: 'desktop', persist: true, onComplete: resolve })));
+  const applyVisualProfileTemplate = (layout: ProfileLayout, template: import('@/lib/profile-layout-templates').ProfileLayoutTemplate) => {
+    if (siteSave.busy) return;
+    setVisualProfileLayoutCommand(current => ({ id: (current?.id || 0) + 1, layout, viewport: 'desktop', template }));
   };
 
   const updateVisualCardLayout = (layout: CardLayout | null, viewport: ProfileLayoutViewport) => {
@@ -740,7 +740,6 @@ export const AdminView = ({
       onProfileUpdate={onProfileUpdate}
       onProfilePreview={setPreviewProfile}
       onSaveStateChange={siteSave.registerProfile}
-      onTemplateSaved={siteSave.recordSave}
       layoutViewport={visualPreviewDevice}
       arranging={visualLayoutEditing}
       profileLayoutCommand={visualProfileLayoutCommand}

@@ -164,6 +164,7 @@ export const OrbitPageProfileAppearanceSchema = z.object({
   avatarShape: z.enum(["round", "rounded", "square"]).nullable().optional(),
   avatarSize: OptionalNumber.refine((value) => value === null || value === undefined || (value >= 56 && value <= 192)),
   profilePreset: z.enum(["creator", "company", "studio"]).nullable().optional(),
+  layoutTemplate: z.enum(["centered", "portrait-left", "portrait-right", "compact"]).nullable().optional(),
   profileDetails: z.object({
     primary: boundedString(200).nullable().optional(),
     secondary: boundedString(200).nullable().optional()

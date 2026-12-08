@@ -23,6 +23,7 @@ export interface ProfileAppearance {
   avatarShape?: "round" | "rounded" | "square";
   avatarSize?: number;
   profilePreset?: "creator" | "company" | "studio";
+  layoutTemplate?: import('./profile-layout-templates').ProfileLayoutTemplate | null;
   profileDetails?: {
     primary?: string;
     secondary?: string;

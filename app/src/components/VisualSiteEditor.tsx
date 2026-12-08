@@ -60,7 +60,7 @@ interface VisualSiteEditorProps {
   pagesStatus?: VisualSectionItem["status"];
   onSelect: (section: VisualSiteEditorSection, linkId?: string) => void;
   onProfileLayoutChange?: (layout: ProfileLayout, viewport: ProfileLayoutViewport) => void;
-  onProfileTemplateApply?: (layout: ProfileLayout) => Promise<boolean>;
+  onProfileTemplateApply?: (layout: ProfileLayout, template: import('@/lib/profile-layout-templates').ProfileLayoutTemplate) => void;
   saveBusy?: boolean;
   onCardLayoutChange?: (layout: CardLayout | null, viewport: ProfileLayoutViewport) => void;
   onDeviceChange?: (device: PreviewDevice) => void;

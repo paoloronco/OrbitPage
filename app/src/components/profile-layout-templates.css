@@ -4,6 +4,7 @@
 .profile-layout-templates__options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
 .profile-layout-templates__options > button { display: grid; gap: 8px; min-width: 0; padding: 8px; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff; font-size: 11px; text-align: center; cursor: pointer; transition: border-color .2s, box-shadow .2s; }
 .profile-layout-templates__options > button:hover { border-color: #3b82f6; box-shadow: 0 2px 8px #2563eb12; }
+.profile-layout-templates__options > button[aria-pressed="true"] { border-color: #3167ef; box-shadow: 0 0 0 2px #3167ef; }
 .profile-layout-templates__options > button:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
 .profile-layout-templates__options > button:disabled { opacity: .6; cursor: wait; }
 .profile-layout-templates__mock { position: relative; display: block; width: 100%; height: 104px; overflow: hidden; border-radius: 7px; background: #eff6ff; }

@@ -7,8 +7,7 @@ export type ProfileLayoutCommand = {
   id: number;
   layout: import('@/lib/profile-layout').ProfileLayout;
   viewport: import('@/lib/profile-layout').ProfileLayoutViewport;
-  persist?: boolean;
-  onComplete?: (success: boolean) => void;
+  template?: import('@/lib/profile-layout-templates').ProfileLayoutTemplate;
 };
 
 export function consumeEditorCommand(command: object | null | undefined): boolean {

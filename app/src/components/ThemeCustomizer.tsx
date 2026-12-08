@@ -28,7 +28,7 @@ import {
 import { themePresets, type ThemePreset } from "@/lib/theme-presets";
 import { cardThemePresets, type CardThemePreset } from "@/lib/card-theme-presets";
 
-import { commitPendingTheme, themeHasChanges, buildPagePresetTheme, buildCardPresetTheme, findMatchingCardPreset, type EditableTheme } from "./theme-save-state";
+import { commitPendingTheme, themeHasChanges, buildPagePresetTheme, buildCardPresetTheme, findMatchingPagePreset, findMatchingCardPreset, type EditableTheme } from "./theme-save-state";
 import type { EditorThemeAccess } from "@/lib/editor-capabilities";
 import { PreviewDeviceToggle, type PreviewDevice } from "./LivePreview";
 import { useAppI18n } from "@/lib/i18n";
@@ -70,14 +70,6 @@ const getPreviewBackground = (theme: ThemeConfig) => (
     ? theme.background
     : `linear-gradient(${theme.backgroundGradient.direction}, ${theme.backgroundGradient.from}, ${theme.backgroundGradient.to})`
 );
-
-const findMatchingPreset = (theme: ThemeConfig) => themePresets.find((preset) => (
-  preset.theme.primary === theme.primary &&
-  preset.theme.background === theme.background &&
-  preset.theme.foreground === theme.foreground &&
-  preset.theme.fontFamily === theme.fontFamily &&
-  preset.theme.cardRadius === theme.cardRadius
-))?.id || null;
 
 const ThemeMockup = ({ theme, compact = false }: { theme: ThemeConfig; compact?: boolean }) => {
   const { tr } = useAppI18n();
@@ -138,7 +130,7 @@ const ThemeMockup = ({ theme, compact = false }: { theme: ThemeConfig; compact?:
 
 const PresetCard = ({ preset, active, onApply }: { preset: ThemePreset; active: boolean; onApply: () => void }) => {
   const { tr } = useAppI18n();
-  return <article className={`admin-theme-preset-card group overflow-hidden rounded-2xl border bg-white transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-xl ${active ? "border-blue-500 shadow-[0_0_0_3px_rgb(59_130_246_/_0.12)]" : "border-slate-200"}`}>
+  return <article data-selected={active} className={`admin-theme-preset-card group overflow-hidden rounded-2xl border bg-white transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-xl ${active ? "border-blue-500 shadow-[0_0_0_3px_rgb(59_130_246_/_0.12)]" : "border-slate-200"}`}>
     <ThemeMockup theme={preset.theme} compact />
     <div className="admin-theme-preset-copy space-y-4 p-4">
       <div className="flex items-start justify-between gap-3">
@@ -153,7 +145,7 @@ const PresetCard = ({ preset, active, onApply }: { preset: ThemePreset; active: 
         </div>
       </div>
       <p className="min-h-10 text-sm leading-5 text-slate-600">{preset.description}</p>
-      <Button type="button" variant={active ? "default" : "outline"} className="w-full" onClick={onApply}>
+      <Button type="button" aria-pressed={active} variant={active ? "default" : "outline"} className="w-full" onClick={onApply}>
 
         {active ? tr("Selected", "Selezionato") : tr("Use this theme", "Usa questo tema")}
       </Button>
@@ -163,7 +155,7 @@ const PresetCard = ({ preset, active, onApply }: { preset: ThemePreset; active: 
 
 const CardPresetCard = ({ preset, active, onApply }: { preset: CardThemePreset; active: boolean; onApply: () => void }) => {
   const { tr } = useAppI18n();
-  return <article className={`admin-theme-card-preset w-[17rem] shrink-0 overflow-hidden rounded-2xl border bg-white transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-xl ${active ? "border-blue-500 shadow-[0_0_0_3px_rgb(59_130_246_/_0.12)]" : "border-slate-200"}`}>
+  return <article data-selected={active} className={`admin-theme-card-preset w-[17rem] shrink-0 overflow-hidden rounded-2xl border bg-white transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-xl ${active ? "border-blue-500 shadow-[0_0_0_3px_rgb(59_130_246_/_0.12)]" : "border-slate-200"}`}>
     <div className="admin-theme-card-preset__preview flex h-44 flex-col gap-2 bg-slate-100 p-4" aria-hidden="true">
       {(preset.mode === 'multi' ? preset.variants.slice(0, 3) : [preset.card, preset.card]).map((variant, index) => (
         <div
@@ -183,7 +175,7 @@ const CardPresetCard = ({ preset, active, onApply }: { preset: CardThemePreset; 
         <p className="mt-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">{preset.mood}</p>
       </div>
       <p className="min-h-10 text-sm leading-5 text-slate-600">{preset.description}</p>
-      <Button type="button" variant={active ? "default" : "outline"} className="w-full" onClick={onApply}>
+      <Button type="button" aria-pressed={active} variant={active ? "default" : "outline"} className="w-full" onClick={onApply}>
 
         {active ? tr("Selected", "Selezionato") : tr("Use card style", "Usa stile card")}
       </Button>
@@ -213,8 +205,8 @@ export const ThemeCustomizer = ({
   const presetScope = selectedScope ?? localScope;
   const setPresetScope = (scope: PresetScope) => { setLocalScope(scope); onScopeChange?.(scope); };
   const [pendingTheme, setPendingTheme] = useState<EditableTheme>(theme);
-  const [selectedPresetId, setSelectedPresetId] = useState<string | null>(() => findMatchingPreset(theme));
-  const [selectedCardPresetId, setSelectedCardPresetId] = useState<string | null>(() => findMatchingCardPreset(theme));
+  const selectedPresetId = findMatchingPagePreset(pendingTheme);
+  const selectedCardPresetId = findMatchingCardPreset(pendingTheme);
   const themePresetRailRef = useRef<HTMLDivElement>(null);
   const cardPresetRailRef = useRef<HTMLDivElement>(null);
   const [linkEdits, setLinkEdits] = useState<Record<string, LinkStylePatch>>({});
@@ -240,8 +232,6 @@ export const ThemeCustomizer = ({
     const previous = savedThemeRef.current;
     savedThemeRef.current = theme;
     setPendingTheme(current => rebaseDraft(previous, current, theme));
-    setSelectedPresetId(findMatchingPreset(theme));
-    setSelectedCardPresetId(findMatchingCardPreset(theme));
     setSaveError("");
     setSaveState(current => current === "saving" ? current : "idle");
   }, [theme]);
@@ -261,10 +251,9 @@ export const ThemeCustomizer = ({
     return () => wideWorkspace.removeEventListener("change", syncPreviewDisclosure);
   }, []);
 
-  const previewTheme = (nextTheme: EditableTheme, presetId: string | null) => {
+  const previewTheme = (nextTheme: EditableTheme) => {
     const changed = themeHasChanges(nextTheme, theme);
-    setPendingTheme(changed ? nextTheme : theme);
-    setSelectedPresetId(presetId);
+    setPendingTheme(nextTheme);
     setPreviewOpen(true);
     setComparisonPosition(50);
     setSaveError("");
@@ -273,7 +262,6 @@ export const ThemeCustomizer = ({
   };
 
   const updatePendingTheme = (updates: Partial<EditableTheme>) => {
-    if (updates.contentCard || updates.card || updates.cardGradient) setSelectedCardPresetId(null);
     const nextTheme = {
       ...pendingTheme,
       ...updates,
@@ -283,18 +271,17 @@ export const ThemeCustomizer = ({
       nextTheme.contentCardMode = 'mono';
       nextTheme.contentCardVariants = [updates.contentCard];
     }
-    previewTheme(nextTheme, null);
+    previewTheme(nextTheme);
   };
 
   const applyPreset = (preset: ThemePreset) => {
     const nextTheme = buildPagePresetTheme(pendingTheme, preset, accessLevel);
-    previewTheme(nextTheme, preset.id);
+    previewTheme(nextTheme);
   };
 
   const applyCardPreset = (preset: CardThemePreset) => {
     const nextTheme = buildCardPresetTheme(pendingTheme, preset, accessLevel);
-    previewTheme(nextTheme, selectedPresetId);
-    setSelectedCardPresetId(preset.id);
+    previewTheme(nextTheme);
   };
 
   const commitTheme = async () => {
@@ -338,7 +325,7 @@ export const ThemeCustomizer = ({
   const saveTheme = async () => onSaveAll ? onSaveAll() : await commitTheme() !== false;
 
   const revert = () => {
-    setPendingTheme(theme); setSelectedPresetId(findMatchingPreset(theme)); setSelectedCardPresetId(findMatchingCardPreset(theme));
+    setPendingTheme(theme);
     setLinkEdits({}); setProfileEdits({}); setSaveError(""); setSaveState("idle"); onThemePreview?.(theme);
   };
   useEditorSaveParticipant(onSaveStateChange, { dirty: hasDraft, busy: saveState === 'saving', save: commitTheme, revert });

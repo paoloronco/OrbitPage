@@ -1,4 +1,4 @@
-import { useRef, useState, type CSSProperties, type RefObject } from 'react';
+import { useState, type CSSProperties, type RefObject } from 'react';
 import { createProfileLayoutTemplate, PROFILE_LAYOUT_TEMPLATES, type ProfileLayoutTemplate, type TemplateProfile } from '@/lib/profile-layout-templates';
 import type { ProfileLayout } from '@/lib/profile-layout';
 import { useAppI18n } from '@/lib/i18n';
@@ -6,22 +6,19 @@ import { useAppI18n } from '@/lib/i18n';
 export function ProfileLayoutTemplates({ profile, canvasRef, onApply, disabled = false }: {
   profile: TemplateProfile;
   canvasRef: RefObject<HTMLDivElement>;
-  onApply: (layout: ProfileLayout) => Promise<boolean>;
+  onApply: (layout: ProfileLayout, template: ProfileLayoutTemplate) => void;
   disabled?: boolean;
 }) {
   const { tr } = useAppI18n();
-  const [status, setStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
-  const locked = useRef(false);
+  const [previewError, setPreviewError] = useState(false);
   const labels = {
     centered: tr('Centered', 'Centrato'),
     'portrait-left': tr('Image left', 'Immagine a sinistra'),
     'portrait-right': tr('Image right', 'Immagine a destra'),
     compact: tr('Compact', 'Compatto'),
   };
-  const apply = async (template: ProfileLayoutTemplate) => {
-    if (locked.current || disabled) return;
-    locked.current = true;
-    setStatus('saving');
+  const apply = (template: ProfileLayoutTemplate) => {
+    if (disabled) return;
     try {
       const card = canvasRef.current?.querySelector<HTMLElement>('.profile-card');
       const canvas = card?.querySelector<HTMLElement>('.profile-card__layout');
@@ -43,17 +40,16 @@ export function ProfileLayoutTemplates({ profile, canvasRef, onApply, disabled =
         if (item === 'name' && available <= width * .5 && text.trim().includes(' ')) lines = Math.max(2, lines);
         return Math.ceil(lines * (Number.parseFloat(style.lineHeight) || fontSize * 1.4));
       };
-      const result = await onApply(createProfileLayoutTemplate(template, profile, { width, textHeight }));
-      setStatus(result ? 'saved' : 'error');
-    } catch { setStatus('error'); }
-    finally { locked.current = false; }
+      onApply(createProfileLayoutTemplate(template, profile, { width, textHeight }), template);
+      setPreviewError(false);
+    } catch { setPreviewError(true); }
   };
-  return <section className="profile-layout-templates" aria-label={tr('Profile arrangements', 'Disposizioni profilo')} aria-busy={status === 'saving'}>
+  return <section className="profile-layout-templates" aria-label={tr('Profile arrangements', 'Disposizioni profilo')}>
     <div className="profile-layout-templates__heading">
       <strong>{tr('Profile arrangements', 'Disposizioni profilo')}</strong>
     </div>
     <div className="profile-layout-templates__options">
-      {PROFILE_LAYOUT_TEMPLATES.map(template => <button key={template} type="button" disabled={disabled || status === 'saving'} onClick={() => void apply(template)}>
+      {PROFILE_LAYOUT_TEMPLATES.map(template => <button key={template} type="button" disabled={disabled} aria-pressed={profile.appearance?.layoutTemplate === template} onClick={() => apply(template)}>
         <span className={`profile-layout-templates__mock profile-layout-templates__mock--${template}`} aria-hidden="true">
           <i className="profile-layout-templates__avatar" />
           <i className="profile-layout-templates__name" />
@@ -64,6 +60,6 @@ export function ProfileLayoutTemplates({ profile, canvasRef, onApply, disabled =
         <span>{labels[template]}</span>
       </button>)}
     </div>
-    {status !== 'saved' && <p role="status" aria-live="polite">{status === 'saving' ? tr('Saving arrangement…', 'Salvataggio disposizione…') : status === 'error' ? tr('Arrangement not saved. Your draft is preserved; retry or use Save.', 'Disposizione non salvata. La bozza è conservata: riprova o usa Salva.') : tr('Your image, text and links stay unchanged.', 'Immagine, testi e link restano invariati.')}</p>}
+    {previewError && <p role="alert">{tr('Preview unavailable. Try again.', 'Anteprima non disponibile. Riprova.')}</p>}
   </section>;
 }

@@ -1,16 +1,30 @@
 import { describe, expect, it, vi } from 'vitest';
 import { defaultTheme } from '@/lib/theme';
 import { themePresets } from '@/lib/theme-presets';
+import { cardThemePresets } from '@/lib/card-theme-presets';
+import { parseOrbitPageTheme } from '@orbitpage/page-schema';
 
 import {
   commitPendingTheme,
   buildPagePresetTheme,
+  buildCardPresetTheme,
+  findMatchingPagePreset,
+  findMatchingCardPreset,
   themeHasChanges,
   parseImportedTheme,
   prepareThemeExport,
 } from './theme-save-state';
 
 describe('theme save state helpers', () => {
+  it('retains the chosen page and card presets through serialization and server normalization', () => {
+    const pending = buildCardPresetTheme(buildPagePresetTheme(defaultTheme, themePresets[3]), cardThemePresets[2]);
+    const restored = parseOrbitPageTheme(JSON.parse(JSON.stringify(pending)));
+    expect(findMatchingPagePreset({ ...restored, primary: '#123abc' })).toBe(themePresets[3].id);
+    expect(findMatchingCardPreset(restored)).toBe(cardThemePresets[2].id);
+    expect(findMatchingPagePreset({ ...restored, orbitPageAccess: { mode: 'custom', presetId: null, cardPresetId: null } })).toBeNull();
+    expect(themeHasChanges(pending, defaultTheme)).toBe(true);
+    expect(themeHasChanges(restored, pending)).toBe(false);
+  });
   it('clears changes when returning to the saved theme, including legacy preset metadata', () => {
     const saved = { ...buildPagePresetTheme(defaultTheme, themePresets[0]), orbitPageAccess: undefined };
     const changed = buildPagePresetTheme(saved, themePresets[1]);

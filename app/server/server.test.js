@@ -1224,6 +1224,7 @@ describe('API Endpoints', () => {
         social_links: {},
         appearance: {
           profilePreset: 'studio',
+          layoutTemplate: 'portrait-left',
           profileDetails: {
             primary: 'Brand and digital design',
             secondary: 'Turin, Italy',
@@ -1255,6 +1256,7 @@ describe('API Endpoints', () => {
     const savedAppearance = JSON.parse(vi.mocked(dbRun).mock.calls[0][1][17]);
     expect(savedAppearance).toEqual({
       profilePreset: 'studio',
+      layoutTemplate: 'portrait-left',
       profileDetails: {
         primary: 'Brand and digital design',
         secondary: 'Turin, Italy',

@@ -3351,6 +3351,7 @@ const ProfileAppearanceSchema = z.object({
   avatarShape: z.enum(['round', 'rounded', 'square']).optional(),
   avatarSize: z.number().min(56).max(192).optional(),
   profilePreset: z.enum(['creator', 'company', 'studio']).optional(),
+  layoutTemplate: z.enum(['centered', 'portrait-left', 'portrait-right', 'compact']).nullable().optional(),
   profileDetails: z.object({
     primary: z.string().max(160).optional(),
     secondary: z.string().max(240).optional(),

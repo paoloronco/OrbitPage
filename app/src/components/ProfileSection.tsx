@@ -80,7 +80,6 @@ interface ProfileSectionProps {
   pageTypeEditable?: boolean;
   visualMode?: boolean;
   onSaveStateChange?: RegisterEditorSave;
-  onTemplateSaved?: (undo: () => Promise<void>) => void;
   layoutViewport?: ProfileLayoutViewport;
   arranging?: boolean;
 }
@@ -200,7 +199,6 @@ export const ProfileSection = ({
   cardLayoutCommand,
   onEditingComplete,
   onSaveStateChange,
-  onTemplateSaved,
   layoutViewport = 'desktop',
   arranging = false,
   pageTypeEditable = true,
@@ -227,7 +225,6 @@ export const ProfileSection = ({
   const cardBackgroundInputRef = useRef<HTMLInputElement>(null);
   const syncedProfileRef = useRef(profile);
   const saveLockedRef = useRef(false);
-  const saveTemplateRef = useRef<(snapshot: ProfileData) => Promise<(() => Promise<void>) | false | undefined>>();
   const latestDraftRef = useRef(draft);
   latestDraftRef.current = draft;
   const savedNoticeTimerRef = useRef<number | null>(null);
@@ -296,6 +293,7 @@ export const ProfileSection = ({
       ...current,
       appearance: {
         ...current.appearance,
+        ...(profileLayoutCommand.viewport === 'desktop' && (profileLayoutCommand.template || current.appearance?.layoutTemplate !== undefined) ? { layoutTemplate: profileLayoutCommand.template ?? null } : {}),
         layouts: {
           ...current.appearance?.layouts,
           [profileLayoutCommand.viewport]: profileLayoutCommand.layout,
@@ -303,15 +301,7 @@ export const ProfileSection = ({
       },
     };
     setDraft(nextDraft);
-    if (profileLayoutCommand.persist && profileLayoutCommand.viewport === 'desktop') {
-      // The template is computed from this draft's visible content. Save that
-      // exact snapshot through the normal upload/save/undo path as one unit.
-      void saveTemplateRef.current!(nextDraft).then(result => {
-        if (result) onTemplateSaved?.(result);
-        profileLayoutCommand.onComplete?.(result !== false);
-      });
-    }
-  }, [profileLayoutCommand, onTemplateSaved]);
+  }, [profileLayoutCommand]);
 
   useEffect(() => {
     if (!consumeEditorCommand(cardLayoutCommand) || !cardLayoutCommand) return;
@@ -494,7 +484,6 @@ export const ProfileSection = ({
       setIsSaving(false);
     }
   };
-  saveTemplateRef.current = snapshot => handleSave(snapshot, true);
 
   const restoreSavedProfile = async (value: ProfileData) => {
     if (saveLockedRef.current) return false;
