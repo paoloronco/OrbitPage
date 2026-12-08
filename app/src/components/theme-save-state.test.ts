@@ -10,6 +10,7 @@ import {
   buildCardPresetTheme,
   findMatchingPagePreset,
   findMatchingCardPreset,
+  findSelectedCardPreset,
   themeHasChanges,
   parseImportedTheme,
   prepareThemeExport,
@@ -20,10 +21,15 @@ describe('theme save state helpers', () => {
     const pending = buildCardPresetTheme(buildPagePresetTheme(defaultTheme, themePresets[3]), cardThemePresets[2]);
     const restored = parseOrbitPageTheme(JSON.parse(JSON.stringify(pending)));
     expect(findMatchingPagePreset({ ...restored, primary: '#123abc' })).toBe(themePresets[3].id);
-    expect(findMatchingCardPreset(restored)).toBe(cardThemePresets[2].id);
+    expect(findSelectedCardPreset(restored)).toBe(cardThemePresets[2].id);
     expect(findMatchingPagePreset({ ...restored, orbitPageAccess: { mode: 'custom', presetId: null, cardPresetId: null } })).toBeNull();
     expect(themeHasChanges(pending, defaultTheme)).toBe(true);
     expect(themeHasChanges(restored, pending)).toBe(false);
+  });
+  it('does not preserve custom card surfaces as a catalog preset just because metadata names one', () => {
+    const saved = buildCardPresetTheme(defaultTheme, cardThemePresets[2]);
+    const customized = { ...saved, contentCard: { ...saved.contentCard, background: '#123abc' } };
+    expect(findMatchingCardPreset(customized)).toBeNull();
   });
   it('clears changes when returning to the saved theme, including legacy preset metadata', () => {
     const saved = { ...buildPagePresetTheme(defaultTheme, themePresets[0]), orbitPageAccess: undefined };

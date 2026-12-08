@@ -8,7 +8,7 @@ import type { EditorThemeAccess } from "@/lib/editor-capabilities";
 export type EditableTheme = ThemeConfig & { cardBlurTint?: string };
 
 export const themeHasChanges = (pending: ThemeConfig, saved: ThemeConfig) => {
-  const fingerprint = (theme: ThemeConfig) => JSON.stringify({ ...parseOrbitPageTheme(normalizeTheme(theme)), orbitPageAccess: { presetId: findMatchingPagePreset(theme), cardPresetId: findMatchingCardPreset(theme) } });
+  const fingerprint = (theme: ThemeConfig) => JSON.stringify({ ...parseOrbitPageTheme(normalizeTheme(theme)), orbitPageAccess: { presetId: findMatchingPagePreset(theme), cardPresetId: findSelectedCardPreset(theme) } });
   return fingerprint(pending) !== fingerprint(saved);
 };
 
@@ -23,17 +23,19 @@ export const findMatchingPagePreset = (theme: ThemeConfig) => {
   return themePresets.find(preset => preset.theme.primary === theme.primary && preset.theme.background === theme.background && preset.theme.foreground === theme.foreground && preset.theme.fontFamily === theme.fontFamily && preset.theme.cardRadius === theme.cardRadius)?.id || null;
 };
 
-export const findMatchingCardPreset = (theme: ThemeConfig) => {
+export const findSelectedCardPreset = (theme: ThemeConfig) => {
   const savedId = theme.orbitPageAccess?.cardPresetId;
   if (savedId && cardThemePresets.some(preset => preset.id === savedId)) return savedId;
   if (theme.orbitPageAccess?.mode === 'custom') return null;
-  return cardThemePresets.find((preset) => (
+  return findMatchingCardPreset(theme);
+};
+
+export const findMatchingCardPreset = (theme: ThemeConfig) => cardThemePresets.find((preset) => (
   preset.mode === theme.contentCardMode &&
   sameCardSurface(preset.card, theme.contentCard) &&
   preset.variants.length === theme.contentCardVariants.length &&
   preset.variants.every((variant, index) => sameCardSurface(variant, theme.contentCardVariants[index]))
 ))?.id || null;
-};
 
 export const buildPagePresetTheme = (
   pendingTheme: EditableTheme,

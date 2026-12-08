@@ -28,7 +28,7 @@ import {
 import { themePresets, type ThemePreset } from "@/lib/theme-presets";
 import { cardThemePresets, type CardThemePreset } from "@/lib/card-theme-presets";
 
-import { commitPendingTheme, themeHasChanges, buildPagePresetTheme, buildCardPresetTheme, findMatchingPagePreset, findMatchingCardPreset, type EditableTheme } from "./theme-save-state";
+import { commitPendingTheme, themeHasChanges, buildPagePresetTheme, buildCardPresetTheme, findMatchingPagePreset, findSelectedCardPreset, type EditableTheme } from "./theme-save-state";
 import type { EditorThemeAccess } from "@/lib/editor-capabilities";
 import { PreviewDeviceToggle, type PreviewDevice } from "./LivePreview";
 import { useAppI18n } from "@/lib/i18n";
@@ -206,7 +206,7 @@ export const ThemeCustomizer = ({
   const setPresetScope = (scope: PresetScope) => { setLocalScope(scope); onScopeChange?.(scope); };
   const [pendingTheme, setPendingTheme] = useState<EditableTheme>(theme);
   const selectedPresetId = findMatchingPagePreset(pendingTheme);
-  const selectedCardPresetId = findMatchingCardPreset(pendingTheme);
+  const selectedCardPresetId = findSelectedCardPreset(pendingTheme);
   const themePresetRailRef = useRef<HTMLDivElement>(null);
   const cardPresetRailRef = useRef<HTMLDivElement>(null);
   const [linkEdits, setLinkEdits] = useState<Record<string, LinkStylePatch>>({});
