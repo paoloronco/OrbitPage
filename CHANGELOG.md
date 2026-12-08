@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.22.2 — 2026-12-08
+<!-- release: 19334d4fae5fef4912a71d190892c6b7afb62fd9 -->
+<!-- isc: ISC-3, ISC-4, ISC-11, ISC-12 -->
+
+Match the Pages heading to Content, keep main-page blocks out of the page tree, and move the saved public URL and Open action into the header. Remove the repeated Page settings heading.
+
 ## 4.22.1 — 2026-12-08
 
 <!-- release: 8f45abc8c9e8f00f284ce2a831a987202d1f8f93 -->
