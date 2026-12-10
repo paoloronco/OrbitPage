@@ -2,6 +2,7 @@
 
 [All languages](../README.md)
 
+- 2026-12-10 — [프로젝트 적합성을 놓치지 않으면서 독립 컨설턴트의 문의 장벽 낮추기](./reduce-consultant-enquiry-friction.md)
 - 2026-12-07 — [인물 사진작가가 방문자에게 페이지 운영자를 확인하도록 돕는 방법](./portrait-photographers-verify-who-runs-page.md)
 - 2026-12-04 — [작은 디지털 제품 카탈로그를 휴대폰에서 더 쉽게 이용하기](./mobile-friendly-digital-product-catalogue.md)
 - 2026-11-30 — [뮤지션의 신곡 발매와 공연 일정을 위한 인쇄용 QR 코드 활용법](./musician-printed-qr-code-release-live-dates.md)

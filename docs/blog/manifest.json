@@ -2,6 +2,118 @@
   "version": 1,
   "articles": [
     {
+      "slug": "reduce-consultant-enquiry-friction",
+      "locale": "ar",
+      "title": "قلّل صعوبة إرسال الاستفسارات للاستشاريين المستقلين دون التفريط بملاءمة المشروع",
+      "published": "2026-12-10",
+      "revision": "22e88d6abb97473e547bd5e63f21dca2e7d3459881031b1e572c6ad6c2ace996",
+      "sha256": "38c51d2fba562539ae18c92a8cffaaa3e5f6fa12c4f9aea85fa3da7698418ce8"
+    },
+    {
+      "slug": "reduce-consultant-enquiry-friction",
+      "locale": "de",
+      "title": "Anfragehürden für selbstständige Beraterinnen und Berater senken, ohne die Passung zum Projekt aus den Augen zu verlieren",
+      "published": "2026-12-10",
+      "revision": "a4cda1b0fa528430db981ca49e155cedbed235c7638a8568a467a14f6596e55c",
+      "sha256": "a52c131b40dc873cb5f9b6b4aeae3d76171406da6f8da012d0f3d6a9a5d0f6d3"
+    },
+    {
+      "slug": "reduce-consultant-enquiry-friction",
+      "locale": "en",
+      "title": "Reduce Enquiry Friction for Independent Consultants Without Losing Project Fit",
+      "published": "2026-12-10",
+      "revision": "3f0b48540159acf0d023cfe8ac2c97c634f727e7c3d6f76563ed43a19ea3560d",
+      "sha256": "5057e691ff301ba9981f711784e69b58bafe9539ced224fbe11e9c18e00c4601"
+    },
+    {
+      "slug": "reduce-consultant-enquiry-friction",
+      "locale": "es",
+      "title": "Reduce las fricciones en las consultas para consultores independientes sin perder el encaje con el proyecto",
+      "published": "2026-12-10",
+      "revision": "e59f3b7790753426c4d00cea4be7a8c1947dae6d22f5d6caea3a4529ffaea0d9",
+      "sha256": "e8f4c39559d913df5a771c56582699e45f0d2c4d45a25a95f2a3e073daefe14c"
+    },
+    {
+      "slug": "reduce-consultant-enquiry-friction",
+      "locale": "fr",
+      "title": "Réduire les obstacles à la prise de contact pour les consultants indépendants sans compromettre l’adéquation des projets",
+      "published": "2026-12-10",
+      "revision": "8cc011a3a44e88f8bb07ace042255645db4e3dbcf4bc14b45d315c0100fce5ef",
+      "sha256": "e91cf63dec4356f1d7352624419be54832072f44fbf0b341aac85319597c41d0"
+    },
+    {
+      "slug": "reduce-consultant-enquiry-friction",
+      "locale": "it",
+      "title": "Ridurre gli ostacoli alle richieste di contatto per consulenti indipendenti senza perdere di vista l’idoneità del progetto",
+      "published": "2026-12-10",
+      "revision": "6a8ebedeadbc47b68e09b9b9752b48632845805b391afad7e9e32a89e3696978",
+      "sha256": "4340f19edf134b32d985624027c35d647c105e88ef29fcebfc3ab937b2c6d655"
+    },
+    {
+      "slug": "reduce-consultant-enquiry-friction",
+      "locale": "ja",
+      "title": "プロジェクトとの適合性を損なわずに、独立系コンサルタントの問い合わせのハードルを下げる",
+      "published": "2026-12-10",
+      "revision": "d95187ae3661a92887e7b4d7968d2b03ced8eac53b871061f97aecde146d169d",
+      "sha256": "b1e82cf2c0bdb2968d93a8d5be04c50008592b9c6b136159bca531155b799a8a"
+    },
+    {
+      "slug": "reduce-consultant-enquiry-friction",
+      "locale": "ko",
+      "title": "프로젝트 적합성을 놓치지 않으면서 독립 컨설턴트의 문의 장벽 낮추기",
+      "published": "2026-12-10",
+      "revision": "7bb0c6a9ce84f78983aa0ee6fe7a819498d79562237018305c2880ad7fb9be13",
+      "sha256": "1556cb4ddf42dbe601c7e69a446388b67fe63a6adfbe33eeeeb084e123d61a35"
+    },
+    {
+      "slug": "reduce-consultant-enquiry-friction",
+      "locale": "nl",
+      "title": "Verlaag de drempel voor aanvragen voor zelfstandige consultants zonder de aansluiting bij projecten te verliezen",
+      "published": "2026-12-10",
+      "revision": "088efd6c61a4c04ecccb7ea2e32f561b9fb5dd15d9108b07079d686dbc617c90",
+      "sha256": "29b566dabdc7fb2a7cbef9eb4b5a6da47cd030c8c6a56611646eebbbe9cb55d4"
+    },
+    {
+      "slug": "reduce-consultant-enquiry-friction",
+      "locale": "pl",
+      "title": "Ogranicz trudności z wysłaniem zapytania dla niezależnych konsultantów, nie tracąc dopasowania projektu",
+      "published": "2026-12-10",
+      "revision": "b1382fe4f93d5fd8245763f934a25df5eb6222dca74716af093ec862566a6e0e",
+      "sha256": "672ba316e2521e91ebe36b299c287ff9483be8c74baef539cc97dcb14bee42c9"
+    },
+    {
+      "slug": "reduce-consultant-enquiry-friction",
+      "locale": "pt",
+      "title": "Reduza os obstáculos ao contacto para consultores independentes sem perder o alinhamento com os projetos",
+      "published": "2026-12-10",
+      "revision": "c21c54176830476db5094dee45c1b7330467bf87878196faabd57c228fe8a901",
+      "sha256": "06eca361403b4b0dbe31abb387a3b6f3a24854ea8503968e33b73d3dabfaa795"
+    },
+    {
+      "slug": "reduce-consultant-enquiry-friction",
+      "locale": "ru",
+      "title": "Как упростить отправку запросов независимым консультантам, не теряя подходящие проекты",
+      "published": "2026-12-10",
+      "revision": "51eafe1ce5819685f03f2cd723e3265945e632a0289c26c080d0136ea43f0087",
+      "sha256": "541e223af9949c9cdd871db26395636475329f06f0359d5089e4be58f7bbead0"
+    },
+    {
+      "slug": "reduce-consultant-enquiry-friction",
+      "locale": "tr",
+      "title": "Proje Uygunluğundan Ödün Vermeden Bağımsız Danışmanlar İçin Talep Sürecindeki Engelleri Azaltın",
+      "published": "2026-12-10",
+      "revision": "125acae6a00cbc397db64c70b7f8d328d3430863b0ed5f3fe6eff8af645e14e0",
+      "sha256": "e684505bc6b1d62e21b797e890b98fb83ae4307f48ec08072744b3fe207ba226"
+    },
+    {
+      "slug": "reduce-consultant-enquiry-friction",
+      "locale": "zh",
+      "title": "降低独立顾问的咨询门槛，同时确保项目契合度",
+      "published": "2026-12-10",
+      "revision": "88706d469ec54d14e434848b50bad870f572e7650ab4c8356290d24950015fda",
+      "sha256": "f1cba7fe41c655f7f06ab5d84cf01ec3e24a83a83bd7228ea925b638a7d7bba6"
+    },
+    {
       "slug": "portrait-photographers-verify-who-runs-page",
       "locale": "ar",
       "title": "كيف يمكن لمصوري البورتريه مساعدة الزوار على التحقق ممن يدير صفحتهم",

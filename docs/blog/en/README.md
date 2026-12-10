@@ -2,6 +2,7 @@
 
 [All languages](../README.md)
 
+- 2026-12-10 — [Reduce Enquiry Friction for Independent Consultants Without Losing Project Fit](./reduce-consultant-enquiry-friction.md)
 - 2026-12-07 — [How Portrait Photographers Can Help Visitors Verify Who Runs Their Page](./portrait-photographers-verify-who-runs-page.md)
 - 2026-12-04 — [Make a Small Digital Product Catalogue Easier to Use on a Phone](./mobile-friendly-digital-product-catalogue.md)
 - 2026-11-30 — [Make a Printed QR Code Work for a Musician’s Release and Live Dates](./musician-printed-qr-code-release-live-dates.md)

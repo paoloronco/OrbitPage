@@ -2,6 +2,7 @@
 
 [All languages](../README.md)
 
+- 2026-12-10 — [プロジェクトとの適合性を損なわずに、独立系コンサルタントの問い合わせのハードルを下げる](./reduce-consultant-enquiry-friction.md)
 - 2026-12-07 — [ポートレート写真家が、自分のページの運営者を訪問者に確認してもらう方法](./portrait-photographers-verify-who-runs-page.md)
 - 2026-12-04 — [スマートフォンで使いやすい小規模なデジタル商品カタログを作る](./mobile-friendly-digital-product-catalogue.md)
 - 2026-11-30 — [ミュージシャンのリリースとライブ日程に役立つ印刷QRコードを作る](./musician-printed-qr-code-release-live-dates.md)

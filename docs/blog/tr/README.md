@@ -2,6 +2,7 @@
 
 [All languages](../README.md)
 
+- 2026-12-10 — [Proje Uygunluğundan Ödün Vermeden Bağımsız Danışmanlar İçin Talep Sürecindeki Engelleri Azaltın](./reduce-consultant-enquiry-friction.md)
 - 2026-12-07 — [Portre Fotoğrafçıları, Ziyaretçilerin Sayfalarını Kimin Yönettiğini Doğrulamasına Nasıl Yardımcı Olabilir?](./portrait-photographers-verify-who-runs-page.md)
 - 2026-12-04 — [Küçük Bir Dijital Ürün Kataloğunu Telefonda Kullanmayı Kolaylaştırın](./mobile-friendly-digital-product-catalogue.md)
 - 2026-11-30 — [Bir Müzisyenin Yayını ve Konser Tarihleri İçin Basılı QR Kodunu İşlevsel Hale Getirin](./musician-printed-qr-code-release-live-dates.md)

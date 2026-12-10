@@ -2,6 +2,7 @@
 
 [All languages](../README.md)
 
+- 2026-12-10 — [Anfragehürden für selbstständige Beraterinnen und Berater senken, ohne die Passung zum Projekt aus den Augen zu verlieren](./reduce-consultant-enquiry-friction.md)
 - 2026-12-07 — [Wie Porträtfotografen Besuchern helfen können, zu überprüfen, wer ihre Seite betreibt](./portrait-photographers-verify-who-runs-page.md)
 - 2026-12-04 — [Einen kleinen digitalen Produktkatalog auf dem Smartphone einfacher nutzbar machen](./mobile-friendly-digital-product-catalogue.md)
 - 2026-11-30 — [So funktioniert ein gedruckter QR-Code für die Veröffentlichung und Live-Termine eines Musikers](./musician-printed-qr-code-release-live-dates.md)

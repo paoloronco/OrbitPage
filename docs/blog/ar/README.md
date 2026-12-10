@@ -2,6 +2,7 @@
 
 [All languages](../README.md)
 
+- 2026-12-10 — [قلّل صعوبة إرسال الاستفسارات للاستشاريين المستقلين دون التفريط بملاءمة المشروع](./reduce-consultant-enquiry-friction.md)
 - 2026-12-07 — [كيف يمكن لمصوري البورتريه مساعدة الزوار على التحقق ممن يدير صفحتهم](./portrait-photographers-verify-who-runs-page.md)
 - 2026-12-04 — [اجعل كتالوج منتجات رقميًا صغيرًا أسهل استخدامًا على الهاتف](./mobile-friendly-digital-product-catalogue.md)
 - 2026-11-30 — [اجعل رمز QR مطبوعًا يروّج لإصدار موسيقي وعروض فنان مباشرة](./musician-printed-qr-code-release-live-dates.md)
