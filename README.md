@@ -207,6 +207,10 @@ Open `http://GUEST_IP:8080/dashboard/profile` and choose a password for the admi
 The public page is at `http://GUEST_IP:8080`.<br>
 Use the LXC's LAN address shown by the installer for `GUEST_IP`. For local-only access, see [LAN and loopback](./docs/wiki/administration/Deployment.md#lan-and-loopback).
 
+### Heretek community script
+
+The [Heretek-AI/ProxmoxVE fork](https://github.com/Heretek-AI/ProxmoxVE/blob/main/ct/orbitpage.sh) also provides an OrbitPage LXC script maintained by Heretek. It runs the official OrbitPage Linux installer inside the guest. Follow the [Heretek installation guide](./docs/wiki/administration/Deployment.md#heretek-community-script) for setup, resource requirements, backups and updates.
+
 ## Run from source
 
 Follow [Run from source](./docs/wiki/administration/from-source.md) to install dependencies, configure a stable private environment, build the application and start it with Node.js. The guide includes Linux/macOS and Windows PowerShell setup, local addresses, persistent data, HTTPS and source updates.
