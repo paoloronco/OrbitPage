@@ -8,6 +8,7 @@ Choose Docker Run, Docker Compose, an installer-managed service or a source inst
 | Docker Compose | [Use the included Compose configuration](#docker-compose) |
 | Linux | [Install on Debian or Ubuntu](#linux-installer) |
 | Proxmox VE | [Create a dedicated LXC](#proxmox-ve) |
+| Proxmox VE community script | [Use the Heretek integration](#heretek-community-script) |
 | From source | [Build and run with Node.js](./from-source.md) |
 
 ---
@@ -307,6 +308,24 @@ ORBITPAGE_PVE_MEMORY=4096 \
 | `ORBITPAGE_PVE_WAIT_SECONDS` | `2` | Seconds between attempts |
 
 The firewall flag does not enable Proxmox firewall layers or add allow rules. If the Proxmox firewall is enabled, allow your HTTP port for LAN access.
+
+### Heretek community script
+
+The [Heretek-AI/ProxmoxVE fork](https://github.com/Heretek-AI/ProxmoxVE) provides a community-maintained [OrbitPage LXC script](https://github.com/Heretek-AI/ProxmoxVE/blob/main/ct/orbitpage.sh). Heretek maintains this integration independently of the original `community-scripts/ProxmoxVE` catalog.
+
+The script creates an unprivileged Debian 12 LXC with 2 CPU cores, 2048 MB RAM and a 12 GB disk. Its [guest installer](https://github.com/Heretek-AI/ProxmoxVE/blob/main/install/orbitpage-install.sh) verifies the upstream installer and update helper with SHA-256, then runs the official Linux installer inside the LXC. OrbitPage uses the official GHCR `latest` image and listens on port `8080`.
+
+Review the linked scripts, then run from the Proxmox host's root shell:
+
+```bash
+curl --fail --location --output orbitpage-heretek.sh \
+  https://raw.githubusercontent.com/Heretek-AI/ProxmoxVE/main/ct/orbitpage.sh
+bash ./orbitpage-heretek.sh
+```
+
+Open `http://GUEST_IP:8080/dashboard/profile` to choose the admin password. Run `orbitpage status`, `orbitpage backup` and `orbitpage update` inside the LXC. Heretek's `/usr/bin/update` delegates application updates to `orbitpage update`; keep at least the default CPU and RAM allocation for its resource check.
+
+The community script pins the installer and host update helper separately from the application image, so they can lag behind the current OrbitPage release. If dashboard updates are unavailable, follow [Web updates](#web-updates) to install the current helper. Use `orbitpage backup` for a complete backup: the runtime secret is in `/etc/orbitpage/orbitpage.env`, and recovery also needs `/opt/orbitpage` alongside `/var/lib/orbitpage`. See [Maintenance](./maintenance.md) for restore procedures.
 
 ---
 
