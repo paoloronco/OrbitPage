@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.22.3 — 2026-12-17
+
+Update Vite in the frontend and server test tools to patch GHSA-p4f5-76q4-ffq7. Update the server dependency semver to 7.8.6 for GHSA-rfgr-cjwv-66j6.
+
 ## 4.22.2 — 2026-12-08
 <!-- release: 860222698dbef8c11c4857d1cd10360a9a4f481d -->
 <!-- isc: ISC-3, ISC-4, ISC-11, ISC-12 -->
