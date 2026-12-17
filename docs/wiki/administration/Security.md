@@ -2,6 +2,8 @@
 
 This guide explains the implemented protections and installation settings. Report vulnerabilities using [SECURITY.md](../../../SECURITY.md).
 
+See [Security advisories](./security-advisories.md) for affected versions and fixes, including the [two-factor authentication bypass in 4.8.0 through 4.21.0](./security-advisories.md#cve-2026-151806).
+
 ## Node.js security updates
 
 Use a maintained Node.js release with the October 2026 security fixes:

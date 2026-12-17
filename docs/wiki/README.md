@@ -75,6 +75,7 @@ See the [Integrations index](./integrations/README.md) for SMTP, AI and automati
 | Back up, restore, roll back, or uninstall | [Maintenance](./administration/maintenance.md) |
 | Recover the administrator account | [Administrator recovery](./administration/recovery.md) |
 | Review protections and deployment settings | [Security](./administration/Security.md) |
+| Check affected versions and fixes for published CVEs | [Security advisories](./administration/security-advisories.md) |
 | Report a vulnerability | [Security policy](../../SECURITY.md) |
 
 ## Understand and develop

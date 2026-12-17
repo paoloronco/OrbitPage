@@ -2,6 +2,8 @@
 
 Security reports are welcome and should be handled privately until a fix is available.
 
+For published vulnerabilities, affected versions and upgrade guidance, see [Security advisories](./docs/wiki/administration/security-advisories.md).
+
 ## Reporting a Vulnerability
 
 Please do not open a public issue for an unpatched vulnerability.
