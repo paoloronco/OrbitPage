@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { getDirectorySizeBytes, getUploadStorageQuotaBytes } from './upload-policy.js';
 import { quarantineRestoredPrivacy } from './privacy-restore.js';
 import { validateShopFile, matchesShopFileSignature } from '../../packages/shop/files.js';
 
@@ -59,13 +60,19 @@ const backupMediaLimitBytes = () => {
     : DEFAULT_BACKUP_MEDIA_LIMIT_BYTES;
 };
 
+export function migrationCapacityBytes(uploadsPath) {
+  const available = getUploadStorageQuotaBytes() - getDirectorySizeBytes(uploadsPath)
+    - getDirectorySizeBytes(path.join(path.dirname(uploadsPath), 'shop-files'));
+  return Math.max(0, Math.min(backupMediaLimitBytes(), available));
+}
+
 const isAllowedMediaSignature = (extension, buffer) => {
   if (extension === '.png') return buffer.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
   if (extension === '.jpg' || extension === '.jpeg') return buffer.length >= 3 && buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff;
   if (extension === '.gif') return ['GIF87a', 'GIF89a'].includes(buffer.subarray(0, 6).toString('ascii'));
   if (extension === '.webp') return buffer.subarray(0, 4).toString('ascii') === 'RIFF' && buffer.subarray(8, 12).toString('ascii') === 'WEBP';
   if (extension === '.avif') return buffer.subarray(4, 8).toString('ascii') === 'ftyp'
-    && [buffer.subarray(8, 12), ...Array.from({ length: Math.floor((buffer.length - 16) / 4) }, (_, index) => buffer.subarray(16 + index * 4, 20 + index * 4))]
+    && [buffer.subarray(8, 12), ...Array.from({ length: Math.min(64, Math.floor((buffer.length - 16) / 4)) }, (_, index) => buffer.subarray(16 + index * 4, 20 + index * 4))]
       .some((brand) => ['avif', 'avis'].includes(brand.toString('ascii')));
   if (extension === '.mp4') return buffer.subarray(4, 8).toString('ascii') === 'ftyp';
   if (extension === '.webm') return buffer.subarray(0, 4).equals(Buffer.from([0x1a, 0x45, 0xdf, 0xa3]));
@@ -78,7 +85,7 @@ const decodeBackupMedia = (upload) => {
     throw new Error(`Unsupported backup media type: ${upload.path}`);
   }
   const encoded = String(upload.data || '');
-  if (!encoded || encoded.length % 4 !== 0 || !/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(encoded)) {
+  if (!encoded || encoded.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)) {
     throw new Error(`Invalid base64 backup media: ${upload.path}`);
   }
   const buffer = Buffer.from(encoded, 'base64');
@@ -133,22 +140,24 @@ function collectBackupImages(uploadsPath, currentPath, includeData, state) {
   return fs.readdirSync(currentPath, { withFileTypes: true }).flatMap((entry) => {
     const fullPath = path.join(currentPath, entry.name);
     if (entry.isDirectory()) return collectBackupImages(uploadsPath, fullPath, includeData, state);
-    if (!entry.isFile() || !IMAGE_EXTENSIONS.has(path.extname(entry.name).toLowerCase())) return [];
+    if (!entry.isFile() || !(state.includeVideos ? ALLOWED_MEDIA_EXTENSIONS : IMAGE_EXTENSIONS).has(path.extname(entry.name).toLowerCase())) return [];
+    const relativePath = path.relative(uploadsPath, fullPath).split(path.sep).join('/');
+    if (state.paths && !state.paths.has(relativePath)) return [];
     const sizeBytes = fs.statSync(fullPath).size;
     if (includeData) {
       state.bytes += sizeBytes;
       if (state.bytes > backupMediaLimitBytes()) throw new Error('Backup images exceed the configured size limit');
     }
     return [{
-      path: path.relative(uploadsPath, fullPath).split(path.sep).join('/'),
+      path: relativePath,
       sizeBytes,
       ...(includeData ? { data: fs.readFileSync(fullPath).toString('base64') } : {}),
     }];
   });
 }
 
-export function listBackupImages(uploadsPath, { includeData = false } = {}) {
-  return collectBackupImages(uploadsPath, uploadsPath, includeData, { bytes: 0 })
+export function listBackupImages(uploadsPath, { includeData = false, includeVideos = false, paths } = {}) {
+  return collectBackupImages(uploadsPath, uploadsPath, includeData, { bytes: 0, includeVideos, paths })
     .sort((left, right) => left.path.localeCompare(right.path));
 }
 
@@ -252,7 +261,7 @@ async function insertRows({ dbRun, tableName, rows }) {
   }
 }
 
-export function stageUploads({ uploadsPath, uploads, decodeFile = decodeBackupMedia }) {
+export function stageUploads({ uploadsPath, uploads, decodeFile = decodeBackupMedia, createOnly = false }) {
   const resolvedUploadsPath = path.resolve(uploadsPath);
   const parentPath = path.dirname(resolvedUploadsPath);
   fs.mkdirSync(parentPath, { recursive: true });
@@ -262,15 +271,17 @@ export function stageUploads({ uploadsPath, uploads, decodeFile = decodeBackupMe
   let totalBytes = 0;
 
   try {
+    const limit = createOnly ? migrationCapacityBytes(parentPath) : backupMediaLimitBytes();
     for (const upload of uploads) {
       const encodedLength = String(upload.data || '').length;
-      const estimatedBytes = Math.floor((encodedLength * 3) / 4);
-      if (totalBytes + estimatedBytes > backupMediaLimitBytes()) {
+      const padding = upload.data?.endsWith('==') ? 2 : upload.data?.endsWith('=') ? 1 : 0;
+      const estimatedBytes = Math.floor((encodedLength * 3) / 4) - padding;
+      if (totalBytes + estimatedBytes > limit) {
         throw new Error('Backup media exceeds the configured size limit');
       }
       const buffer = decodeFile(upload);
       totalBytes += buffer.length;
-      if (totalBytes > backupMediaLimitBytes()) throw new Error('Backup media exceeds the configured size limit');
+      if (totalBytes > limit) throw new Error('Backup media exceeds the configured size limit');
       const destination = path.resolve(stagingPath, ...upload.path.split('/'));
 
       if (!destination.startsWith(`${stagingPath}${path.sep}`)) throw new Error('Unsafe backup upload path');
@@ -287,6 +298,7 @@ export function stageUploads({ uploadsPath, uploads, decodeFile = decodeBackupMe
     activate() {
       if (activated) return;
       if (fs.existsSync(resolvedUploadsPath)) {
+        if (createOnly) throw new Error("Migration directory already exists");
         previousPath = `${stagingPath}-previous`;
         fs.renameSync(resolvedUploadsPath, previousPath);
       }
@@ -371,7 +383,12 @@ export async function restoreApplicationBackup({ backup, dbRun, uploadsPath, sec
   let shopRestore = null;
 
   if (sections.includes('media')) {
-    mediaRestore = stageUploads({ uploadsPath, uploads: normalizedBackup.uploads });
+    const directory = backup.mediaDirectory;
+    if (directory !== undefined && (typeof directory !== 'string' || !/^import-[a-f0-9]{32}$/.test(directory))) {
+      throw new Error('Invalid migration directory');
+    }
+    const destination = directory ? path.join(uploadsPath, directory) : uploadsPath;
+    mediaRestore = stageUploads({ uploadsPath: destination, uploads: normalizedBackup.uploads, createOnly: Boolean(directory) });
   }
 
   try {

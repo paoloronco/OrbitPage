@@ -4,7 +4,7 @@ import path from 'node:path';
 
 export const E2E_ADMIN_PASSWORD = 'OrbitPageE2E123!';
 
-export async function openAuthenticatedAdmin(page: Page) {
+export async function openAuthenticatedAdmin(page: Page, initialBackup?: Buffer) {
   // Embedded maps and service players must not make local tests depend on providers.
   await page.context().route('**/*', route => {
     const url = new URL(route.request().url());
@@ -33,7 +33,15 @@ export async function openAuthenticatedAdmin(page: Page) {
 
     const completeSetupButton = page.getByRole('button', { name: 'Complete setup' });
     await expect(completeSetupButton).toBeVisible();
+    if (initialBackup) await page.locator('.initial-setup-content input[type="file"]').setInputFiles({
+      name: 'welcome.zip', mimeType: 'application/zip', buffer: initialBackup,
+    });
     await completeSetupButton.click();
+    if (initialBackup) {
+      await expect(page.getByText('welcome.zip')).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Confirm import' })).toBeEnabled();
+      await page.getByRole('button', { name: 'Cancel', exact: true }).click();
+    }
   } else {
     await page.locator('#password').fill(E2E_ADMIN_PASSWORD);
     await loginButton.click();

@@ -300,6 +300,8 @@ shop-files/ (private Shop delivery files, when used)
 
 Back up the whole data directory before upgrades or restores: <code>/app/data</code> in Docker, or your source installation's <code>DATA_DIR</code>. Keep any host-managed secrets backed up separately and private.
 
+To move a page between OrbitPage Cloud and a self-hosted installation, choose **Backup → Download page backup**. Open the file during setup or through **Backup → Import page**. [Review what transfers](./docs/wiki/dashboard/sections/backups-and-demo-mode.md#move-an-orbitpage) before confirming.
+
 The dashboard exports selected application data as JSON, with an optional **Include images (ZIP)** archive. This is separate from a complete infrastructure backup, which must also preserve private Shop files, signing/encryption secrets, newsletter records and provider settings. Follow the [backup and restore guide](./docs/wiki/administration/maintenance.md#create-and-verify-an-infrastructure-backup) for a consistent copy of the whole data directory and protected host configuration.
 
 ## Dashboard workspaces

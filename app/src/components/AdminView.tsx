@@ -1154,12 +1154,17 @@ export const AdminView = ({
                   {canManageUsers && <button aria-current={accountView === "audit" ? "page" : undefined} className={accountView === "audit" ? "active" : ""} onClick={() => selectSubsection("account", "audit")} type="button"><History aria-hidden="true" />{tr("Audit log", "Registro attività")}</button>}
                 </nav>
                 {accountView === "general" ? (
+                  <>
+                  {canReadBackup && <Button variant="outline" type="button" onClick={() => selectTab("backup")}>
+                    {tr("Import or export your page", "Importa o esporta la pagina")}
+                  </Button>}
                   <SelfHostedAccountActions
                     canDeleteInstallation={canManageUsers}
                     publicPageHref={publicPageHref}
                     role={currentUser?.role || "-"}
                     username={currentUser?.username || "admin"}
                   />
+                  </>
                 ) : accountView === "security" ? (
                   <div className="account-security-stack">
                     <PasswordManager />
@@ -1176,8 +1181,8 @@ export const AdminView = ({
           {canReadBackup && (
             <TabsContent value="backup" className="admin-tab-content">
               <div className="admin-backup-workspace admin-backup-workspace--managed" data-onboarding="backup-section">
-                <VersionHistory canRestore={canRestoreBackup} />
                 <BackupManager hosted={hasEditorIntegration} canRestore={canRestoreBackup} />
+                <VersionHistory canRestore={canRestoreBackup} />
               </div>
             </TabsContent>
           )}

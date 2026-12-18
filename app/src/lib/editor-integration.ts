@@ -17,7 +17,7 @@ export type EditorIntegration = {
     user?: { username: string; role?: string; permissions?: string[]; readOnly?: boolean };
   }>;
   bootstrap: () => Promise<WorkspaceBootstrapResponse>;
-  backupImages?: () => Promise<PortableImage[]>;
+  backupImages?: (includeVideos?: boolean) => Promise<PortableImage[]>;
   uploadVideo?: (file: File, slot: string, purpose: "background" | "upload", onProgress?: (percentage: number) => void) => Promise<{ filePath: string; fullUrl: string; fileName: string }>;
   extensions?: {
     panels?: AdminTab[];

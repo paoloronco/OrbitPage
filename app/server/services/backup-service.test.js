@@ -240,6 +240,33 @@ describe('backup service', () => {
     fs.rmSync(uploadsPath, { recursive: true, force: true });
   });
 
+  it('rolls back only newly imported media and refuses to replace an existing namespace', async () => {
+    const uploadsPath = makeTempUploadsDir();
+    const mediaDirectory = 'import-' + 'e'.repeat(32);
+    const existing = path.join(uploadsPath, 'keep.png');
+    fs.writeFileSync(existing, pngBytes('protected'));
+    const options = {
+      backup: {
+        schemaVersion: 2, includedSections: ['media'], tables: {}, mediaDirectory,
+        uploads: [{ path: 'keep.png', data: pngBytes('import').toString('base64') }],
+      },
+      dbRun: vi.fn().mockResolvedValue({ changes: 1 }), uploadsPath, deferMediaCommit: true,
+    };
+    try {
+      const first = await restoreApplicationBackup(options);
+      first.mediaRestore.activate();
+      const second = await restoreApplicationBackup(options);
+      expect(() => second.mediaRestore.activate()).toThrow('already exists');
+      second.mediaRestore.rollback();
+      expect(fs.readFileSync(path.join(uploadsPath, mediaDirectory, 'keep.png'))).toEqual(pngBytes('import'));
+      first.mediaRestore.rollback();
+      expect(fs.existsSync(path.join(uploadsPath, mediaDirectory))).toBe(false);
+      expect(fs.readFileSync(existing)).toEqual(pngBytes('protected'));
+    } finally {
+      fs.rmSync(uploadsPath, { recursive: true, force: true });
+    }
+  });
+
   it('replaces old public uploads with an empty tree and can roll back', () => {
     const uploadsPath = makeTempUploadsDir();
     fs.writeFileSync(path.join(uploadsPath, 'old.png'), pngBytes('old'));

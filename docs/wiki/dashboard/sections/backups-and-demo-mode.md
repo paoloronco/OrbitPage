@@ -11,6 +11,17 @@ Use dashboard exports to move selected content. Back up the complete data direct
 
 Follow the [infrastructure backup and restore runbook](../../administration/maintenance.md#create-and-verify-an-infrastructure-backup) for production recovery.
 
+## Move an OrbitPage
+
+1. On the source installation, choose **Backup → Download page backup**. Save the single ZIP and keep it private.
+2. On the destination, choose the file during setup or open **Account → General → Import or export your page → Import page**. You can also start from **Backup**.
+3. Review the sections, file count and compatibility messages. Deselect any section you want to keep unchanged. Include uploaded media for sections that use it.
+4. Choose **Confirm import**. Check your public page, privacy settings, analytics, external links and integrations. Keep the original site available until you have verified the move.
+
+The same steps work in either direction. The archive covers the profile, blocks, campaign links, subpages, theme, menu, privacy and discovery settings, and referenced images and videos. External URLs remain linked. The destination keeps its accounts, credentials, domains, billing, Shop and newsletter records. Review any links to these services. Self-hosted privacy scripts require review before activation.
+
+The file limit is 256 MB and 500 media files. The installation's storage quota, self-hosted media limit (128 MB by default) and hosting plan also apply. Cloud imports optimize images larger than 2 MB. If the file is incomplete or damaged, download a fresh copy. An import adds files under new names so previous uploads remain available.
+
 ## Export a dashboard backup
 
 1. Open **Dashboard > Backup** with an administrator account.

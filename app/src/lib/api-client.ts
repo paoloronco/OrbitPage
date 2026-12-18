@@ -1,7 +1,7 @@
 import type { ThemeInput } from './theme';
 import { apiPath, getActiveBasePath, getConsentScope } from './base-path';
 import { getEditorIntegration } from './editor-integration';
-import { createPortableBackupArchive, embeddedBackupImages } from './portable-backup';
+import { createPortableBackupArchive, embeddedBackupImages, pageMediaKeys } from './portable-backup';
 import type { OrbitPageCampaignLink } from '@orbitpage/page-schema';
 import { parseLocalizedPublicPath } from './public-routing';
 
@@ -693,6 +693,7 @@ export const backupApi = {
   download: async (
     sections?: readonly string[],
     includeImages = false,
+    pageOnly = false,
   ): Promise<{ blob: Blob; extension: 'json' | 'zip' }> => {
     const authHeaders = await getAuthenticatedRequestHeaders();
     const query = sections?.length ? `?sections=${encodeURIComponent(sections.join(','))}` : '';
@@ -710,11 +711,20 @@ export const backupApi = {
     const backup = await response.json() as unknown;
     const integration = getEditorIntegration();
     const images = integration?.backupImages
-      ? await integration.backupImages()
-      : embeddedBackupImages({ uploads: await backupApi.images(true) });
-    const archive = await createPortableBackupArchive(backup, images);
+      ? await integration.backupImages(pageOnly)
+      : embeddedBackupImages({ uploads: pageOnly
+        ? (await apiRequest<{ images: unknown[] }>('/admin/backup/media', {
+            method: 'POST', body: JSON.stringify({ paths: [...pageMediaKeys((backup as { tables: unknown }).tables)] }),
+          })).images
+        : await backupApi.images(true) });
+    const archive = await createPortableBackupArchive(backup, images, pageOnly);
     return { blob: new Blob([new Uint8Array(archive)], { type: 'application/zip' }), extension: 'zip' };
   },
+
+  preview: (backup: unknown, media: { contentType: string; sizeBytes: number }[]) =>
+    apiRequest<{ blockers: string[] }>('/admin/restore/preview', {
+      method: 'POST', body: JSON.stringify({ backup, media }),
+    }),
 
   restore: async (backup: unknown, sections?: readonly string[]): Promise<ApiResponse> => {
     return apiRequest<ApiResponse>('/admin/restore', {

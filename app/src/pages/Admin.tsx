@@ -538,7 +538,13 @@ const Admin = () => {
       );
     }
     if (showSetup) {
-      return <InitialSetup onSetupComplete={handleLogin} />;
+      return <InitialSetup onSetupComplete={async backup => {
+        if (backup) {
+          (window as Window & { orbitPageImport?: File }).orbitPageImport = backup;
+          navigate(adminDashboardPath("backup", "link", locale), { replace: true });
+        }
+        await handleLogin();
+      }} />;
     }
     return <LoginForm onLogin={handleLogin} />;
   }

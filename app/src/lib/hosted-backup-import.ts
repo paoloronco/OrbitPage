@@ -1,3 +1,5 @@
+import { DEFAULT_ORBITPAGE_MENU, DEFAULT_ORBITPAGE_CONSENT_CONFIG } from '@orbitpage/page-schema';
+
 export const MAX_HOSTED_BACKUP_FILE_BYTES = 256 * 1024 * 1024;
 export const MAX_MANAGED_BACKUP_PAYLOAD_BYTES = 2 * 1024 * 1024;
 
@@ -96,10 +98,11 @@ function mapProfile(row: JsonRecord) {
     tab_title: optionalString(row.tab_title),
     meta_description: optionalString(row.meta_description),
     footer_text: optionalString(row.footer_text),
+    show_orbitpage_badge: row.show_orbitpage_badge !== 0 && row.show_orbitpage_badge !== false,
     favicon: optionalString(row.favicon),
-    google_analytics_id: optionalString(row.google_analytics_id),
-    privacy_policy_url: optionalString(row.privacy_policy_url),
-    cookie_policy_url: optionalString(row.cookie_policy_url),
+    google_analytics_id: optionalString(row.google_analytics_id) || null,
+    privacy_policy_url: optionalString(row.privacy_policy_url) || null,
+    cookie_policy_url: optionalString(row.cookie_policy_url) || null,
     machine_readable_enabled: row.machine_readable_enabled === 1 || row.machine_readable_enabled === true,
     admin_onboarding_enabled: row.admin_onboarding_enabled === 1 || row.admin_onboarding_enabled === true,
     appearance: parseJsonRecord(row.appearance),
@@ -151,16 +154,29 @@ function mapTheme(row: JsonRecord) {
   const fullConfig = parseJsonRecord(row.full_config);
   if (Object.keys(fullConfig).length > 0) return fullConfig;
   return {
-    primary: optionalString(row.primary_color),
-    background: optionalString(row.background_color),
-    foreground: optionalString(row.text_color),
-    buttonStyle: optionalString(row.button_style),
+    primary: optionalString(row.primary_color) ?? undefined,
+    background: optionalString(row.background_color) ?? undefined,
+    foreground: optionalString(row.text_color) ?? undefined,
   } satisfies JsonRecord;
 }
 
 function mapConsentConfig(row: JsonRecord) {
   const fullConfig = parseJsonRecord(row.full_config);
-  if (Object.keys(fullConfig).length > 0) return fullConfig;
+  if (Object.keys(fullConfig).length > 0) {
+    if (fullConfig.restoreReviewRequired) {
+      // An unreviewed script must never become active on another installation.
+      const { restoreReviewRequired: _review, builder: _builder, ...safe } = fullConfig;
+      if (safe.mode === 'builder') Object.assign(safe, DEFAULT_ORBITPAGE_CONSENT_CONFIG);
+      if (isRecord(safe.legalPolicies)) {
+        for (const policy of Object.values(safe.legalPolicies)) {
+          if (isRecord(policy)) policy.embeddedCode = '';
+        }
+      }
+      return safe;
+    }
+    return fullConfig;
+  }
+  if (!row.mode) return DEFAULT_ORBITPAGE_CONSENT_CONFIG;
   return {
     mode: optionalString(row.mode) || 'builder',
     enabled: row.enabled !== 0 && row.enabled !== false,
@@ -181,7 +197,7 @@ function mapTextFiles(rows: JsonRecord[]) {
     const path = isCustom ? requiredString(row.file_path).toLowerCase() : builtInPaths[originalKey];
     if (!path || typeof row.content !== 'string') return [];
     const updatedAt = typeof row.updated_at === 'string' && !Number.isNaN(Date.parse(row.updated_at))
-      ? row.updated_at
+      ? new Date(row.updated_at).toISOString()
       : new Date(0).toISOString();
     return [{
       key: originalKey,
@@ -197,7 +213,7 @@ function mapTextFiles(rows: JsonRecord[]) {
 function mapSitemap(rows: JsonRecord[]) {
   const generatedAt = rows[0]?.generated_at;
   return typeof generatedAt === 'string' && !Number.isNaN(Date.parse(generatedAt))
-    ? { generatedAt }
+    ? { generatedAt: new Date(generatedAt).toISOString() }
     : undefined;
 }
 
@@ -356,7 +372,7 @@ function managedProfileRow(profile: JsonRecord) {
     tab_title: optionalString(profile.tabTitle ?? profile.tab_title),
     meta_description: optionalString(profile.metaDescription ?? profile.meta_description),
     footer_text: optionalString(profile.footerText ?? profile.footer_text),
-    show_orbitpage_badge: profile.showOrbitPageBadge === false || profile.show_orbitpage_badge === 0 ? 0 : 1,
+    show_orbitpage_badge: profile.showOrbitPageBadge === false || profile.show_orbitpage_badge === false || profile.show_orbitpage_badge === 0 ? 0 : 1,
     favicon: optionalString(profile.favicon),
     google_analytics_id: optionalString(profile.googleAnalyticsId ?? profile.google_analytics_id),
     privacy_policy_url: optionalString(profile.privacyPolicyUrl ?? profile.privacy_policy_url),
@@ -423,6 +439,13 @@ export function prepareSelfHostedRestoreBackup(
   const unavailable = sections.find((section) => !inspection.sections.includes(section));
   if (unavailable) throw new Error(`Backup does not contain section: ${unavailable}`);
   const content = input.content as JsonRecord;
+  for (const section of sections) {
+    const key = section === 'privacy' ? 'consentConfig' : section === 'pages' ? 'subpages' : section === 'discovery' ? 'textFiles' : section;
+    const value = content[key];
+    if (['links', 'pages', 'discovery'].includes(section) ? !Array.isArray(value) || !value.every(isRecord) : !isRecord(value)) {
+      throw new Error('Incomplete page section.');
+    }
+  }
   const profile = isRecord(content.profile) ? content.profile : {};
   const theme = isRecord(content.theme) ? content.theme : {};
   const consent = isRecord(content.consentConfig) ? content.consentConfig : {};
@@ -432,6 +455,9 @@ export function prepareSelfHostedRestoreBackup(
 
   if (sections.includes('profile')) tables.profile_data = [managedProfileRow(profile)];
   if (sections.includes('links')) {
+    if (Array.isArray(content.campaignLinks)) {
+      tables.campaign_links = [{ id: 1, full_config: JSON.stringify(content.campaignLinks) }];
+    }
     tables.links = (Array.isArray(content.links) ? content.links.filter(isRecord) : []).map(managedLinkRow);
   }
   if (sections.includes('pages')) tables.subpages_config = [{ id: 1, full_config: JSON.stringify(Array.isArray(content.subpages) ? content.subpages : []) }];
@@ -479,6 +505,10 @@ export function prepareSelfHostedRestoreBackup(
 
 function selfHostedContent(input: JsonRecord, sections: readonly BackupSectionId[]) {
   const tables = input.tables as JsonRecord;
+  const config = (key: string) => {
+    const rows = tables[key];
+    return Array.isArray(rows) ? rows[0]?.full_config : undefined;
+  };
   const profileRows = Array.isArray(tables.profile_data) ? tables.profile_data.filter(isRecord) : [];
   const linkRows = Array.isArray(tables.links) ? tables.links.filter(isRecord) : [];
   const themeRows = Array.isArray(tables.theme_config) ? tables.theme_config.filter(isRecord) : [];
@@ -488,16 +518,18 @@ function selfHostedContent(input: JsonRecord, sections: readonly BackupSectionId
   const sitemapRows = Array.isArray(tables.sitemap_config) ? tables.sitemap_config.filter(isRecord) : [];
 
   return {
-    ...(sections.includes('profile') ? { profile: mapProfile(profileRows[0] || {}) } : {}),
+    ...(sections.includes('profile') ? { profile: mapProfile(profileRows.at(-1) || {}) } : {}),
     ...(sections.includes('links') ? {
+      ...(Array.isArray(tables.campaign_links) ? { campaignLinks: parseJsonArray(config('campaign_links')) } : {}),
       links: linkRows
         .slice()
         .sort((left, right) => Number(left.sort_order || 0) - Number(right.sort_order || 0))
         .map(mapLink),
     } : {}),
-    ...(sections.includes('theme') ? { theme: mapTheme(themeRows[0] || {}) } : {}),
-    ...(sections.includes('menu') ? { menu: parseJsonRecord(menuRows[0]?.full_config) } : {}),
-    ...(sections.includes('privacy') ? { consentConfig: mapConsentConfig(consentRows[0] || {}) } : {}),
+    ...(sections.includes('pages') ? { subpages: parseJsonArray(config('subpages_config')) } : {}),
+    ...(sections.includes('theme') ? { theme: mapTheme(themeRows.at(-1) || {}) } : {}),
+    ...(sections.includes('menu') ? { menu: menuRows.length ? parseJsonRecord(menuRows[0].full_config) : DEFAULT_ORBITPAGE_MENU } : {}),
+    ...(sections.includes('privacy') ? { consentConfig: mapConsentConfig(consentRows.at(-1) || {}) } : {}),
     ...(sections.includes('discovery') ? {
       textFiles: mapTextFiles(textFileRows),
       ...(mapSitemap(sitemapRows) ? { sitemap: mapSitemap(sitemapRows) } : {}),
@@ -532,7 +564,14 @@ export async function prepareHostedRestoreBackup(
   const migrateValue = async (value: unknown, path: Array<string | number>): Promise<unknown> => {
     if (typeof value === 'string') {
       if (!migrateSelectedMedia && source === 'self-hosted') return value;
-      if (!isMediaPath(path)) return value;
+      if (value.trimStart().startsWith('{') || value.trimStart().startsWith('[')) {
+        const parsed = parseJson(value, null);
+        if (parsed && typeof parsed === 'object') {
+          const migrated = await migrateValue(parsed, path);
+          return JSON.stringify(migrated) === JSON.stringify(parsed) ? value : JSON.stringify(migrated);
+        }
+      }
+      if (!isMediaPath(path) && !/^(?:https?:\/\/[^/]+)?\/?uploads\//i.test(value) && !/^data:(image|video)\//i.test(value)) return value;
       const embedded = parseDataUrl(value);
       const uploadPath = embedded ? null : normalizeUploadPath(value);
       const upload = uploadPath ? uploads.get(uploadPath) : undefined;
@@ -580,27 +619,19 @@ export async function prepareHostedRestoreBackup(
   const sourceContent = managedInput ? managedInput.content as JsonRecord : null;
   const rawContent = source === 'managed'
     ? contentSections.reduce<JsonRecord>((result, section) => {
-        const key = section === 'privacy' ? 'consentConfig' : section === 'discovery' ? 'textFiles' : section;
+        const key = section === 'privacy' ? 'consentConfig' : section === 'pages' ? 'subpages' : section === 'discovery' ? 'textFiles' : section;
         result[key] = sourceContent?.[key];
+        if (section === 'links' && sourceContent?.campaignLinks !== undefined) result.campaignLinks = sourceContent.campaignLinks;
         if (section === 'discovery' && sourceContent?.sitemap !== undefined) result.sitemap = sourceContent.sitemap;
         return result;
       }, {})
     : selfHostedContent(selfHostedInput as JsonRecord, contentSections);
   const content = await migrateValue(rawContent, ['content']) as JsonRecord;
 
-  const links = Array.isArray(content.links) ? content.links : [];
-  for (const [index, link] of links.entries()) {
-    if (!isRecord(link) || typeof link.content !== 'string') continue;
-    const parsedContent = parseJson(link.content, null);
-    if (!parsedContent || (typeof parsedContent !== 'object')) continue;
-    link.content = JSON.stringify(await migrateValue(parsedContent, ['content', 'links', index, 'content']));
-  }
-
-  const isLegacyComplete = LEGACY_MANAGED_BACKUP_SECTION_IDS.every((section) => contentSections.includes(section)) &&
-    !contentSections.includes('discovery');
+  const isLegacyComplete = managedInput?.schemaVersion === 1 && contentSections.length === LEGACY_MANAGED_BACKUP_SECTION_IDS.length;
   const backup = {
     format: MANAGED_BACKUP_FORMAT,
-    schemaVersion: isLegacyComplete ? 1 : 2,
+    schemaVersion: isLegacyComplete ? 1 : managedInput?.schemaVersion === 3 ? 3 : 2,
     runtimeVersion: managedInput
       ? requiredString(managedInput.runtimeVersion).slice(0, 40) || 'managed'
       : requiredString(selfHostedInput?.appVersion).slice(0, 40) || 'self-hosted',

@@ -70,6 +70,7 @@ import {
   SELECTIVE_BACKUP_SCHEMA_VERSION,
   createApplicationBackup,
   listBackupImages,
+  migrationCapacityBytes,
   restoreApplicationBackup,
   stageUploads,
   stageShopFiles,
@@ -4984,6 +4985,15 @@ app.get('/api/admin/backup', authenticateToken, requirePermission('users:manage'
   }
 });
 
+app.post('/api/admin/restore/preview', authenticateToken, requirePermission('users:manage'), (req, res) => {
+  const media = req.body?.media;
+  if (!Array.isArray(media) || media.length > 500 || media.some(file => !Number.isSafeInteger(file?.sizeBytes) || file.sizeBytes <= 0)) {
+    return res.status(400).json({ error: 'Invalid media list.' });
+  }
+  const bytes = media.reduce((total, file) => total + file.sizeBytes, 0);
+  res.json({ blockers: bytes > migrationCapacityBytes(uploadsPath) ? ['Insufficient space for the selected media.'] : [] });
+});
+
 app.post('/api/admin/restore', authenticateToken, requirePermission('users:manage'), async (req, res) => {
   if (DEMO_MODE) {
     return res.status(403).json({ success: false, error: 'Backup restore is disabled in demo mode.' });
@@ -5026,6 +5036,17 @@ app.post('/api/admin/restore', authenticateToken, requirePermission('users:manag
       error: error.message || 'Failed to restore backup',
     });
   }
+});
+
+app.post('/api/admin/backup/media', authenticateToken, requirePermission('users:manage'), (req, res) => {
+  const paths = req.body?.paths;
+  if (!Array.isArray(paths) || paths.length > 500 || paths.some(item => typeof item !== 'string')) {
+    return res.status(400).json({ error: 'Invalid media selection.' });
+  }
+  // Match names against directory entries. Never open a path supplied by the browser.
+  const images = listBackupImages(uploadsPath, { includeData: true, includeVideos: true, paths: new Set(paths) });
+  res.setHeader('Cache-Control', 'private, no-store');
+  res.json({ images });
 });
 
 app.get('/api/admin/backup/images', authenticateToken, requirePermission('users:manage'), (req, res) => {

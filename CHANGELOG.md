@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.22.4 — 2026-12-18
+
+Move pages between hosted and self-hosted OrbitPage with a single backup. Preview the selected sections, linked files and compatibility issues before importing. Portable imports preserve existing uploads and omit administrator credentials and commerce records.
+
 ## 4.22.3 — 2026-12-17
 
 Update Vite in the frontend and server test tools to patch GHSA-p4f5-76q4-ffq7. Update the server dependency semver to 7.8.6 for GHSA-rfgr-cjwv-66j6.

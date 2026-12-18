@@ -20,9 +20,10 @@ import {
 } from "@/lib/hosted-backup-import";
 import { formatFileSize, optimizeImageForUpload } from "@/lib/image-upload";
 import { useAppI18n } from "@/lib/i18n";
-import { readPortableBackupArchive } from "@/lib/portable-backup";
+import { previewPageImport, type BackupPreview } from "@/lib/backup-preview";
+import { preparePageMigration, readPortableBackupArchive } from "@/lib/portable-backup";
 
-type BackupState = "idle" | "exporting" | "restoring" | "success" | "error";
+type BackupState = "idle" | "reading" | "exporting" | "restoring" | "success" | "error";
 
 interface BackupManagerProps {
   hosted?: boolean;
@@ -30,6 +31,7 @@ interface BackupManagerProps {
 }
 
 type PendingRestore = {
+  migration: boolean;
   backup: unknown;
   fileName: string;
   inspection: OrbitPageBackupInspection;
@@ -68,12 +70,14 @@ function SectionSelector({
   selected,
   onChange,
   idPrefix,
+  incompatible = [],
   disabled = false,
 }: {
   sections: readonly BackupSectionId[];
   selected: readonly BackupSectionId[];
   onChange: (sections: BackupSectionId[]) => void;
   idPrefix: string;
+  incompatible?: BackupSectionId[];
   disabled?: boolean;
 }) {
   const { tr } = useAppI18n();
@@ -113,6 +117,7 @@ function SectionSelector({
             <span className="min-w-0">
               <span className="block text-sm font-medium text-foreground">{copy.label}</span>
               <span className="block text-xs leading-5 text-muted-foreground">{copy.description}</span>
+              {incompatible.includes(section) && <span role="alert" className="block text-xs font-medium text-destructive">{tr("Incompatible. Deselect to continue.", "Non compatibile. Deseleziona per continuare.")}</span>}
             </span>
           </label>
         );
@@ -128,7 +133,7 @@ export function BackupManager({ hosted = false, canRestore = true }: BackupManag
     : BACKUP_SECTION_IDS.filter((section) => section !== "media");
   const [state, setState] = useState<BackupState>("idle");
   const [message, setMessage] = useState("");
-  const [exportSections, setExportSections] = useState<BackupSectionId[]>(exportableSections);
+  const [exportSections, setExportSections] = useState<BackupSectionId[]>([...MANAGED_BACKUP_SECTION_IDS]);
   const [imagesAvailable, setImagesAvailable] = useState(false);
   const [includeImages, setIncludeImages] = useState(false);
   const [pendingRestore, setPendingRestore] = useState<PendingRestore | null>(null);
@@ -136,7 +141,23 @@ export function BackupManager({ hosted = false, canRestore = true }: BackupManag
   const [cleanupBusy, setCleanupBusy] = useState<"preview" | "clean" | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const busy = state === "exporting" || state === "restoring";
+  const migrationInput = useRef(false);
+  const localizeBlocker = (reason: string) => {
+    switch (reason) {
+      case 'Missing files. Include uploaded media or download a new page backup at the source.':
+        return tr(reason, "File mancanti. Seleziona i media caricati o scarica un nuovo backup dalla pagina di origine.");
+      case 'Insufficient space for the selected media.':
+        return tr(reason, "Spazio insufficiente per i file selezionati.");
+      case 'Select a page section.':
+        return tr(reason, "Seleziona almeno una sezione della pagina.");
+      case 'Page data exceeds the import limit. Select fewer sections.':
+        return tr(reason, "La pagina supera il limite di importazione. Seleziona meno sezioni.");
+      default: return reason;
+    }
+  };
+  const [preview, setPreview] = useState<BackupPreview | null>(null);
+  const previewBlocked = !preview || preview.blockers.length > 0 || preview.incompatible.length > 0;
+  const busy = state === "reading" || state === "exporting" || state === "restoring";
 
   useEffect(() => {
     let active = true;
@@ -148,33 +169,49 @@ export function BackupManager({ hosted = false, canRestore = true }: BackupManag
     return () => { active = false; };
   }, []);
 
-  const downloadBackup = async () => {
-    if (exportSections.length === 0) {
+  useEffect(() => {
+    if (!pendingRestore?.migration) return;
+    let active = true;
+    const timeout = window.setTimeout(() => {
+      previewPageImport(pendingRestore.backup, pendingRestore.selectedSections, hosted, backupApi.preview)
+        .then(result => { if (active) setPreview(result); })
+        .catch(() => {
+          if (!active) return;
+          setState("error");
+          setMessage(tr("Some sections are incompatible or could not be verified. Deselect them or try again.", "Alcune sezioni sono incompatibili o non verificabili. Deselezionale o riprova."));
+        });
+    }, 180);
+    return () => { active = false; window.clearTimeout(timeout); };
+  }, [pendingRestore, hosted, tr]);
+
+  const downloadBackup = async (migration = false) => {
+    const sections = migration ? MANAGED_BACKUP_SECTION_IDS : exportSections;
+    if (sections.length === 0) {
       setState("error");
       setMessage("Select at least one section to export.");
       return;
     }
     setState("exporting");
-    setMessage("");
+    setMessage(tr("Preparing backup…", "Preparazione del backup…"));
 
     try {
-      const { blob, extension } = await backupApi.download(exportSections, includeImages);
+      const { blob, extension } = await backupApi.download(sections, migration || includeImages, migration);
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `orbitpage-backup-${new Date().toISOString().slice(0, 10)}.${extension}`;
+      link.download = `orbitpage-${migration ? "page" : "backup"}-${new Date().toISOString().slice(0, 10)}.${extension}`;
       link.click();
-      URL.revokeObjectURL(url);
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
       setState("success");
-      setMessage(`Backup downloaded with ${exportSections.length} selected section${exportSections.length === 1 ? "" : "s"}${extension === "zip" ? " and images" : ""}.`);
+      setMessage(migration ? tr("Your page backup is ready. Open it on the destination OrbitPage.", "Backup pronto. Aprilo nell’istanza OrbitPage di destinazione.") : `Backup downloaded with ${exportSections.length} selected section${exportSections.length === 1 ? "" : "s"}${extension === "zip" ? " and images" : ""}.`);
     } catch (error) {
       setState("error");
-      setMessage(error instanceof Error ? error.message : "Backup export failed.");
+      setMessage(migration ? tr("Could not assemble the backup. Check that all media are accessible and the archive fits the size limit.", "Backup non riuscito. Controlla che i media siano accessibili e che l’archivio rispetti il limite di dimensione.") : error instanceof Error ? error.message : "Backup export failed.");
     }
   };
 
-  const readBackupFile = async (file?: File) => {
-    if (!file) return;
+  const readBackupFile = async (file?: File, migrate = false) => {
+    if (!file || !canRestore) return;
     if (file.size > MAX_HOSTED_BACKUP_FILE_BYTES) {
       setState("error");
       setMessage(`This backup is too large. The maximum import size is ${formatFileSize(MAX_HOSTED_BACKUP_FILE_BYTES)}.`);
@@ -187,31 +224,46 @@ export function BackupManager({ hosted = false, canRestore = true }: BackupManag
       return;
     }
 
-    setState("idle");
-    setMessage("");
+    setState("reading");
+    setMessage(tr("Checking backup…", "Verifica del backup…"));
+    setPreview(null);
     try {
       const backup = /\.zip$/i.test(file.name) || file.type === "application/zip"
         ? await readPortableBackupArchive(file)
         : JSON.parse(await file.text());
       const inspection = inspectOrbitPageBackup(backup);
-      const allowedSections = hosted
+      const migration = migrate || Boolean(backup.portablePage);
+      const allowedSections = hosted || migration
         ? [...MANAGED_BACKUP_SECTION_IDS, ...(inspection.source === "self-hosted" ? ["media" as const] : [])]
         : [...BACKUP_SECTION_IDS];
       const availableSections = allowedSections.filter((section) => inspection.sections.includes(section));
       if (availableSections.length === 0) throw new Error("This backup contains no sections that can be restored here.");
+      setState("idle");
+      setMessage("");
       setPendingRestore({
+        migration,
         backup,
         fileName: file.name,
         inspection,
         availableSections,
         selectedSections: availableSections,
       });
-    } catch (error) {
+    } catch {
       setState("error");
-      setMessage(error instanceof Error ? error.message : "The backup file could not be read.");
+      setMessage(tr("This file is incomplete, damaged or unsupported. Download a new page backup and try again.", "File incompleto, danneggiato o non supportato. Scarica un nuovo backup della pagina e riprova."));
       if (fileInputRef.current) fileInputRef.current.value = "";
     }
   };
+
+  useEffect(() => {
+    const handoff = window as Window & { orbitPageImport?: File };
+    if (!canRestore || !handoff.orbitPageImport) return;
+    const file = handoff.orbitPageImport;
+    delete handoff.orbitPageImport;
+    void readBackupFile(file, true);
+    // Consume a file selected during initial setup once, after permissions load.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [canRestore]);
 
   const cancelRestore = () => {
     setPendingRestore(null);
@@ -249,7 +301,9 @@ export function BackupManager({ hosted = false, canRestore = true }: BackupManag
   };
 
   const restoreBackup = async () => {
-    if (!pendingRestore) return;
+    if (!pendingRestore || !canRestore || busy) return;
+    const { migration } = pendingRestore;
+    if (migration && previewBlocked) return;
     const selected = pendingRestore.selectedSections;
     const selectedPageSections = selected.filter((section) => MANAGED_BACKUP_SECTION_IDS.includes(
       section as typeof MANAGED_BACKUP_SECTION_IDS[number],
@@ -264,19 +318,20 @@ export function BackupManager({ hosted = false, canRestore = true }: BackupManag
     const accountWarning = selected.includes("accounts")
       ? " Restoring admin accounts can sign out the current self-hosted administrator."
       : "";
-    if (!window.confirm(`Restore only these sections: ${labels}? Other current sections will remain unchanged.${accountWarning}`)) {
+    if (!migration && !window.confirm(`Restore only these sections: ${labels}? Other current sections will remain unchanged.${accountWarning}`)) {
       return;
     }
 
     setState("restoring");
-    setMessage(hosted ? "Preparing the selected sections..." : "Restoring the selected sections...");
+    setMessage(tr("Preparing the selected sections…", "Preparazione delle sezioni selezionate…"));
 
     try {
       if (!hosted) {
-        await backupApi.restore(prepareSelfHostedRestoreBackup(pendingRestore.backup, selected), selected);
+        await backupApi.restore(migration ? preparePageMigration(pendingRestore.backup, selected) : prepareSelfHostedRestoreBackup(pendingRestore.backup, selected), selected);
         setState("success");
-        if (selected.includes('privacy')) window.alert('Privacy scripts remain blocked until an administrator reviews and saves Privacy settings.');
-        setMessage("Selected sections restored. Reloading...");
+        setPendingRestore(null);
+        if (!migration && selected.includes('privacy')) window.alert('Privacy scripts remain blocked until an administrator reviews and saves Privacy settings.');
+        setMessage(tr("Page restored. Reloading…", "Pagina ripristinata. Ricaricamento…"));
         window.setTimeout(() => window.location.reload(), 800);
         return;
       }
@@ -286,15 +341,16 @@ export function BackupManager({ hosted = false, canRestore = true }: BackupManag
       const uploadMedia = (media: HostedBackupMedia) => {
         const task = uploadQueue.then(async () => {
           uploadCount += 1;
-          setMessage(`Migrating referenced media ${uploadCount}: ${media.fileName}`);
+          const slot = 'import-' + crypto.randomUUID();
+          setMessage(tr(`Importing file ${uploadCount}…`, `Importazione del file ${uploadCount}…`));
           const sourceFile = mediaFileFromBackup(media);
 
           if (media.mimeType.startsWith("video/")) {
             if (media.purpose === "background") {
-              return uploadApi.uploadBackgroundMedia(sourceFile, media.slot).then((result) => result.filePath);
+              return uploadApi.uploadBackgroundMedia(sourceFile, slot).then((result) => result.filePath);
             }
-            return uploadApi.uploadVideo(sourceFile, media.slot, (percentage) => {
-              setMessage(`Migrating ${media.fileName}: ${percentage}%`);
+            return uploadApi.uploadVideo(sourceFile, slot, (percentage) => {
+              setMessage(tr(`Importing video ${percentage}%`, `Importazione video ${percentage}%`));
             }).then((result) => result.filePath);
           }
 
@@ -302,14 +358,15 @@ export function BackupManager({ hosted = false, canRestore = true }: BackupManag
           const uploadFile = sourceFile.size > 2 * 1024 * 1024
             ? await optimizeImageForUpload(sourceFile, variant)
             : sourceFile;
-          return uploadApi.uploadImage(uploadFile, media.slot).then((result) => result.filePath);
+          return uploadApi.uploadImage(uploadFile, slot).then((result) => result.filePath);
         });
-        uploadQueue = task.then(() => undefined, () => undefined);
+        uploadQueue = task.then(() => undefined);
+        void uploadQueue.catch(() => undefined);
         return task;
       };
 
       const prepared = await prepareHostedRestoreBackup(pendingRestore.backup, uploadMedia, selected);
-      setMessage("Saving the selected page sections...");
+      setMessage(tr("Saving selected sections…", "Salvataggio delle sezioni selezionate…"));
       const payload = JSON.stringify(prepared.backup);
       const payloadBytes = new TextEncoder().encode(payload).byteLength;
       if (payloadBytes > MAX_MANAGED_BACKUP_PAYLOAD_BYTES) {
@@ -323,11 +380,11 @@ export function BackupManager({ hosted = false, canRestore = true }: BackupManag
       const mediaSummary = prepared.source === "self-hosted"
         ? ` ${prepared.migratedMedia} referenced media imported; ${prepared.skippedUploads} unselected or unused uploads skipped.`
         : "";
-      setMessage(`Selected sections restored.${mediaSummary} Reloading...`);
+      setMessage(migration ? tr("Page restored. Reloading…", "Pagina ripristinata. Ricaricamento…") : `Selected sections restored.${mediaSummary} Reloading...`);
       window.setTimeout(() => window.location.reload(), 800);
     } catch (error) {
       setState("error");
-      setMessage(error instanceof Error ? error.message : "Backup restore failed.");
+      setMessage(migration ? tr("Import failed. Check your connection, available space and file formats before retrying.", "Importazione non riuscita. Controlla la connessione, lo spazio disponibile e i formati dei file prima di riprovare.") : error instanceof Error ? error.message : "Backup restore failed.");
     } finally {
       if (fileInputRef.current) fileInputRef.current.value = "";
     }
@@ -349,7 +406,7 @@ export function BackupManager({ hosted = false, canRestore = true }: BackupManag
         <div className={`flex items-start gap-2 rounded-lg border px-3 py-2 text-sm ${
           state === "error"
             ? "border-red-200 bg-red-50 text-red-700"
-            : state === "restoring" || state === "exporting"
+            : busy
               ? "border-sky-200 bg-sky-50 text-sky-800"
               : "border-emerald-200 bg-emerald-50 text-emerald-700"
         }`}>
@@ -362,10 +419,26 @@ export function BackupManager({ hosted = false, canRestore = true }: BackupManag
         </div>
       )}
 
-      <section className="admin-backup-section admin-backup-section--export space-y-4" aria-labelledby="backup-export-heading">
+      {!pendingRestore && (
+        <section className="space-y-3 rounded-xl border border-primary/25 bg-primary/5 p-4">
+          <h4 className="font-semibold">{tr("Move your OrbitPage", "Trasferisci la tua OrbitPage")}</h4>
+          <p className="text-sm">{tr("Move between OrbitPage Cloud and a self-hosted installation. One file includes the page, style and referenced images and videos.", "Passa da OrbitPage Cloud a un’installazione self-hosted o viceversa. Un solo file contiene pagina, stile, immagini e video usati.")}</p>
+          <p className="text-xs text-muted-foreground">{tr("Excludes accounts, credentials, domains, billing, Shop and newsletter data. Up to 500 files and 256 MB.", "Esclude account, credenziali, domini, fatturazione, Shop e newsletter. Fino a 500 file e 256 MB.")}</p>
+          <div className="flex flex-wrap gap-2">
+            {canRestore && <Button type="button" className="admin-action admin-action-primary" disabled={busy || DEMO_MODE} onClick={() => { migrationInput.current = true; fileInputRef.current?.click(); }}>
+              {tr("Import page", "Importa pagina")}
+            </Button>}
+            <Button type="button" variant="outline" className="admin-action" disabled={busy} onClick={() => void downloadBackup(true)}>
+              {tr("Download page backup", "Scarica backup pagina")}
+            </Button>
+          </div>
+        </section>
+      )}
+
+      {!pendingRestore && <section className="admin-backup-section admin-backup-section--export space-y-4" aria-labelledby="backup-export-heading">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h4 id="backup-export-heading" className="text-sm font-semibold">{tr("Export", "Esporta")}</h4>
+            <h4 id="backup-export-heading" className="text-sm font-semibold">{tr("Advanced export", "Esportazione avanzata")}</h4>
           </div>
           <div className="flex gap-3 text-xs">
             <button type="button" className="font-medium text-primary hover:underline" onClick={() => setExportSections(exportableSections)} disabled={busy}>{tr("Select all", "Seleziona tutto")}</button>
@@ -391,19 +464,19 @@ export function BackupManager({ hosted = false, canRestore = true }: BackupManag
         <Button
           type="button"
           className="admin-action admin-action-primary"
-          onClick={downloadBackup}
+          onClick={() => void downloadBackup()}
           disabled={busy || exportSections.length === 0}
           aria-busy={state === "exporting"}
         >
           {state === "exporting" ? <OrbitLoader size={16} state="composing" /> : null}
           {state === "exporting" ? tr("Exporting", "Esportazione") : tr("Download selected", "Scarica selezione")}
         </Button>
-      </section>
+      </section>}
 
       <section className="admin-backup-section admin-backup-section--restore space-y-4 border-t border-border/70 pt-5" aria-labelledby="backup-import-heading">
         <div>
-          <h4 id="backup-import-heading" className="text-sm font-semibold">{tr("Restore", "Ripristina")}</h4>
-          <p className="text-xs leading-5 text-muted-foreground">{tr("Open a backup first, then choose which of its available sections to apply.", "Apri prima un backup, poi scegli quali sezioni disponibili applicare.")}</p>
+          <h4 id="backup-import-heading" className="text-sm font-semibold">{pendingRestore?.migration ? tr("Review your page", "Verifica la pagina") : tr("Restore", "Ripristina")}</h4>
+          {!pendingRestore && <p className="text-xs leading-5 text-muted-foreground">{tr("Open a backup first, then choose which of its available sections to apply.", "Apri prima un backup, poi scegli quali sezioni disponibili applicare.")}</p>}
         </div>
 
         {pendingRestore ? (
@@ -412,7 +485,7 @@ export function BackupManager({ hosted = false, canRestore = true }: BackupManag
               <div className="min-w-0">
                 <p className="truncate text-sm font-medium">{pendingRestore.fileName}</p>
                 <p className="text-xs text-muted-foreground">
-                  {pendingRestore.inspection.source === "managed" ? tr("Managed page backup", "Backup pagina gestita") : tr("Self-hosted OrbitPage backup", "Backup OrbitPage self-hosted")}
+                  {pendingRestore.migration ? tr("Import preview", "Anteprima importazione") : pendingRestore.inspection.source === "managed" ? tr("Managed page backup", "Backup pagina gestita") : tr("Self-hosted OrbitPage backup", "Backup OrbitPage self-hosted")}
                 </p>
               </div>
               <Button type="button" size="icon" variant="ghost" onClick={cancelRestore} disabled={busy} title={tr("Close backup", "Chiudi backup")}>
@@ -422,20 +495,38 @@ export function BackupManager({ hosted = false, canRestore = true }: BackupManag
             </div>
             <SectionSelector
               idPrefix="restore"
+              incompatible={preview?.incompatible}
               sections={pendingRestore.availableSections}
               selected={pendingRestore.selectedSections}
-              onChange={(selectedSections) => setPendingRestore((current) => current ? { ...current, selectedSections } : current)}
+              onChange={(selectedSections) => {
+                setPreview(null);
+                setState("idle");
+                setMessage("");
+                setPendingRestore({ ...pendingRestore, selectedSections });
+              }}
               disabled={busy}
             />
+            {pendingRestore.migration && <div role="status" className="space-y-2 text-sm">
+              {!preview && state !== "error" && <p>{tr("Checking compatibility…", "Verifica compatibilità…")}</p>}
+              {preview && <>
+                <p className="font-medium">{tr(`${preview.links} blocks · ${preview.pages} subpages · ${preview.campaigns} campaigns · ${preview.files} files`, `${preview.links} blocchi · ${preview.pages} sottopagine · ${preview.campaigns} campagne · ${preview.files} file`)}</p>
+                {preview.unused > 0 && <p>{tr(`${preview.unused} unused files skipped.`, `${preview.unused} file inutilizzati esclusi.`)}</p>}
+                {preview.optimize && <p>{tr("Images above 2 MB will be optimized.", "Le immagini oltre 2 MB saranno ottimizzate.")}</p>}
+                {preview.blockers.map(reason => <p role="alert" key={reason} className="font-medium text-destructive">{localizeBlocker(reason)}</p>)}
+              </>}
+              <p>{tr("Confirming replaces the selected sections. Accounts, credentials, domains, billing, Shop and newsletters stay unchanged.", "La conferma sostituisce le sezioni selezionate. Account, credenziali, domini, fatturazione, Shop e newsletter restano invariati.")}</p>
+              <p>{tr("Check external links, analytics and integrations at the destination. External files remain linked.", "Verifica link esterni, statistiche e integrazioni nella destinazione. I file esterni restano collegati.")}</p>
+              {pendingRestore.selectedSections.includes("privacy") && <p>{tr("Review privacy settings after import. Unreviewed external scripts stay disabled.", "Ricontrolla la privacy dopo l’importazione. Gli script esterni non verificati restano disattivati.")}</p>}
+            </div>}
             {hosted && pendingRestore.inspection.source === "self-hosted" && pendingRestore.availableSections.includes("media") && (
               <p className="text-xs leading-5 text-muted-foreground">
                 {tr("Keep Uploaded media selected when restored profile, blocks or theme settings reference local self-hosted files.", "Mantieni selezionato Media caricati quando profilo, blocchi o tema ripristinati fanno riferimento a file self-hosted locali.")}
               </p>
             )}
             <div className="flex flex-col gap-2 sm:flex-row">
-              <Button type="button" className="admin-action admin-action-primary" onClick={() => void restoreBackup()} disabled={busy || !canRestore || pendingRestore.selectedSections.length === 0}>
+              <Button type="button" className="admin-action admin-action-primary" onClick={() => void restoreBackup()} disabled={busy || !canRestore || pendingRestore.selectedSections.length === 0 || (pendingRestore.migration && previewBlocked)}>
                 {state === "restoring" ? <OrbitLoader size={16} state="weaving" /> : null}
-                {state === "restoring" ? tr("Restoring", "Ripristino") : tr("Restore selected", "Ripristina selezione")}
+                {state === "restoring" ? tr("Restoring", "Ripristino") : pendingRestore.migration ? tr("Confirm import", "Conferma importazione") : tr("Restore selected", "Ripristina selezione")}
               </Button>
               <Button type="button" variant="outline" className="admin-action" onClick={cancelRestore} disabled={busy}>{tr("Cancel", "Annulla")}</Button>
             </div>
@@ -445,7 +536,7 @@ export function BackupManager({ hosted = false, canRestore = true }: BackupManag
             type="button"
             variant="outline"
             className="admin-action"
-            onClick={() => fileInputRef.current?.click()}
+            onClick={() => { migrationInput.current = false; fileInputRef.current?.click(); }}
             disabled={busy || DEMO_MODE || !canRestore}
           >
 
@@ -458,7 +549,7 @@ export function BackupManager({ hosted = false, canRestore = true }: BackupManag
           type="file"
           accept="application/json,application/zip,.json,.zip"
           className="hidden"
-          onChange={(event) => void readBackupFile(event.target.files?.[0])}
+          onChange={(event) => void readBackupFile(event.target.files?.[0], migrationInput.current)}
         />
       </section>
 

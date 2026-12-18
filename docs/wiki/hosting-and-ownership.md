@@ -68,7 +68,7 @@ The public repository contains the MIT-licensed editor, blocks, themes, public r
 
 **Is managed hosting less private?** Privacy depends on data practices, providers, analytics, retention and configuration. Operating the software gives you more control and makes you responsible for configuring those systems correctly.
 
-**Can I begin hosted and operate the application later?** The public core preserves that technical route. Check available exports, media portability and custom changes before relying on a migration. A page backup does not automatically transfer accounts, subscriptions or commercial records.
+**Can I begin hosted and operate the application later?** Yes. Use a [page backup](./dashboard/sections/backups-and-demo-mode.md#move-an-orbitpage) to move in either direction. Review compatibility before confirming. Account, subscription and commerce records stay with the source.
 
 ## Related product information
 

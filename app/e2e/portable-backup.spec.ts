@@ -1,10 +1,15 @@
+import {
+  DEFAULT_ORBITPAGE_MENU, DEFAULT_ORBITPAGE_CONSENT_CONFIG, DEFAULT_ORBITPAGE_PROFILE,
+  parseOrbitPageTheme, parseOrbitPageBlocks, parseOrbitPageSubpages, parseOrbitPageMenu,
+  parseOrbitPageConsentConfig, applyOrbitPageProfilePatch,
+} from '@orbitpage/page-schema';
 import { expect, test } from '@playwright/test';
 import fs from 'fs';
 import path from 'path';
 import JSZip from 'jszip';
 
 import { openAdminSection, openAuthenticatedAdmin } from './helpers';
-import { prepareHostedRestoreBackup } from '../src/lib/hosted-backup-import';
+import { MANAGED_BACKUP_SECTION_IDS, prepareHostedRestoreBackup } from '../src/lib/hosted-backup-import';
 import { createPortableBackupArchive, readPortableBackupArchive } from '../src/lib/portable-backup';
 
 const avatar = Buffer.from(
@@ -21,7 +26,12 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('moves a backup with images through OSS restore and the SaaS import path', async ({ page }) => {
-  await openAuthenticatedAdmin(page);
+  const initialBackup = await createPortableBackupArchive({
+    format: 'orbitpage-managed-page', schemaVersion: 3, includedSections: ['profile'],
+    content: { profile: { ...DEFAULT_ORBITPAGE_PROFILE, avatar: '/api/orbitpage/assets/tenants/setup/pages/test/avatar.png' } },
+  }, [{ path: 'avatar.png', reference: 'tenants/setup/pages/test/avatar.png', bytes: avatar }]);
+  await openAuthenticatedAdmin(page, Buffer.from(initialBackup));
+  await openAdminSection(page, 'Page');
   const emptyImagesResponse = page.waitForResponse((response) => response.url().endsWith('/api/admin/backup/images'));
   await openAdminSection(page, 'Backup');
   await expect((await emptyImagesResponse).json()).resolves.toMatchObject({ images: [] });
@@ -131,4 +141,60 @@ test('moves a backup with images through OSS restore and the SaaS import path', 
   });
   expect(response.status()).toBe(200);
   expect(await response.body()).toEqual(archivedImage);
+});
+
+test('previews and returns a Cloud page through SQLite without losing files or style', async ({ page }) => {
+  await openAuthenticatedAdmin(page);
+  await openAdminSection(page, 'Backup');
+  const timestamp = '2026-09-14T00:00:00.000Z';
+  const key = 'tenants/e2e/pages/cloud/upload/avatar.png';
+  const avatarUrl = '/api/orbitpage/assets/' + key;
+  const links = parseOrbitPageBlocks([{ id: 'check', title: 'Portfolio', url: 'https://example.com', coverImage: avatarUrl, type: 'link' }]);
+  const campaign = { slug: 'today', label: 'Today', destination: 'details', timezone: 'UTC', enabled: true, rules: [] };
+  const pageArchive = await createPortableBackupArchive({
+    format: 'orbitpage-managed-page', schemaVersion: 3, runtimeVersion: 'e2e',
+    source: { username: 'test' }, createdAt: timestamp, includedSections: MANAGED_BACKUP_SECTION_IDS,
+    content: {
+      profile: { ...DEFAULT_ORBITPAGE_PROFILE, name: 'Cloud export', avatar: avatarUrl, show_orbitpage_badge: false },
+      links, theme: parseOrbitPageTheme({ primary: '#fa4567' }), campaignLinks: [campaign],
+      subpages: [{ id: 'details', slug: 'details', title: 'Details', description: '', enabled: true, links, createdAt: timestamp, updatedAt: timestamp }],
+      menu: DEFAULT_ORBITPAGE_MENU, consentConfig: DEFAULT_ORBITPAGE_CONSENT_CONFIG, textFiles: [],
+    },
+  }, [{ path: 'avatar.png', reference: key, bytes: avatar }], true);
+  const oldFile = path.join(uploadRoot, 'existing.png');
+  fs.writeFileSync(oldFile, avatar);
+  const chooser = page.waitForEvent('filechooser');
+  await page.getByRole('button', { name: 'Import page', exact: true }).click();
+  await (await chooser).setFiles({ name: 'cloud.zip', mimeType: 'application/zip', buffer: Buffer.from(pageArchive) });
+  await expect(page.getByText('1 blocks · 1 subpages · 1 campaigns · 1 files')).toBeVisible();
+  const confirm = page.getByRole('button', { name: 'Confirm import' });
+  await page.locator('#restore-backup-section-media').click();
+  await expect(page.getByRole('alert').filter({ hasText: 'Missing files' })).toBeVisible();
+  await expect(confirm).toBeDisabled();
+  await page.locator('#restore-backup-section-media').click();
+  const reload = page.waitForEvent('load');
+  await confirm.click();
+  await reload;
+  expect(fs.readFileSync(oldFile)).toEqual(avatar);
+  await openAdminSection(page, 'Backup');
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download page backup' }).click();
+  const restored = await readPortableBackupArchive(fs.readFileSync((await (await download).path())!));
+  expect(restored.uploads).toHaveLength(1);
+  expect(restored).not.toHaveProperty('tables.admin_users');
+  expect(restored).not.toHaveProperty('shopFiles');
+  const result = await prepareHostedRestoreBackup(restored, async media => {
+    expect(Buffer.from(media.base64, 'base64')).toEqual(avatar);
+    return 'https://example.org/new.png';
+  });
+  const content = result.backup.content as Record<string, unknown>;
+  expect(applyOrbitPageProfilePatch(DEFAULT_ORBITPAGE_PROFILE, content.profile)).toMatchObject({
+    name: 'Cloud export', avatar: 'https://example.org/new.png', show_orbitpage_badge: false,
+  });
+  expect(parseOrbitPageBlocks(content.links)[0]).toMatchObject({ title: 'Portfolio', url: 'https://example.com', coverImage: 'https://example.org/new.png' });
+  expect(parseOrbitPageSubpages(content.subpages)[0].links[0].coverImage).toBe('https://example.org/new.png');
+  expect(content.campaignLinks).toEqual([campaign]);
+  expect(parseOrbitPageTheme(content.theme).primary).toBe('#fa4567');
+  expect(parseOrbitPageMenu(content.menu).name).toBe(DEFAULT_ORBITPAGE_MENU.name);
+  expect(parseOrbitPageConsentConfig(content.consentConfig).enabled).toBe(false);
 });

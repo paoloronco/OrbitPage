@@ -24,7 +24,7 @@ import { useAppI18n } from "@/lib/i18n";
 import { OrbitPageBrand } from "./OrbitPageBrand";
 
 interface InitialSetupProps {
-  onSetupComplete: () => void | Promise<void>;
+  onSetupComplete: (backup?: File) => void | Promise<void>;
 }
 
 const dependencyIcons: Record<string, typeof ServerCog> = {
@@ -37,6 +37,7 @@ const dependencyIcons: Record<string, typeof ServerCog> = {
 
 export const InitialSetup = ({ onSetupComplete }: InitialSetupProps) => {
   const { tr } = useAppI18n();
+  const [backup, setBackup] = useState<File>();
   const [step, setStep] = useState(0);
   const [setupStatus, setSetupStatus] = useState<SetupStatus | null>(null);
   const [checksLoading, setChecksLoading] = useState(true);
@@ -97,7 +98,7 @@ export const InitialSetup = ({ onSetupComplete }: InitialSetupProps) => {
         throw new Error(tr("Please meet all password requirements before continuing.", "Soddisfa tutti i requisiti della password prima di continuare."));
       }
       await setupInitialCredentials(password, setupTokenRequired ? setupToken : undefined);
-      await onSetupComplete();
+      await onSetupComplete(backup);
     } catch (setupError) {
       setError(setupError instanceof Error ? setupError.message : tr("Setup failed. Please try again.", "Configurazione non riuscita. Riprova."));
     } finally {
@@ -212,6 +213,11 @@ export const InitialSetup = ({ onSetupComplete }: InitialSetupProps) => {
                 <span>{tr("Public page", "Pagina pubblica")}</span>
                 <strong>{publicPagePreview}</strong>
               </div>
+              <label className="block space-y-2 text-sm">
+                <strong>{tr("Import an OrbitPage backup (optional)", "Importa un backup OrbitPage (facoltativo)")}</strong>
+                <input type="file" className="block w-full" accept=".zip,.json" disabled={isLoading} onChange={event => setBackup(event.target.files?.[0])} />
+                <span>{tr("Review your page after setup before confirming the import.", "Al termine della configurazione potrai verificare la pagina prima di confermare l’importazione.")}</span>
+              </label>
               <div className="initial-setup-summary"><CheckCircle2 aria-hidden="true" size={22} /><div><strong>{tr("Ready to create OrbitPage", "Pronto per creare OrbitPage")}</strong></div></div>
             </div>
           )}
