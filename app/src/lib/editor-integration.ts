@@ -1,7 +1,17 @@
+import type { ComponentType } from "react";
+import type { ThemeConfig } from "./theme";
+import type { EditorThemeAccess } from "./editor-capabilities";
 import type { AdminTab, AdminSubsectionScope } from "./admin-navigation";
 import type { ContentDestination, ContentRouting } from "./menu";
 import type { WorkspaceBootstrapResponse } from "./api-client";
 import type { PortableImage } from "./portable-backup";
+
+export type ThemeCatalogProps = {
+  theme: ThemeConfig;
+  onPreview: (theme: ThemeConfig) => void;
+  accessLevel?: EditorThemeAccess;
+  managePlanHref: string;
+};
 
 /** Callbacks supplied by an application embedding the shared editor. */
 export type EditorIntegration = {
@@ -17,6 +27,7 @@ export type EditorIntegration = {
     user?: { username: string; role?: string; permissions?: string[]; readOnly?: boolean };
   }>;
   bootstrap: () => Promise<WorkspaceBootstrapResponse>;
+  themeCatalog?: ComponentType<ThemeCatalogProps>;
   backupImages?: (includeVideos?: boolean) => Promise<PortableImage[]>;
   uploadVideo?: (file: File, slot: string, purpose: "background" | "upload", onProgress?: (percentage: number) => void) => Promise<{ filePath: string; fullUrl: string; fileName: string }>;
   extensions?: {

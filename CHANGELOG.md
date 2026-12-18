@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.22.5 — 2026-12-18
+
+Embedded editors can offer an additional theme catalog. Choosing a design opens an independent draft and preserves the page’s text. The built-in catalog and save controls work as before.
+
 ## 4.22.4 — 2026-12-18
 
 Move pages between hosted and self-hosted OrbitPage with a single backup. Preview the selected sections, linked files and compatibility issues before importing. Portable imports preserve existing uploads and omit administrator credentials and commerce records.

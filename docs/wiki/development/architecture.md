@@ -16,6 +16,10 @@ One installation serves the public page and dashboard. SQLite and local uploads 
 
 Express remains one server application. Put domain logic in the existing service or schema and retain route paths and middleware order when extracting code.
 
+## Embedded theme catalogs
+
+An embedding application can supply a `themeCatalog` component through `EditorIntegration`. It receives the pending theme and can preview a selection through `onPreview`. The editor clones that selection, preserves the current content and leaves persistence to the regular Save action. Standalone installations use the built-in presets without making any catalog requests.
+
 ## Data flows
 
 | Action | Flow |

@@ -1,3 +1,4 @@
+import { getEditorIntegration } from "@/lib/editor-integration";
 import { createPortal } from "react-dom";
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -201,6 +202,7 @@ export const ThemeCustomizer = ({
   onSaveStateChange, onSaveAll, onDialogChange, saveAllBusy = false, saveAllError = false,
 }: ThemeCustomizerProps) => {
   const { tr } = useAppI18n();
+  const ThemeCatalog = getEditorIntegration()?.themeCatalog;
   const [localScope, setLocalScope] = useState<PresetScope>("page");
   const presetScope = selectedScope ?? localScope;
   const setPresetScope = (scope: PresetScope) => { setLocalScope(scope); onScopeChange?.(scope); };
@@ -459,6 +461,12 @@ export const ThemeCustomizer = ({
                   <a href={managePlanHref} target="_top">{tr("View plans", "Vedi i piani")}</a>
                 </div>
               )}
+              {ThemeCatalog && <ThemeCatalog
+                theme={pendingTheme}
+                accessLevel={accessLevel}
+                managePlanHref={managePlanHref}
+                onPreview={selection => previewTheme({ ...structuredClone(selection), content: pendingTheme.content })}
+              />}
             </>
           ) : (
             <>
