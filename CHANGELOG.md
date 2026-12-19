@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.22.6 — 2026-12-19
+
+Backup and Restore now have separate panels alongside version history. Download selected creates a portable page ZIP with referenced images and videos by default. You can still export JSON or select individual sections and open existing backups.
+
 ## 4.22.5 — 2026-12-18
 
 Embedded editors can offer an additional theme catalog. Choosing a design opens an independent draft and preserves the page’s text. The built-in catalog and save controls work as before.

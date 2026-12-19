@@ -1181,8 +1181,8 @@ export const AdminView = ({
           {canReadBackup && (
             <TabsContent value="backup" className="admin-tab-content">
               <div className="admin-backup-workspace admin-backup-workspace--managed" data-onboarding="backup-section">
-                <BackupManager hosted={hasEditorIntegration} canRestore={canRestoreBackup} />
                 <VersionHistory canRestore={canRestoreBackup} />
+                <BackupManager hosted={hasEditorIntegration} canRestore={canRestoreBackup} />
               </div>
             </TabsContent>
           )}

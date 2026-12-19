@@ -52,8 +52,9 @@ test('moves a backup with images through OSS restore and the SaaS import path', 
   const availableImagesResponse = page.waitForResponse((response) => response.url().endsWith('/api/admin/backup/images'));
   await openAdminSection(page, 'Backup');
   await expect((await availableImagesResponse).json()).resolves.toMatchObject({ images: [expect.objectContaining({ path: expect.any(String) })] });
-  const includeImages = page.getByRole('checkbox', { name: /Include images \(ZIP\)/ });
-  await expect(includeImages).toBeVisible();
+  const includeMedia = page.getByRole('checkbox', { name: /Include media \(ZIP\)/ });
+  await expect(includeMedia).toBeChecked();
+  await includeMedia.uncheck();
 
   const jsonDownloadPromise = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download selected' }).click();
@@ -65,7 +66,8 @@ test('moves a backup with images through OSS restore and the SaaS import path', 
   expect(jsonBackup.includedSections).not.toContain('media');
   expect(jsonBackup.uploads).toEqual([]);
 
-  await includeImages.check();
+  await page.locator('#export-backup-section-theme').click();
+  await page.getByRole('checkbox', { name: /Include images \(ZIP\)/ }).check();
   const zipDownloadPromise = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download selected' }).click();
   const zipDownload = await zipDownloadPromise;
@@ -82,6 +84,7 @@ test('moves a backup with images through OSS restore and the SaaS import path', 
   expect(await zip.file('backup.json')?.async('string')).toBeTruthy();
 
   const portableBackup = await readPortableBackupArchive(archiveBytes);
+  expect(portableBackup.includedSections).not.toContain('theme');
   const hosted = await prepareHostedRestoreBackup(portableBackup, async ({ base64, fileName }) => {
     expect(Buffer.from(base64, 'base64')).toEqual(archivedImage);
     return `https://media.example/${fileName}`;
@@ -164,7 +167,7 @@ test('previews and returns a Cloud page through SQLite without losing files or s
   const oldFile = path.join(uploadRoot, 'existing.png');
   fs.writeFileSync(oldFile, avatar);
   const chooser = page.waitForEvent('filechooser');
-  await page.getByRole('button', { name: 'Import page', exact: true }).click();
+  await page.getByRole('button', { name: 'Open backup file', exact: true }).click();
   await (await chooser).setFiles({ name: 'cloud.zip', mimeType: 'application/zip', buffer: Buffer.from(pageArchive) });
   await expect(page.getByText('1 blocks · 1 subpages · 1 campaigns · 1 files')).toBeVisible();
   const confirm = page.getByRole('button', { name: 'Confirm import' });
@@ -178,8 +181,9 @@ test('previews and returns a Cloud page through SQLite without losing files or s
   expect(fs.readFileSync(oldFile)).toEqual(avatar);
   await openAdminSection(page, 'Backup');
   const download = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Download page backup' }).click();
+  await page.getByRole('button', { name: 'Download selected' }).click();
   const restored = await readPortableBackupArchive(fs.readFileSync((await (await download).path())!));
+  expect(restored.portablePage).toMatchObject({ version: 1, files: 1 });
   expect(restored.uploads).toHaveLength(1);
   expect(restored).not.toHaveProperty('tables.admin_users');
   expect(restored).not.toHaveProperty('shopFiles');

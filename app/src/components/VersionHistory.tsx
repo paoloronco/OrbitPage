@@ -77,7 +77,7 @@ export function VersionHistory({ canRestore = true }: { canRestore?: boolean }) 
             {tr('Version', 'Versione')} {version.revision}
             {version.current && <span className="inline-flex items-center gap-1 rounded-sm bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-emerald-700"><CheckCircle2 className="h-3 w-3" />{tr('Current', 'Attuale')}</span>}
           </span>
-          <span className="block truncate text-xs text-muted-foreground">{new Date(version.lastModified).toLocaleString(locale)}</span>
+          <span className="block text-xs text-muted-foreground">{new Date(version.lastModified).toLocaleString(locale)}</span>
         </span>
         <Button type="button" variant="outline" size="sm" className="admin-action" disabled={!canRestore || version.current || restoring !== null} onClick={() => void restore(version.revision)}>
           {restoring === version.revision ? <OrbitLoader size={16} state="weaving" /> : null}

@@ -6,15 +6,15 @@ Use dashboard exports to move selected content. Back up the complete data direct
 
 | Backup layer | Best use | What it contains |
 | --- | --- | --- |
-| Dashboard JSON or portable ZIP | Selective transfer, inspection, and application-level restore | The selected sections; the optional ZIP also contains images |
+| Dashboard JSON or portable ZIP | Selective transfer, inspection, and application-level restore | Selected sections plus optional images, or the full page with referenced images and videos |
 | Infrastructure backup | Full disaster recovery | Entire `DATA_DIR`, including `orbitpage.db`, `uploads/`, private `shop-files/`, and the deployment configuration/secrets needed to start the same instance |
 
 Follow the [infrastructure backup and restore runbook](../../administration/maintenance.md#create-and-verify-an-infrastructure-backup) for production recovery.
 
 ## Move an OrbitPage
 
-1. On the source installation, choose **Backup → Download page backup**. Save the single ZIP and keep it private.
-2. On the destination, choose the file during setup or open **Account → General → Import or export your page → Import page**. You can also start from **Backup**.
+1. On the source installation, choose **Backup → Download selected** with the default selection, including **Include media (ZIP)**. Save the single ZIP and keep it private.
+2. On the destination, choose the file during setup or select **Backup → Open backup file**.
 3. Review the sections, file count and compatibility messages. Deselect any section you want to keep unchanged. Include uploaded media for sections that use it.
 4. Choose **Confirm import**. Check your public page, privacy settings, analytics, external links and integrations. Keep the original site available until you have verified the move.
 
@@ -26,7 +26,7 @@ The file limit is 256 MB and 500 media files. The installation's storage quota, 
 
 1. Open **Dashboard > Backup** with an administrator account.
 2. Select the sections you need.
-3. Leave **Include images (ZIP)** unchecked for the default JSON download, or select it to move images with the backup. The option is hidden when no images are available.
+3. Keep **Include media (ZIP)** selected for a portable page backup. For a partial selection or an export with Admin accounts or Shop, choose **Include images (ZIP)** if you need uploaded images. Uncheck the ZIP option for JSON.
 4. Select **Download selected**.
 5. Store the file outside the OrbitPage host and record which instance and version produced it.
 6. Confirm that a JSON download opens as JSON or that a ZIP contains `backup.json` and `uploads/`. Do not edit either format by hand.
@@ -45,7 +45,7 @@ The self-hosted backup sections are:
 | Admin accounts | Self-hosted users, roles, and stored credential records |
 | Shop | Catalog, orders, customers, bookings, queued emails, encrypted settings and private file bytes |
 
-A complete JSON export includes every selectable data section. A selective export declares only the selected sections and leaves the rest out. Images are separate from section selection: enabling **Include images (ZIP)** creates an archive that both OrbitPage OSS and SaaS can restore. Videos remain excluded from this image archive.
+A complete JSON export includes every selectable data section. A selective export declares only the selected sections and leaves the rest out. The **Include images (ZIP)** option appears when uploaded images are available. It excludes videos. For referenced images and videos, use the default page selection without Admin accounts or Shop.
 
 Keep exports private: they may contain page data, analytics, account hashes, customer details, encrypted Shop credentials and private purchased files. Shop file bytes are included when Shop is selected, independently of the image ZIP. AI keys and Newsletter SMTP records are excluded; preserve them through an infrastructure backup. Preserve signing/encryption secrets separately for a working Shop restore. Page version history excludes commerce; older backups without Shop leave current Shop data intact. SaaS imports exclude OSS commerce records. See [Shop](./shop.md#storage-backup-and-updates).
 

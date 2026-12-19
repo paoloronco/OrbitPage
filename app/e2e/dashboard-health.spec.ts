@@ -19,13 +19,13 @@ for (const width of [390, 768, 1440]) {
       const panel = { Menu: '.menu-editor-stack', Theme: '.admin-theme-customizer', Newsletter: '.newsletter-workspace' }[section];
       if (panel) await expect(page.locator(panel)).toBeVisible();
       if (section === 'Backup') {
-        await expect(page.locator('.admin-backup-panel-heading')).toHaveCount(2);
+        await expect(page.locator('.admin-backup-panel-heading')).toHaveCount(3);
         const headings = await page.locator('.admin-backup-panel-heading').evaluateAll(elements => elements.map(element => {
           const title = element.querySelector('h3')!, icon = element.querySelector(':scope > span')!;
           const a = title.getBoundingClientRect(), b = icon.getBoundingClientRect();
           return { size: getComputedStyle(title).fontSize, gap: Math.abs(a.y + a.height / 2 - b.y - b.height / 2) };
         }));
-        expect(headings[0].size).toBe(headings[1].size); expect(headings.every(item => item.gap < 1)).toBe(true);
+        expect(headings.every(item => item.size === headings[0].size && item.gap < 1)).toBe(true);
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), section).toBeLessThanOrEqual(1);
       if (['Page', 'Privacy', 'Newsletter', 'Team'].includes(section)) await page.screenshot({ path: testInfo.outputPath(`dashboard-${section.toLowerCase()}-${width}.png`), fullPage: true, animations: 'disabled' });

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { AlertTriangle, CheckCircle2, Database, Files, X } from "@/components/ui/material-icons";
+import { AlertTriangle, CheckCircle2, Database, Files, Upload, X } from "@/components/ui/material-icons";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { OrbitLoader } from "@/components/ui/orbit-loader";
@@ -70,6 +70,7 @@ function SectionSelector({
   selected,
   onChange,
   idPrefix,
+  children,
   incompatible = [],
   disabled = false,
 }: {
@@ -77,6 +78,7 @@ function SectionSelector({
   selected: readonly BackupSectionId[];
   onChange: (sections: BackupSectionId[]) => void;
   idPrefix: string;
+  children?: React.ReactNode;
   incompatible?: BackupSectionId[];
   disabled?: boolean;
 }) {
@@ -88,7 +90,7 @@ function SectionSelector({
   };
 
   return (
-    <div className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+    <div className="admin-backup-options grid gap-x-6 gap-y-3">
       {sections.map((section) => {
         const sourceCopy = SECTION_COPY[section];
         const translated: Record<BackupSectionId, { label: string; description: string }> = {
@@ -122,6 +124,7 @@ function SectionSelector({
           </label>
         );
       })}
+      {children}
     </div>
   );
 }
@@ -134,6 +137,7 @@ export function BackupManager({ hosted = false, canRestore = true }: BackupManag
   const [state, setState] = useState<BackupState>("idle");
   const [message, setMessage] = useState("");
   const [exportSections, setExportSections] = useState<BackupSectionId[]>([...MANAGED_BACKUP_SECTION_IDS]);
+  const [includePageMedia, setIncludePageMedia] = useState(true);
   const [imagesAvailable, setImagesAvailable] = useState(false);
   const [includeImages, setIncludeImages] = useState(false);
   const [pendingRestore, setPendingRestore] = useState<PendingRestore | null>(null);
@@ -141,7 +145,14 @@ export function BackupManager({ hosted = false, canRestore = true }: BackupManag
   const [cleanupBusy, setCleanupBusy] = useState<"preview" | "clean" | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const migrationInput = useRef(false);
+  const fullPage = exportSections.length === MANAGED_BACKUP_SECTION_IDS.length
+    && MANAGED_BACKUP_SECTION_IDS.every(section => exportSections.includes(section));
+  const selectSections = (all: boolean) => {
+    setExportSections(all ? exportableSections : []);
+    setIncludePageMedia(all);
+    setIncludeImages(all && imagesAvailable);
+  };
+
   const localizeBlocker = (reason: string) => {
     switch (reason) {
       case 'Missing files. Include uploaded media or download a new page backup at the source.':
@@ -184,9 +195,9 @@ export function BackupManager({ hosted = false, canRestore = true }: BackupManag
     return () => { active = false; window.clearTimeout(timeout); };
   }, [pendingRestore, hosted, tr]);
 
-  const downloadBackup = async (migration = false) => {
-    const sections = migration ? MANAGED_BACKUP_SECTION_IDS : exportSections;
-    if (sections.length === 0) {
+  const downloadBackup = async () => {
+    const portablePage = fullPage && includePageMedia;
+    if (exportSections.length === 0) {
       setState("error");
       setMessage("Select at least one section to export.");
       return;
@@ -195,18 +206,18 @@ export function BackupManager({ hosted = false, canRestore = true }: BackupManag
     setMessage(tr("Preparing backup…", "Preparazione del backup…"));
 
     try {
-      const { blob, extension } = await backupApi.download(sections, migration || includeImages, migration);
+      const { blob, extension } = await backupApi.download(exportSections, fullPage ? includePageMedia : includeImages, portablePage);
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `orbitpage-${migration ? "page" : "backup"}-${new Date().toISOString().slice(0, 10)}.${extension}`;
+      link.download = `orbitpage-${portablePage ? "page" : "backup"}-${new Date().toISOString().slice(0, 10)}.${extension}`;
       link.click();
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
       setState("success");
-      setMessage(migration ? tr("Your page backup is ready. Open it on the destination OrbitPage.", "Backup pronto. Aprilo nell’istanza OrbitPage di destinazione.") : `Backup downloaded with ${exportSections.length} selected section${exportSections.length === 1 ? "" : "s"}${extension === "zip" ? " and images" : ""}.`);
+      setMessage(portablePage ? tr("Your page backup is ready. Open it on the destination OrbitPage.", "Backup pronto. Aprilo nell’istanza OrbitPage di destinazione.") : `Backup downloaded with ${exportSections.length} selected section${exportSections.length === 1 ? "" : "s"}${extension === "zip" ? " and images" : ""}.`);
     } catch (error) {
       setState("error");
-      setMessage(migration ? tr("Could not assemble the backup. Check that all media are accessible and the archive fits the size limit.", "Backup non riuscito. Controlla che i media siano accessibili e che l’archivio rispetti il limite di dimensione.") : error instanceof Error ? error.message : "Backup export failed.");
+      setMessage(portablePage ? tr("Could not assemble the backup. Check that all media are accessible and the archive fits the size limit.", "Backup non riuscito. Controlla che i media siano accessibili e che l’archivio rispetti il limite di dimensione.") : error instanceof Error ? error.message : "Backup export failed.");
     }
   };
 
@@ -391,19 +402,9 @@ export function BackupManager({ hosted = false, canRestore = true }: BackupManag
   };
 
   return (
-    <div className="admin-backup-manager-stack">
-      <Card className={`admin-backup-manager glass-card space-y-6 p-6 ${DEMO_MODE ? "opacity-70" : ""}`}>
-      <div className="admin-backup-panel-heading">
-        <span className="rounded-xl bg-primary/10 p-2 text-primary">
-          <Database className="h-5 w-5" />
-        </span>
-        <div>
-          <h3 className="text-lg font-semibold">{tr("Backup & Restore", "Backup e ripristino")}</h3>
-        </div>
-      </div>
-
+    <div className={`admin-backup-manager admin-backup-manager-stack ${DEMO_MODE ? "opacity-70" : ""}`}>
       {message && (
-        <div className={`flex items-start gap-2 rounded-lg border px-3 py-2 text-sm ${
+        <div role={state === "error" ? "alert" : "status"} className={`flex items-start gap-2 rounded-lg border px-3 py-2 text-sm ${
           state === "error"
             ? "border-red-200 bg-red-50 text-red-700"
             : busy
@@ -420,67 +421,57 @@ export function BackupManager({ hosted = false, canRestore = true }: BackupManag
       )}
 
       {!pendingRestore && (
-        <section className="space-y-3 rounded-xl border border-primary/25 bg-primary/5 p-4">
-          <h4 className="font-semibold">{tr("Move your OrbitPage", "Trasferisci la tua OrbitPage")}</h4>
-          <p className="text-sm">{tr("Move between OrbitPage Cloud and a self-hosted installation. One file includes the page, style and referenced images and videos.", "Passa da OrbitPage Cloud a un’installazione self-hosted o viceversa. Un solo file contiene pagina, stile, immagini e video usati.")}</p>
-          <p className="text-xs text-muted-foreground">{tr("Excludes accounts, credentials, domains, billing, Shop and newsletter data. Up to 500 files and 256 MB.", "Esclude account, credenziali, domini, fatturazione, Shop e newsletter. Fino a 500 file e 256 MB.")}</p>
-          <div className="flex flex-wrap gap-2">
-            {canRestore && <Button type="button" className="admin-action admin-action-primary" disabled={busy || DEMO_MODE} onClick={() => { migrationInput.current = true; fileInputRef.current?.click(); }}>
-              {tr("Import page", "Importa pagina")}
-            </Button>}
-            <Button type="button" variant="outline" className="admin-action" disabled={busy} onClick={() => void downloadBackup(true)}>
-              {tr("Download page backup", "Scarica backup pagina")}
-            </Button>
+        <Card className="admin-backup-panel admin-backup-section admin-backup-section--export glass-card grid gap-5 p-6">
+          <div className="admin-backup-panel-heading flex-wrap">
+            <span className="rounded-xl bg-primary/10 p-2 text-primary">
+              <Database className="h-5 w-5" />
+            </span>
+            <h3 className="text-lg font-semibold">{tr("Backup", "Backup")}</h3>
+            <div className="ms-auto flex gap-4 text-xs">
+              <button type="button" className="font-medium text-primary hover:underline" onClick={() => selectSections(true)} disabled={busy}>{tr("Select all", "Seleziona tutto")}</button>
+              <button type="button" className="font-medium text-muted-foreground hover:text-foreground hover:underline" onClick={() => selectSections(false)} disabled={busy}>{tr("Clear", "Deseleziona")}</button>
+            </div>
           </div>
-        </section>
+          <SectionSelector idPrefix="export" sections={exportableSections} selected={exportSections} onChange={setExportSections} disabled={busy}>
+            {(fullPage || imagesAvailable) && (
+              <label htmlFor="backup-include-images" className="flex cursor-pointer items-start gap-3 py-1">
+                <Checkbox
+                  id="backup-include-images"
+                  className="mt-0.5"
+                  checked={fullPage ? includePageMedia : includeImages}
+                  onCheckedChange={(checked) => fullPage ? setIncludePageMedia(checked === true) : setIncludeImages(checked === true)}
+                  disabled={busy}
+                />
+                <span className="min-w-0">
+                  <span className="block text-sm font-medium">{fullPage ? tr("Include media (ZIP)", "Includi media (ZIP)") : tr("Include images (ZIP)", "Includi immagini (ZIP)")}</span>
+                  <span className="block text-xs leading-5 text-muted-foreground">{fullPage ? tr("Images and videos used on this page", "Immagini e video usati nella pagina") : tr("Uploaded images", "Immagini caricate")}</span>
+                </span>
+              </label>
+            )}
+          </SectionSelector>
+          <Button
+            type="button"
+            className="admin-action admin-action-primary"
+            onClick={() => void downloadBackup()}
+            disabled={busy || exportSections.length === 0}
+            aria-busy={state === "exporting"}
+          >
+            {state === "exporting" ? <OrbitLoader size={16} state="composing" /> : null}
+            {state === "exporting" ? tr("Exporting", "Esportazione") : tr("Download selected", "Scarica selezione")}
+          </Button>
+        </Card>
       )}
 
-      {!pendingRestore && <section className="admin-backup-section admin-backup-section--export space-y-4" aria-labelledby="backup-export-heading">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h4 id="backup-export-heading" className="text-sm font-semibold">{tr("Advanced export", "Esportazione avanzata")}</h4>
-          </div>
-          <div className="flex gap-3 text-xs">
-            <button type="button" className="font-medium text-primary hover:underline" onClick={() => setExportSections(exportableSections)} disabled={busy}>{tr("Select all", "Seleziona tutto")}</button>
-            <button type="button" className="font-medium text-muted-foreground hover:text-foreground hover:underline" onClick={() => setExportSections([])} disabled={busy}>{tr("Clear", "Deseleziona")}</button>
-          </div>
-        </div>
-        <SectionSelector idPrefix="export" sections={exportableSections} selected={exportSections} onChange={setExportSections} disabled={busy} />
-        {imagesAvailable && (
-          <label htmlFor="backup-include-images" className="flex cursor-pointer items-start gap-3 rounded-md border border-border bg-background/50 p-3">
-            <Checkbox
-              id="backup-include-images"
-              className="mt-0.5"
-              checked={includeImages}
-              onCheckedChange={(checked) => setIncludeImages(checked === true)}
-              disabled={busy}
-            />
-            <span>
-              <span className="block text-sm font-medium">{tr("Include images (ZIP)", "Includi immagini (ZIP)")}</span>
-              <span className="block text-xs leading-5 text-muted-foreground">{tr("Creates a portable archive for OrbitPage OSS and SaaS. JSON remains the default.", "Crea un archivio portabile tra OrbitPage OSS e SaaS. JSON resta il formato predefinito.")}</span>
-            </span>
-          </label>
-        )}
-        <Button
-          type="button"
-          className="admin-action admin-action-primary"
-          onClick={() => void downloadBackup()}
-          disabled={busy || exportSections.length === 0}
-          aria-busy={state === "exporting"}
-        >
-          {state === "exporting" ? <OrbitLoader size={16} state="composing" /> : null}
-          {state === "exporting" ? tr("Exporting", "Esportazione") : tr("Download selected", "Scarica selezione")}
-        </Button>
-      </section>}
-
-      <section className="admin-backup-section admin-backup-section--restore space-y-4 border-t border-border/70 pt-5" aria-labelledby="backup-import-heading">
-        <div>
-          <h4 id="backup-import-heading" className="text-sm font-semibold">{pendingRestore?.migration ? tr("Review your page", "Verifica la pagina") : tr("Restore", "Ripristina")}</h4>
-          {!pendingRestore && <p className="text-xs leading-5 text-muted-foreground">{tr("Open a backup first, then choose which of its available sections to apply.", "Apri prima un backup, poi scegli quali sezioni disponibili applicare.")}</p>}
+      <Card className="admin-backup-panel admin-backup-section admin-backup-section--restore glass-card flex flex-wrap items-center justify-between gap-4 p-6">
+        <div className="admin-backup-panel-heading">
+          <span className="rounded-xl bg-primary/10 p-2 text-primary">
+            <Upload className="h-5 w-5" />
+          </span>
+          <h3 className="text-lg font-semibold">{pendingRestore?.migration ? tr("Review your page", "Verifica la pagina") : tr("Restore", "Ripristina")}</h3>
         </div>
 
         {pendingRestore ? (
-          <div className="space-y-4 rounded-md border border-border bg-background/50 p-4">
+          <div className="w-full min-w-0 space-y-4">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="truncate text-sm font-medium">{pendingRestore.fileName}</p>
@@ -536,10 +527,9 @@ export function BackupManager({ hosted = false, canRestore = true }: BackupManag
             type="button"
             variant="outline"
             className="admin-action"
-            onClick={() => { migrationInput.current = false; fileInputRef.current?.click(); }}
+            onClick={() => fileInputRef.current?.click()}
             disabled={busy || DEMO_MODE || !canRestore}
           >
-
             {tr("Open backup file", "Apri file di backup")}
           </Button>
         )}
@@ -549,14 +539,12 @@ export function BackupManager({ hosted = false, canRestore = true }: BackupManag
           type="file"
           accept="application/json,application/zip,.json,.zip"
           className="hidden"
-          onChange={(event) => void readBackupFile(event.target.files?.[0], migrationInput.current)}
+          onChange={(event) => void readBackupFile(event.target.files?.[0])}
         />
-      </section>
-
       </Card>
 
       {!hosted && (
-        <Card className={`admin-backup-manager admin-backup-media-card glass-card p-6 ${DEMO_MODE ? "opacity-70" : ""}`}>
+        <Card className="admin-backup-panel admin-backup-media-card glass-card p-6">
           <section className="admin-backup-section admin-backup-section--media space-y-4" aria-labelledby="media-cleanup-heading">
             <div className="flex items-start gap-3">
               <span className="rounded-lg bg-primary/10 p-2 text-primary"><Files className="h-4 w-4" /></span>
