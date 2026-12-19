@@ -40,7 +40,7 @@ Both editions currently load up to 100 of the most recently updated subscribers.
 
 1. In **Campaigns**, create a draft with its internal name, subject, and inbox preview.
 2. Add the message, optional images/logo, and call-to-action. Check the preview, links, and alternative text.
-3. Save the draft, or use the adjacent **Send now** and **Schedule** buttons. To schedule, first enter a future date/time in the field below them.
+3. Save the draft, or use the adjacent **Send now** and **Schedule** buttons. Select **Schedule**, choose a future date and time in the displayed time zone, then select **Confirm schedule**.
 4. Check the campaign status and report. Cancel a schedule before delivery starts if needed.
 
 Send and Schedule save the draft before queuing it. Check the timezone shown before scheduling. In OSS, the server checks schedules every 10 seconds and sends to active subscribers in batches of 50, so the instance must stay running. SaaS delivery runs on the managed service within the workspace's sending allowance.
@@ -49,7 +49,7 @@ Saved campaigns and their edit, cancel and delete actions are in **Overview → 
 
 ## Delivery reports
 
-Reports show deliveries, consented unique opens/clicks, and unsubscribes. Opens and clicks are measured only for recipients with current tracking consent and may be affected by email-client image blocking, proxies or automated scanners. Tracking consent is optional and separate from newsletter subscription. An SMTP acceptance does not guarantee inbox delivery. Your provider can impose sending limits. Investigate failed delivery in the provider's logs before retrying, so you do not send duplicate messages.
+Open a campaign name in **Overview → Campaign performance** to see its subject, inbox preview, saved message and detailed counts. The table shows SMTP acceptances, unique opens and clicks as percentages of accepted messages, and rejections as a percentage of SMTP responses. The detailed report includes unsubscribes. Opens and clicks are measured only for recipients with current tracking consent and may be affected by email-client image blocking, proxies or automated scanners. Tracking consent is optional and separate from newsletter subscription. An SMTP acceptance does not guarantee inbox delivery. Your provider can impose sending limits. Investigate failed delivery in the provider's logs before retrying, so you do not send duplicate messages.
 
 Only eligible non-active campaigns can be deleted. Deletion removes the campaign/report and cannot retract sent email or reset its usage. Unsubscribed recipients stop receiving campaigns.
 

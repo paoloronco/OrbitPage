@@ -7,8 +7,7 @@ import {
   Link2,
   LoaderCircle,
   Mail,
-  MousePointerClick,
-  Send,
+  X,
   Server,
   Trash2,
   UserRoundPlus,
@@ -221,7 +220,10 @@ export default function NewsletterWorkspaceView({
     ...EMPTY_CAMPAIGN,
     content: { ...EMPTY_CAMPAIGN.content },
   });
-  const [scheduledFor, setScheduledFor] = useState("");
+  const [scheduledFor, setScheduledFor] = useState<string | null>(null);
+  const [report, setReport] = useState<NewsletterCampaign | null>(null);
+  const scheduleTime = scheduledFor ? new Date(scheduledFor).getTime() : NaN;
+  const validSchedule = scheduleTime > Date.now() && minimumLocalScheduleValue(new Date(scheduleTime)) === scheduledFor;
   const [campaignToDelete, setCampaignToDelete] =
     useState<NewsletterCampaign | null>(null);
   const deleteDialogRef = useDialogAccessibility<HTMLDivElement>(Boolean(campaignToDelete), () => { if (action === null) setCampaignToDelete(null); }, undefined, dismissOnOutsideClick && action === null);
@@ -353,14 +355,19 @@ export default function NewsletterWorkspaceView({
   }
 
   async function queueCampaign(mode: "now" | "schedule") {
+    if (mode === "schedule" && (!validSchedule || scheduleTime <= Date.now())) {
+      setError("Choose a future date and time.");
+      return;
+    }
     const saved = await saveCampaign();
     if (!saved) return;
     const id = saved.campaignId;
     setCampaign(campaignFromSaved(saved));
-    const date =
-      mode === "schedule" && scheduledFor
-        ? new Date(scheduledFor).toISOString()
-        : null;
+    if (mode === "schedule" && scheduleTime <= Date.now()) {
+      setError("Choose a future date and time.");
+      return;
+    }
+    const date = mode === "schedule" ? new Date(scheduleTime).toISOString() : null;
     const queued = await run(
       `campaign-${mode}`,
       () =>
@@ -374,7 +381,7 @@ export default function NewsletterWorkspaceView({
     );
     if (!queued) return;
     setCampaign({ ...EMPTY_CAMPAIGN, content: { ...EMPTY_CAMPAIGN.content } });
-    setScheduledFor("");
+    setScheduledFor(null);
   }
 
   async function cancelCampaign(id: string) {
@@ -476,7 +483,7 @@ export default function NewsletterWorkspaceView({
           </button>
         )}
       </div>
-      {error && (
+      {error && scheduledFor === null && (
         <p className="error newsletter-feedback" role="alert">
           {error}
         </p>
@@ -551,51 +558,78 @@ export default function NewsletterWorkspaceView({
                 </div>
               </div>
             ) : (
-              data.campaigns.map((item) => (
-                <div className="newsletter-campaign-row" key={item.campaignId}>
-                  <CampaignReport campaign={item} />
-                  <div className="newsletter-campaign-actions">
-                    {item.status === "draft" && (
-                      <button
-                        className="button ghost compact"
-                        onClick={() => {
-                          setView("campaigns");
-                          setCampaign(campaignFromSaved(item));
-                          window.scrollTo({ top: 0, behavior: "smooth" });
-                        }}
-                        type="button"
-                      >
-                        Edit
-                      </button>
-                    )}
-                    {item.status === "scheduled" && (
-                      <button
-                        className="button ghost compact"
-                        onClick={() => void cancelCampaign(item.campaignId)}
-                        type="button"
-                      >
-                        Cancel send
-                      </button>
-                    )}
-                    {canDeleteNewsletterCampaign(item.status) && (
-                      <button
-                        aria-label={`Delete ${item.name} permanently`}
-                        className="newsletter-icon-button"
-                        disabled={action !== null}
-                        onClick={() => setCampaignToDelete(item)}
-                        title="Delete campaign and delivery report"
-                        type="button"
-                      >
-                        {action === `campaign-delete:${item.campaignId}` ? (
-                          <LoadingIndicator size={14} />
-                        ) : (
-                          <Trash2 size={15} />
-                        )}
-                      </button>
-                    )}
-                  </div>
-                </div>
-              ))
+              <table className="newsletter-performance" aria-label="Campaign performance">
+                <thead>
+                  <tr>
+                    <th scope="col">Campaign</th>
+                    <th scope="col">Status</th>
+                    {reportLabels.map(label => <th key={label} scope="col">{label}</th>)}
+                    <th scope="col"><span className="sr-only">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.campaigns.map(item => (
+                    <tr className="newsletter-report" key={item.campaignId}>
+                      <th scope="row">
+                        <button className="newsletter-report-main" type="button" onClick={() => setReport(item)} aria-haspopup="dialog">
+                          <strong>{item.name}</strong>
+                          <Eye aria-hidden="true" size={15} />
+                        </button>
+                        <small>{campaignDate(item)}</small>
+                      </th>
+                      <td><span className={`newsletter-status ${item.status}`}>{item.status}</span></td>
+                      {reportValues(item).map((value, i) => (
+                        <td key={reportLabels[i]} className="newsletter-report-value">
+                          <span aria-hidden="true">{reportLabels[i]}</span>
+                          <strong>{value}</strong>
+                        </td>
+                      ))}
+                      <td>
+                        <div className="newsletter-campaign-actions">
+                          {item.status === "draft" && (
+                            <button
+                              className="button ghost compact"
+                              onClick={() => {
+                                setView("campaigns");
+                                setCampaign(campaignFromSaved(item));
+                                window.scrollTo({ top: 0, behavior: "smooth" });
+                              }}
+                              type="button"
+                            >
+                              Edit
+                            </button>
+                          )}
+                          {item.status === "scheduled" && (
+                            <button
+                              className="button ghost compact"
+                              onClick={() => void cancelCampaign(item.campaignId)}
+                              type="button"
+                            >
+                              Cancel send
+                            </button>
+                          )}
+                          {canDeleteNewsletterCampaign(item.status) && (
+                            <button
+                              aria-label={`Delete ${item.name} permanently`}
+                              className="newsletter-icon-button"
+                              disabled={action !== null}
+                              onClick={() => setCampaignToDelete(item)}
+                              title="Delete campaign and delivery report"
+                              type="button"
+                            >
+                              {action === `campaign-delete:${item.campaignId}` ? (
+                                <LoadingIndicator size={14} />
+                              ) : (
+                                <Trash2 size={15} />
+                              )}
+                            </button>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             )}
           </section>
         </div>
@@ -939,7 +973,7 @@ export default function NewsletterWorkspaceView({
                   pending until they click the confirmation email.
                 </span>
               </div>
-              {data.signupUrl ? (
+              {data.signupUrl && (
                 <>
                   <input
                     aria-label="Newsletter signup URL"
@@ -955,16 +989,13 @@ export default function NewsletterWorkspaceView({
                     Copy
                   </button>
                 </>
-              ) : (
-                <span className="newsletter-signup-unavailable">Complete compliance, verify SMTP and publish the page to enable signup.</span>
               )}
             </aside>
           </section>
           <section className="newsletter-subscriber-list">
             <header>
               <div>
-                <p className="dashboard-kicker">Audience</p>
-                <h3>{data.subscriberCounts.total} subscribers</h3>
+                <h3>{data.subscriberCounts.total} {data.subscriberCounts.total === 1 ? "subscriber" : "subscribers"}</h3>
               </div>
               <span>
               {data.limits.maxSubscribers === null
@@ -1360,25 +1391,16 @@ export default function NewsletterWorkspaceView({
                 className="button secondary"
                 disabled={
                   action !== null ||
-                  !scheduledFor ||
                   !data.settings.verifiedAt ||
                   !data.settings.complianceReady
                 }
-                onClick={() => void queueCampaign("schedule")}
+                aria-haspopup="dialog"
+                onClick={() => { setError(""); setScheduledFor(""); }}
                 type="button"
               >
 
                 Schedule
               </button>
-              <label className="newsletter-schedule-action">
-                <span className="label">Schedule date and time</span>
-                <input
-                  min={minimumLocalScheduleValue()}
-                  onChange={(event) => setScheduledFor(event.target.value)}
-                  type="datetime-local"
-                  value={scheduledFor}
-                />
-              </label>
             </footer>
             {(!data.settings.verifiedAt || !data.settings.complianceReady) && (
               <p className="newsletter-inline-warning">
@@ -1391,70 +1413,41 @@ export default function NewsletterWorkspaceView({
               <span>Preview</span>
               <small>{campaign.subject || "Email subject"}</small>
             </div>
-            <div
-              className="newsletter-email-preview"
-              style={{
-                background: campaign.content.backgroundColor,
-                color: campaign.content.contentColor,
-                fontFamily: campaignFontStack(campaign.content.fontFamily),
-              }}
-            >
-              <div
-                className="newsletter-email-preview-card"
-                style={{
-                  background: campaign.content.contentBackgroundColor,
-                  borderRadius: campaign.content.cornerRadius,
-                  maxWidth: campaign.content.containerWidth,
-                  textAlign: campaign.content.textAlign,
-                }}
-              >
-                {campaign.content.imageUrl.startsWith("https://") && (
-                  <img
-                    alt={campaign.content.imageAlt}
-                    className="newsletter-preview-hero"
-                    src={resolveSafePublicMediaUrl(campaign.content.imageUrl) || undefined}
-                  />
-                )}
-                <div className="newsletter-preview-content">
-                  {campaign.content.logoUrl.startsWith("https://") && (
-                    <img
-                      alt=""
-                      className="newsletter-preview-logo"
-                      src={resolveSafePublicMediaUrl(campaign.content.logoUrl) || undefined}
-                    />
-                  )}
-                <small style={{ color: campaign.content.accentColor }}>
-                  {campaign.content.eyebrow}
-                </small>
-                <h3>{campaign.content.headline || "Campaign headline"}</h3>
-                {campaign.content.body
-                  .split(/\n{2,}/)
-                  .map((paragraph, index) => (
-                    <p key={index}>{paragraph}</p>
-                  ))}
-                {campaign.content.ctaLabel && (
-                  <span
-                    className="newsletter-preview-cta"
-                    style={{
-                      background: campaign.content.accentColor,
-                      borderRadius: campaign.content.buttonRadius,
-                      color: campaign.content.buttonTextColor,
-                    }}
-                  >
-                    {campaign.content.ctaLabel}
-                  </span>
-                )}
-                <footer>
-                  {campaign.content.footerNote}
-                  <br />
-                  <u>Unsubscribe</u>
-                </footer>
-                </div>
-              </div>
-            </div>
+            <CampaignEmailPreview campaign={campaign} />
           </aside>
 
         </div>
+      )}
+      {report && (
+        <CampaignDialog title={report.name} onClose={() => setReport(null)} outside={dismissOnOutsideClick}>
+          <CampaignDetails campaign={report} />
+        </CampaignDialog>
+      )}
+      {scheduledFor !== null && (
+        <CampaignDialog title="Schedule campaign" onClose={() => { setError(""); setScheduledFor(null); }}
+          outside={dismissOnOutsideClick} busy={action !== null}>
+          <form onSubmit={event => { event.preventDefault(); void queueCampaign("schedule"); }}>
+            <label className="newsletter-schedule-action">
+              <span className="label">Schedule date and time</span>
+              <input
+                min={minimumLocalScheduleValue(new Date(Date.now() + 60_000))}
+                onChange={event => { setError(""); setScheduledFor(event.target.value); }}
+                type="datetime-local"
+                value={scheduledFor}
+                required
+                disabled={action !== null}
+              />
+              <small>{Intl.DateTimeFormat().resolvedOptions().timeZone}</small>
+            </label>
+            {(error || (scheduledFor && !validSchedule)) && (
+              <p role="alert" className="newsletter-report-error">{error || "Choose a future date and time."}</p>
+            )}
+            <button type="submit" className="button" disabled={!validSchedule || action !== null || !data.settings.verifiedAt || !data.settings.complianceReady}>
+              {action !== null && <LoadingIndicator size={16} />}
+              Confirm schedule
+            </button>
+          </form>
+        </CampaignDialog>
       )}
       {campaignToDelete && (
         <div
@@ -1518,42 +1511,133 @@ export default function NewsletterWorkspaceView({
   );
 }
 
-function CampaignReport({ campaign }: { campaign: NewsletterCampaign }) {
-  const delivered = campaign.stats.accepted + campaign.stats.rejected;
+const reportLabels = ["Accepted", "Opened", "Clicked", "Rejected"];
+
+function campaignDate(campaign: NewsletterCampaign) {
+  const date = campaign.sentAt || (campaign.status === "scheduled" && campaign.scheduledFor) || campaign.updatedAt;
+  return new Date(date).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+}
+
+function reportValues({ stats, status }: NewsletterCampaign) {
+  const total = stats.accepted + stats.rejected;
+  if (!total && (status === "draft" || status === "scheduled")) return reportLabels.map(() => "—");
+  return [stats.accepted, percent(stats.openedUnique, stats.accepted),
+    percent(stats.clickedUnique, stats.accepted), percent(stats.rejected, total)];
+}
+
+function CampaignDialog({ title, children, onClose, busy = false, outside }: {
+  title: string;
+  children: ReactNode;
+  onClose: () => void;
+  busy?: boolean;
+  outside: boolean;
+}) {
+  const ref = useDialogAccessibility<HTMLDivElement>(true, () => { if (!busy) onClose(); }, undefined, outside && !busy);
   return (
-    <article className="newsletter-report">
-      <div className="newsletter-report-main">
-        <strong>{campaign.name}</strong>
-        <span className={`newsletter-status ${campaign.status}`}>
-          {campaign.status}
-        </span>
-        <small>
-          {campaign.scheduledFor
-            ? new Date(campaign.scheduledFor).toLocaleString()
-            : new Date(campaign.updatedAt).toLocaleDateString()}
-        </small>
+    <div className="newsletter-dialog-backdrop">
+      <div className="newsletter-campaign-dialog" role="dialog" aria-modal="true" aria-labelledby="campaign-title" ref={ref} tabIndex={-1}>
+        <header>
+          <h3 id="campaign-title">{title}</h3>
+          <button type="button" className="newsletter-icon-button" onClick={onClose} disabled={busy} aria-label="Close">
+            <X size={17} aria-hidden="true" />
+          </button>
+        </header>
+        {children}
       </div>
-      <div className="newsletter-report-metrics">
-        <span title="Accepted by SMTP">
-          <small><Send aria-hidden="true" size={14} />accepted</small>
-          <strong>{campaign.stats.accepted}</strong>
-        </span>
-        <span title="Unique opens">
-          <small><Eye aria-hidden="true" size={14} />opened</small>
-          <strong>{percent(campaign.stats.openedUnique, campaign.stats.accepted)}</strong>
-        </span>
-        <span title="Unique clicks">
-          <small><MousePointerClick aria-hidden="true" size={14} />clicked</small>
-          <strong>{percent(campaign.stats.clickedUnique, campaign.stats.accepted)}</strong>
-        </span>
-        <span title="Rejected by SMTP">
-          <small><Mail aria-hidden="true" size={14} />rejected</small>
-          <strong>{delivered ? percent(campaign.stats.rejected, delivered) : "0%"}</strong>
-        </span>
+    </div>
+  );
+}
+
+function CampaignDetails({ campaign }: { campaign: NewsletterCampaign }) {
+  const { stats, status } = campaign;
+  const [, opened, clicked, rejected] = reportValues(campaign);
+  return (
+    <div className="newsletter-campaign-details">
+      <div className="newsletter-report-summary">
+        <span className={`newsletter-status ${status}`}>{status}</span>
+        <small>{campaignDate(campaign)}</small>
       </div>
-      {campaign.lastError && (
-        <p className="newsletter-report-error">{campaign.lastError}</p>
-      )}
-    </article>
+      <dl>
+        <div><dt>Recipients</dt><dd>{campaign.targetCount}</dd></div>
+        <div><dt>Attempted</dt><dd>{stats.attempted}</dd></div>
+        <div><dt>Accepted by SMTP</dt><dd>{stats.accepted}</dd></div>
+        <div><dt>Rejected by SMTP</dt><dd>{stats.rejected} <small>{rejected}</small></dd></div>
+        <div><dt>Unique opens</dt><dd>{stats.openedUnique} <small>{opened}</small></dd></div>
+        <div><dt>Unique clicks</dt><dd>{stats.clickedUnique} <small>{clicked}</small></dd></div>
+        <div><dt>Unsubscribed</dt><dd>{stats.unsubscribed}</dd></div>
+      </dl>
+      {campaign.lastError && <p className="newsletter-report-error">{campaign.lastError}</p>}
+      <div className="newsletter-report-subject">
+        <strong>{campaign.subject}</strong>
+        {campaign.preheader && <small>{campaign.preheader}</small>}
+      </div>
+      <CampaignEmailPreview campaign={campaignFromSaved(campaign)} />
+    </div>
+  );
+}
+
+function CampaignEmailPreview({ campaign }: { campaign: CampaignDraft }) {
+  return (
+    <div
+      className="newsletter-email-preview"
+      style={{
+        background: campaign.content.backgroundColor,
+        color: campaign.content.contentColor,
+        fontFamily: campaignFontStack(campaign.content.fontFamily),
+      }}
+    >
+      <div
+        className="newsletter-email-preview-card"
+        style={{
+          background: campaign.content.contentBackgroundColor,
+          borderRadius: campaign.content.cornerRadius,
+          maxWidth: campaign.content.containerWidth,
+          textAlign: campaign.content.textAlign,
+        }}
+      >
+        {campaign.content.imageUrl.startsWith("https://") && (
+          <img
+            alt={campaign.content.imageAlt}
+            className="newsletter-preview-hero"
+            src={resolveSafePublicMediaUrl(campaign.content.imageUrl) || undefined}
+          />
+        )}
+        <div className="newsletter-preview-content">
+          {campaign.content.logoUrl.startsWith("https://") && (
+            <img
+              alt=""
+              className="newsletter-preview-logo"
+              src={resolveSafePublicMediaUrl(campaign.content.logoUrl) || undefined}
+            />
+          )}
+          <small style={{ color: campaign.content.accentColor }}>
+            {campaign.content.eyebrow}
+          </small>
+          <h3>{campaign.content.headline || "Campaign headline"}</h3>
+          {campaign.content.body
+            .split(/\n{2,}/)
+            .map((paragraph, index) => (
+              <p key={index}>{paragraph}</p>
+            ))}
+          {campaign.content.ctaLabel && (
+            <span
+              className="newsletter-preview-cta"
+              style={{
+                background: campaign.content.accentColor,
+                borderRadius: campaign.content.buttonRadius,
+                color: campaign.content.buttonTextColor,
+              }}
+            >
+              {campaign.content.ctaLabel}
+            </span>
+          )}
+          <footer>
+            {campaign.content.footerNote}
+            <br />
+            <u>Unsubscribe</u>
+          </footer>
+        </div>
+      </div>
+    </div>
   );
 }

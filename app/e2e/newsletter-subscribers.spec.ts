@@ -33,6 +33,9 @@ test('searches, filters, sorts and paginates subscribers without changing remova
   });
   await page.goto('/en-US/dashboard/newsletter/subscribers');
   const panel = page.locator('.newsletter-subscriber-list');
+  await expect(page.locator('.newsletter-subscriber-tools aside').getByText('Public signup', { exact: true })).toBeVisible();
+  await expect(page.getByText('Complete compliance, verify SMTP and publish the page to enable signup.')).toHaveCount(0);
+  await expect(panel.getByText('Audience', { exact: true })).toHaveCount(0);
   const rows = panel.locator('tbody tr');
   await expect(rows).toHaveCount(10);
   await expect(rows.first()).toContainText('person30@example.invalid');
@@ -48,12 +51,13 @@ test('searches, filters, sorts and paginates subscribers without changing remova
   await expect(rows.first()).toContainText('person00@example.invalid');
   await panel.getByLabel('Search subscribers', { exact: true }).fill('  CONTACT 03  ');
   await expect(rows).toHaveCount(1);
+  await expect(panel.locator('.newsletter-subscriber-pagination')).toHaveCount(0);
   await expect(rows.first()).toContainText('person03@example.invalid');
   await panel.getByLabel('Search subscribers', { exact: true }).fill('PERSON00@');
   await expect(rows.first()).toContainText('person00@example.invalid');
   await panel.getByRole('combobox', { name: 'Email tracking', exact: true }).selectOption('consented');
   await expect(panel.getByText('No matching subscribers', { exact: true })).toBeVisible();
-  await expect(panel.getByRole('status')).toHaveText('0–0 of 0 subscribers');
+  await expect(panel.locator('.newsletter-subscriber-pagination')).toHaveCount(0);
   await panel.getByRole('button', { name: 'Clear filters' }).click();
   await panel.getByRole('combobox', { name: 'Status', exact: true }).selectOption('active');
   await panel.getByRole('combobox', { name: 'Source', exact: true }).selectOption('manual');
@@ -62,6 +66,10 @@ test('searches, filters, sorts and paginates subscribers without changing remova
   await expect(rows.first()).toContainText('person18@example.invalid');
   await expect(rows.first()).toContainText('Consented');
   await panel.getByRole('button', { name: 'Clear filters' }).click();
+  await panel.getByRole('combobox', { name: 'Rows per page', exact: true }).selectOption('50');
+  await expect(rows).toHaveCount(31);
+  await expect(panel.getByRole('navigation')).toHaveCount(0);
+  await expect(panel.getByRole('status')).toHaveCount(0);
   await panel.getByRole('combobox', { name: 'Rows per page', exact: true }).selectOption('25');
   await expect(rows).toHaveCount(25);
   await panel.getByRole('button', { name: 'Next page' }).click();
@@ -94,5 +102,5 @@ test('searches, filters, sorts and paginates subscribers without changing remova
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.getByLabel('Language', { exact: true }).selectOption('it');
   await expect(panel.getByLabel('Cerca iscritti', { exact: true })).toBeVisible();
-  await expect(panel.getByRole('status')).toHaveText('1–1 di 1 iscritti');
+  await expect(panel.locator('.newsletter-subscriber-pagination')).toHaveCount(0);
 });

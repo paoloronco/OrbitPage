@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.22.7 — 2026-12-19
+
+Newsletter campaign performance now appears in a table. Open a campaign to review the saved email and its delivery and engagement metrics. Schedule opens a date and time dialog, and short subscriber lists hide pagination.
+
 ## 4.22.6 — 2026-12-19
 
 Backup and Restore now have separate panels alongside version history. Download selected creates a portable page ZIP with referenced images and videos by default. You can still export JSON or select individual sections and open existing backups.

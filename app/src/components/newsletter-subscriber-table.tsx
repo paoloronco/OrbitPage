@@ -105,14 +105,14 @@ export default function NewsletterSubscriberTable({ subscribers, total, action, 
         </tr>)}</tbody>
       </table>
     </div> : <div className="newsletter-zero"><Search aria-hidden="true" size={22} /><div><strong>{tr("No matching subscribers", "Nessun iscritto trovato")}</strong><span>{tr("Try another name, email or filter.", "Prova un altro nome, email o filtro.")}</span></div></div>}
-    <footer className="newsletter-subscriber-pagination">
-      <p role="status">{tr("{from}–{to} of {total} subscribers", "{from}–{to} di {total} iscritti").replace("{from}", String(rows.length ? start + 1 : 0)).replace("{to}", String(Math.min(start + pageSize, rows.length))).replace("{total}", String(rows.length))}</p>
+    {rows.length > 10 && <footer className="newsletter-subscriber-pagination">
+      {pages > 1 && <p role="status">{tr("{from}–{to} of {total} subscribers", "{from}–{to} di {total} iscritti").replace("{from}", String(start + 1)).replace("{to}", String(Math.min(start + pageSize, rows.length))).replace("{total}", String(rows.length))}</p>}
       <label>{tr("Rows per page", "Righe per pagina")}<select className="input" value={pageSize} onChange={event => { setPageSize(Number(event.target.value)); setPage(1); }}>{[10, 25, 50].map(size => <option key={size} value={size}>{size}</option>)}</select></label>
-      <nav aria-label={tr("Subscriber pages", "Pagine iscritti")}>
+      {pages > 1 && <nav aria-label={tr("Subscriber pages", "Pagine iscritti")}>
         <button className="button secondary compact" type="button" aria-label={tr("Previous page", "Pagina precedente")} disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)}><ChevronLeft aria-hidden="true" size={16} /></button>
         <span>{tr("Page {page} of {pages}", "Pagina {page} di {pages}").replace("{page}", String(currentPage)).replace("{pages}", String(pages))}</span>
         <button className="button secondary compact" type="button" aria-label={tr("Next page", "Pagina successiva")} disabled={currentPage === pages} onClick={() => setPage(currentPage + 1)}><ChevronRight aria-hidden="true" size={16} /></button>
-      </nav>
-    </footer>
+      </nav>}
+    </footer>}
   </>;
 }
