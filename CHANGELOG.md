@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.22.12 — 2026-12-21
+
+Theme uses compact, responsive previews for page and card presets. Administrators can connect the read-only public template library in **Theme > Templates**. The AI assistant can suggest available designs and prepare a customized draft. The library is off by default.
+
 ## 4.22.11 — 2026-12-21
 
 Newsletter search and filters cover the entire audience. Browse all campaigns and see complete totals in Overview. Self-hosted SMTP sends have no OrbitPage volume quota, fixed five-message-per-second cap or one-year scheduling cutoff. Check your provider’s sending policy before starting a large campaign.

@@ -1,5 +1,7 @@
 import { sessionSecret } from './services/session-secret.js';
 import { createShopRouter, createShopWebhookRouter, createShopPublicRouter } from "./routes/shop.js";
+import { ThemeSchema } from './schemas/theme.schema.js';
+import { readThemeCatalog, TemplateCursor } from './services/theme-library.js';
 import { aiAnalyticsConditions } from '../packages/analytics.js';
 import { resolveMapPreview } from '../packages/map-preview.js';
 import { cleanupShopFiles, dispatchShopEmails, shopFilesPath, persistShopAiDrafts, shopSettings, normalizeShopAppearance } from "./services/shop.js";
@@ -737,7 +739,7 @@ const ADMIN_EDITOR_SECTIONS = new Set(['page', 'content', 'menu', 'shop', 'pages
 const ADMIN_SPA_SUBSECTIONS = new Map([
   ['menu', ['settings', 'content', 'design']],
   ['shop', ['legal', 'payments', 'design', 'products', 'orders', 'customers']],
-  ['theme', ['page', 'card']],
+  ['theme', ['page', 'card', 'fine-tuning', 'templates']],
   ['publish', ['qr', 'sitemap', 'txt']],
   ['newsletter', ['overview', 'campaigns', 'subscribers', 'settings']],
   ['account', ['general', 'security']],
@@ -3888,95 +3890,31 @@ app.get('/api/theme', async (req, res) => {
   }
 });
 
-const ThemeColorSchema = z.string().regex(/^#[0-9a-f]{6}$/i);
-const ThemeDirectionSchema = z.string().regex(/^(?:[0-9]{1,3}(?:\.[0-9]+)?deg|to (?:top|bottom|left|right)(?: (?:top|bottom|left|right))?)$/);
-const ThemeSurfaceSchema = z.object({
-  background: ThemeColorSchema,
-  backgroundSecondary: ThemeColorSchema,
-  foreground: ThemeColorSchema,
-  muted: ThemeColorSchema,
-  border: ThemeColorSchema,
-  accent: ThemeColorSchema,
-  accentForeground: ThemeColorSchema.optional(),
-  direction: ThemeDirectionSchema,
+app.get('/api/theme/templates', authenticateToken, requirePermission('theme:write'), async (req, res) => {
+  const cursor = TemplateCursor.safeParse(req.query.after);
+  if (!cursor.success) return res.status(400).json({ error: 'Invalid catalog cursor.' });
+  res.set('Cache-Control', 'no-store');
+  try {
+    res.json(await readThemeCatalog(dbGet, cursor.data));
+  } catch {
+    res.status(503).json({ error: 'Could not load template settings.' });
+  }
 });
 
-const ThemeSchema = z.object({
-  orbitPageAccess: z.object({
-    mode: z.enum(['preset', 'custom']),
-    presetId: z.string().max(80).nullable().optional(),
-    cardPresetId: z.string().max(80).nullable().optional(),
-  }).optional(),
-  primary: ThemeColorSchema.optional(),
-  primaryColor: ThemeColorSchema.optional(),
-  primaryGlow: ThemeColorSchema.optional(),
-  background: ThemeColorSchema.optional(),
-  backgroundColor: ThemeColorSchema.optional(),
-  backgroundSecondary: ThemeColorSchema.optional(),
-  card: ThemeColorSchema.optional(),
-  foreground: ThemeColorSchema.optional(),
-  textColor: ThemeColorSchema.optional(),
-  muted: ThemeColorSchema.optional(),
-  accent: ThemeColorSchema.optional(),
-  border: ThemeColorSchema.optional(),
-  backgroundGradient: z.object({
-    from: ThemeColorSchema.optional(),
-    to: ThemeColorSchema.optional(),
-    direction: ThemeDirectionSchema.optional(),
-  }).optional(),
-  cardGradient: z.object({
-    from: ThemeColorSchema.optional(),
-    to: ThemeColorSchema.optional(),
-    direction: ThemeDirectionSchema.optional(),
-  }).optional(),
-  profileCard: ThemeSurfaceSchema.omit({ accentForeground: true }).optional(),
-  contentCard: ThemeSurfaceSchema.optional(),
-  contentCardMode: z.enum(['mono', 'multi']).optional(),
-  contentCardVariants: z.array(ThemeSurfaceSchema).max(8).optional(),
-  profileCardOpacity: z.number().min(0).max(1).optional(),
-  contentCardOpacity: z.number().min(0).max(1).optional(),
-  profileCardEffect: z.enum(['solid', 'transparent', 'liquid-glass']).optional(),
-  contentCardEffect: z.enum(['solid', 'transparent', 'liquid-glass']).optional(),
-  fontFamily: z.string().max(300).optional(),
-  cardRadius: z.number().optional(),
-  cardSpacing: z.number().optional(),
-  maxWidth: z.string().max(50).optional(),
-  glowIntensity: z.number().optional(),
-  blurIntensity: z.number().optional(),
-  cardBlurTint: ThemeColorSchema.nullable().optional(),
-  cardShadow: z.object({
-    color: ThemeColorSchema,
-    offsetX: z.number().min(-32).max(32),
-    offsetY: z.number().min(-32).max(48),
-    blur: z.number().min(0).max(96),
-    spread: z.number().min(-32).max(48),
-    opacity: z.number().min(0).max(1),
-  }).optional(),
-  content: z.object({
-    profileName: z.string().max(200).optional(),
-    profileBio: z.string().max(200).optional(),
-    footerText: z.string().max(500).optional(),
-    adminTitle: z.string().max(200).optional(),
-  }).optional(),
-  buttonStyle: z.string().max(50).optional(),
-  linkStyle: z.string().max(50).optional(),
-  customCSS: z.string().max(50_000).optional(),
-  backgroundMedia: z.object({
-    type: z.enum(['color', 'gradient', 'video', 'gif']).optional(),
-    mediaUrl: z.string().max(500).optional().nullable(),
-    opacity: z.number().min(0).max(1).optional(),
-    blur: z.number().min(0).max(100).optional(),
-    overlayColor: ThemeColorSchema.optional(),
-    overlayOpacity: z.number().min(0).max(1).optional(),
-    brightness: z.number().min(0).max(3).optional(),
-    saturation: z.number().min(0).max(3).optional(),
-    contrast: z.number().min(0).max(3).optional(),
-    scale: z.number().min(1).max(4).optional(),
-    objectFit: z.enum(['cover', 'contain', 'fill']).optional(),
-    glassmorphism: z.boolean().optional(),
-  }).optional(),
-  // Allow any additional string/number/boolean theme keys (color values, sizes, etc.)
-}).catchall(z.union([z.string().max(50_000), z.number(), z.boolean(), z.null()]));
+app.put('/api/theme/templates/settings', authLimiter, authenticateToken, rejectPersonalTokenSession, requirePermission('users:manage'), async (req, res) => {
+  const setting = z.object({ enabled: z.boolean() }).strict().safeParse(req.body);
+  if (!setting.success) return res.status(400).json({ error: 'Invalid template library setting.' });
+  try {
+    await dbRun(
+      `INSERT INTO instance_settings (key, value, updated_at) VALUES ('theme_library', ?, CURRENT_TIMESTAMP)
+       ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = CURRENT_TIMESTAMP`,
+      [setting.data.enabled ? '1' : '0'],
+    );
+    res.json(setting.data);
+  } catch {
+    res.status(503).json({ error: 'Could not update template settings.' });
+  }
+});
 
 app.put('/api/theme', authenticateToken, requirePermission('theme:write'), async (req, res) => {
   try {

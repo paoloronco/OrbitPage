@@ -1083,6 +1083,7 @@ export const AdminView = ({
 
           <TabsContent value="theme" forceMount hidden={activeTab !== 'theme'} className="admin-tab-content">
             {(themeVisited || activeTab === 'theme') && <Suspense fallback={<OrbitLoader size={24} state="composing" />}><ThemeCustomizer
+              library={hasEditorIntegration ? undefined : { canManage: canManageUsers }}
               selectedScope={subsection === "fine-tuning" ? "fine-tuning" : subsection === "card" ? "cards" :
                 subsection === "templates" || subsection === "page" ? subsection : undefined}
               onScopeChange={(scope) => selectSubsection("theme", scope === "cards" ? "card" : scope)}

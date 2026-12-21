@@ -30,7 +30,7 @@ function PresetSample({ preset }: { preset: Preset }) {
 
 export function ThemePresetPicker<T extends Preset>({ title, description, presets, selected, onApply, children }: {
   title: string;
-  description: ReactNode;
+  description?: ReactNode;
   presets: T[];
   selected: string | null;
   onApply: (item: T) => void;
@@ -41,9 +41,9 @@ export function ThemePresetPicker<T extends Preset>({ title, description, preset
   const [expanded, setExpanded] = useState(false);
   const current = presets.find(item => item.id === selected);
   const preview = presets[0] && "mode" in presets[0]
-    ? [...presets.filter(item => "mode" in item && item.mode === "mono").slice(0, 3),
-      ...presets.filter(item => "mode" in item && item.mode === "multi").slice(0, 3)]
-    : presets.slice(0, 6);
+    ? [...presets.filter(item => "mode" in item && item.mode === "mono").slice(0, 4),
+      ...presets.filter(item => "mode" in item && item.mode === "multi").slice(0, 4)]
+    : presets.slice(0, 8);
   if (current && !preview.includes(current)) preview[preview.length - 1] = current;
   const visible = expanded ? presets : preview;
 
@@ -51,9 +51,9 @@ export function ThemePresetPicker<T extends Preset>({ title, description, preset
     <div className="theme-style-heading">
       <div>
         <h2 id={id}>{title}</h2>
-        <p>{description}</p>
+        {description && <p>{description}</p>}
       </div>
-      {presets.length > 6 && <button type="button" className="theme-style-expand" aria-expanded={expanded}
+      {presets.length > 8 && <button type="button" className="theme-style-expand" aria-expanded={expanded}
         aria-controls={id + "-grid"} onClick={() => setExpanded(value => !value)}>
         {expanded ? tr("Show less", "Mostra meno") : tr("Show all", "Mostra tutti") + " (" + presets.length + ")"}
       </button>}

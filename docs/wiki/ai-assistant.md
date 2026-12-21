@@ -19,6 +19,8 @@ On phones, use **Chat** for the full-width conversation and **Tools** for usage 
 
 Say which content or design you want to change and include the exact text and destination links that matter. OrbitPage reads the current page and checks supported fields, your permissions and applicable limits. Use the normal editor for direct changes that do not need an AI request.
 
+When the template library is available, ask for a recommendation by color or style, then ask to preview a design by name. You can also request a custom palette or a targeted change such as “Make only the Booking card dark blue with white text.” Available changes depend on editing permissions and plan.
+
 ## Review and apply
 
 1. Describe the change.

@@ -7,14 +7,13 @@ import { themePresets } from "@/lib/theme-presets";
 import { buildCardPresetTheme, buildPagePresetTheme } from "./theme-save-state";
 
 describe("ThemeCustomizer preset saves", () => {
-  it("keeps the theme headings concise and moves page-theme guidance into a tooltip", () => {
+  it("keeps preset headings concise without repeated instructions", () => {
     const source = readFileSync(new URL("./ThemeCustomizer.tsx", import.meta.url), "utf8");
-    const tooltipSource = readFileSync(new URL("./ui/tooltip.tsx", import.meta.url), "utf8");
 
     expect(source).toContain('tr("Page background", "Sfondo pagina")');
     expect(source).toContain('tr("Card background & colors", "Sfondo e colori delle card")');
-    expect(source).toContain("<TooltipContent");
-    expect(tooltipSource).toContain("<TooltipPrimitive.Portal>");
+    expect(source).not.toContain("Background, type and profile colors");
+    expect(source).not.toContain("Use one palette for all cards or alternate colors.");
     expect(source).not.toContain("Page typeface");
     expect(source).not.toContain("Applied to profile, cards, labels and calls to action.");
     expect(source).not.toContain("6 Mono + 6 Multi");

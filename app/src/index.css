@@ -11,6 +11,7 @@
 @import './components/account-activity.css';
 @import './components/theme-fine-tuning.css';
 @import './components/theme-preset-picker.css';
+@import './components/theme-sample.css';
 @config '../tailwind.config.ts';
 
 html:has(.orbitpage-admin) {

@@ -4,6 +4,12 @@ The bundled Express `/api` serves the dashboard and accepts personal API tokens 
 
 Keep scripts aligned with the installed release. The managed-service API and n8n node use different credentials and endpoints.
 
+## Template library
+
+The dashboard uses `GET /api/theme/templates` with `theme:write` permission. It returns the connection state, a list of designs and a nullable `next` cursor. Pass that cursor as `after` to fetch another page. The instance administrator can send `{"enabled":true}` or `{"enabled":false}` to `PUT /api/theme/templates/settings` with a browser session and `users:manage`. The library is read-only. See [Theme and media](../dashboard/sections/theme-and-media.md#choose-and-preview-a-style).
+
+The public feed at `https://orbitpage.com/en-US/templates/json` has a numeric `version` (1), `templates`, `next` and `libraries`. Each template includes a complete `theme`. The `pages` and `cards` arrays in `libraries` describe the bundled presets. Local presets remain usable offline.
+
 ## Authentication
 
 | Client | Credential |

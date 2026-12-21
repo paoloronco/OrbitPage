@@ -543,6 +543,40 @@ test('keeps Menu actions and mobile preview usable on phones', async ({ page }) 
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
 });
 
+test('connects the read-only template library only on request and keeps the selected draft', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openAuthenticatedAdmin(page);
+  await page.getByRole('button', { name: 'Open navigation' }).click();
+  await page.getByRole('button', { name: 'Theme', exact: true }).click();
+  await page.getByRole('tab', { name: 'Templates', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Connect library' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /publish template|share my theme/i })).toHaveCount(0);
+  const { DEFAULT_ORBITPAGE_THEME } = await import('../packages/page-schema/src/theme');
+  let connected = false;
+  await page.route('**/api/theme/templates**', async route => {
+    const request = route.request();
+    if (request.method() === 'PUT') {
+      connected = request.postDataJSON().enabled;
+      await route.fulfill({ json: { enabled: connected } });
+      return;
+    }
+    const theme = { ...DEFAULT_ORBITPAGE_THEME, cardRadius: 35 };
+    await route.fulfill({ json: { enabled: connected, next: null, templates: connected
+      ? [{ id: 'sunrise', name: 'Sunrise', author: '@artist', theme }] : [] } });
+  });
+  await page.getByRole('button', { name: 'Connect library' }).click();
+  const tile = page.getByRole('button', { name: /Sunrise/ });
+  await tile.click();
+  await expect(tile).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByText(/previewing unsaved theme changes/)).toBeVisible();
+  await expect(page.locator('.admin-theme-customizer')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+  await page.getByRole('button', { name: 'Disconnect', exact: true }).click();
+  await expect(tile).toHaveCount(0);
+  await expect(page.getByText(/previewing unsaved theme changes/)).toBeVisible();
+  expect(connected).toBe(false);
+});
+
 test('keeps the real theme preview available without crowding tablet and mobile layouts', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 1024, height: 768 });
   await openAuthenticatedAdmin(page);
@@ -585,7 +619,7 @@ test('keeps the real theme preview available without crowding tablet and mobile 
   expect(horizontalOverflow).toBeLessThanOrEqual(1);
 
   const grid = page.locator('.theme-style-grid');
-  await expect(grid.locator('article')).toHaveCount(6);
+  await expect(grid.locator('article')).toHaveCount(8);
   expect(await grid.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
   const firstTheme = page.locator('.admin-theme-preset-card').nth(0);
   const secondTheme = page.locator('.admin-theme-preset-card').nth(1);
@@ -674,7 +708,7 @@ test('keeps the dense editors compact and organized by task', async ({ page }) =
   const compactThemePreview = page.locator('.theme-style-sample').first();
   // Theme is a lazy chunk; wait for mounting separately from the geometry assertion.
   await compactThemePreview.waitFor({ state: 'visible', timeout: 15_000 });
-  await expect(compactThemePreview).toHaveCSS('height', '76px');
+  await expect(compactThemePreview).toHaveCSS('aspect-ratio', '1.45 / 1');
   await expect(page.locator('.admin-theme-preview-disclosure')).toHaveAttribute('open', '');
   await expect(page.locator('.admin-theme-live-preview')).toBeVisible();
   const themeHardware = page.locator('.admin-theme-live-preview .admin-preview-device__hardware');

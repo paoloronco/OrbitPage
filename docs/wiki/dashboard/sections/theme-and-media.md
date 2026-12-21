@@ -17,6 +17,8 @@ Use a page preset as the starting point, then refine only what the page needs. T
 
 ## Choose and preview a style
 
+To browse complete designs, open **Templates**. An administrator can select **Connect library** to let this installation read the public [template catalog](https://orbitpage.com/en-US/templates/json) from orbitpage.com. The connection is off by default. The editor and AI assistant can request public designs while connected. The catalog receives only a pagination cursor when needed. It receives no page content, account credentials or AI prompts. Choose **Disconnect** to stop future requests. Imported designs stay editable locally. Self-hosted installations cannot publish templates.
+
 Open **Page themes** to choose a background, typeface and profile colors. Open **Card styles** to use one palette across cards or alternate colors.
 
 Choose **Show all** to expand a preset grid. Select a style and drag the comparison handle to check the draft against the saved design. On a phone, expand **Draft preview** to see your changes.

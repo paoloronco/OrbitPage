@@ -1,6 +1,7 @@
 import { getEditorIntegration } from "@/lib/editor-integration";
 import { createPortal } from "react-dom";
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
+import { ThemeLibrary } from "./ThemeLibrary";
 import { ThemePresetPicker } from "./ThemePresetPicker";
 import { Button } from "@/components/ui/button";
 import { ThemeFineTuning, type FineTuningProfile, type LinkStylePatch } from "./ThemeFineTuning";
@@ -8,7 +9,6 @@ import type { LinkData } from "./LinkCard";
 import type { ProfileAppearance } from "@/lib/profile-appearance";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 import { OrbitLoader } from "@/components/ui/orbit-loader";
 import {
@@ -18,7 +18,6 @@ import {
   Sliders,
   ChevronRight,
   Eye,
-  Info,
   Layers3,
   LockKeyhole,
   Palette,
@@ -40,6 +39,7 @@ import { rebaseDraft, draftsEqual } from './editor-draft-state';
 import { useEditorSaveParticipant, type RegisterEditorSave } from './site-editor-save-state';
 
 interface ThemeCustomizerProps {
+  library?: { canManage: boolean };
   theme: ThemeConfig;
   profile: FineTuningProfile;
   links: LinkData[];
@@ -141,6 +141,7 @@ export const ThemeCustomizer = ({
   maxUploadBytes,
   maxVideoUploadBytes,
   managePlanHref = "/dashboard/billing",
+  library,
   selectedScope,
   onScopeChange,
   headerAction,
@@ -150,7 +151,7 @@ export const ThemeCustomizer = ({
   const ThemeCatalog = getEditorIntegration()?.themeCatalog;
   const [localScope, setLocalScope] = useState<PresetScope>(ThemeCatalog ? "templates" : "page");
   const scope = selectedScope ?? localScope;
-  const presetScope = (ThemeCatalog && scope === "cards") || (!ThemeCatalog && scope === "templates") ? "page" : scope;
+  const presetScope = (ThemeCatalog && scope === "cards") || (!ThemeCatalog && !library && scope === "templates") ? "page" : scope;
   const setPresetScope = (scope: PresetScope) => { setLocalScope(scope); onScopeChange?.(scope); };
   const [pendingTheme, setPendingTheme] = useState<EditableTheme>(theme);
   const selectedPresetId = findMatchingPagePreset(pendingTheme);
@@ -357,8 +358,8 @@ export const ThemeCustomizer = ({
       <Tabs value={presetScope} onValueChange={value => setPresetScope(value as PresetScope)}>
         <div className="theme-workspace-header">
         <TabsList className="theme-workspace-tabs" aria-label={tr("Theme sections", "Sezioni del tema")}>
+          {(ThemeCatalog || library) && <TabsTrigger value="templates" disabled={saveState === "saving"}><LayoutTemplate size={18} />{tr("Templates", "Template")}</TabsTrigger>}
           {ThemeCatalog ? <>
-            <TabsTrigger value="templates" disabled={saveState === "saving"}><LayoutTemplate size={18} />{tr("Templates", "Template")}</TabsTrigger>
             <TabsTrigger value="page" disabled={saveState === "saving"}><Layers3 size={18} />{tr("Page & cards", "Pagina e card")}</TabsTrigger>
           </> : <>
             <TabsTrigger value="page" disabled={saveState === "saving"}><Palette size={16} />{tr("Page themes", "Temi pagina")}</TabsTrigger>
@@ -390,24 +391,12 @@ export const ThemeCustomizer = ({
         {presetScope === "templates" && ThemeCatalog ? (
           <ThemeCatalog theme={pendingTheme} accessLevel={accessLevel} managePlanHref={managePlanHref}
             onPreview={selection => previewTheme({ ...structuredClone(selection), content: pendingTheme.content })} />
+        ) : presetScope === "templates" && library ? (
+          <ThemeLibrary canManage={library.canManage} onPreview={selection => previewTheme({ ...selection, content: pendingTheme.content })} />
         ) : <div className="theme-preset-groups">
           {presetScope === "page" && <ThemePresetPicker
             title={tr("Page background", "Sfondo pagina")}
-            description={<>{premiumThemesEnabled ? tr("Background, type and profile colors.", "Scegli lo sfondo, i caratteri e i colori del profilo.") :
-              tr("Essential page themes update the page background and card palette together.", "I temi pagina essenziali aggiornano insieme lo sfondo della pagina e la palette delle card.")}
-              {premiumThemesEnabled && <TooltipProvider delayDuration={150}>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <button type="button" className="theme-preset-info" aria-label={tr("How page themes work", "Come funzionano i temi pagina")}>
-                      <Info size={16} />
-                    </button>
-                  </TooltipTrigger>
-                  <TooltipContent align="start" className="max-w-72 px-3 py-2 text-xs leading-5" side="bottom">
-                    {tr("You can combine a page theme with any card style.", "Puoi abbinare un tema pagina a qualsiasi stile delle card.")}
-                  </TooltipContent>
-                </Tooltip>
-              </TooltipProvider>}
-            </>}
+            description={!premiumThemesEnabled && tr("Essential page themes update the page background and card palette together.", "I temi pagina essenziali aggiornano insieme lo sfondo della pagina e la palette delle card.")}
             presets={availableThemePresets} selected={selectedPresetId} onApply={applyPreset}>
             {!premiumThemesEnabled && <div className="admin-inline-plan-lock mt-5">
               <LockKeyhole className="h-4 w-4" />
@@ -417,7 +406,6 @@ export const ThemeCustomizer = ({
           </ThemePresetPicker>}
           {(ThemeCatalog || presetScope === "cards") && premiumThemesEnabled && <ThemePresetPicker
             title={tr("Card background & colors", "Sfondo e colori delle card")}
-            description={tr("Use one palette for all cards or alternate colors.", "Usa la stessa palette per tutte le card o alterna più colori.")}
             presets={cardThemePresets} selected={selectedCardPresetId} onApply={applyCardPreset} />}
         </div>}
         {showEmbeddedPreview && livePreviewPanel}

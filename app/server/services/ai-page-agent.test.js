@@ -9,6 +9,7 @@ import {
   planAiPageChanges,
   resolveOpenAiResponsesUrl,
 } from './ai-page-agent.js';
+import { DEFAULT_ORBITPAGE_THEME } from '../../packages/page-schema/src/theme.ts';
 import { dbGet } from '../database.js';
 
 vi.mock('../database.js', () => ({
@@ -199,6 +200,34 @@ describe('self-hosted AI page agent', () => {
     expect(context.page.blocks.find((block) => block.id === 'about').content).toBe('Public page copy');
     expect(JSON.stringify(context)).not.toContain('private-widget-configuration');
     expect(JSON.stringify(context)).not.toContain('private.example');
+  });
+
+  it('suggests a real catalog design and prepares a customized local draft without replacing page content', async () => {
+    vi.stubEnv('OPENAI_API_KEY', 'unit-test-key');
+    vi.mocked(dbGet).mockImplementation(async query => query.includes('theme_library') ? { value: '1' } : null);
+    const item = { id: 'sunrise', name: 'Sunrise', author: '@artist', theme: DEFAULT_ORBITPAGE_THEME };
+    const template = operation({ kind: 'theme.template', field: null, value: 'sunrise' });
+    const permissions = ['theme:write', 'links:write'];
+    const local = { ...page, theme: { ...page.theme, content: { profileName: 'Local' } } };
+    expect(() => applyAiPageOperations({ page: local, permissions, operations: [template] })).toThrow(/available marketplace/);
+    const input = { username: 'admin', permissions, page: local, revision: 1, rawRequest: { message: 'Suggest a theme', history: [] } };
+    let plan = { intent: 'answer', answer: 'Sunrise', summary: '', operations: [] };
+    const request = vi.fn(async (url, options) => {
+      if (String(url).startsWith('https://orbitpage.com/')) return Response.json({ version: 1, templates: [item], next: null });
+      expect(options.body).toContain('themeTemplates');
+      expect(options.body).toContain('Sunrise');
+      return Response.json({ status: 'completed', output: [{ type: 'message', content: [{ type: 'output_text', text: JSON.stringify(plan) }] }] });
+    });
+    vi.stubGlobal('fetch', request);
+    expect(await planAiPageChanges(input)).toMatchObject({ proposal: null, reply: 'Sunrise' });
+    plan = { intent: 'propose_changes', answer: 'Preview', summary: 'Style', operations: [
+      template, operation({ kind: 'theme.set', field: 'cardRadius', value: '20' }),
+      operation({ kind: 'block.update', targetId: 'booking', field: 'backgroundColor', value: '#123456' }),
+    ] };
+    const result = await planAiPageChanges({ ...input, rawRequest: { message: 'Apply Sunrise and adjust booking', history: [] } });
+    expect(result.proposal.changes.theme).toMatchObject({ cardRadius: 20, content: { profileName: 'Local' } });
+    expect(result.proposal.changes.links[0].backgroundColor).toBe('#123456');
+    expect(page.links[0].backgroundColor).toBe('#ff0000');
   });
 
   it('uses the Responses API with strict structured output and store disabled', async () => {

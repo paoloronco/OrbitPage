@@ -1,7 +1,7 @@
 {
   "name": "orbitpage",
   "private": true,
-  "version": "4.22.11",
+  "version": "4.22.12",
   "type": "module",
   "scripts": {
     "dev": "vite",
