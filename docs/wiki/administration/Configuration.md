@@ -126,8 +126,8 @@ Defaults below are the application's fallback values. The source `.env.example` 
 | `ORBITPAGE_ALLOWED_ORIGINS` | Unset | Adds trusted browser origins, separated by commas. Leave unset for same-origin use. |
 | `FRONTEND_URL` | Unset | Optional separate frontend origin for development CORS/CSP. |
 | `ORBITPAGE_API_RATE_LIMIT_MAX` | `300` | Maximum API requests per IP every 15 minutes, capped at 10000. Authentication uses stricter limits. |
-| `ENABLE_HTTPS` | Disabled | Enables the optional self-signed HTTPS listener. |
-| `SSL_PORT` | `8443` | Port used by the optional HTTPS listener. |
+| `OSS_HTTPS_ENABLED` | Disabled | Enables the optional self-signed HTTPS listener. Takes precedence over the former `ENABLE_HTTPS` setting. |
+| `OSS_HTTPS_PORT` | `8443` | Port used by the optional HTTPS listener. Takes precedence over the former `SSL_PORT` setting. |
 
 <a id="ai-smtp-and-recovery-secrets"></a>
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.22.13 — 2026-12-21
+
+The optional self-signed HTTPS listener now uses `OSS_HTTPS_ENABLED` and `OSS_HTTPS_PORT`. Existing installations can keep using `ENABLE_HTTPS` and `SSL_PORT`.
+
 ## 4.22.12 — 2026-12-21
 
 Theme uses compact, responsive previews for page and card presets. Administrators can connect the read-only public template library in **Theme > Templates**. The AI assistant can suggest available designs and prepare a customized draft. The library is off by default.

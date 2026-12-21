@@ -346,7 +346,7 @@ Point your HTTPS reverse proxy at OrbitPage's HTTP address, such as `http://127.
 
 For a proxy on the same host, you can restrict HTTP to [loopback](#lan-and-loopback). In Proxmox, a proxy inside the LXC can use `127.0.0.1`; a proxy on the PVE host uses the guest's LAN address.
 
-`ENABLE_HTTPS=true` enables a self-signed listener and is usually unnecessary behind the proxy. See [Configuration](./Configuration.md#public-url-and-networking) for proxy variables and subdirectory hosting.
+`OSS_HTTPS_ENABLED=true` enables a self-signed listener and is usually unnecessary behind the proxy. See [Configuration](./Configuration.md#public-url-and-networking) for proxy variables and subdirectory hosting.
 
 ---
 

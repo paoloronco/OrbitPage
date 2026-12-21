@@ -1,3 +1,4 @@
+import { httpsListenerSettings } from './services/https-listener-settings.js';
 import { sessionSecret } from './services/session-secret.js';
 import { createShopRouter, createShopWebhookRouter, createShopPublicRouter } from "./routes/shop.js";
 import { ThemeSchema } from './schemas/theme.schema.js';
@@ -177,8 +178,7 @@ function safeJsonParse(jsonString, defaultValue = {}) {
 const app = express();
 const PORT = process.env.PORT || 3001;
 const HOST = process.env.HOST || '127.0.0.1';
-const ENABLE_HTTPS = String(process.env.ENABLE_HTTPS || '').toLowerCase() === 'true' || process.env.ENABLE_HTTPS === '1';
-const SSL_PORT = Number.parseInt(process.env.SSL_PORT || '', 10) || 8443;
+const httpsListener = httpsListenerSettings();
 const PUBLIC_SITE_URL = String(process.env.PUBLIC_SITE_URL || process.env.SITE_URL || '').trim();
 const PUBLIC_SITE_NAME = String(process.env.PUBLIC_SITE_NAME || 'OrbitPage').trim() || 'OrbitPage';
 const ABOUT_PAGE_TITLE = 'OrbitPage | Self-hosted Public Page Manager';
@@ -5381,7 +5381,7 @@ app.listen(PORT, HOST, async () => {
   console.log('- Force reset: 2 requests/hour per IP');
   console.log('Trust proxy:', app.get('trust proxy') ? 'Enabled' : 'Disabled');
 
-  if (ENABLE_HTTPS) {
+  if (httpsListener.enabled) {
     try {
       const mod = await import('selfsigned');
       const selfsigned = mod.default || mod;
@@ -5392,8 +5392,8 @@ app.listen(PORT, HOST, async () => {
       });
 
       const httpsServer = https.createServer({ key: pems.private, cert: pems.cert }, app);
-      httpsServer.listen(SSL_PORT, HOST, () => {
-        console.log(`HTTPS server running on port ${SSL_PORT}`);
+      httpsServer.listen(httpsListener.port, HOST, () => {
+        console.log(`HTTPS server running on port ${httpsListener.port}`);
         console.log('HTTPS: Enabled (self-signed certificate)');
       });
       httpsServer.on('error', (err) => {
