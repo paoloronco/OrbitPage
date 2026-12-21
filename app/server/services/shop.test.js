@@ -44,7 +44,7 @@ vi.mock('nodemailer', () => ({ default: { createTransport: () => ({ verify: asyn
 
 const dataDir = mkdtempSync(join(tmpdir(), 'orbitpage-shop-'));
 process.env.DATA_DIR = dataDir;
-process.env.JWT_SECRET = 'shop-fixture-stable-secret-with-at-least-thirty-two-characters';
+process.env.OSS_JWT_SECRET = 'shop-fixture-stable-secret-with-at-least-thirty-two-characters';
 delete process.env.SHOP_STRIPE_SECRET_KEY;
 delete process.env.SHOP_STRIPE_WEBHOOK_SECRET;
 let db, shop, lifecycle, app, auth, adminToken;
@@ -152,7 +152,7 @@ describe('Shop SQLite integration with signed webhooks and simulated provider re
     expect(info).toEqual({ published: false, stripe: { connected: false, ready: false, livemode: null },
       email: { mode: 'custom', configured: false, verifiedAt: null }, calendar: { configured: false, webhookVerified: false } });
     expect(provider.messages).toHaveLength(messages); expect(provider.creates).toHaveLength(payments);
-    expect(JSON.stringify(info)).not.toContain(process.env.JWT_SECRET);
+    expect(JSON.stringify(info)).not.toContain(process.env.OSS_JWT_SECRET);
   });
   it('requires an administrator and never returns encrypted or clear credentials', async () => {
     expect((await request(app).get('/api/shop')).status).toBe(401);

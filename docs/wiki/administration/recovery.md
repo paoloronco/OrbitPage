@@ -134,7 +134,7 @@ Users with root or Docker-daemon access can inspect container environment variab
 
 5. [Remove or rotate `RESET_TOKEN`](#remove-it-after-recovery), recreate the container, and verify that the old recovery window is closed.
 
-Do not rotate `JWT_SECRET` as part of this procedure. Changing `JWT_SECRET` invalidates all signed sessions and can make encrypted TOTP or dashboard-saved provider secrets unreadable.
+Do not rotate `OSS_JWT_SECRET` as part of this procedure. Changing `OSS_JWT_SECRET` invalidates all signed sessions and can make encrypted TOTP or dashboard-saved provider secrets unreadable.
 
 ## Remove it after recovery
 

@@ -29,7 +29,7 @@ Browser sessions use encrypted, session-scoped `sessionStorage` when Web Crypto 
 
 Enable TOTP under **Account → Security**. Enrollment and later changes require the current password; recovery-code replacement and disabling TOTP also require an authenticator or recovery code.
 
-TOTP secrets are encrypted with AES-256-GCM using a key derived from `JWT_SECRET`. Enrollment displays ten single-use recovery codes once; only salted scrypt hashes are stored. The sign-in challenge expires after five minutes and cannot access application APIs.
+TOTP secrets are encrypted with AES-256-GCM using a key derived from `OSS_JWT_SECRET`. Enrollment displays ten single-use recovery codes once; only salted scrypt hashes are stored. The sign-in challenge expires after five minutes and cannot access application APIs.
 
 Keep the instance secret and recovery codes private and backed up. See [Account and team](../dashboard/sections/account-and-team.md) for normal changes, or [Administrator recovery](./recovery.md) after a lockout.
 

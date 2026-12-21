@@ -18,7 +18,7 @@ In the backend terminal, generate one development secret and reuse it while work
 
 ```bash
 cd OrbitPage/app
-export JWT_SECRET="$(node -p "require('crypto').randomBytes(32).toString('hex')")"
+export OSS_JWT_SECRET="$(node -p "require('crypto').randomBytes(32).toString('hex')")"
 export DATA_DIR="$PWD/.orbitpage-data"
 NODE_ENV=development npm run server:dev
 ```

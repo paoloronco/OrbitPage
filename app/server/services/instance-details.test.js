@@ -41,7 +41,7 @@ describe('instance details', () => {
   });
 
   it('rejects unknown names and malformed values', async () => {
-    await expect(details.saveEnvironmentChanges({ JWT_SECRET: 'replacement' })).rejects.toThrow('Invalid');
+    await expect(details.saveEnvironmentChanges({ OSS_JWT_SECRET: 'replacement' })).rejects.toThrow('Invalid');
     await expect(details.saveEnvironmentChanges({ PUBLIC_SITE_URL: 'javascript:alert(1)' })).rejects.toThrow('Invalid');
     await expect(details.saveEnvironmentChanges({ SEO_INDEXING: 'sometimes' })).rejects.toThrow('Invalid');
     await expect(details.saveEnvironmentChanges({ PUBLIC_SITE_NAME: 'bad\nvalue' })).rejects.toThrow('Invalid');

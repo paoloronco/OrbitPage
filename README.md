@@ -335,7 +335,7 @@ Common runtime settings:
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | <code>DATA_DIR</code> | <code>app/server</code> from source; <code>/app/data</code> in Docker | Database, uploads, and saved instance settings |
-| <code>JWT_SECRET</code> | Generated and saved in Docker; required from source | Stable session and encryption secret; explicit values must be at least 32 characters |
+| <code>OSS_JWT_SECRET</code> | Generated and saved in Docker; required from source | Stable session and encryption secret; explicit values must be at least 32 characters |
 | <code>NODE_ENV</code> | Unset from source; <code>production</code> in Docker | Use <code>production</code> for deployed source installations |
 | <code>PORT</code> | <code>3001</code> from source; <code>8080</code> in Docker | HTTP port |
 | <code>HOST</code> | <code>127.0.0.1</code> from source; <code>0.0.0.0</code> in Docker | Listener address |
@@ -349,8 +349,8 @@ Common runtime settings:
 | <code>MEDIA_CLEANUP_GRACE_HOURS</code> | <code>24</code> | Minimum age of an unused upload before cleanup |
 | <code>TZ</code> | <code>UTC</code> | Fallback timezone for scheduled content |
 | <code>OPENAI_API_KEY</code> | Unset | Optional AI key; a key saved in AI Assistant takes precedence |
-| <code>ORBITPAGE_SECRET_ENCRYPTION_KEY</code> | <code>JWT_SECRET</code> | Optional separate stable secret of at least 32 characters for the saved AI key |
-| <code>NEWSLETTER_SECRET_KEY</code> | <code>JWT_SECRET</code> | Optional separate stable secret of at least 32 characters for SMTP encryption and newsletter links |
+| <code>ORBITPAGE_SECRET_ENCRYPTION_KEY</code> | <code>OSS_JWT_SECRET</code> | Optional separate stable secret of at least 32 characters for the saved AI key |
+| <code>NEWSLETTER_SECRET_KEY</code> | <code>OSS_JWT_SECRET</code> | Optional separate stable secret of at least 32 characters for SMTP encryption and newsletter links |
 | <code>ORBITPAGE_TRUST_PROXY</code> | Disabled | Trusted proxy IPs or CIDRs; see the configuration reference before enabling |
 | <code>BASE_PATH</code> | Empty | Mount path when serving under a subdirectory |
 

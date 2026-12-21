@@ -12,7 +12,7 @@ vi.mock('nodemailer', () => ({ default: { createTransport: (options) => { smtp.o
 
 const dataDir = mkdtempSync(join(tmpdir(), 'orbitpage-newsletter-'));
 process.env.DATA_DIR = dataDir;
-process.env.JWT_SECRET = 'newsletter-test-secret-with-at-least-thirty-two-characters';
+process.env.OSS_JWT_SECRET = 'newsletter-test-secret-with-at-least-thirty-two-characters';
 
 let db;
 let newsletter;

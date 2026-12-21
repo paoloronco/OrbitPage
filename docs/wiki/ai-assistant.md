@@ -9,7 +9,7 @@ Use **AI Assistant** or **Edit with AI** to propose profile, content, theme chan
 | **Open Source** | Save an OpenAI API key in **AI Assistant**, or set `OPENAI_API_KEY` on the server. A dashboard-saved key takes precedence until removed. Usage charges belong to the API-key owner. |
 | **SaaS** | The managed service supplies the provider configuration; you do not need to enter an OpenAI API key. Requests use the workspace's AI allowance shown in **Plan**. |
 
-In OSS, the dashboard key is encrypted in SQLite, never returned to the browser, and excluded from JSON exports. Keep `JWT_SECRET` stable, or set a separate stable `ORBITPAGE_SECRET_ENCRYPTION_KEY` of at least 32 characters.
+In OSS, the dashboard key is encrypted in SQLite, never returned to the browser, and excluded from JSON exports. Keep `OSS_JWT_SECRET` stable, or set a separate stable `ORBITPAGE_SECRET_ENCRYPTION_KEY` of at least 32 characters.
 
 For self-hosted model selection, `OPENAI_PAGE_AGENT_MODEL` supplies the default when no selection is saved; see [Configuration](./administration/Configuration.md#variables).
 

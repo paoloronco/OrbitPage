@@ -7,7 +7,7 @@ vi.mock('node:fs/promises', () => ({ default: { readFile: mocks.read, access: mo
 
 beforeEach(() => {
   vi.resetModules(); vi.clearAllMocks();
-  vi.stubEnv('JWT_SECRET', 'fictional-health-secret-with-at-least-thirty-two-characters');
+  vi.stubEnv('OSS_JWT_SECRET', 'fictional-health-secret-with-at-least-thirty-two-characters');
   vi.stubGlobal('fetch', mocks.fetch);
   mocks.get.mockResolvedValue({ quick_check: 'ok' }); mocks.writable.mockResolvedValue(true); mocks.access.mockResolvedValue();
   mocks.read.mockImplementation(async file => file.endsWith('index.html') ? '<script src="./assets/app.js"></script>' : JSON.stringify(file.endsWith('package-lock.json')
@@ -26,14 +26,14 @@ describe('instance health', () => {
     expect(result.audit).toMatchObject({ status: 'ok', counts: { critical: 0, high: 0, moderate: 0, low: 0 } });
     expect(mocks.get).toHaveBeenCalledWith('PRAGMA quick_check(1)');
     expect(JSON.parse(mocks.fetch.mock.calls[0][1].body)).toEqual({ express: ['4.22.3'] });
-    expect(JSON.stringify(result)).not.toContain(process.env.JWT_SECRET);
+    expect(JSON.stringify(result)).not.toContain(process.env.OSS_JWT_SECRET);
     expect(JSON.stringify(result)).not.toContain('/fixture-data');
     expect(result.checks.find(check => check.id === 'permissions').status).toBe(process.platform === 'win32' ? 'unavailable' : 'ok');
   });
   it('reports failures and unavailable checks without claiming the instance is healthy', async () => {
     mocks.get.mockResolvedValue({ quick_check: 'corrupt' }); mocks.writable.mockResolvedValue(false); mocks.access.mockRejectedValue(new Error('Missing build'));
     mocks.fetch.mockRejectedValue(new Error('Registry offline'));
-    vi.stubEnv('JWT_SECRET', 'change-me');
+    vi.stubEnv('OSS_JWT_SECRET', 'change-me');
     const { instanceHealth } = await import('./instance-health.js');
     const result = await instanceHealth({ secure: false, securityHeaders: false });
     expect(Object.fromEntries(result.checks.map(check => [check.id, check.status]))).toMatchObject({ database: 'error', data: 'error', build: 'unavailable', https: 'warning', sessionSecret: 'warning', securityHeaders: 'error', vulnerabilities: 'unavailable' });

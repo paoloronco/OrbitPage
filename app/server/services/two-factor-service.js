@@ -1,3 +1,4 @@
+import { sessionSecret } from './session-secret.js';
 import { createCipheriv, createDecipheriv, createHash, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 import * as OTPAuth from 'otpauth';
 import { dbGet, dbRun } from '../database.js';
@@ -6,8 +7,8 @@ const ISSUER = 'OrbitPage';
 const RECOVERY_CODE_COUNT = 10;
 
 function encryptionKey() {
-  const secret = process.env.JWT_SECRET;
-  if (!secret || secret.length < 32) throw new Error('Set a stable JWT_SECRET of at least 32 characters before enabling two-factor authentication.');
+  const secret = sessionSecret();
+  if (!secret || secret.length < 32) throw new Error('Set a stable OSS_JWT_SECRET of at least 32 characters before enabling two-factor authentication.');
   return createHash('sha256').update('orbitpage-totp\0').update(secret).digest();
 }
 

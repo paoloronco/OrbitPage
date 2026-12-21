@@ -1,3 +1,4 @@
+import { sessionSecret } from './session-secret.js';
 import {
   createCipheriv,
   createDecipheriv,
@@ -207,7 +208,7 @@ export class AiPageAgentError extends Error {
 }
 
 function encryptionSecret() {
-  const secret = String(process.env.ORBITPAGE_SECRET_ENCRYPTION_KEY || process.env.JWT_SECRET || '');
+  const secret = String(process.env.ORBITPAGE_SECRET_ENCRYPTION_KEY || sessionSecret() || '');
   return secret.length >= 32 ? secret : null;
 }
 
@@ -217,7 +218,7 @@ function encryptionKey() {
     throw new AiPageAgentError(
       503,
       'AI_ENCRYPTION_NOT_CONFIGURED',
-      'Set JWT_SECRET or ORBITPAGE_SECRET_ENCRYPTION_KEY to a stable value of at least 32 characters before saving an API key.',
+      'Set OSS_JWT_SECRET or ORBITPAGE_SECRET_ENCRYPTION_KEY to a stable value of at least 32 characters before saving an API key.',
     );
   }
   return createHash('sha256').update('orbitpage-openai-key\0').update(secret).digest();

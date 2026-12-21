@@ -3,7 +3,7 @@
 Check status, logs, and the health endpoint for your installation before changing settings. Installation and update commands are in [Deployment](./Deployment.md).
 
 > [!IMPORTANT]
-> Keep the existing data and secrets. Do not delete the database, remove volumes, or regenerate `JWT_SECRET` to fix a startup problem. Use [Maintenance](./maintenance.md) for backup and restore procedures.
+> Keep the existing data and secrets. Do not delete the database, remove volumes, or regenerate `OSS_JWT_SECRET` to fix a startup problem. Use [Maintenance](./maintenance.md) for backup and restore procedures.
 
 | Installation | Start here |
 | --- | --- |
@@ -36,7 +36,7 @@ docker inspect orbitpage --format '{{json .State}}'
 docker logs --tail 200 orbitpage
 ```
 
-Check that the data mount is writable and has free space. An explicit `JWT_SECRET` must have at least 32 characters and must not be a placeholder. Without one, Docker generates and saves it in `DATA_DIR/.jwt-secret` (`/app/data/.jwt-secret` by default).
+Check that the data mount is writable and has free space. An explicit `OSS_JWT_SECRET` must have at least 32 characters and must not be a placeholder. Without one, Docker generates and saves it in `DATA_DIR/.jwt-secret` (`/app/data/.jwt-secret` by default).
 
 A port conflict can prevent Docker from starting the container before application logs exist. See [Networking](#networking-and-https).
 
@@ -181,7 +181,7 @@ If deployment succeeds but OrbitPage is empty, inspect the attached volume befor
 
 See [Run from source](./from-source.md) for the built application and [Development](../development/Development.md#run-with-live-reload) for Vite with a separate backend.
 
-### Backend rejects `JWT_SECRET`
+### Backend rejects `OSS_JWT_SECRET`
 
 Source installations do not use the Docker entrypoint. Set a stable random secret in `app/.env` as described in the source guide. It must have at least 32 characters; placeholder values are rejected.
 
@@ -245,7 +245,7 @@ See [Publishing and QR](../dashboard/sections/publishing.md) and [SEO and indexi
 
 ### Login stops working after restart
 
-Check whether the data mount or `JWT_SECRET` changed. A changed secret invalidates sessions and can make TOTP, AI keys, or SMTP credentials unreadable when their encryption uses that secret.
+Check whether the data mount or `OSS_JWT_SECRET` changed. A changed secret invalidates sessions and can make TOTP, AI keys, or SMTP credentials unreadable when their encryption uses that secret.
 
 Restore the original secret from its protected backup, apply it through the original deployment method, and sign in again. For a lost password or authenticator, use [Administrator recovery](./recovery.md).
 

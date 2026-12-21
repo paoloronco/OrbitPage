@@ -7,7 +7,7 @@ const fixture = vi.hoisted(() => {
     const path = await import('node:path');
     const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'orbitpage-account-lifecycle-'));
     process.env.DATA_DIR = directory;
-    process.env.JWT_SECRET = 'isolated-test-only-secret-at-least-32-characters';
+    process.env.OSS_JWT_SECRET = 'isolated-test-only-secret-at-least-32-characters';
     return { directory, fs };
   });
 });

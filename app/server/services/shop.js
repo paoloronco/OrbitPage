@@ -1,3 +1,4 @@
+import { sessionSecret } from './session-secret.js';
 import { createHash, createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import fs from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -57,7 +58,7 @@ export async function saveShopCustomer(record) {
 }
 const saveProduct = record => dbRun('INSERT INTO shop_products (id, data) VALUES (?, ?) ON CONFLICT(id) DO UPDATE SET data = excluded.data', [record.productId, JSON.stringify(record)]);
 export function shopSign(purpose, value, encoding = 'base64url') {
-  const secret = process.env.SHOP_DELIVERY_SECRET || process.env.JWT_SECRET;
+  const secret = process.env.SHOP_DELIVERY_SECRET || sessionSecret();
   if (!secret || secret.length < 32) fail(503, 'SHOP_SECRET_MISSING', 'A stable server secret is required for Shop.');
   return createHmac('sha256', secret).update(`orbitpage-shop\0${purpose}\0${value}`).digest(encoding);
 }

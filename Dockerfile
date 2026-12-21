@@ -1,7 +1,7 @@
 # ---------- STAGE 1: build (frontend + server deps) ----------
 FROM node:22.23.4-alpine AS builder
 
-LABEL org.opencontainers.image.version="4.22.8"
+LABEL org.opencontainers.image.version="4.22.9"
 LABEL org.opencontainers.image.title="OrbitPage"
 LABEL org.opencontainers.image.description="Open-source, self-hosted link-in-bio and public page builder"
 LABEL org.opencontainers.image.source="https://github.com/paoloronco/OrbitPage"
@@ -45,7 +45,7 @@ COPY app/server/routes ./routes
 # ---------- STAGE 2: runtime ----------
 FROM node:22.23.4-alpine
 
-LABEL org.opencontainers.image.version="4.22.8"
+LABEL org.opencontainers.image.version="4.22.9"
 LABEL org.opencontainers.image.title="OrbitPage"
 LABEL org.opencontainers.image.description="Open-source, self-hosted link-in-bio and public page builder"
 LABEL org.opencontainers.image.source="https://github.com/paoloronco/OrbitPage"
@@ -69,7 +69,7 @@ COPY --from=builder /app/source/package-lock.json /app/package-lock.json
 COPY --from=builder /app/source/server /app/server
 COPY --from=builder /app/source/packages /app/packages
 
-# entrypoint (quello che controlla JWT_SECRET)
+# entrypoint (quello che controlla OSS_JWT_SECRET)
 COPY docker-entrypoint.sh /app/server/docker-entrypoint.sh
 RUN chmod +x /app/server/docker-entrypoint.sh
 

@@ -79,7 +79,7 @@ For self-hosted newsletters, use a provider that permits bulk campaigns. Verify 
 Passwords are encrypted and never returned to the browser. A blank password
 does not clear an existing password. Enter the password again when changing
 the SMTP provider or login, then repeat the test.
-In OSS, back up the database and keep `JWT_SECRET` or the configured stable encryption
+In OSS, back up the database and keep `OSS_JWT_SECRET` or the configured stable encryption
 secret. Losing it makes encrypted settings unreadable. Set the correct public
 HTTPS URL for customer, confirmation and unsubscribe links.
 

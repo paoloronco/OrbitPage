@@ -249,7 +249,7 @@ write_configuration() {
       printf 'PORT=8080\n'
       printf 'DATA_DIR=/app/data\n'
       printf 'REQUIRE_SETUP_TOKEN=%s\n' "${REQUIRE_SETUP_TOKEN:-false}"
-      printf 'JWT_SECRET=%s\n' "$jwt_secret"
+      printf 'OSS_JWT_SECRET=%s\n' "$jwt_secret"
       if [[ -n "$PUBLIC_SITE_URL" ]]; then
         printf 'PUBLIC_SITE_URL=%s\n' "$PUBLIC_SITE_URL"
       fi
@@ -258,8 +258,8 @@ write_configuration() {
     mv "$env_tmp" "$APP_ENV_FILE"
   else
     log "Preserving the existing application secret and configuration."
-    existing_secret="$(awk -F= '$1 == "JWT_SECRET" { print substr($0, 12); exit }' "$APP_ENV_FILE")"
-    [[ -n "$existing_secret" ]] || die "The existing configuration has no JWT_SECRET. Restore it from backup before continuing."
+    existing_secret="$(awk -F= '($1 == "OSS_JWT_SECRET" || $1 == "JWT_SECRET") && length($0) > length($1) + 1 { print substr($0, length($1) + 2); exit }' "$APP_ENV_FILE")"
+    [[ -n "$existing_secret" ]] || die "The existing configuration has no OSS_JWT_SECRET. Restore it from backup before continuing."
     chmod 0600 "$APP_ENV_FILE"
     if [[ -n "$PUBLIC_SITE_URL" ]]; then
       env_tmp="$(mktemp "${CONFIG_DIR}/orbitpage.env.XXXXXX")"

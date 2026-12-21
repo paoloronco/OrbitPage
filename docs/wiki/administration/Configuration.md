@@ -44,12 +44,20 @@ Keep environment files containing secrets private and out of Git.
 
 Shop's optional server settings are `SHOP_STRIPE_SECRET_KEY`,
 `SHOP_STRIPE_WEBHOOK_SECRET` and `SHOP_DELIVERY_SECRET` (defaults to stable
-`JWT_SECRET`). Prefer its encrypted dashboard configuration; environment Stripe
+`OSS_JWT_SECRET`). Prefer its encrypted dashboard configuration; environment Stripe
 overrides are read-only there. Set canonical `PUBLIC_SITE_URL` before publishing.
 See [Shop](../dashboard/sections/shop.md#connect-stripe) for verification,
 webhook events, SMTP and storage.
 
-See [Run from source](./from-source.md) for the complete installation procedure, including the required source `JWT_SECRET`.
+See [Run from source](./from-source.md) for the complete installation procedure, including the required source `OSS_JWT_SECRET`.
+
+### Upgrading an existing signing key
+
+`OSS_JWT_SECRET` takes precedence over the previous `JWT_SECRET` name. For an
+existing installation, rename the variable without changing its value. This
+preserves sessions, two-factor credentials, saved API keys, SMTP passwords and
+signed links. Installations that use Docker's generated `DATA_DIR/.jwt-secret`
+should keep the same volume and leave both variables unset.
 
 ### How `.env` is loaded
 
@@ -94,7 +102,7 @@ Defaults below are the application's fallback values. The source `.env.example` 
 | `PORT` | `3001` from source; `8080` in Docker | HTTP listener port. |
 | `HOST` | `127.0.0.1` from source; `0.0.0.0` in Docker | Address used by the HTTP and optional HTTPS listeners. |
 | `DATA_DIR` | `app/server` from source; `/app/data` in Docker | Persistent directory containing SQLite data, uploads, and instance settings. Relative paths resolve from the server's working directory. |
-| `JWT_SECRET` | Generated and persisted by the Docker entrypoint | Main signing secret. Required from source outside development/test; at least 32 characters, with placeholders rejected. |
+| `OSS_JWT_SECRET` | Generated and persisted by the Docker entrypoint | Main signing secret. Required from source outside development/test; at least 32 characters, with placeholders rejected. |
 | `REQUIRE_SETUP_TOKEN` | `false` | Requires the host-generated `.setup-token` during initial administrator setup. See [Deployment](./Deployment.md#optional-setup-token). |
 | `UPLOAD_STORAGE_QUOTA_MB` | `1024` | Maximum total storage for uploads, in MB. Excess uploads return `413`. |
 | `VIDEO_UPLOAD_LIMIT_MB` | `100` | Maximum size of an individual MP4, WebM, or GIF upload, in MB. |
@@ -129,11 +137,11 @@ Defaults below are the application's fallback values. The source `.env.example` 
 | --- | --- | --- |
 | `OPENAI_API_KEY` | Unset | Optional OpenAI key. A key saved in AI Assistant takes precedence. |
 | `OPENAI_PAGE_AGENT_MODEL` | `gpt-5.6-terra` | Default page-agent model. Supported: `gpt-5.6-terra`, `gpt-5.6-sol`, `gpt-5.6-luna`. |
-| `ORBITPAGE_SECRET_ENCRYPTION_KEY` | `JWT_SECRET` | Stable secret of at least 32 characters for an AI key saved in AI Assistant. |
-| `NEWSLETTER_SECRET_KEY` | `JWT_SECRET` | Stable secret of at least 32 characters for SMTP encryption and newsletter links. |
+| `ORBITPAGE_SECRET_ENCRYPTION_KEY` | `OSS_JWT_SECRET` | Stable secret of at least 32 characters for an AI key saved in AI Assistant. |
+| `NEWSLETTER_SECRET_KEY` | `OSS_JWT_SECRET` | Stable secret of at least 32 characters for SMTP encryption and newsletter links. |
 | `SHOP_STRIPE_SECRET_KEY` | Unset | Optional server-owned Stripe key. Makes the corresponding Shop credential read-only in the dashboard. |
 | `SHOP_STRIPE_WEBHOOK_SECRET` | Unset | Optional Stripe webhook signing secret for the same account and mode. Verify it in [Shop](../dashboard/sections/shop.md#connect-stripe). |
-| `SHOP_DELIVERY_SECRET` | `JWT_SECRET` | Stable signing secret for Shop customer and delivery links. Preserve it with backups. |
+| `SHOP_DELIVERY_SECRET` | `OSS_JWT_SECRET` | Stable signing secret for Shop customer and delivery links. Preserve it with backups. |
 | `RESET_TOKEN` | Unset | Temporary administrator recovery token; at least 32 random characters. Also authorizes destructive resets. Set only during [recovery](./recovery.md). |
 
 ### Frontend build settings

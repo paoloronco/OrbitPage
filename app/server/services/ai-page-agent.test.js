@@ -59,7 +59,7 @@ const page = {
 
 describe('self-hosted AI page agent', () => {
   beforeEach(() => {
-    vi.stubEnv('JWT_SECRET', 'test-secret-that-is-longer-than-thirty-two-characters');
+    vi.stubEnv('OSS_JWT_SECRET', 'test-secret-that-is-longer-than-thirty-two-characters');
     vi.mocked(dbGet).mockResolvedValue(null);
   });
 

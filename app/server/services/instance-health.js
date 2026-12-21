@@ -1,3 +1,4 @@
+import { sessionSecret } from './session-secret.js';
 import fs from 'node:fs/promises';
 import { constants } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -117,7 +118,7 @@ export async function instanceHealth({ secure, securityHeaders }) {
       { id: 'runtime', status: supportedNode(process.version) ? 'ok' : 'warning' },
       ...checks,
       { id: 'https', status: secure ? 'ok' : 'warning' },
-      { id: 'sessionSecret', status: isStrongJwtSecret(process.env.JWT_SECRET) ? 'ok' : 'warning' },
+      { id: 'sessionSecret', status: isStrongJwtSecret(sessionSecret()) ? 'ok' : 'warning' },
       { id: 'securityHeaders', status: securityHeaders ? 'ok' : 'error' },
       { id: 'vulnerabilities', status: audit.status },
     ],

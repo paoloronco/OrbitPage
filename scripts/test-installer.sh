@@ -149,22 +149,22 @@ grep -Fxq 'REQUIRE_SETUP_TOKEN=false' "${CONFIG_DIR}/orbitpage.env" || fail 'fre
 [[ "$(stat -c '%a' "${CONFIG_DIR}/orbitpage.env")" == "600" ]] || fail "secret file permissions are not 0600"
 [[ "$(stat -c '%a' "$DATA_DIR")" == "700" ]] || fail "persistent data directory permissions are not 0700"
 [[ "$(stat -c '%a' "$BACKUP_DIR")" == "700" ]] || fail "backup directory permissions are not 0700"
-grep -Eq '^JWT_SECRET=[a-f0-9]{64}$' "${CONFIG_DIR}/orbitpage.env" || fail "JWT secret is missing or invalid"
+grep -Eq '^OSS_JWT_SECRET=[a-f0-9]{64}$' "${CONFIG_DIR}/orbitpage.env" || fail "JWT secret is missing or invalid"
 grep -Fq 'PUBLIC_SITE_URL=https://links.example.test' "${CONFIG_DIR}/orbitpage.env" || fail "public URL was not stored"
 grep -Fq 'no-new-privileges:true' "${INSTALL_DIR}/compose.yaml" || fail "container hardening is missing"
-! grep -Fq 'JWT_SECRET=' "${INSTALL_DIR}/compose.yaml" || fail "secret leaked into Compose definition"
+! grep -Fq 'OSS_JWT_SECRET=' "${INSTALL_DIR}/compose.yaml" || fail "secret leaked into Compose definition"
 if [[ -x /usr/bin/docker ]] && /usr/bin/docker compose version >/dev/null 2>&1; then
   /usr/bin/docker compose --project-directory "$INSTALL_DIR" --file "${INSTALL_DIR}/compose.yaml" config --quiet
 fi
 
-secret_before="$(grep '^JWT_SECRET=' "${CONFIG_DIR}/orbitpage.env")"
+secret_before="$(grep '^OSS_JWT_SECRET=' "${CONFIG_DIR}/orbitpage.env")"
 PATH="${FAKE_BIN}:${PATH}" bash "${REPO_ROOT}/install.sh" --require-setup-token > "$TEST_DIR/result"
 grep -Fxq 'REQUIRE_SETUP_TOKEN=true' "${CONFIG_DIR}/orbitpage.env" || fail 'setup token flag was not persisted'
 grep -Fq '.setup-token' "$TEST_DIR/result" || fail 'protected setup has no token instructions'
 PATH="${FAKE_BIN}:${PATH}" \
 ORBITPAGE_PUBLIC_SITE_URL=https://updated.example.test \
 bash "${REPO_ROOT}/install.sh"
-secret_after="$(grep '^JWT_SECRET=' "${CONFIG_DIR}/orbitpage.env")"
+secret_after="$(grep '^OSS_JWT_SECRET=' "${CONFIG_DIR}/orbitpage.env")"
 [[ "$secret_before" == "$secret_after" ]] || fail "idempotent install replaced the JWT secret"
 grep -Fxq 'REQUIRE_SETUP_TOKEN=true' "${CONFIG_DIR}/orbitpage.env" || fail 'reinstall disabled explicit setup protection'
 PATH="${FAKE_BIN}:${PATH}" ORBITPAGE_REQUIRE_SETUP_TOKEN=false bash "${REPO_ROOT}/install.sh" > "$TEST_DIR/result"
@@ -176,7 +176,7 @@ PATH="${FAKE_BIN}:${PATH}" ORBITPAGE_BIND_ADDRESS=127.0.0.1 bash "${REPO_ROOT}/i
 grep -Fxq 'ORBITPAGE_BIND_ADDRESS=127.0.0.1' "${INSTALL_DIR}/.env" || fail 'explicit loopback bind was not saved'
 PATH="${FAKE_BIN}:${PATH}" bash "${REPO_ROOT}/install.sh" > "$TEST_DIR/result"
 grep -Fxq 'ORBITPAGE_BIND_ADDRESS=127.0.0.1' "${INSTALL_DIR}/.env" || fail 'reinstall replaced the saved loopback bind'
-[[ "$secret_before" == "$(grep '^JWT_SECRET=' "${CONFIG_DIR}/orbitpage.env")" ]] || fail 'changing the bind address replaced the secret'
+[[ "$secret_before" == "$(grep '^OSS_JWT_SECRET=' "${CONFIG_DIR}/orbitpage.env")" ]] || fail 'changing the bind address replaced the secret'
 
 expect_failure 'manual data migration' ORBITPAGE_DATA_DIR=/var/lib/orbitpage-moved
 expect_failure 'not supported' ORBITPAGE_CONTAINER_NAME=orbitpage-moved
@@ -184,18 +184,24 @@ expect_failure 'not managed by this installer' ORBITPAGE_TEST_PROJECT=other-proj
 mv "${INSTALL_DIR}/.env" "$TEST_DIR/settings.saved"
 expect_failure 'incomplete installer configuration'
 mv "$TEST_DIR/settings.saved" "${INSTALL_DIR}/.env"
-[[ "$secret_before" == "$(grep '^JWT_SECRET=' "${CONFIG_DIR}/orbitpage.env")" ]] || fail 'incomplete configuration recovery changed the secret'
+[[ "$secret_before" == "$(grep '^OSS_JWT_SECRET=' "${CONFIG_DIR}/orbitpage.env")" ]] || fail 'incomplete configuration recovery changed the secret'
 for health in unhealthy exited dead starting; do
   expect_failure 'did not become healthy' ORBITPAGE_TEST_HEALTH="$health"
 done
 expect_failure 'command failed' ORBITPAGE_TEST_PULL_FAIL=1
-[[ "$secret_before" == "$(grep '^JWT_SECRET=' "${CONFIG_DIR}/orbitpage.env")" ]] || fail 'failed repair changed the secret'
+[[ "$secret_before" == "$(grep '^OSS_JWT_SECRET=' "${CONFIG_DIR}/orbitpage.env")" ]] || fail 'failed repair changed the secret'
 
 compose_before="$(sha256sum "${INSTALL_DIR}/compose.yaml")"
 PATH="${FAKE_BIN}:${PATH}" "$CLI_PATH" web-updates orbitpage-existing
 grep -Fq -- '--enable-web-updates orbitpage-existing' "$TEST_DIR/web-updates-command" || fail "web updates did not attach to the requested container"
 [[ "$compose_before" == "$(sha256sum "${INSTALL_DIR}/compose.yaml")" ]] || fail "web update activation rewrote the Compose definition"
-[[ "$secret_before" == "$(grep '^JWT_SECRET=' "${CONFIG_DIR}/orbitpage.env")" ]] || fail "web update activation replaced the JWT secret"
+[[ "$secret_before" == "$(grep '^OSS_JWT_SECRET=' "${CONFIG_DIR}/orbitpage.env")" ]] || fail "web update activation replaced the JWT secret"
+
+# Reinstall over the environment written by releases before 4.22.9.
+sed -i 's/^OSS_JWT_SECRET=/JWT_SECRET=/' "${CONFIG_DIR}/orbitpage.env"
+PATH="${FAKE_BIN}:${PATH}" bash "${REPO_ROOT}/install.sh" > "$TEST_DIR/result"
+[[ "${secret_before#OSS_}" == "$(grep '^JWT_SECRET=' "${CONFIG_DIR}/orbitpage.env")" ]] || fail "legacy secret was replaced"
+! grep -q '^OSS_JWT_SECRET=' "${CONFIG_DIR}/orbitpage.env" || fail "duplicate secret was created"
 
 config_output="$(PATH="${FAKE_BIN}:${PATH}" "$CLI_PATH" config)"
 grep -Fq '127.0.0.1:18080' <<< "$config_output" || fail "management command did not load persisted network settings"

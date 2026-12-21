@@ -144,7 +144,7 @@ Stripe settings refresh when opened, when returning to the tab and every 30 seco
 ## Storage, backup and updates
 
 - Persist all of `DATA_DIR`, including `orbitpage.db`, `shop-files`, uploads and hidden configuration/secret files.
-- Preserve `JWT_SECRET`, encryption secrets and any `SHOP_DELIVERY_SECRET`. Customer/delivery signing defaults to `JWT_SECRET`; changing it invalidates links. The Stripe webhook secret is separate.
+- Preserve `OSS_JWT_SECRET`, encryption secrets and any `SHOP_DELIVERY_SECRET`. Customer/delivery signing defaults to `OSS_JWT_SECRET`; changing it invalidates links. The Stripe webhook secret is separate.
 - **Backup → Shop** includes commerce records, encrypted settings and private files, independently of the public-image ZIP. Protect the export.
 - Restoring Shop replaces that commerce section and its file store; retain original secrets. Backups without Shop leave it unchanged. Page version history does not include commerce; full reset removes it.
 - Updates add Shop tables without replacing existing content. Rollback requires the old runtime and matching backup. Large catalogs may need an infrastructure backup.

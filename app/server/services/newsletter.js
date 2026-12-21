@@ -1,3 +1,4 @@
+import { sessionSecret } from './session-secret.js';
 import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
 import nodemailer from 'nodemailer';
 import { z } from 'zod';
@@ -66,7 +67,7 @@ export class NewsletterError extends Error {
 }
 
 function secretKey() {
-  const secret = process.env.NEWSLETTER_SECRET_KEY || process.env.JWT_SECRET;
+  const secret = process.env.NEWSLETTER_SECRET_KEY || sessionSecret();
   if (!secret || secret.length < 32) throw new NewsletterError(503, 'NEWSLETTER_SECRET_MISSING', 'A stable server secret is required for newsletters.');
   return createHash('sha256').update('orbitpage-newsletter-v1\0').update(secret).digest();
 }

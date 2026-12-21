@@ -161,7 +161,7 @@ npm --prefix server ci
 
 There are two lockfiles because the browser/build toolchain and backend install separately. `npm run install:server` is the convenience command using `npm install` in `server/`; use `npm --prefix server ci` when reproducing its checked-in lockfile exactly.
 
-For live development, configure a stable `JWT_SECRET`, an isolated `DATA_DIR`, `NODE_ENV=development` and backend port `3001`. The [development workflow](../docs/wiki/development/Development.md#run-with-live-reload) provides shell commands. Then run these in separate terminals from `app/`, with the backend variables already set:
+For live development, configure a stable `OSS_JWT_SECRET`, an isolated `DATA_DIR`, `NODE_ENV=development` and backend port `3001`. The [development workflow](../docs/wiki/development/Development.md#run-with-live-reload) provides shell commands. Then run these in separate terminals from `app/`, with the backend variables already set:
 
 ```bash
 # Terminal 1: Express with Node's watch mode
@@ -212,7 +212,7 @@ Backend environment variables are read during startup. Vite loads frontend envir
 | Setting | Role |
 | --- | --- |
 | `DATA_DIR` | Persistent SQLite and files. Defaults to `app/server/` from source and `/app/data` in the Docker image. Relative source paths resolve from the server process's working directory. |
-| `JWT_SECRET` | Stable session-signing secret and default basis for encrypted settings. Required outside development/test; use at least 32 random characters and retain it across restarts. |
+| `OSS_JWT_SECRET` | Stable session-signing secret and default basis for encrypted settings. Required outside development/test; use at least 32 random characters and retain it across restarts. |
 | `HOST`, `PORT` | HTTP listener. Source defaults are `127.0.0.1:3001`; the example production `.env` selects port `8080`; Docker defaults to `0.0.0.0:8080`. |
 | `PUBLIC_SITE_URL`, `BASE_PATH` | Canonical external URL and optional mount prefix, used by public routing and generated links. |
 | Optional provider settings | AI, SMTP and owner Stripe configuration. Follow the feature guides; keys and private credentials stay server-side. |

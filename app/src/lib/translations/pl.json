@@ -972,7 +972,7 @@
   "Hide key": "Hide key",
   "Show key": "Show key",
   "Model": "Model",
-  "Set a stable JWT_SECRET (32+ characters) on the server before saving the key.": "Set a stable JWT_SECRET (32+ characters) on the server before saving the key.",
+  "Set a stable OSS_JWT_SECRET (32+ characters) on the server before saving the key.": "Set a stable OSS_JWT_SECRET (32+ characters) on the server before saving the key.",
   "Saving…": "Saving…",
   "Save configuration": "Save configuration",
   "Remove saved API key": "Remove saved API key",

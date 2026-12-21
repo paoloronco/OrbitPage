@@ -150,7 +150,7 @@ jobs:
           docker run -d --name orbitpage-updater-test \
             -p 3002:8080 \
             -v "$data_dir:/app/data" \
-            -e JWT_SECRET=ci-updater-secret-ci-updater-secret-123456 \
+            -e OSS_JWT_SECRET=ci-updater-secret-ci-updater-secret-123456 \
             orbitpage-ci-smoke
           python3 scripts/test-updater-docker.py
 
@@ -310,7 +310,7 @@ jobs:
           docker run -d --name orbitpage-updater-test \
             -p 3002:8080 \
             -v "$data_dir:/app/data" \
-            -e JWT_SECRET=ci-updater-secret-ci-updater-secret-123456 \
+            -e OSS_JWT_SECRET=ci-updater-secret-ci-updater-secret-123456 \
             "orbitpage-ci:${GITHUB_SHA}-amd64"
           python3 scripts/test-updater-docker.py
 

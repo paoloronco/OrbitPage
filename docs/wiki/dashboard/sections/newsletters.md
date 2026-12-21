@@ -21,7 +21,7 @@ Use [SMTP email setup](../../integrations/smtp.md) to choose a provider that all
 
 The saved password is encrypted. Leave it blank to reuse it only when the host, port and username are unchanged. Private network SMTP destinations are blocked. Configure SPF, DKIM and DMARC with your provider.
 
-Set `PUBLIC_SITE_URL` to the public HTTPS address including the mount path. Keep `JWT_SECRET` stable or set a stable `NEWSLETTER_SECRET_KEY` of at least 32 characters. Losing the key makes saved SMTP credentials unreadable and invalidates signed email links.
+Set `PUBLIC_SITE_URL` to the public HTTPS address including the mount path. Keep `OSS_JWT_SECRET` stable or set a stable `NEWSLETTER_SECRET_KEY` of at least 32 characters. Losing the key makes saved SMTP credentials unreadable and invalidates signed email links.
 
 ## Subscribers
 

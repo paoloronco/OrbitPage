@@ -148,7 +148,7 @@ class UpdatePlanTests(unittest.TestCase):
             'Config': {
                 'Hostname': 'a' * 12,
                 'Image': 'paueron/orbitpage:latest',
-                'Env': ['JWT_SECRET=existing-secret', 'BASE_PATH=/orbitpage'],
+                'Env': ['OSS_JWT_SECRET=existing-secret', 'BASE_PATH=/orbitpage'],
                 'Labels': {'custom': 'kept'},
             },
             'HostConfig': {

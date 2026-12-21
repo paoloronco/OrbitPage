@@ -1,3 +1,4 @@
+import { sessionSecret } from './services/session-secret.js';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { dbAll, dbGet, dbRun } from './database.js';
@@ -16,16 +17,16 @@ export const isStrongJwtSecret = (value) => {
   return secret.length >= 32 && !KNOWN_INSECURE_JWT_SECRETS.has(secret.toLowerCase());
 };
 
-const configuredJwtSecret = process.env.JWT_SECRET;
+const configuredJwtSecret = sessionSecret();
 const allowsEphemeralDevelopmentSecret = process.env.NODE_ENV === 'test' || process.env.NODE_ENV === 'development';
 if (!allowsEphemeralDevelopmentSecret && !isStrongJwtSecret(configuredJwtSecret)) {
-  throw new Error('JWT_SECRET must be at least 32 characters and must not use a known placeholder.');
+  throw new Error('OSS_JWT_SECRET must be at least 32 characters and must not use a known placeholder.');
 }
 
-const JWT_SECRET = isStrongJwtSecret(configuredJwtSecret)
+const OSS_JWT_SECRET = isStrongJwtSecret(configuredJwtSecret)
   ? configuredJwtSecret.trim()
   : randomBytes(32).toString('hex');
-const TWO_FACTOR_JWT_SECRET = `${JWT_SECRET}-two-factor`;
+const TWO_FACTOR_JWT_SECRET = `${OSS_JWT_SECRET}-two-factor`;
 const JWT_ALGORITHM = 'HS256';
 const SALT_ROUNDS = 12;
 export const PERSONAL_API_TOKEN_PREFIX = 'op_pat_';
@@ -131,7 +132,7 @@ export const generateToken = (username, authVersion, sessionId) => {
   if (!sessionId) throw new Error('Account session identity is required.');
   return jwt.sign(
     { username, authVersion, sessionId, timestamp: Date.now() },
-    JWT_SECRET,
+    OSS_JWT_SECRET,
     { algorithm: JWT_ALGORITHM, expiresIn: '12h' }
   );
 };
@@ -216,7 +217,7 @@ export const verifyTwoFactorChallenge = (token) => {
 // Verify JWT token
 export const verifyToken = (token) => {
   try {
-    const decoded = jwt.verify(token, JWT_SECRET, { algorithms: [JWT_ALGORITHM] });
+    const decoded = jwt.verify(token, OSS_JWT_SECRET, { algorithms: [JWT_ALGORITHM] });
     return decoded && typeof decoded === 'object' && decoded.purpose === undefined ? decoded : null;
   } catch (error) {
     console.error('Token verification failed:', error);
@@ -227,7 +228,7 @@ export const verifyToken = (token) => {
 // Verify reset token
 export const verifyResetToken = (token) => {
   try {
-    return jwt.verify(token, JWT_SECRET + '-reset');
+    return jwt.verify(token, OSS_JWT_SECRET + '-reset');
   } catch (error) {
     console.error('Reset token verification failed:', error);
     return null;

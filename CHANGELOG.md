@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.22.9 — 2026-12-21
+
+Use `OSS_JWT_SECRET` for session signing and encryption. Existing installations can keep using `JWT_SECRET` or the persisted Docker secret. When renaming the variable, keep the exact same value.
+
 ## 4.22.8 — 2026-12-21
 
 Theme shows page and card presets in expandable grids with color and typography samples. Preview a style on your own page and compare it with the saved design. Embedded editors can place complete templates in a dedicated tab and group page and card presets together.

@@ -25,7 +25,7 @@ For a reproducible installation, select a reviewed release tag before installing
 
 ## Configure the environment
 
-Create `app/.env` once and generate a private, stable `JWT_SECRET` before the first start. Choose the commands for your shell; do not repeat them on each restart or overwrite an existing environment file.
+Create `app/.env` once and generate a private, stable `OSS_JWT_SECRET` before the first start. Choose the commands for your shell; do not repeat them on each restart or overwrite an existing environment file.
 
 ### Linux, macOS or a POSIX shell
 
@@ -52,7 +52,7 @@ Restrict access to `.env` to the account running the service. Keep the file and 
 
 The example uses `NODE_ENV=production`, `PORT=8080`, `HOST=127.0.0.1` and `PUBLIC_SITE_URL=http://localhost:8080`. Set an absolute `DATA_DIR` outside the source checkout when keeping service data separately. Without it, data defaults to `app/server`; relative data paths resolve from that working directory.
 
-Keep `JWT_SECRET` and any explicit encryption-key overrides stable across restarts, rebuilds and updates. Optional AI, SMTP and payment services can be configured separately; they are not prerequisites for editing an ordinary page. See [Configuration](./Configuration.md) for the full settings catalog.
+Keep `OSS_JWT_SECRET` and any explicit encryption-key overrides stable across restarts, rebuilds and updates. Optional AI, SMTP and payment services can be configured separately; they are not prerequisites for editing an ordinary page. See [Configuration](./Configuration.md) for the full settings catalog.
 
 ## Build and start
 

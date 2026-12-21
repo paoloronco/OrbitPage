@@ -1,9 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 import jwt from 'jsonwebtoken';
+import { sessionSecret } from './services/session-secret.js';
 
 const TEST_JWT_SECRET = vi.hoisted(() => {
   const secret = 'orbitpage-test-jwt-secret-32-characters';
-  process.env.JWT_SECRET = secret;
+  process.env.OSS_JWT_SECRET = secret;
   return secret;
 });
 
@@ -27,6 +28,13 @@ import {
 } from './auth.js';
 
 describe('JWT secret policy', () => {
+  it('uses the original key on upgrade and prefers the canonical name', () => {
+    const legacy = { JWT_SECRET: TEST_JWT_SECRET };
+    expect(sessionSecret(legacy)).toBe(TEST_JWT_SECRET);
+    expect(sessionSecret({ ...legacy, OSS_JWT_SECRET: 'new' })).toBe('new');
+    expect(sessionSecret({})).toBeUndefined();
+  });
+
   it.each(['', 'short', 'change-me', 'change-me-to-a-long-random-string', 'replace-with-a-long-random-secret', 'your-secret-key'])(
     'rejects insecure value %j',
     (value) => expect(isStrongJwtSecret(value)).toBe(false),

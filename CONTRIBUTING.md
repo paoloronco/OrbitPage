@@ -178,7 +178,7 @@ OrbitPage uses SQLite through `app/server/database.js`.
 - Never commit secrets, tokens, private keys, or real production data.
 - Never commit SQLite databases, backups or sidecars, uploaded files, logs, or real user content.
 - Do not expose sensitive values to frontend code.
-- Keep `JWT_SECRET` stable and private in production.
+- Keep `OSS_JWT_SECRET` stable and private in production.
 - Use `RESET_TOKEN` only when recovery endpoints are needed.
 - Report vulnerabilities privately through the process in [SECURITY.md](./SECURITY.md).
 

@@ -1,3 +1,4 @@
+import { sessionSecret } from './services/session-secret.js';
 import { createShopRouter, createShopWebhookRouter, createShopPublicRouter } from "./routes/shop.js";
 import { aiAnalyticsConditions } from '../packages/analytics.js';
 import { resolveMapPreview } from '../packages/map-preview.js';
@@ -2434,7 +2435,7 @@ const getSetupDependencies = async () => {
     fs.existsSync(indexHtmlPath) ? 'Production frontend assets are ready' : 'The frontend build is missing',
   );
 
-  const configuredSecret = String(process.env.JWT_SECRET || '');
+  const configuredSecret = String(sessionSecret() || '');
   const secureSessionConfig = isStrongJwtSecret(configuredSecret);
   const developmentFallback = process.env.NODE_ENV !== 'production' && !configuredSecret;
   addCheck(
@@ -2445,7 +2446,7 @@ const getSetupDependencies = async () => {
       ? 'A persistent JWT secret is configured'
       : developmentFallback
         ? 'Development mode uses an ephemeral session secret'
-        : 'Set JWT_SECRET to a private value of at least 32 characters',
+        : 'Set OSS_JWT_SECRET to a private value of at least 32 characters',
   );
 
   return checks;

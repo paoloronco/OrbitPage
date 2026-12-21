@@ -71,7 +71,7 @@ These are targets, not contractual guarantees.
 - SQLite queries use parameterized statements through server-side helpers.
 - Auth, reset, API, and SPA routes are rate-limited.
 - The Content Security Policy permits `blob:` URLs only for local image and media previews; scripts and workers remain restricted.
-- Docker generates `JWT_SECRET` once under persistent `DATA_DIR`; production Node deployments must set it explicitly.
+- Docker generates `OSS_JWT_SECRET` once under persistent `DATA_DIR`; production Node deployments must set it explicitly.
 - Initial administrator setup is claimed by the first person to complete the browser wizard. Operators can require the owner-only `DATA_DIR/.setup-token` with `REQUIRE_SETUP_TOKEN=true`; full reset rotates the token when enabled.
 - Optional `RESET_TOKEN` enables protected recovery endpoints and should be at least 32 characters.
 - Uploaded files are written under `DATA_DIR/uploads` and served from `/uploads`.
@@ -91,7 +91,7 @@ contain customer data, encrypted settings and private files and must be protecte
 See [Shop operations](./docs/wiki/dashboard/sections/shop.md).
 
 - Linux and Proxmox installers default to `0.0.0.0:8080` for LAN access. Set `ORBITPAGE_BIND_ADDRESS=127.0.0.1` for local-only access; use HTTPS for public access. See [Deployment](./docs/wiki/administration/Deployment.md#lan-and-loopback).
-- Persist and back up `DATA_DIR`; it contains the generated `JWT_SECRET`, SQLite database, and uploads. Keep any explicit secret override stable across restarts.
+- Persist and back up `DATA_DIR`; it contains the generated `OSS_JWT_SECRET`, SQLite database, and uploads. Keep any explicit secret override stable across restarts.
 - Never bake databases, database backups or sidecars, uploads, logs, or environment files into an image or source archive.
 - Keep Docker images, Node.js, npm dependencies, and host packages updated.
 - For deployments that require release integrity, install from a reviewed local source checkout and pin an independently reviewed OCI image digest. The optional `:latest` update path still follows a mutable registry tag and does not verify a signed release attestation.

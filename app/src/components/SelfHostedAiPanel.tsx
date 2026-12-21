@@ -468,8 +468,8 @@ export function SelfHostedAiPanel({ canManageSettings, historyKey = "admin", onA
                   <div className="oss-ai-settings-warning">
                     <AlertCircle aria-hidden="true" />
                     <p>{tr(
-                      "Set a stable JWT_SECRET (32+ characters) on the server before saving the key.",
-                      "Imposta sul server un JWT_SECRET stabile (almeno 32 caratteri) prima di salvare la chiave.",
+                      "Set a stable OSS_JWT_SECRET (32+ characters) on the server before saving the key.",
+                      "Imposta sul server un OSS_JWT_SECRET stabile (almeno 32 caratteri) prima di salvare la chiave.",
                     )}</p>
                   </div>
                 )}

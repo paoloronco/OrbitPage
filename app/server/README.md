@@ -25,7 +25,7 @@ The server is one Express application. Add domain logic to an existing schema or
 orbitpage.db
 uploads/
 shop-files/  # Private purchased files; never mounted as public static files
-.jwt-secret  # Docker only, when JWT_SECRET is generated automatically
+.jwt-secret  # Docker only, when OSS_JWT_SECRET is generated automatically
 .instance-env.json  # Saved dashboard environment overrides
 ```
 
@@ -49,7 +49,7 @@ From this directory, `npm test -- --run` runs only backend tests. Follow [Develo
 - Keep migrations additive and safe for existing installations.
 - Use parameterized queries and the existing validation and permission helpers.
 - Keep authentication, setup, reset, AI, upload, restore, and destructive routes rate-limited and fail-closed.
-- Keep `JWT_SECRET` stable in production. It signs sessions and protects encrypted server-side secrets.
+- Keep `OSS_JWT_SECRET` stable in production. It signs sessions and protects encrypted server-side secrets.
 - The frontend sends the session token in the `Authorization` header. The internal API is not a stable external SDK contract.
 - Uploaded media is public when referenced by the public page; do not store private documents under `uploads/`.
 - Shop HTML uses a fresh CSP script nonce and `private, no-store` responses.
