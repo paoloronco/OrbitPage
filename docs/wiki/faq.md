@@ -42,8 +42,7 @@ See [Shop](./dashboard/sections/shop.md#publish-or-unpublish).
 ## Can OSS send email through OrbitPage?
 
 Self-hosted Shop and Newsletter use your SMTP provider. Configure and test it
-using [SMTP email setup](./integrations/smtp.md). The managed OrbitPage email
-option belongs to SaaS Shop.
+using [SMTP email setup](./integrations/smtp.md). Keep the two configurations separate. See [Newsletters](./dashboard/sections/newsletters.md#delivery-history) for local delivery records and retention.
 
 ## Why is my calendar webhook not verified?
 

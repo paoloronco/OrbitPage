@@ -50,7 +50,7 @@ The logo and slug always open the main public address, including while editing S
 | **Backup** | JSON/image ZIP export, selective restore, version history, and media cleanup | `/dashboard/backup` |
 | **Analytics** | Visit and click reports, QR traffic, and optional GA4 | `/dashboard/analytics` |
 | **Privacy** | Consent banner, policies, and external consent providers | `/dashboard/privacy` |
-| **Newsletter** | SMTP, subscribers, campaigns, schedules, and reports | `/dashboard/newsletter/overview` |
+| **Newsletter** | Sender settings, subscribers, campaigns, schedules and reports | `/dashboard/newsletter/overview` |
 
 Detailed guides: [Publishing](./sections/publishing.md), [Backups](./sections/backups-and-demo-mode.md), [Analytics and privacy](./sections/analytics-and-privacy.md), [Newsletters](./sections/newsletters.md).
 

@@ -10,7 +10,7 @@ your own SMTP separately for Shop and Newsletter.
 | Feature | Open Source | SaaS |
 | --- | --- | --- |
 | Shop | Your SMTP provider | **Use OrbitPage email** or **Use custom SMTP** |
-| Newsletter | Your SMTP provider | Your SMTP provider |
+| Newsletter | Your SMTP provider | OrbitPage Mail on eligible plans or custom SMTP |
 
 Shop and Newsletter settings are separate; credentials are not copied between them. SMTP delivers messages, not a mailbox for reading replies.
 
@@ -67,14 +67,12 @@ Saved custom settings are used immediately. OrbitPage does not silently fall bac
 
 ## Newsletter
 
-1. Open **Newsletter → Settings** and enter a separate SMTP configuration.
+1. Open **Newsletter → Settings** and enter your newsletter provider’s SMTP details.
 2. Complete sender identity, postal/legal details, Privacy and Terms URLs.
-3. Save, then **Verify and send test**; OSS sends to the sender email and the SaaS dashboard sends to your signed-in account.
+3. Select **Save settings**, then **Verify and send test**. Check the sender address for the test message.
 4. Confirm receipt before sending or scheduling a campaign.
 
-Newsletter always requires your SMTP and a successful test. Shop credentials
-are not reused automatically. Marketing consent and unsubscribe handling remain
-required. See [Newsletters](../dashboard/sections/newsletters.md).
+For self-hosted newsletters, use a provider that permits bulk campaigns. Verify its rate limits before scheduling a large send. Shop settings are independent. See [Newsletters](../dashboard/sections/newsletters.md) for signup, consent, delivery history and recovery.
 
 ## Keep settings recoverable
 

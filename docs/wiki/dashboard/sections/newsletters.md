@@ -2,66 +2,75 @@
 
 ![Newsletter campaign editor with a fictional message and its preview](https://github.com/paoloronco/OrbitPage/releases/download/v4.21.74/orbitpage-feature-newsletters-4.21.75.png)
 
-Send newsletters through your own SMTP server. Open **Newsletter** with permission to manage settings, subscribers and campaigns for the selected page.
+Send newsletters through your own SMTP server. Open **Newsletter** for the selected page with permission to manage its sender, subscribers and campaigns.
 
-Read [SMTP email setup](../../integrations/smtp.md) for provider examples, authentication, DNS and troubleshooting. Newsletter requires your own SMTP in both editions. In SaaS it is available on Free with a smaller audience allowance; **Plan** shows audience and sending limits.
+Use [SMTP email setup](../../integrations/smtp.md) to choose a provider that allows marketing email. Shop has separate credentials. Before inviting readers, send a test and try the public signup link with an address you control.
 
 ## Configure SMTP
 
 1. Open **Settings**.
-2. Enter the SMTP host, port, username, and password.
-3. Set sender name/type, authorized sender email, optional reply-to, and footer.
-4. Complete the sender address/legal details and public Privacy Policy and Terms URLs.
-5. Select **Save settings**, then **Verify and send test**. OSS sends the test to the sender email; the SaaS dashboard sends it to your signed-in account. Check inbox and spam. A successful test is required before sending a campaign.
+2. Enter the SMTP host, port, username and password.
+3. Set the sender name and type, an authorized sender email, a monitored reply address and the footer.
+4. Add the sender’s postal address and public links to your Privacy Policy and Terms.
+5. Select **Save settings**, then **Verify and send test**. The test goes to the sender address. Check the inbox and spam folder before sending a campaign.
 
 | Port | Connection |
 | --- | --- |
 | `465` | TLS from connection start |
 | `587`, `2525` | STARTTLS required |
 
-The password is encrypted and is not returned to the browser. Leaving its field blank reuses the saved password only if host, port, and username are unchanged. Private-network SMTP destinations are blocked. Configure SPF, DKIM and DMARC as instructed by your provider.
+The saved password is encrypted. Leave it blank to reuse it only when the host, port and username are unchanged. Private network SMTP destinations are blocked. Configure SPF, DKIM and DMARC with your provider.
 
-| Edition | Public links and credentials |
-| --- | --- |
-| **Open Source** | Set `PUBLIC_SITE_URL` to your public HTTPS URL, including any mount path. Keep `JWT_SECRET` stable, or use a stable `NEWSLETTER_SECRET_KEY` of at least 32 characters. Losing the key makes saved SMTP credentials unreadable and invalidates email links. |
-| **SaaS** | OrbitPage manages the public address and encryption for the workspace. Check the generated signup and email links after changing the page address or domain. |
+Set `PUBLIC_SITE_URL` to the public HTTPS address including the mount path. Keep `JWT_SECRET` stable or set a stable `NEWSLETTER_SECRET_KEY` of at least 32 characters. Losing the key makes saved SMTP credentials unreadable and invalidates signed email links.
 
 ## Subscribers
 
-Copy the signup link from the workspace. Visitors consent to receive email and confirm their address through a link valid for 48 hours. Optional open/click measurement has a separate, unchecked consent; it is not required to receive the newsletter. Imported subscribers do not have tracking consent by default. Each recipient can change tracking preferences from an email without unsubscribing.
+Share the signup link from **Overview**. A public signup stays pending until the reader follows the confirmation link within 48 hours. Keep a record of how and when each person opted in. A purchase alone does not give permission to send marketing messages.
 
-In **Subscribers**, a user with Newsletter management permission can add an email/name after recording consent and confirmation. Every campaign includes an unsubscribe link. Removing a subscriber requires confirmation.
+Each campaign includes an unsubscribe link. Respect withdrawals across any other lists you maintain. Removing a contact and recording an unsubscribe are different actions.
 
-Search by name or email, combine status, source and email-tracking filters, and select a column heading to sort in either direction. The list starts with the newest additions and shows 10 rows per page; choose 25 or 50 for a larger page. Changing a search, filter or sort returns to the first page. **Clear filters** restores the complete loaded list.
+## Manage subscribers
 
-Both editions currently load up to 100 of the most recently updated subscribers. When the audience is larger, a notice explains that search, filters, sorting and pagination cover only those loaded contacts, not the whole audience. The audience total and plan allowance remain separate from the matching-row count.
+In **Subscribers**, add an email and optional name only after collecting consent and confirming the address. Search by email or name, filter by status, source or tracking choice, and select a column heading to sort. **Clear filters** restores the loaded list.
+
+The dashboard loads the 100 most recently updated contacts. Search, filters and page sizes of 10, 25 or 50 apply to that selection. The total audience can be larger.
 
 ## Campaigns
 
-1. In **Campaigns**, create a draft with its internal name, subject, and inbox preview.
-2. Add the message, optional images/logo, and call-to-action. Check the preview, links, and alternative text.
-3. Save the draft, or use the adjacent **Send now** and **Schedule** buttons. Select **Schedule**, choose a future date and time in the displayed time zone, then select **Confirm schedule**.
-4. Check the campaign status and report. Cancel a schedule before delivery starts if needed.
+1. In **Campaigns**, create a draft with an internal name, subject and inbox preview.
+2. Write the message and add any images, logo or call to action. Check the preview, links and alternative text.
+3. Choose **Save draft**, **Send now** or **Schedule**. For a schedule, check the displayed time zone, choose a future date and time and select **Confirm schedule**.
+4. Open **Overview → Campaign performance** to edit a draft, cancel a scheduled campaign before it starts or inspect the results.
 
-Send and Schedule save the draft before queuing it. Check the timezone shown before scheduling. In OSS, the server checks schedules every 10 seconds and sends to active subscribers in batches of 50, so the instance must stay running. SaaS delivery runs on the managed service within the workspace's sending allowance.
-
-Saved campaigns and their edit, cancel and delete actions are in **Overview → Campaign performance**. **Campaigns** contains the composer and live preview. Settings uses an icon badge for the last connection test; a failed test marks the connection as unavailable.
+Keep the instance running. The scheduler checks for work every 10 seconds and processes up to three batches of 50 active subscribers per pass. These are batch sizes. Actual throughput depends on the SMTP connection, provider limits and server load. If a campaign is still sending, check its progress before creating another copy.
 
 ## Delivery reports
 
-Open a campaign name in **Overview → Campaign performance** to see its subject, inbox preview, saved message and detailed counts. The table shows SMTP acceptances, unique opens and clicks as percentages of accepted messages, and rejections as a percentage of SMTP responses. The detailed report includes unsubscribes. Opens and clicks are measured only for recipients with current tracking consent and may be affected by email-client image blocking, proxies or automated scanners. Tracking consent is optional and separate from newsletter subscription. An SMTP acceptance does not guarantee inbox delivery. Your provider can impose sending limits. Investigate failed delivery in the provider's logs before retrying, so you do not send duplicate messages.
+Open a campaign name in **Overview → Campaign performance** to see its subject, preview and results. An accepted message reached the sending provider. Inbox placement and later bounces depend on the receiving system. Check the sending provider’s logs before retrying a failed campaign.
 
-Only eligible non-active campaigns can be deleted. Deletion removes the campaign/report and cannot retract sent email or reset its usage. Unsubscribed recipients stop receiving campaigns.
+| Metric | How to read it |
+| --- | --- |
+| Accepted and rejected | The provider’s immediate response or a sending error. A later bounce can follow acceptance. |
+| Unique opens and clicks | First recorded event of each kind per recipient and campaign. Rates use accepted messages as the denominator. |
+| Unsubscribed | Readers who used the campaign’s unsubscribe link. |
+
+Tracking is optional and separate from signup. Readers can change their choice from an email without unsubscribing. Without tracking consent, messages use direct links and omit remote images. Image blocking, proxies and automated link checks can affect results. A missing open is inconclusive.
+
+## Delivery history
+
+Campaigns and individual delivery records are stored in the local SQLite database. A delivery can include a recipient address, provider message ID, error and tracking timestamps. There is no automatic 90-day purge. Decide how long you need this information and include backup copies in your retention policy.
+
+Deleting a campaign removes its report and associated delivery records. It cannot recall sent messages. Cancel a pending schedule first and wait for any active send to finish. Deleting a subscriber alone does not erase their previous delivery records.
 
 ## Backups and problems
 
-Dashboard page exports do not include newsletter audiences, campaigns or SMTP credentials. In OSS these records live in `DATA_DIR/orbitpage.db`; use an [infrastructure backup](../../administration/maintenance.md). Newsletter changes are disabled in OSS demo mode. In SaaS, restoring page content does not restore newsletter records.
+Dashboard page exports exclude newsletter audiences, campaigns and SMTP credentials. Back up `DATA_DIR/orbitpage.db` using [Backups and maintenance](../../administration/maintenance.md) and keep the encryption secret separately. Demo mode disables newsletter changes.
 
 | Problem | Check |
 | --- | --- |
-| Connection rejected | Host, supported TLS port, credentials, sender permission, and public DNS |
-| Sending disabled | Complete sender/legal fields, save, and pass the test |
-| Schedule not delivered | Running instance, logs, and provider limits; avoid re-queuing an existing send |
-| Missing opens or poor delivery | Image blocking and the provider's SPF/DKIM/DMARC setup |
+| Connection rejected | Check the host, TLS port, login, sender permissions and public DNS. |
+| Sending disabled | Save the required sender and policy details and complete the connection test. |
+| Scheduled campaign is waiting | Check the running instance, scheduler logs and provider limits. Avoid queuing the same send twice. |
+| Missing opens | Check consent and image blocking before assuming delivery failed. |
 
-Self-hosted administrators can use [Configuration](../../administration/Configuration.md#variables) for public URLs and encryption keys.
+See [Configuration](../../administration/Configuration.md#variables) for public URLs and encryption keys.
