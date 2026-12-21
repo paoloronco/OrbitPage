@@ -1,4 +1,4 @@
-import library from "../../packages/page-schema/src/theme-library.json";
+import library from "../../packages/page-schema/src/theme-library.json" with { type: "json" };
 import {
   defaultBackgroundMedia,
   defaultTheme,

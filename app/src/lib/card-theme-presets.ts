@@ -1,5 +1,5 @@
 import type { ThemeConfig } from "@/lib/theme";
-import library from "../../packages/page-schema/src/theme-library.json";
+import library from "../../packages/page-schema/src/theme-library.json" with { type: "json" };
 
 type CardSurface = ThemeConfig['contentCard'];
 

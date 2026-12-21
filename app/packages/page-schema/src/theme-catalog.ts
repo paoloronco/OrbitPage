@@ -3,7 +3,7 @@ import {
   type OrbitPageTheme
 } from "./theme";
 
-import library from "./theme-library.json";
+import library from "./theme-library.json" with { type: "json" };
 
 export const ORBITPAGE_THEME_LIBRARY = library;
 
