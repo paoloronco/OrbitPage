@@ -94,7 +94,7 @@ test('opens dashboard subsections directly and keeps tabs, history and menu draf
     ['editor/menu/settings', '.menu-preview-workspace'],
     ['editor/menu/content', '.menu-preview-canvas'],
     ['editor/menu/design', '.menu-personalize'],
-    ['theme/page', '.admin-theme-preset-rail'],
+    ['theme/page', '.theme-style-grid'],
     ['theme/card', '.admin-theme-card-preset'],
     ['publish/QR', '#publish-tool-qr'],
     ['publish/Sitemap', '#publish-tool-sitemap'],
@@ -584,9 +584,9 @@ test('keeps the real theme preview available without crowding tablet and mobile 
   horizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(horizontalOverflow).toBeLessThanOrEqual(1);
 
-  const themeRail = page.locator('.admin-theme-preset-rail');
-  const railDimensions = await themeRail.evaluate((element) => ({ clientWidth: element.clientWidth, scrollWidth: element.scrollWidth }));
-  expect(railDimensions.scrollWidth).toBeGreaterThan(railDimensions.clientWidth);
+  const grid = page.locator('.theme-style-grid');
+  await expect(grid.locator('article')).toHaveCount(6);
+  expect(await grid.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
   const firstTheme = page.locator('.admin-theme-preset-card').nth(0);
   const secondTheme = page.locator('.admin-theme-preset-card').nth(1);
   const firstThemeBounds = await firstTheme.boundingBox();
@@ -597,6 +597,9 @@ test('keeps the real theme preview available without crowding tablet and mobile 
   expect(secondThemeBounds!.x).toBeGreaterThan(firstThemeBounds!.x);
   await summary.click();
   await expect(previewBody).toBeHidden();
+  await page.getByRole('button', { name: 'Show all (18)' }).click();
+  await expect(grid.locator('article')).toHaveCount(18);
+  await page.getByRole('button', { name: 'Show less' }).click();
   await expect(page.getByRole('tab', { name: 'Fine tuning', exact: true })).toHaveAttribute('data-state', 'inactive');
   await expect(page.locator('#admin-theme-manual-controls')).toHaveCount(0);
   const compactThemeHeight = await page.evaluate(() => document.documentElement.scrollHeight);
@@ -604,10 +607,17 @@ test('keeps the real theme preview available without crowding tablet and mobile 
 
   for (const width of [1440, 1024, 390]) {
     await page.setViewportSize({ width, height: 900 });
-    if (!await previewBody.isVisible()) await summary.click();
+    // Crossing the disclosure breakpoint updates the open state after the resize.
+    if (width === 1024) {
+      await expect(previewBody).toBeHidden();
+      await summary.click();
+    }
+    await expect(previewBody).toBeVisible();
     await page.getByRole('button', { name: 'Desktop preview', exact: true }).click();
     const monitor = previewBody.locator('.admin-preview-device--desktop');
     await expect(monitor.locator('.admin-preview-device__viewport')).toHaveAttribute('data-preview-viewport-ready', 'true');
+    await monitor.locator('.admin-preview-device__hardware').evaluate(node =>
+      Promise.all(node.getAnimations().map(animation => animation.finished)));
     const hardware = (await monitor.locator('.admin-preview-device__hardware').boundingBox())!;
     const screen = (await monitor.locator('.admin-preview-device__screen').boundingBox())!;
     const stand = (await monitor.locator('.admin-preview-device__stand').boundingBox())!;
@@ -661,10 +671,10 @@ test('keeps the dense editors compact and organized by task', async ({ page }) =
   await expect(page.getByLabel('Location')).toHaveCSS('padding-left', '36px');
 
   await page.getByRole('button', { name: 'Theme', exact: true }).click();
-  const compactThemePreview = page.locator('.admin-theme-mockup--compact').first();
+  const compactThemePreview = page.locator('.theme-style-sample').first();
   // Theme is a lazy chunk; wait for mounting separately from the geometry assertion.
   await compactThemePreview.waitFor({ state: 'visible', timeout: 15_000 });
-  await expect(compactThemePreview).toHaveCSS('height', '112px');
+  await expect(compactThemePreview).toHaveCSS('height', '76px');
   await expect(page.locator('.admin-theme-preview-disclosure')).toHaveAttribute('open', '');
   await expect(page.locator('.admin-theme-live-preview')).toBeVisible();
   const themeHardware = page.locator('.admin-theme-live-preview .admin-preview-device__hardware');

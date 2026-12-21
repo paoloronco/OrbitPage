@@ -1,6 +1,7 @@
 import { getEditorIntegration } from "@/lib/editor-integration";
 import { createPortal } from "react-dom";
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
+import { ThemePresetPicker } from "./ThemePresetPicker";
 import { Button } from "@/components/ui/button";
 import { ThemeFineTuning, type FineTuningProfile, type LinkStylePatch } from "./ThemeFineTuning";
 import type { LinkData } from "./LinkCard";
@@ -13,7 +14,8 @@ import { OrbitLoader } from "@/components/ui/orbit-loader";
 import {
   AlertTriangle,
   CheckCircle,
-  ChevronLeft,
+  LayoutTemplate,
+  Sliders,
   ChevronRight,
   Eye,
   Info,
@@ -64,7 +66,7 @@ interface ThemeCustomizerProps {
   onDialogChange?: (open: boolean) => void;
 }
 
-type PresetScope = "page" | "cards" | "fine-tuning";
+type PresetScope = "templates" | "page" | "cards" | "fine-tuning";
 
 const getPreviewBackground = (theme: ThemeConfig) => (
   theme.backgroundMedia?.type === "color"
@@ -72,7 +74,7 @@ const getPreviewBackground = (theme: ThemeConfig) => (
     : `linear-gradient(${theme.backgroundGradient.direction}, ${theme.backgroundGradient.from}, ${theme.backgroundGradient.to})`
 );
 
-const ThemeMockup = ({ theme, compact = false }: { theme: ThemeConfig; compact?: boolean }) => {
+const ThemeMockup = ({ theme }: { theme: ThemeConfig }) => {
   const { tr } = useAppI18n();
   const boxShadow = getCardShadowCss(theme.cardShadow);
   const cardStyle: CSSProperties = {
@@ -90,15 +92,15 @@ const ThemeMockup = ({ theme, compact = false }: { theme: ThemeConfig; compact?:
 
   return (
     <div
-      className={`admin-theme-mockup relative overflow-hidden ${compact ? "admin-theme-mockup--compact h-44" : "h-72"}`}
+      className="admin-theme-mockup relative h-72 overflow-hidden"
       style={{ background: getPreviewBackground(theme), fontFamily: theme.fontFamily }}
       aria-hidden="true"
     >
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_12%,rgba(255,255,255,0.18),transparent_38%)]" />
-      <div className={`admin-theme-mockup__inner relative mx-auto flex h-full max-w-[15rem] flex-col ${compact ? "px-4 py-4" : "px-5 py-6"}`}>
+      <div className="admin-theme-mockup__inner relative mx-auto flex h-full max-w-[15rem] flex-col px-5 py-6">
         <div className="admin-theme-mockup__profile mb-4 flex flex-col items-center border px-3 py-3 text-center" style={profileStyle}>
           <div
-            className={`${compact ? "h-9 w-9" : "h-12 w-12"} rounded-full border-2 shadow-sm`}
+            className="h-12 w-12 rounded-full border-2 shadow-sm"
             style={{ backgroundColor: theme.profileCard.accent, borderColor: theme.profileCard.border }}
           />
           <div className="mt-2 h-2.5 w-20 rounded-full" style={{ backgroundColor: theme.profileCard.foreground }} />
@@ -115,73 +117,16 @@ const ThemeMockup = ({ theme, compact = false }: { theme: ThemeConfig; compact?:
             <div className="mt-2 h-1.5 w-full rounded-full opacity-70" style={{ backgroundColor: theme.contentCard.muted }} />
             <div className="mt-1.5 h-1.5 w-3/4 rounded-full opacity-70" style={{ backgroundColor: theme.contentCard.muted }} />
           </div>
-          {!compact ? (
-            <div
-              className="flex h-9 items-center justify-center rounded-lg text-[9px] font-bold uppercase tracking-[0.16em]"
-              style={{ background: theme.contentCard.accent, color: theme.contentCard.accentForeground }}
-            >
-              {tr("Call to action", "Invito all’azione")}
-            </div>
-          ) : null}
+          <div
+            className="flex h-9 items-center justify-center rounded-lg text-[9px] font-bold uppercase tracking-[0.16em]"
+            style={{ background: theme.contentCard.accent, color: theme.contentCard.accentForeground }}
+          >
+            {tr("Call to action", "Invito all’azione")}
+          </div>
         </div>
       </div>
     </div>
   );
-};
-
-const PresetCard = ({ preset, active, onApply }: { preset: ThemePreset; active: boolean; onApply: () => void }) => {
-  const { tr } = useAppI18n();
-  return <article data-selected={active} className={`admin-theme-preset-card group overflow-hidden rounded-2xl border bg-white transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-xl ${active ? "border-blue-500 shadow-[0_0_0_3px_rgb(59_130_246_/_0.12)]" : "border-slate-200"}`}>
-    <ThemeMockup theme={preset.theme} compact />
-    <div className="admin-theme-preset-copy space-y-4 p-4">
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <p className="min-h-10 text-base font-bold leading-5 text-slate-950">{preset.name}</p>
-          <p className="mt-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">{preset.mood}</p>
-        </div>
-        <div className="flex shrink-0 -space-x-1">
-          {[preset.theme.background, preset.theme.card, preset.theme.primary].map((color) => (
-            <span key={color} className="h-5 w-5 rounded-full border-2 border-white shadow-sm" style={{ backgroundColor: color }} />
-          ))}
-        </div>
-      </div>
-      <p className="min-h-10 text-sm leading-5 text-slate-600">{preset.description}</p>
-      <Button type="button" aria-pressed={active} variant={active ? "default" : "outline"} className="w-full" onClick={onApply}>
-
-        {active ? tr("Selected", "Selezionato") : tr("Use this theme", "Usa questo tema")}
-      </Button>
-    </div>
-  </article>;
-};
-
-const CardPresetCard = ({ preset, active, onApply }: { preset: CardThemePreset; active: boolean; onApply: () => void }) => {
-  const { tr } = useAppI18n();
-  return <article data-selected={active} className={`admin-theme-card-preset w-[17rem] shrink-0 overflow-hidden rounded-2xl border bg-white transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-xl ${active ? "border-blue-500 shadow-[0_0_0_3px_rgb(59_130_246_/_0.12)]" : "border-slate-200"}`}>
-    <div className="admin-theme-card-preset__preview flex h-44 flex-col gap-2 bg-slate-100 p-4" aria-hidden="true">
-      {(preset.mode === 'multi' ? preset.variants.slice(0, 3) : [preset.card, preset.card]).map((variant, index) => (
-        <div
-          key={`${preset.id}-${index}`}
-          className="flex min-h-0 flex-1 items-center gap-3 rounded-xl border px-3 shadow-sm"
-          style={{ background: `linear-gradient(${variant.direction}, ${variant.background}, ${variant.backgroundSecondary})`, borderColor: variant.border }}
-        >
-          <span className="h-7 w-7 shrink-0 rounded-lg" style={{ background: variant.accent }} />
-          <span className="h-2 flex-1 rounded-full" style={{ background: variant.foreground }} />
-          <span className="h-5 w-8 rounded-md" style={{ background: variant.accent, color: variant.accentForeground }} />
-        </div>
-      ))}
-    </div>
-    <div className="space-y-3 p-4">
-      <div>
-        <p className="font-bold text-slate-950">{preset.name}</p>
-        <p className="mt-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">{preset.mood}</p>
-      </div>
-      <p className="min-h-10 text-sm leading-5 text-slate-600">{preset.description}</p>
-      <Button type="button" aria-pressed={active} variant={active ? "default" : "outline"} className="w-full" onClick={onApply}>
-
-        {active ? tr("Selected", "Selezionato") : tr("Use card style", "Usa stile card")}
-      </Button>
-    </div>
-  </article>;
 };
 
 export const ThemeCustomizer = ({
@@ -203,14 +148,14 @@ export const ThemeCustomizer = ({
 }: ThemeCustomizerProps) => {
   const { tr } = useAppI18n();
   const ThemeCatalog = getEditorIntegration()?.themeCatalog;
-  const [localScope, setLocalScope] = useState<PresetScope>("page");
-  const presetScope = selectedScope ?? localScope;
+  const [localScope, setLocalScope] = useState<PresetScope>(ThemeCatalog ? "templates" : "page");
+  const scope = selectedScope ?? localScope;
+  const presetScope = (ThemeCatalog && scope === "cards") || (!ThemeCatalog && scope === "templates") ? "page" : scope;
   const setPresetScope = (scope: PresetScope) => { setLocalScope(scope); onScopeChange?.(scope); };
   const [pendingTheme, setPendingTheme] = useState<EditableTheme>(theme);
   const selectedPresetId = findMatchingPagePreset(pendingTheme);
   const selectedCardPresetId = findSelectedCardPreset(pendingTheme);
-  const themePresetRailRef = useRef<HTMLDivElement>(null);
-  const cardPresetRailRef = useRef<HTMLDivElement>(null);
+  const [comparing, setComparing] = useState(false);
   const [linkEdits, setLinkEdits] = useState<Record<string, LinkStylePatch>>({});
   const [profileEdits, setProfileEdits] = useState<Partial<ProfileAppearance>>({});
   const [fineDialogOpen, setFineDialogOpen] = useState(false);
@@ -224,7 +169,9 @@ export const ThemeCustomizer = ({
   const [saveError, setSaveError] = useState("");
   const hasDraft = isDirty || linksDirty || profileDirty;
   const [previewDevice, setPreviewDevice] = useState<PreviewDevice>("mobile");
-  const [previewOpen, setPreviewOpen] = useState(() => typeof window === "undefined" || window.matchMedia("(min-width: 1121px)").matches);
+  const [wide, setWide] = useState(() => typeof window === "undefined" || window.matchMedia("(min-width: 1121px)").matches);
+  const [previewOpen, setPreviewOpen] = useState(wide);
+  const compactDevice = ThemeCatalog && !wide && presetScope !== "fine-tuning";
   const [comparisonPosition, setComparisonPosition] = useState(50);
   const advancedCustomizationEnabled = !accessLevel || accessLevel === "advanced";
   const premiumThemesEnabled = !accessLevel || accessLevel === "premium" || accessLevel === "advanced";
@@ -247,8 +194,11 @@ export const ThemeCustomizer = ({
 
   useEffect(() => {
     const wideWorkspace = window.matchMedia("(min-width: 1121px)");
-    const syncPreviewDisclosure = (event: MediaQueryListEvent) => setPreviewOpen(event.matches);
-    setPreviewOpen(wideWorkspace.matches);
+    const syncPreviewDisclosure = () => {
+      setWide(wideWorkspace.matches);
+      setPreviewOpen(wideWorkspace.matches);
+    };
+    syncPreviewDisclosure();
     wideWorkspace.addEventListener("change", syncPreviewDisclosure);
     return () => wideWorkspace.removeEventListener("change", syncPreviewDisclosure);
   }, []);
@@ -256,7 +206,7 @@ export const ThemeCustomizer = ({
   const previewTheme = (nextTheme: EditableTheme) => {
     const changed = themeHasChanges(nextTheme, theme);
     setPendingTheme(nextTheme);
-    setPreviewOpen(true);
+    if (!ThemeCatalog || wide) setPreviewOpen(true);
     setComparisonPosition(50);
     setSaveError("");
     setSaveState("idle");
@@ -332,13 +282,19 @@ export const ThemeCustomizer = ({
   };
   useEditorSaveParticipant(onSaveStateChange, { dirty: hasDraft, busy: saveState === 'saving', save: commitTheme, revert });
 
+  const deviceToggle = <PreviewDeviceToggle value={previewDevice} onChange={setPreviewDevice} />;
   const livePreviewPanel = (
     <aside className="admin-theme-preview-rail">
-      <details className="admin-theme-preview-disclosure" open={previewOpen} onToggle={(event) => setPreviewOpen(event.currentTarget.open)}>
+      <details className="admin-theme-preview-disclosure" open={previewOpen} onToggle={({ currentTarget }) => {
+        setPreviewOpen(currentTarget.open);
+        if (compactDevice && currentTarget.open && currentTarget.getBoundingClientRect().top < 64) {
+          currentTarget.scrollIntoView({ block: "start" });
+        }
+      }}>
         <summary className="admin-theme-preview-summary">
           <span className="admin-theme-preview-summary-identity">
             <span className="admin-theme-preview-summary-icon" aria-hidden="true"><Eye /></span>
-            <strong>{tr("Page preview", "Anteprima pagina")}</strong>
+            <strong>{hasDraft ? tr("Draft preview", "Anteprima bozza") : tr("Page preview", "Anteprima pagina")}</strong>
           </span>
           <span className="admin-theme-preview-summary-action">
             <span className="admin-theme-preview-summary-open">{tr("Hide", "Nascondi")}</span>
@@ -347,8 +303,15 @@ export const ThemeCustomizer = ({
           </span>
         </summary>
         <div className="admin-theme-preview-body">
+          {compactDevice && <div className="theme-compact-device">{deviceToggle}</div>}
           <div className="admin-theme-live-preview">
-            {hasDraft ? (
+            {hasDraft && ThemeCatalog && <div className="theme-draft-tools">
+              <strong>{tr("Unsaved draft", "Bozza non salvata")}</strong>
+              <button type="button" aria-pressed={comparing} onClick={() => setComparing(value => !value)}>
+                {comparing ? tr("Show draft", "Mostra bozza") : tr("Compare", "Confronta")}
+              </button>
+            </div>}
+            {hasDraft && (!ThemeCatalog || comparing) ? (
               <div className="space-y-2" data-theme-comparison="">
                 <div className="flex items-center justify-between gap-3 px-1 text-[11px] font-bold uppercase tracking-[0.12em]">
                   <span className="inline-flex items-center gap-1.5 text-slate-600">
@@ -390,20 +353,25 @@ export const ThemeCustomizer = ({
   );
 
   return (
-    <div className="admin-theme-customizer space-y-6" data-onboarding="theme-customizer">
+    <div className="admin-theme-customizer space-y-6" data-onboarding="theme-customizer" data-catalog={Boolean(ThemeCatalog)}>
       <Tabs value={presetScope} onValueChange={value => setPresetScope(value as PresetScope)}>
         <div className="theme-workspace-header">
         <TabsList className="theme-workspace-tabs" aria-label={tr("Theme sections", "Sezioni del tema")}>
-          <TabsTrigger value="page" disabled={saveState === "saving"}><Palette size={16} />{tr("Page themes", "Temi pagina")}</TabsTrigger>
-          <TabsTrigger value="cards" disabled={!premiumThemesEnabled || saveState === "saving"}><Layers3 size={16} />{tr("Card styles", "Stili card")}</TabsTrigger>
-          <TabsTrigger value="fine-tuning" disabled={saveState === "saving"}><Palette size={16} />{tr("Fine tuning", "Avanzate")}</TabsTrigger>
+          {ThemeCatalog ? <>
+            <TabsTrigger value="templates" disabled={saveState === "saving"}><LayoutTemplate size={18} />{tr("Templates", "Template")}</TabsTrigger>
+            <TabsTrigger value="page" disabled={saveState === "saving"}><Layers3 size={18} />{tr("Page & cards", "Pagina e card")}</TabsTrigger>
+          </> : <>
+            <TabsTrigger value="page" disabled={saveState === "saving"}><Palette size={16} />{tr("Page themes", "Temi pagina")}</TabsTrigger>
+            <TabsTrigger value="cards" disabled={!premiumThemesEnabled || saveState === "saving"}><Layers3 size={16} />{tr("Card styles", "Stili card")}</TabsTrigger>
+          </>}
+          <TabsTrigger value="fine-tuning" disabled={saveState === "saving"}><Sliders size={18} />{tr("Fine tuning", "Avanzate")}</TabsTrigger>
         </TabsList>
-        {showEmbeddedPreview && <div className="admin-theme-preview-context admin-section-actions">
-          <PreviewDeviceToggle value={previewDevice} onChange={setPreviewDevice} />
+        {showEmbeddedPreview && (!compactDevice || headerAction) && <div className="admin-theme-preview-context admin-section-actions">
+          {!compactDevice && deviceToggle}
           {headerAction}
         </div>}
         </div>
-          {(hasDraft || saveState === "saved" || saveState === "error") ? (
+          {((hasDraft && (!ThemeCatalog || presetScope === "fine-tuning")) || (saveState === "saved" && !onSaveStateChange) || saveState === "error") ? (
             <div className={`mb-5 flex items-center gap-2 rounded-xl border px-4 py-3 text-sm ${saveState === "error" ? "border-red-200 bg-red-50 text-red-700" : saveState === "saved" ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-amber-200 bg-amber-50 text-amber-800"}`} role={saveState === "error" ? "alert" : "status"}>
               {saveState === "error" ? <AlertTriangle className="h-4 w-4 shrink-0" /> : saveState === "saved" ? <CheckCircle className="h-4 w-4 shrink-0" /> : <span className="h-2 w-2 shrink-0 rounded-full bg-amber-500" />}
               <span>{saveState === "error" ? saveError || tr("Theme could not be saved.", "Non è stato possibile salvare il tema.") : saveState === "saved" ? tr("Theme saved successfully.", "Tema salvato correttamente.") : tr("You are previewing unsaved theme changes. Save them to publish the updated design.", "Stai visualizzando un’anteprima delle modifiche non salvate al tema. Salvale per pubblicare il nuovo design.")}</span>
@@ -419,74 +387,39 @@ export const ThemeCustomizer = ({
         onSave={saveTheme} saving={saveAllBusy || saveState === "saving"} dirty={hasDraft} error={saveError || (saveAllError ? tr('Changes could not be saved. Try again.', 'Impossibile salvare le modifiche. Riprova.') : '')} onDialogChange={open => { setFineDialogOpen(open); onDialogChange?.(open); }}
         videoUploadsEnabled={videoUploadsEnabled} maxUploadBytes={maxUploadBytes} maxVideoUploadBytes={maxVideoUploadBytes} managePlanHref={managePlanHref}
       /> : <div className="admin-inline-plan-lock"><LockKeyhole size={20} /><span>{tr("Fine tuning is available on Pro.", "La personalizzazione avanzata è disponibile con Pro.")}</span><a href={managePlanHref} target="_top">{tr("View plans", "Vedi i piani")}</a></div> : <div className={showEmbeddedPreview ? "admin-theme-layout" : "admin-theme-layout admin-theme-layout--without-preview"}>
-        <section className="admin-theme-catalog rounded-2xl border border-slate-200 bg-slate-50/80 p-4 sm:p-6">
-          {presetScope === "page" ? (
-            <>
-              <div className="admin-theme-preset-heading mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <h3 className="text-xl font-bold text-slate-950">{tr("Page background", "Sfondo pagina")}</h3>
-                    <TooltipProvider delayDuration={150}>
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <button type="button" className="grid h-7 w-7 place-items-center rounded-full text-slate-500 transition-colors hover:bg-white hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" aria-label={tr("How page themes work", "Come funzionano i temi pagina")}>
-                            <Info className="h-4 w-4" />
-                          </button>
-                        </TooltipTrigger>
-                        <TooltipContent align="start" className="max-w-72 px-3 py-2 text-xs leading-5" side="bottom">
-                          {premiumThemesEnabled
-                            ? tr("Page themes update the background and overall palette. Card backgrounds and colors stay controlled by Card styles.", "I temi pagina aggiornano lo sfondo e la palette generale. Sfondo e colori delle card restano gestiti da Stili card.")
-                            : tr("Essential page themes update the page background and card palette together.", "I temi pagina essenziali aggiornano insieme lo sfondo della pagina e la palette delle card.")}
-                        </TooltipContent>
-                      </Tooltip>
-                    </TooltipProvider>
-                  </div>
-                </div>
-                <div className="admin-theme-preset-heading-actions">
-                  <div className="flex shrink-0 gap-2">
-                    <Button type="button" variant="outline" size="icon" aria-label={tr("Previous page themes", "Temi pagina precedenti")} onClick={() => themePresetRailRef.current?.scrollBy({ left: -280, behavior: "smooth" })}><ChevronLeft className="h-4 w-4" /></Button>
-                    <Button type="button" variant="outline" size="icon" aria-label={tr("Next page themes", "Temi pagina successivi")} onClick={() => themePresetRailRef.current?.scrollBy({ left: 280, behavior: "smooth" })}><ChevronRight className="h-4 w-4" /></Button>
-                  </div>
-                </div>
-              </div>
-              <div ref={themePresetRailRef} className="admin-theme-preset-rail" aria-label={tr("Page theme catalog", "Catalogo temi pagina")}>
-                {availableThemePresets.map((preset) => (
-                  <PresetCard key={preset.id} preset={preset} active={selectedPresetId === preset.id} onApply={() => applyPreset(preset)} />
-                ))}
-              </div>
-              {!premiumThemesEnabled && (
-                <div className="admin-inline-plan-lock mt-5">
-                  <LockKeyhole className="h-4 w-4" />
-                  <span>{tr("Starter adds premium page themes and card styles.", "Starter aggiunge temi pagina premium e stili card.")}</span>
-                  <a href={managePlanHref} target="_top">{tr("View plans", "Vedi i piani")}</a>
-                </div>
-              )}
-              {ThemeCatalog && <ThemeCatalog
-                theme={pendingTheme}
-                accessLevel={accessLevel}
-                managePlanHref={managePlanHref}
-                onPreview={selection => previewTheme({ ...structuredClone(selection), content: pendingTheme.content })}
-              />}
-            </>
-          ) : (
-            <>
-              <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                <div>
-                  <h3 className="text-xl font-bold text-slate-950">{tr("Card background & colors", "Sfondo e colori delle card")}</h3>
-                </div>
-                <div className="flex gap-2">
-                  <Button type="button" variant="outline" size="icon" aria-label={tr("Previous card styles", "Stili card precedenti")} onClick={() => cardPresetRailRef.current?.scrollBy({ left: -300, behavior: "smooth" })}><ChevronLeft className="h-4 w-4" /></Button>
-                  <Button type="button" variant="outline" size="icon" aria-label={tr("Next card styles", "Stili card successivi")} onClick={() => cardPresetRailRef.current?.scrollBy({ left: 300, behavior: "smooth" })}><ChevronRight className="h-4 w-4" /></Button>
-                </div>
-              </div>
-              <div ref={cardPresetRailRef} className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 pt-1 [scrollbar-width:thin]">
-                {cardThemePresets.map((preset) => (
-                  <div key={preset.id} className="snap-start"><CardPresetCard preset={preset} active={selectedCardPresetId === preset.id} onApply={() => applyCardPreset(preset)} /></div>
-                ))}
-              </div>
-            </>
-          )}
-        </section>
+        {presetScope === "templates" && ThemeCatalog ? (
+          <ThemeCatalog theme={pendingTheme} accessLevel={accessLevel} managePlanHref={managePlanHref}
+            onPreview={selection => previewTheme({ ...structuredClone(selection), content: pendingTheme.content })} />
+        ) : <div className="theme-preset-groups">
+          {presetScope === "page" && <ThemePresetPicker
+            title={tr("Page background", "Sfondo pagina")}
+            description={<>{premiumThemesEnabled ? tr("Background, type and profile colors.", "Scegli lo sfondo, i caratteri e i colori del profilo.") :
+              tr("Essential page themes update the page background and card palette together.", "I temi pagina essenziali aggiornano insieme lo sfondo della pagina e la palette delle card.")}
+              {premiumThemesEnabled && <TooltipProvider delayDuration={150}>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <button type="button" className="theme-preset-info" aria-label={tr("How page themes work", "Come funzionano i temi pagina")}>
+                      <Info size={16} />
+                    </button>
+                  </TooltipTrigger>
+                  <TooltipContent align="start" className="max-w-72 px-3 py-2 text-xs leading-5" side="bottom">
+                    {tr("You can combine a page theme with any card style.", "Puoi abbinare un tema pagina a qualsiasi stile delle card.")}
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>}
+            </>}
+            presets={availableThemePresets} selected={selectedPresetId} onApply={applyPreset}>
+            {!premiumThemesEnabled && <div className="admin-inline-plan-lock mt-5">
+              <LockKeyhole className="h-4 w-4" />
+              <span>{tr("Starter adds premium page themes and card styles.", "Starter aggiunge temi pagina premium e stili card.")}</span>
+              <a href={managePlanHref} target="_top">{tr("View plans", "Vedi i piani")}</a>
+            </div>}
+          </ThemePresetPicker>}
+          {(ThemeCatalog || presetScope === "cards") && premiumThemesEnabled && <ThemePresetPicker
+            title={tr("Card background & colors", "Sfondo e colori delle card")}
+            description={tr("Use one palette for all cards or alternate colors.", "Usa la stessa palette per tutte le card o alterna più colori.")}
+            presets={cardThemePresets} selected={selectedCardPresetId} onApply={applyCardPreset} />}
+        </div>}
         {showEmbeddedPreview && livePreviewPanel}
       </div>}</TabsContent>
       </Tabs>

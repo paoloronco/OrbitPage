@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.22.8 — 2026-12-21
+
+Theme shows page and card presets in expandable grids with color and typography samples. Preview a style on your own page and compare it with the saved design. Embedded editors can place complete templates in a dedicated tab and group page and card presets together.
+
 ## 4.22.7 — 2026-12-19
 
 Newsletter campaign performance now appears in a table. Open a campaign to review the saved email and its delivery and engagement metrics. Schedule opens a date and time dialog, and short subscriber lists hide pagination.
