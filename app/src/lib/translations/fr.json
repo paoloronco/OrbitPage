@@ -1,4 +1,5 @@
 {
+  "No OrbitPage limit": "Aucune limite imposée par OrbitPage",
   "SaaS only": "SaaS uniquement",
   "Send from @orbitpage.net without setting up a server.": "Envoyez vos e-mails depuis @orbitpage.net sans configurer de serveur.",
   "OK": "OK",
@@ -1278,7 +1279,6 @@
   "Consented": "Consentement",
   "Disabled": "Désactivé",
   "Clear filters": "Effacer les filtres",
-  "Only the most recently updated subscribers are loaded. Search, filters and sorting apply to this list.": "Seuls les abonnés les plus récemment mis à jour sont chargés. La recherche, les filtres et le tri s'appliquent à cette liste.",
   "Subscriber list": "Liste des abonnés",
   "Newsletter subscribers": "Abonnés à la newsletter",
   "Actions": "Actions",

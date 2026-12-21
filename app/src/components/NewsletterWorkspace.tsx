@@ -11,11 +11,13 @@ export default function NewsletterWorkspace({ user, ...props }: {
   user: NewsletterUser;
 } & Pick<NewsletterWorkspaceProps, "selectedView" | "onViewChange">) {
   const { tr } = useAppI18n();
+  const unlimited = tr("No OrbitPage limit", "Nessun limite di OrbitPage");
   return (
     <NewsletterWorkspaceView
       {...props}
       userKey={user.uid}
       request={newsletterRequest}
+      unlimitedLabels={{ subscribers: unlimited, sends: unlimited }}
       subscriberTranslator={tr}
       deliveryNotice={
         <section className="newsletter-mail-notice wide" aria-label="OrbitPage Mail" aria-disabled="true">

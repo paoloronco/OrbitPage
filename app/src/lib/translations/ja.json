@@ -1,4 +1,5 @@
 {
+  "No OrbitPage limit": "OrbitPage による制限なし",
   "SaaS only": "SaaS 限定",
   "Send from @orbitpage.net without setting up a server.": "サーバーを設定せずに @orbitpage.net から送信できます。",
   "OK": "OK",
@@ -1278,7 +1279,6 @@
   "Consented": "同意しました",
   "Disabled": "無効",
   "Clear filters": "フィルターをクリア",
-  "Only the most recently updated subscribers are loaded. Search, filters and sorting apply to this list.": "最近更新されたサブスクライバのみがロードされます。検索、フィルター、並べ替えはこのリストに適用されます。",
   "Subscriber list": "購読者リスト",
   "Newsletter subscribers": "ニュースレター購読者",
   "Actions": "アクション",

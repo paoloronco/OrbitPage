@@ -474,6 +474,7 @@ export const initializeDatabase = () => {
         db.run(`ALTER TABLE newsletter_subscribers ADD COLUMN ${definition}`, () => {});
       }
       db.run(`CREATE INDEX IF NOT EXISTS idx_newsletter_subscribers_status ON newsletter_subscribers(status, id)`);
+      db.run('CREATE INDEX IF NOT EXISTS idx_newsletter_subscribers_added ON newsletter_subscribers(created_at DESC, email)');
       db.run(`CREATE TABLE IF NOT EXISTS newsletter_campaigns (
         id TEXT PRIMARY KEY, name TEXT NOT NULL, subject TEXT NOT NULL, preheader TEXT NOT NULL,
         content TEXT NOT NULL, status TEXT NOT NULL, scheduled_for TEXT, sent_at TEXT,
@@ -482,6 +483,7 @@ export const initializeDatabase = () => {
         created_at TEXT NOT NULL, updated_at TEXT NOT NULL
       )`);
       db.run(`CREATE INDEX IF NOT EXISTS idx_newsletter_campaigns_due ON newsletter_campaigns(status, next_run_at)`);
+      db.run('CREATE INDEX IF NOT EXISTS idx_newsletter_campaigns_updated ON newsletter_campaigns(updated_at DESC, id)');
       db.run(`CREATE TABLE IF NOT EXISTS newsletter_deliveries (
         id TEXT PRIMARY KEY, campaign_id TEXT NOT NULL, subscriber_id TEXT NOT NULL,
         email TEXT NOT NULL, status TEXT NOT NULL, provider_message_id TEXT, error TEXT,
@@ -491,6 +493,7 @@ export const initializeDatabase = () => {
       )`);
       db.run('ALTER TABLE newsletter_deliveries ADD COLUMN tracking_consent_at TEXT', () => {});
       db.run('ALTER TABLE newsletter_deliveries ADD COLUMN tracking_consent_id TEXT', () => {});
+      db.run('CREATE INDEX IF NOT EXISTS idx_newsletter_deliveries_created ON newsletter_deliveries(created_at)');
       db.run(`CREATE TABLE IF NOT EXISTS personal_api_tokens (
         id TEXT PRIMARY KEY,
         username TEXT NOT NULL,

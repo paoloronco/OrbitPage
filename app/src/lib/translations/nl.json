@@ -1,4 +1,5 @@
 {
+  "No OrbitPage limit": "Geen limiet van OrbitPage",
   "SaaS only": "Alleen SaaS",
   "Send from @orbitpage.net without setting up a server.": "Verstuur vanaf @orbitpage.net zonder een server in te stellen.",
   "OK": "OK",
@@ -1278,7 +1279,6 @@
   "Consented": "Toegestaan",
   "Disabled": "Uitgeschakeld",
   "Clear filters": "Wis filters",
-  "Only the most recently updated subscribers are loaded. Search, filters and sorting apply to this list.": "Alleen de meest recent bijgewerkte abonnees worden geladen. Zoeken, filteren en sorteren zijn van toepassing op deze lijst.",
   "Subscriber list": "Abonneelijst",
   "Newsletter subscribers": "Nieuwsbriefabonnees",
   "Actions": "Acties",

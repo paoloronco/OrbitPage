@@ -1,4 +1,5 @@
 {
+  "No OrbitPage limit": "Без ограничений со стороны OrbitPage",
   "SaaS only": "Только SaaS",
   "Send from @orbitpage.net without setting up a server.": "Отправляйте письма с адреса @orbitpage.net без настройки сервера.",
   "OK": "OK",
@@ -1278,7 +1279,6 @@
   "Consented": "Согласие",
   "Disabled": "Отключено",
   "Clear filters": "Очистить фильтры",
-  "Only the most recently updated subscribers are loaded. Search, filters and sorting apply to this list.": "Загружаются только самые последние обновленные подписчики. К этому списку применяются поиск, фильтры и сортировка.",
   "Subscriber list": "Список подписчиков",
   "Newsletter subscribers": "Подписчики новостной рассылки",
   "Actions": "Действия",

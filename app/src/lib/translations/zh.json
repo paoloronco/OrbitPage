@@ -1,4 +1,5 @@
 {
+  "No OrbitPage limit": "OrbitPage 不设限制",
   "SaaS only": "仅限 SaaS",
   "Send from @orbitpage.net without setting up a server.": "无需配置服务器即可使用 @orbitpage.net 发信。",
   "OK": "OK",
@@ -1278,7 +1279,6 @@
   "Consented": "同意",
   "Disabled": "已禁用",
   "Clear filters": "清除筛选器",
-  "Only the most recently updated subscribers are loaded. Search, filters and sorting apply to this list.": "仅加载最近更新的订阅者。搜索、过滤和排序适用于此列表。",
   "Subscriber list": "订户列表",
   "Newsletter subscribers": "时事通讯订阅者",
   "Actions": "行动",

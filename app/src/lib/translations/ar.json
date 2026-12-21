@@ -1,4 +1,5 @@
 {
+  "No OrbitPage limit": "بلا حدود من OrbitPage",
   "SaaS only": "فقط في SaaS",
   "Send from @orbitpage.net without setting up a server.": "أرسل من ‎@orbitpage.net‎ دون إعداد خادم.",
   "OK": "OK",
@@ -1278,7 +1279,6 @@
   "Consented": "تمت الموافقة عليه",
   "Disabled": "معطل",
   "Clear filters": "مسح عوامل التصفية",
-  "Only the most recently updated subscribers are loaded. Search, filters and sorting apply to this list.": "يتم تحميل المشتركين الذين تم تحديثهم مؤخرًا فقط. ينطبق البحث والتصفية والفرز على هذه القائمة.",
   "Subscriber list": "قائمة المشتركين",
   "Newsletter subscribers": "المشتركين في النشرة الإخبارية",
   "Actions": "الإجراءات",

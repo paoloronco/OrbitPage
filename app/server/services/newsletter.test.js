@@ -159,4 +159,52 @@ describe('self-hosted newsletter', () => {
     await db.dbRun('UPDATE newsletter_subscribers SET consent_at=? WHERE id=?', ['new-subscription', row.id]);
     await expect(newsletter.trackingPreference(token, true)).rejects.toMatchObject({ status: 410 });
   });
+
+  it('paginates the whole archive and sends across batches without plan quotas', async () => {
+    await newsletter.saveSmtpSettings(connection, 'https://example.com');
+    await newsletter.testSmtp(connection.fromEmail);
+    await db.dbRun(`WITH RECURSIVE seq(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM seq WHERE i<1001)
+      INSERT INTO newsletter_subscribers (id, email, status, source, confirmed_at, created_at, updated_at)
+      SELECT printf('large-%04d', i), printf('reader%04d@large.test', i), 'active', 'import',
+        '2025-01-01', '2025-01-01', '2025-01-01' FROM seq`);
+    await db.dbRun(`WITH RECURSIVE seq(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM seq WHERE i<61)
+      INSERT INTO newsletter_campaigns (id, name, subject, preheader, content, status, stats, created_at, updated_at)
+      SELECT printf('old-%02d', i), 'Archive', 'Subject', '', '{}', 'draft', '{}', '2025-01-01', '2025-01-01' FROM seq`);
+    const extra = await newsletter.addSubscriber({ email: 'latest@large.test', consentConfirmed: true });
+    const dashboard = await newsletter.newsletterDashboard('https://example.com');
+    expect(dashboard.limits).toMatchObject({ maxSubscribers: null, maxSendsPerMonth: null });
+    expect(dashboard.subscribers).toHaveLength(10);
+    expect(dashboard.campaigns).toHaveLength(10);
+    expect(dashboard.campaignCounts.total).toBeGreaterThan(60);
+    expect((await newsletter.campaignPage({ page: 7 })).rows.at(-1).campaignId).toBe('old-61');
+    const query = { search: '@LARGE.test', status: 'active', source: 'import', tracking: 'disabled', pageSize: 50 };
+    const last = await newsletter.subscriberPage({ ...query, page: 21 });
+    expect(last).toMatchObject({ total: 1001, page: 21, rows: [{ subscriberId: 'large-1001' }] });
+    expect((await newsletter.subscriberPage({ ...query, column: 'subscriber', descending: true })).rows[0].subscriberId).toBe('large-1001');
+    expect((await newsletter.subscriberPage({ ...query, tracking: 'consented' })).total).toBe(0);
+    expect((await newsletter.subscriberPage({ search: '%_@large.test' })).total).toBe(0);
+    await expect(newsletter.subscriberPage({ column: 'unknown' })).rejects.toThrow();
+    const draft = { name: 'Large', subject: 'Test', content: { headline: 'Hello', body: 'Test', accentColor: '#112233', backgroundColor: '#ffffff', contentColor: '#111111' } };
+    const scheduled = await newsletter.saveCampaign(draft);
+    const future = new Date(Date.now() + 400 * 86400000).toISOString();
+    expect((await newsletter.queueCampaign(scheduled.campaignId, future)).targetCount).toBeGreaterThan(1000);
+    await newsletter.cancelCampaign(scheduled.campaignId);
+    await db.dbRun(`WITH RECURSIVE seq(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM seq WHERE i<5001)
+      INSERT INTO newsletter_deliveries (id, campaign_id, subscriber_id, email, status, created_at, updated_at)
+      SELECT 'history-' || i, ?, 'reader-' || i, 'reader' || i || '@large.test', 'accepted', ?, ? FROM seq`,
+    [scheduled.campaignId, new Date().toISOString(), new Date().toISOString()]);
+    expect((await newsletter.newsletterDashboard('https://example.com')).limits.sendsThisMonth).toBeGreaterThan(5000);
+    await newsletter.removeSubscriber(extra.subscriberId);
+    await db.dbRun("UPDATE newsletter_subscribers SET status='unsubscribed' WHERE id NOT BETWEEN 'large-0001' AND 'large-0151'");
+    const campaign = await newsletter.saveCampaign(draft);
+    await newsletter.queueCampaign(campaign.campaignId, null);
+    const before = smtp.messages.length;
+    await newsletter.dispatchNewsletterCampaigns();
+    await newsletter.dispatchNewsletterCampaigns();
+    const sent = smtp.messages.slice(before);
+    expect(sent).toHaveLength(151);
+    expect(new Set(sent.map(message => message.to)).size).toBe(151);
+    expect(smtp.options.at(-1)).not.toHaveProperty('rateLimit');
+    expect(await db.dbGet('SELECT status FROM newsletter_campaigns WHERE id=?', [campaign.campaignId])).toEqual({ status: 'sent' });
+  }, 20000);
 });

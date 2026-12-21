@@ -1,4 +1,5 @@
 {
+  "No OrbitPage limit": "OrbitPage sınırı yok",
   "SaaS only": "Yalnızca SaaS",
   "Send from @orbitpage.net without setting up a server.": "Sunucu kurmadan @orbitpage.net üzerinden gönderin.",
   "OK": "OK",
@@ -1278,7 +1279,6 @@
   "Consented": "Onaylandı",
   "Disabled": "Devre Dışı",
   "Clear filters": "Filtreleri temizle",
-  "Only the most recently updated subscribers are loaded. Search, filters and sorting apply to this list.": "Yalnızca en son güncellenen aboneler yüklenir. Arama, filtreler ve sıralama bu listeye uygulanır.",
   "Subscriber list": "Abone listesi",
   "Newsletter subscribers": "Bülten aboneleri",
   "Actions": "Eylemler",

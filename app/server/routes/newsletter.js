@@ -4,7 +4,7 @@ import rateLimit from 'express-rate-limit';
 import { z } from 'zod';
 import { authenticateToken, requirePermission } from '../auth.js';
 import {
-  NewsletterError, addSubscriber, cancelCampaign, confirmSubscription, deleteCampaign,
+  NewsletterError, addSubscriber, campaignPage, cancelCampaign, confirmSubscription, deleteCampaign, subscriberPage,
   newsletterDashboard, publicLanding, queueCampaign, recordEvent, removeSubscriber,
   saveCampaign, saveSmtpSettings, subscribe, testSmtp, unsubscribe, trackingPreference,
 } from '../services/newsletter.js';
@@ -39,6 +39,9 @@ export function createNewsletterRouter({ publicBase, demoMode }) {
   const statusUrl = (req, state) => `${new URL(base(req)).pathname.replace(/\/$/, '')}/newsletter/status?state=${state}`;
 
   router.get('/', ...admin, endpoint(async (req) => newsletterDashboard(base(req))));
+  // Keep search strings (including email addresses) out of URLs and access logs.
+  router.post('/subscribers/search', ...admin, endpoint(req => subscriberPage(req.body)));
+  router.post('/campaigns/page', ...admin, endpoint(req => campaignPage(req.body)));
   router.put('/settings', ...writable, endpoint(async (req) => saveSmtpSettings(req.body, base(req))));
   router.post('/settings/test', ...writable, endpoint(async (req) => testSmtp(req.body?.recipient)));
   router.post('/subscribers', ...writable, endpoint(async (req) => addSubscriber(req.body)));

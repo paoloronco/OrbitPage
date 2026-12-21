@@ -3,6 +3,8 @@
 import { FormEvent, type ComponentType, type InputHTMLAttributes, type ReactNode, useCallback, useEffect, useState } from "react";
 import {
   Check,
+  ChevronLeft,
+  ChevronRight,
   Eye,
   Link2,
   LoaderCircle,
@@ -23,6 +25,7 @@ import ColorPicker from "./ui/color-picker";
 import { useDialogAccessibility } from "../lib/use-dialog-accessibility";
 import { resolveSafePublicMediaUrl } from "../lib/browser-network-policy";
 import NewsletterSubscriberTable, { type NewsletterTranslator } from "./newsletter-subscriber-table";
+import { useNewsletterPage } from "./use-newsletter-page";
 
 const DefaultLoadingIndicator = ({ size }: { size: number }) => <LoaderCircle aria-hidden="true" className="animate-spin" size={size} />;
 function RangeSlider({ value, valueLabel, ...props }: InputHTMLAttributes<HTMLInputElement> & { value: number; valueLabel: string }) {
@@ -187,6 +190,12 @@ export default function NewsletterWorkspaceView({
   const [data, setData] = useState<NewsletterDashboardData | null>(null);
   const [localView, setLocalView] = useState<NewsletterView>("overview");
   const view = selectedView ?? localView;
+  const [campaignPage, setCampaignPage] = useState(1);
+  const archive = useNewsletterPage(request, "/api/newsletter/campaigns/page", data?.campaigns,
+    view === "overview" && data?.campaignPageSize && campaignPage > 1 ? { page: campaignPage } : null);
+  const campaignTotal = archive.data?.total ?? data?.campaignCounts?.total ?? data?.campaigns.length ?? 0;
+  const campaignPages = data?.campaignPageSize ? Math.ceil(campaignTotal / data.campaignPageSize) : 1;
+  const currentPage = archive.data?.page ?? campaignPage;
   const setView = (next: NewsletterView) => { setLocalView(next); onViewChange?.(next); };
   const [loading, setLoading] = useState(true);
   const [action, setAction] = useState<string | null>(null);
@@ -236,6 +245,7 @@ export default function NewsletterWorkspaceView({
         { method: "GET" },
       );
       setData(result);
+      setCampaignPage(1);
       setSmtp({
         host: result.settings.host,
         port: result.settings.port,
@@ -507,6 +517,7 @@ export default function NewsletterWorkspaceView({
               <strong>{data.subscriberCounts.active}</strong>
               <small>
                 {data.subscriberCounts.pending} waiting for confirmation
+                {data.planId === "oss" && <> · {unlimitedLabels.subscribers}</>}
               </small>
             </article>
             <article>
@@ -520,13 +531,14 @@ export default function NewsletterWorkspaceView({
             </article>
             <article>
               <span>Campaigns</span>
-              <strong>{data.campaigns.length}</strong>
+              <strong>{campaignTotal}</strong>
               <small>
                 {
-                  data.campaigns.filter((item) => item.status === "scheduled")
+                  data.campaignCounts?.scheduled ?? data.campaigns.filter((item) => item.status === "scheduled")
                     .length
                 }{" "}
                 scheduled
+                {data.planId === "oss" && <> · {tr("No OrbitPage limit", "Nessun limite di OrbitPage")}</>}
               </small>
             </article>
             <article>
@@ -550,7 +562,9 @@ export default function NewsletterWorkspaceView({
               </div>
               <button className="button ghost compact" onClick={() => setView("campaigns")} type="button">Open campaigns</button>
             </header>
-            {data.campaigns.length === 0 ? (
+            {archive.error ? <p role="alert">{archive.error} <button type="button" className="button secondary" onClick={archive.retry}>{tr("Try again", "Riprova")}</button></p>
+            : archive.pending ? <p role="status" className="newsletter-subscriber-scope">{tr("Loading...", "Caricamento...")}</p>
+            : campaignTotal === 0 ? (
               <div className="newsletter-zero">
                 <Mail size={22} />
                 <div>
@@ -569,7 +583,7 @@ export default function NewsletterWorkspaceView({
                   </tr>
                 </thead>
                 <tbody>
-                  {data.campaigns.map(item => (
+                  {(archive.data?.rows ?? data.campaigns).map(item => (
                     <tr className="newsletter-report" key={item.campaignId}>
                       <th scope="row">
                         <button className="newsletter-report-main" type="button" onClick={() => setReport(item)} aria-haspopup="dialog">
@@ -632,6 +646,15 @@ export default function NewsletterWorkspaceView({
                 </tbody>
               </table>
             )}
+            {campaignPages > 1 && <footer className="newsletter-subscriber-pagination">
+              <nav aria-label="Campaign performance">
+                <button type="button" className="button secondary compact" aria-label={tr("Previous page", "Pagina precedente")}
+                  disabled={archive.pending || currentPage <= 1} onClick={() => setCampaignPage(currentPage - 1)}><ChevronLeft aria-hidden="true" size={16} /></button>
+                <span>{tr("Page {page} of {pages}", "Pagina {page} di {pages}").replace("{page}", String(currentPage)).replace("{pages}", String(campaignPages))}</span>
+                <button type="button" className="button secondary compact" aria-label={tr("Next page", "Pagina successiva")}
+                  disabled={archive.pending || currentPage >= campaignPages} onClick={() => setCampaignPage(currentPage + 1)}><ChevronRight aria-hidden="true" size={16} /></button>
+              </nav>
+            </footer>}
           </section>
         </div>
       )}
@@ -1016,7 +1039,7 @@ export default function NewsletterWorkspaceView({
                 </div>
               </div>
             ) : (
-              <NewsletterSubscriberTable subscribers={data.subscribers} total={data.subscriberCounts.total} action={action} onRemove={removeSubscriber} loadingIndicator={LoadingIndicator} tr={subscriberTranslator} />
+              <NewsletterSubscriberTable subscribers={data.subscribers} total={data.subscriberCounts.total} request={request} action={action} onRemove={removeSubscriber} loadingIndicator={LoadingIndicator} tr={subscriberTranslator} />
             )}
           </section>
         </div>

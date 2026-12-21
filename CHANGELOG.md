@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.22.11 — 2026-12-21
+
+Newsletter search and filters cover the entire audience. Browse all campaigns and see complete totals in Overview. Self-hosted SMTP sends have no OrbitPage volume quota, fixed five-message-per-second cap or one-year scheduling cutoff. Check your provider’s sending policy before starting a large campaign.
+
 ## 4.22.10 — 2026-12-21
 
 Newsletter settings show a read-only OrbitPage Mail card marked “SaaS only”. Self-hosted newsletters continue to use your own SMTP server.

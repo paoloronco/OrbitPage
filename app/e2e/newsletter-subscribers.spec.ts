@@ -1,6 +1,45 @@
 import { expect, test } from '@playwright/test';
-import { openAuthenticatedAdmin } from './helpers';
+import { E2E_ADMIN_PASSWORD, openAuthenticatedAdmin } from './helpers';
 import { NEWSLETTER_TRACKING_CONSENT_VERSION, type NewsletterSubscriber } from '../src/lib/newsletter-types';
+
+test('browses complete OSS lists and searches beyond the first page', async ({ page }) => {
+  await openAuthenticatedAdmin(page);
+  const { token } = await (await page.request.post('/api/auth/login', { data: { password: E2E_ADMIN_PASSWORD } })).json();
+  const headers = { Authorization: `Bearer ${token}` };
+  const records: string[] = [];
+  try {
+    for (let i = 0; i < 11; i++) {
+      const contact = await page.request.post('/api/newsletter/subscribers', { headers, data: {
+        email: `archive${i}@example.invalid`, consentConfirmed: true,
+      } });
+      expect(contact.ok()).toBeTruthy();
+      records.push('subscribers/' + (await contact.json()).subscriberId);
+      const draft = await page.request.post('/api/newsletter/campaigns', { headers, data: {
+        name: `Archive draft ${i}`, subject: 'Test',
+        content: { headline: 'Hello', body: 'Test', accentColor: '#112233', backgroundColor: '#ffffff', contentColor: '#111111' },
+      } });
+      expect(draft.ok()).toBeTruthy();
+      records.push('campaigns/' + (await draft.json()).campaignId);
+    }
+    await page.goto('/en-US/dashboard/newsletter/overview');
+    await expect(page.locator('.newsletter-metrics article').nth(2).locator('strong')).toHaveText('11');
+    await page.getByRole('button', { name: 'Next page' }).click();
+    await expect(page.locator('.newsletter-report')).toHaveCount(1);
+    await expect(page.locator('.newsletter-report')).toContainText('Archive draft 0');
+    await page.goto('/en-US/dashboard/newsletter/subscribers');
+    const panel = page.locator('.newsletter-subscriber-list');
+    await expect(panel).toContainText('No OrbitPage limit');
+    await panel.getByRole('button', { name: 'Next page' }).click();
+    await expect(panel.getByRole('status')).toHaveText('11–11 of 11 subscribers');
+    await panel.getByRole('button', { name: 'Previous page' }).click();
+    await expect(panel.locator('tbody tr')).toHaveCount(10);
+    await panel.getByLabel('Search subscribers', { exact: true }).fill('ARCHIVE0@');
+    await expect(panel.locator('tbody tr')).toHaveCount(1);
+    await expect(panel.locator('tbody tr')).toContainText('archive0@example.invalid');
+  } finally {
+    for (const path of records) await page.request.delete('/api/newsletter/' + path, { headers });
+  }
+});
 
 test('searches, filters, sorts and paginates subscribers without changing removal targets', async ({ page }, testInfo) => {
   await openAuthenticatedAdmin(page);
@@ -22,7 +61,7 @@ test('searches, filters, sorts and paginates subscribers without changing remova
   const removed: string[] = [];
   await page.route(/\/api\/newsletter(?:\?.*)?$/, async route => {
     const response = await route.fetch();
-    await route.fulfill({ response, json: { ...await response.json(), subscribers, subscriberCounts: { total: 135, active: 11, pending: 10, unsubscribed: 10 } } });
+    await route.fulfill({ response, json: { ...await response.json(), subscribers, subscriberCounts: { total: subscribers.length, active: 11, pending: 10, unsubscribed: 10 } } });
   });
   await page.route('**/api/newsletter/subscribers/*', async route => {
     expect(route.request().method()).toBe('DELETE');
@@ -39,7 +78,6 @@ test('searches, filters, sorts and paginates subscribers without changing remova
   const rows = panel.locator('tbody tr');
   await expect(rows).toHaveCount(10);
   await expect(rows.first()).toContainText('person30@example.invalid');
-  await expect(panel.getByRole('note')).toContainText('31 / 135');
   await expect(panel.getByRole('button', { name: 'Previous page' })).toBeDisabled();
   await panel.getByRole('button', { name: 'Next page' }).click();
   await expect(panel.getByRole('status')).toHaveText('11–20 of 31 subscribers');

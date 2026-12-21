@@ -137,12 +137,73 @@ const campaignDto = (row) => ({
   stats: JSON.parse(row.stats), lastError: row.last_error, createdAt: row.created_at, updatedAt: row.updated_at,
 });
 
+const pageNumber = z.number().int().positive().max(Math.floor(Number.MAX_SAFE_INTEGER / 50)).default(1);
+const campaignPageSize = 10;
+const campaignRows = (page) => dbAll(
+  'SELECT * FROM newsletter_campaigns ORDER BY updated_at DESC, id LIMIT ? OFFSET ?',
+  [campaignPageSize, (page - 1) * campaignPageSize],
+);
+const countCampaigns = () => dbGet("SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE status='scheduled') AS scheduled FROM newsletter_campaigns");
+
+export async function campaignPage(raw) {
+  const { page } = z.object({ page: pageNumber }).parse(raw);
+  const { total } = await countCampaigns();
+  const current = Math.min(page, Math.max(1, Math.ceil(total / campaignPageSize)));
+  return { rows: (await campaignRows(current)).map(campaignDto), total, page: current };
+}
+
+const trackingSql = `CASE WHEN status='active' AND COALESCE(confirmed_at,'')<>''
+  AND COALESCE(tracking_consent_at,'')<>'' AND COALESCE(tracking_consent_id,'')<>''
+  AND tracking_consent_version='${TRACKING_CONSENT_VERSION}' THEN 1 ELSE 0 END`;
+const sortFields = {
+  subscriber: "COALESCE(NULLIF(name, ''), email) COLLATE NOCASE",
+  status: 'status', source: 'source', tracking: trackingSql, createdAt: 'created_at',
+};
+const subscriberQuery = z.object({
+  page: pageNumber,
+  pageSize: z.union([z.literal(10), z.literal(25), z.literal(50)]).default(10),
+  search: z.string().trim().max(512).default(''),
+  status: z.enum(['all', 'active', 'pending', 'unsubscribed']).default('all'),
+  source: z.enum(['all', 'manual', 'public', 'import']).default('all'),
+  tracking: z.enum(['all', 'consented', 'disabled']).default('all'),
+  column: z.enum(Object.keys(sortFields)).default('createdAt'),
+  descending: z.boolean().default(true),
+});
+
+export async function subscriberPage(raw) {
+  const query = subscriberQuery.parse(raw);
+  const predicates = [];
+  const params = [];
+  if (query.search) {
+    predicates.push("instr(lower(COALESCE(name,'') || ' ' || email), lower(?)) > 0");
+    params.push(query.search);
+  }
+  for (const key of ['status', 'source']) {
+    if (query[key] !== 'all') {
+      predicates.push(`${key} = ?`);
+      params.push(query[key]);
+    }
+  }
+  if (query.tracking !== 'all') {
+    predicates.push(`(${trackingSql}) = ?`);
+    params.push(query.tracking === 'consented' ? 1 : 0);
+  }
+  const where = predicates.length ? 'WHERE ' + predicates.join(' AND ') : '';
+  const { total } = await dbGet(`SELECT COUNT(*) AS total FROM newsletter_subscribers ${where}`, params);
+  const page = Math.min(query.page, Math.max(1, Math.ceil(total / query.pageSize)));
+  const rows = await dbAll(`SELECT * FROM newsletter_subscribers ${where}
+    ORDER BY ${sortFields[query.column]} ${query.descending ? 'DESC' : 'ASC'}, email LIMIT ? OFFSET ?`,
+  [...params, query.pageSize, (page - 1) * query.pageSize]);
+  return { rows: rows.map(subscriberDto), total, page };
+}
+
 export async function newsletterDashboard(publicBase, canManage = true) {
-  const [setting, counts, subscribers, campaigns, usage] = await Promise.all([
+  const [setting, counts, subscribers, campaigns, campaignCounts, usage] = await Promise.all([
     settings(),
     dbAll('SELECT status, COUNT(*) AS count FROM newsletter_subscribers GROUP BY status'),
-    dbAll('SELECT * FROM newsletter_subscribers ORDER BY updated_at DESC LIMIT 100'),
-    dbAll('SELECT * FROM newsletter_campaigns ORDER BY updated_at DESC LIMIT 50'),
+    dbAll('SELECT * FROM newsletter_subscribers ORDER BY created_at DESC, email LIMIT 10'),
+    campaignRows(1),
+    countCampaigns(),
     dbGet("SELECT COUNT(*) AS sent FROM newsletter_deliveries WHERE created_at >= ?", [new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString()]),
   ]);
   const subscriberCounts = { total: 0, active: 0, pending: 0, unsubscribed: 0 };
@@ -150,7 +211,7 @@ export async function newsletterDashboard(publicBase, canManage = true) {
   return {
     available: true, canManage, planId: 'oss',
     limits: { maxSubscribers: null, maxSendsPerMonth: null, sendsThisMonth: usage?.sent || 0, reservedThisMonth: 0 },
-    settings: publicSettings(setting), subscriberCounts,
+    settings: publicSettings(setting), subscriberCounts, campaignCounts, campaignPageSize,
     subscribers: subscribers.map(subscriberDto), campaigns: campaigns.map(campaignDto),
     signupUrl: setting?.verified_at && newsletterComplianceReady(setting) ? `${publicBase}/newsletter` : null,
   };
@@ -194,7 +255,7 @@ async function transport(setting, pooled = false) {
     connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 25000,
     auth: { user: setting.username, pass: decryptSmtpPassword(setting.password_enc) },
     tls: { servername: setting.host, minVersion: 'TLSv1.2', rejectUnauthorized: true },
-    ...(pooled ? { pool: true, maxConnections: 2, maxMessages: 25, rateDelta: 1000, rateLimit: 5 } : {}),
+    ...(pooled ? { pool: true, maxConnections: 2, maxMessages: 25 } : {}),
   });
 }
 
@@ -254,8 +315,8 @@ export async function saveCampaign(raw) {
 
 export async function queueCampaign(id, scheduledFor) {
   const targetDate = scheduledFor == null ? new Date() : new Date(z.string().datetime({ offset: true }).parse(scheduledFor));
-  if (!Number.isFinite(targetDate.getTime()) || targetDate.getTime() < Date.now() - 60000 || targetDate.getTime() > Date.now() + 366 * 86400000) {
-    throw new NewsletterError(400, 'INVALID_NEWSLETTER_SCHEDULE', 'Choose a valid send date within the next year.');
+  if (!Number.isFinite(targetDate.getTime()) || targetDate.getTime() < Date.now() - 60000) {
+    throw new NewsletterError(400, 'INVALID_NEWSLETTER_SCHEDULE', 'Choose a valid send date.');
   }
   const setting = await settings();
   if (!setting?.verified_at) throw new NewsletterError(409, 'SMTP_VERIFICATION_REQUIRED', 'Verify the SMTP connection before sending.');

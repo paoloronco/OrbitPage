@@ -8,6 +8,8 @@ Use [SMTP email setup](../../integrations/smtp.md) to choose a provider that all
 
 In **Settings**, the locked **SaaS only** card explains how hosted workspaces can send from **@orbitpage.net**. On a self-hosted installation, configure your own SMTP server below the card.
 
+OrbitPage sets no quota on self-hosted subscribers, drafts, scheduled campaigns or sends per month. **Sends this month** is an activity count. Your own SMTP provider may apply sending limits or charges. Your server provides the storage and processing capacity.
+
 ## Configure SMTP
 
 1. Open **Settings**.
@@ -33,16 +35,16 @@ Each campaign includes an unsubscribe link. Respect withdrawals across any other
 
 ## Manage subscribers
 
-In **Subscribers**, add an email and optional name only after collecting consent and confirming the address. Search by email or name, filter by status, source or tracking choice, and select a column heading to sort. **Clear filters** restores the loaded list.
+In **Subscribers**, add an email and optional name only after collecting consent and confirming the address. Search by email or name, filter by status, source or tracking choice, and select a column heading to sort. **Clear filters** restores the full list.
 
-The dashboard loads the 100 most recently updated contacts. Search, filters and page sizes of 10, 25 or 50 apply to that selection. The total audience can be larger.
+Search, filters and sorting cover the entire audience. Choose 10, 25 or 50 rows per page and use the arrows to browse results. The page size has no effect on who receives a campaign.
 
 ## Campaigns
 
 1. In **Campaigns**, create a draft with an internal name, subject and inbox preview.
 2. Write the message and add any images, logo or call to action. Check the preview, links and alternative text.
 3. Choose **Save draft**, **Send now** or **Schedule**. For a schedule, check the displayed time zone, choose a future date and time and select **Confirm schedule**.
-4. Open **Overview → Campaign performance** to edit a draft, cancel a scheduled campaign before it starts or inspect the results.
+4. Open **Overview → Campaign performance** to edit a draft, cancel a scheduled campaign before it starts or inspect the results. Use the arrows below the table to reach older campaigns. The totals include every page.
 
 Keep the instance running. The scheduler checks for work every 10 seconds and processes up to three batches of 50 active subscribers per pass. These are batch sizes. Actual throughput depends on the SMTP connection, provider limits and server load. If a campaign is still sending, check its progress before creating another copy.
 

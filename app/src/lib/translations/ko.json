@@ -1,4 +1,5 @@
 {
+  "No OrbitPage limit": "OrbitPage 제한 없음",
   "SaaS only": "SaaS 전용",
   "Send from @orbitpage.net without setting up a server.": "서버 설정 없이 @orbitpage.net에서 이메일을 보내세요.",
   "OK": "OK",
@@ -1278,7 +1279,6 @@
   "Consented": "동의함",
   "Disabled": "비활성화됨",
   "Clear filters": "필터 지우기",
-  "Only the most recently updated subscribers are loaded. Search, filters and sorting apply to this list.": "가장 최근에 업데이트된 구독자만 로드됩니다. 검색, 필터 및 정렬이 이 목록에 적용됩니다.",
   "Subscriber list": "구독자 목록",
   "Newsletter subscribers": "뉴스레터 구독자",
   "Actions": "작업",

@@ -117,5 +117,7 @@ export type NewsletterDashboardData = {
   };
   subscribers: NewsletterSubscriber[];
   campaigns: NewsletterCampaign[];
+  campaignCounts?: { total: number; scheduled: number };
+  campaignPageSize?: number;
   signupUrl: string | null;
 };
