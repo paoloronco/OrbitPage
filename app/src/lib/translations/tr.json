@@ -1,4 +1,6 @@
 {
+  "SaaS only": "Yalnızca SaaS",
+  "Send from @orbitpage.net without setting up a server.": "Sunucu kurmadan @orbitpage.net üzerinden gönderin.",
   "OK": "OK",
   "Needs attention": "Dikkat edilmesi gerekiyor",
   "Check failed": "Kontrol başarısız oldu",

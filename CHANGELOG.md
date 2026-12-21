@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.22.10 — 2026-12-21
+
+Newsletter settings show a read-only OrbitPage Mail card marked “SaaS only”. Self-hosted newsletters continue to use your own SMTP server.
+
 ## 4.22.9 — 2026-12-21
 
 Use `OSS_JWT_SECRET` for session signing and encryption. Existing installations can keep using `JWT_SECRET` or the persisted Docker secret. When renaming the variable, keep the exact same value.

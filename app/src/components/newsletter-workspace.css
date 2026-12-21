@@ -379,6 +379,49 @@
   grid-column: 1 / -1;
 }
 
+.newsletter-mail-notice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--admin-canvas, #f4f6f9);
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.newsletter-mail-notice svg {
+  flex-shrink: 0;
+}
+
+.newsletter-mail-title,
+.newsletter-mail-title span {
+  display: flex;
+  align-items: center;
+}
+
+.newsletter-mail-title {
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 14px;
+}
+
+.newsletter-mail-title span {
+  gap: 5px;
+  border-radius: 999px;
+  background: var(--line);
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.newsletter-mail-notice p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
 .newsletter-settings-group {
   border: 1px solid var(--line);
   border-radius: 8px;

@@ -1,4 +1,6 @@
 {
+  "SaaS only": "SaaS 전용",
+  "Send from @orbitpage.net without setting up a server.": "서버 설정 없이 @orbitpage.net에서 이메일을 보내세요.",
   "OK": "OK",
   "Needs attention": "주의가 필요합니다",
   "Check failed": "확인 실패",

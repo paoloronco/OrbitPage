@@ -1,4 +1,6 @@
 {
+  "SaaS only": "Только SaaS",
+  "Send from @orbitpage.net without setting up a server.": "Отправляйте письма с адреса @orbitpage.net без настройки сервера.",
   "OK": "OK",
   "Needs attention": "Требует внимания",
   "Check failed": "Проверка не удалась",

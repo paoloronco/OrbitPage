@@ -1,4 +1,6 @@
 {
+  "SaaS only": "SaaS 限定",
+  "Send from @orbitpage.net without setting up a server.": "サーバーを設定せずに @orbitpage.net から送信できます。",
   "OK": "OK",
   "Needs attention": "注意が必要です",
   "Check failed": "チェックに失敗しました",

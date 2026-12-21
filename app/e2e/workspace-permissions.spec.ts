@@ -91,6 +91,14 @@ test('opens saved newsletters from Overview and keeps the composer focused on ed
     expect(queued).toBe(new Date(localDate).toISOString());
   }
   await page.goto('/en-US/dashboard/newsletter/settings');
+  const managed = page.getByRole('region', { name: 'OrbitPage Mail' });
+  await expect(managed).toBeVisible();
+  await expect(managed).toHaveAttribute('aria-disabled', 'true');
+  await expect(managed).toContainText('SaaS only');
+  await expect(managed).toContainText('Send from @orbitpage.net without setting up a server.');
+  await expect(managed.locator('a, button, input, select, textarea, [tabindex], [role="button"]')).toHaveCount(0);
+  expect(await managed.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
+  await expect(page.getByRole('button', { name: 'Save settings' })).toBeEnabled();
   await expect(page.getByRole('status', { name: 'Connection working' })).toBeVisible();
   await expect(page.getByText('Verified', { exact: true })).toHaveCount(0);
   await expect(page.getByText('Newsletter settings', { exact: true })).toHaveCount(0);
@@ -108,4 +116,18 @@ test('opens saved newsletters from Overview and keeps the composer focused on ed
   await page.getByRole('button', { name: /test/i }).click();
   await expect(page.getByText('Connection verified. A test message was sent to sender@example.invalid.')).toBeVisible();
   expect(recipient).toBe('sender@example.invalid');
+  const saves: Record<string, unknown>[] = [];
+  await page.route('**/api/newsletter/settings', route => {
+    saves.push(route.request().postDataJSON());
+    return route.fulfill({ json: {} });
+  });
+  await page.getByLabel('Sender address / legal details').fill('Example Street 1');
+  await page.getByLabel('Privacy Policy URL').fill('https://example.invalid/privacy');
+  await page.getByLabel('Terms URL').fill('https://example.invalid/terms');
+  await managed.getByText('OrbitPage Mail', { exact: true }).click();
+  await page.getByRole('button', { name: 'Save settings' }).click();
+  await expect(page.getByText('SMTP settings saved. Verify the connection before sending.')).toBeVisible();
+  expect(saves).toEqual([expect.objectContaining({ host: 'smtp.example.invalid', fromEmail: 'sender@example.invalid' })]);
+  expect(saves[0]).not.toHaveProperty('provider');
+  expect(JSON.stringify(saves[0])).not.toContain('orbitpage.net');
 });

@@ -40,6 +40,7 @@ export type NewsletterWorkspaceProps = {
   requirePasswordOnConnectionChange?: boolean;
   unlimitedLabels?: { subscribers: string; sends: string };
   unavailableContent?: ReactNode;
+  deliveryNotice?: ReactNode;
   loadingIndicator?: ComponentType<{ size: number }>;
   dismissOnOutsideClick?: boolean;
   subscriberTranslator?: NewsletterTranslator;
@@ -178,7 +179,7 @@ export default function NewsletterWorkspaceView({
   userKey, request, selectedView, onViewChange, smtpTest,
   requirePasswordOnConnectionChange = true,
   unlimitedLabels = { subscribers: "No OrbitPage limit", sends: "No OrbitPage limit" },
-  unavailableContent, loadingIndicator: LoadingIndicator = DefaultLoadingIndicator,
+  unavailableContent, deliveryNotice, loadingIndicator: LoadingIndicator = DefaultLoadingIndicator,
   dismissOnOutsideClick = true,
   subscriberTranslator,
 }: NewsletterWorkspaceProps) {
@@ -645,6 +646,7 @@ export default function NewsletterWorkspaceView({
               <span className={`newsletter-verified ${smtpTestFailed ? "failed" : data.settings.verifiedAt ? "connected" : "pending"}`} role="status" aria-label={smtpTestFailed ? "Connection failed" : data.settings.verifiedAt ? "Connection working" : "Connection not tested"} title={smtpTestFailed ? "Connection failed. Check your settings and test again." : data.settings.verifiedAt ? "Connection working at the last successful test." : "Test the connection to check your account."}><span aria-hidden="true">{smtpTestFailed ? "×" : data.settings.verifiedAt ? "✓" : "—"}</span></span>
             </header>
             <div className="newsletter-form-grid">
+              {deliveryNotice}
               <section className="newsletter-settings-group wide">
                 <div className="newsletter-settings-section">
                   <strong>SMTP connection</strong>

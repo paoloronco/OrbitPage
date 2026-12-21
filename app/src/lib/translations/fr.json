@@ -1,4 +1,6 @@
 {
+  "SaaS only": "SaaS uniquement",
+  "Send from @orbitpage.net without setting up a server.": "Envoyez vos e-mails depuis @orbitpage.net sans configurer de serveur.",
   "OK": "OK",
   "Needs attention": "Attention requise",
   "Check failed": "Échec de la vérification",

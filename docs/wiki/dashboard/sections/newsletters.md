@@ -6,6 +6,8 @@ Send newsletters through your own SMTP server. Open **Newsletter** for the selec
 
 Use [SMTP email setup](../../integrations/smtp.md) to choose a provider that allows marketing email. Shop has separate credentials. Before inviting readers, send a test and try the public signup link with an address you control.
 
+In **Settings**, the locked **SaaS only** card explains how hosted workspaces can send from **@orbitpage.net**. On a self-hosted installation, configure your own SMTP server below the card.
+
 ## Configure SMTP
 
 1. Open **Settings**.

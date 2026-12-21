@@ -1,4 +1,6 @@
 {
+  "SaaS only": "仅限 SaaS",
+  "Send from @orbitpage.net without setting up a server.": "无需配置服务器即可使用 @orbitpage.net 发信。",
   "OK": "OK",
   "Needs attention": "需要注意",
   "Check failed": "检查失败",
