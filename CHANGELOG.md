@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.22.14 — 2026-12-23
+
+Portable imports keep staging and quota checks rooted in the installation's uploads directory and preserve occupied import names, including broken links. The frontend now uses es-toolkit 1.54.0 for GHSA-mc5p-3gj7-h877.
+
 ## 4.22.13 — 2026-12-21
 
 The optional self-signed HTTPS listener now uses `OSS_HTTPS_ENABLED` and `OSS_HTTPS_PORT`. Existing installations can keep using `ENABLE_HTTPS` and `SSL_PORT`.

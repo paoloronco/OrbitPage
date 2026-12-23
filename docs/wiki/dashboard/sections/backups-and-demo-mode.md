@@ -20,7 +20,7 @@ Follow the [infrastructure backup and restore runbook](../../administration/main
 
 The same steps work in either direction. The archive covers the profile, blocks, campaign links, subpages, theme, menu, privacy and discovery settings, and referenced images and videos. External URLs remain linked. The destination keeps its accounts, credentials, domains, billing, Shop and newsletter records. Review any links to these services. Self-hosted privacy scripts require review before activation.
 
-The file limit is 256 MB and 500 media files. The installation's storage quota, self-hosted media limit (128 MB by default) and hosting plan also apply. Cloud imports optimize images larger than 2 MB. If the file is incomplete or damaged, download a fresh copy. An import adds files under new names so previous uploads remain available.
+The file limit is 256 MB and 500 media files. The installation's storage quota, self-hosted media limit (128 MB by default) and hosting plan also apply. Cloud imports optimize images larger than 2 MB. If the file is incomplete or damaged, download a fresh copy. A self-hosted page migration adds media in a new directory under `uploads/`. If that name is already in use, even by a broken link, the migration stops and preserves the existing files.
 
 ## Export a dashboard backup
 

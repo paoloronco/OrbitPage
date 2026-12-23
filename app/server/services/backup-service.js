@@ -261,17 +261,28 @@ async function insertRows({ dbRun, tableName, rows }) {
   }
 }
 
-export function stageUploads({ uploadsPath, uploads, decodeFile = decodeBackupMedia, createOnly = false }) {
-  const resolvedUploadsPath = path.resolve(uploadsPath);
-  const parentPath = path.dirname(resolvedUploadsPath);
+function migrationTarget(root, directory) {
+  if (typeof directory !== 'string' || !/^import-[a-f0-9]{32}$/.test(directory)) {
+    throw new Error('Invalid migration directory');
+  }
+  return path.join(root, path.basename(directory));
+}
+
+export function stageUploads({ uploadsPath, uploads, decodeFile = decodeBackupMedia, mediaDirectory }) {
+  const root = path.resolve(uploadsPath);
+  const createOnly = mediaDirectory !== undefined;
+  // A portable backup can name one new child. Staging and quota checks use server-owned roots.
+  const target = createOnly ? migrationTarget(root, mediaDirectory) : root;
+  const parentPath = createOnly ? root : path.dirname(root);
   fs.mkdirSync(parentPath, { recursive: true });
-  const stagingPath = fs.mkdtempSync(path.join(parentPath, `.${path.basename(resolvedUploadsPath)}-restore-`));
+  const prefix = createOnly ? '.import-restore-' : `.${path.basename(root)}-restore-`;
+  const stagingPath = fs.mkdtempSync(path.join(parentPath, prefix));
   let previousPath = null;
   let activated = false;
   let totalBytes = 0;
 
   try {
-    const limit = createOnly ? migrationCapacityBytes(parentPath) : backupMediaLimitBytes();
+    const limit = createOnly ? migrationCapacityBytes(root) : backupMediaLimitBytes();
     for (const upload of uploads) {
       const encodedLength = String(upload.data || '').length;
       const padding = upload.data?.endsWith('==') ? 2 : upload.data?.endsWith('=') ? 1 : 0;
@@ -297,23 +308,24 @@ export function stageUploads({ uploadsPath, uploads, decodeFile = decodeBackupMe
   return {
     activate() {
       if (activated) return;
-      if (fs.existsSync(resolvedUploadsPath)) {
-        if (createOnly) throw new Error("Migration directory already exists");
+      if (createOnly) {
+        if (fs.lstatSync(target, { throwIfNoEntry: false })) throw new Error('Migration directory already exists');
+      } else if (fs.existsSync(root)) {
         previousPath = `${stagingPath}-previous`;
-        fs.renameSync(resolvedUploadsPath, previousPath);
+        fs.renameSync(root, previousPath);
       }
       try {
-        fs.renameSync(stagingPath, resolvedUploadsPath);
+        fs.renameSync(stagingPath, target);
         activated = true;
       } catch (error) {
-        if (previousPath && fs.existsSync(previousPath)) fs.renameSync(previousPath, resolvedUploadsPath);
+        if (previousPath && fs.existsSync(previousPath)) fs.renameSync(previousPath, root);
         previousPath = null;
         throw error;
       }
     },
     rollback() {
-      if (activated && fs.existsSync(resolvedUploadsPath)) fs.rmSync(resolvedUploadsPath, { recursive: true, force: true });
-      if (previousPath && fs.existsSync(previousPath)) fs.renameSync(previousPath, resolvedUploadsPath);
+      if (activated) fs.rmSync(target, { recursive: true, force: true });
+      if (previousPath && fs.existsSync(previousPath)) fs.renameSync(previousPath, root);
       if (fs.existsSync(stagingPath)) fs.rmSync(stagingPath, { recursive: true, force: true });
       activated = false;
       previousPath = null;
@@ -383,12 +395,7 @@ export async function restoreApplicationBackup({ backup, dbRun, uploadsPath, sec
   let shopRestore = null;
 
   if (sections.includes('media')) {
-    const directory = backup.mediaDirectory;
-    if (directory !== undefined && (typeof directory !== 'string' || !/^import-[a-f0-9]{32}$/.test(directory))) {
-      throw new Error('Invalid migration directory');
-    }
-    const destination = directory ? path.join(uploadsPath, directory) : uploadsPath;
-    mediaRestore = stageUploads({ uploadsPath: destination, uploads: normalizedBackup.uploads, createOnly: Boolean(directory) });
+    mediaRestore = stageUploads({ uploadsPath, uploads: normalizedBackup.uploads, mediaDirectory: backup.mediaDirectory });
   }
 
   try {

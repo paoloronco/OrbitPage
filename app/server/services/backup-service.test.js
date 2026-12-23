@@ -240,6 +240,71 @@ describe('backup service', () => {
     fs.rmSync(uploadsPath, { recursive: true, force: true });
   });
 
+  it.each([null, '', ['import-' + 'e'.repeat(32)], 'import-invalid', 'import-' + 'e'.repeat(32) + '/nested']
+    .map(mediaDirectory => ({ mediaDirectory })))(
+    'rejects invalid migration directory $mediaDirectory before staging files or changing tables',
+    async ({ mediaDirectory }) => {
+      const root = makeTempUploadsDir();
+      const dbRun = vi.fn();
+      try {
+        await expect(restoreApplicationBackup({
+          backup: { schemaVersion: 2, includedSections: ['media'], tables: {}, mediaDirectory, uploads: [] },
+          dbRun, uploadsPath: path.join(root, 'uploads'),
+        })).rejects.toThrow('Invalid migration directory');
+        expect(dbRun).not.toHaveBeenCalled();
+        expect(fs.readdirSync(root)).toEqual([]);
+      } finally {
+        fs.rmSync(root, { recursive: true, force: true });
+      }
+    },
+  );
+
+  it('preserves a reserved migration name even when its link target is missing', async () => {
+    const uploadsPath = makeTempUploadsDir();
+    const mediaDirectory = 'import-' + 'b'.repeat(32);
+    const reserved = path.join(uploadsPath, mediaDirectory);
+    try {
+      fs.symlinkSync(path.join(uploadsPath, 'missing'), reserved, 'junction');
+      const { mediaRestore } = await restoreApplicationBackup({
+        backup: { schemaVersion: 2, includedSections: ['media'], tables: {}, mediaDirectory, uploads: [] },
+        dbRun: vi.fn(), uploadsPath, deferMediaCommit: true,
+      });
+      expect(() => mediaRestore.activate()).toThrow('Migration directory already exists');
+      mediaRestore.rollback();
+      expect(fs.lstatSync(reserved).isSymbolicLink()).toBe(true);
+      expect(fs.readdirSync(uploadsPath)).toEqual([mediaDirectory]);
+    } finally {
+      fs.rmSync(uploadsPath, { recursive: true, force: true });
+    }
+  });
+
+  it('counts existing uploads and private files against the migration quota', async () => {
+    const root = makeTempUploadsDir();
+    const uploadsPath = path.join(root, 'uploads');
+    const shopPath = path.join(root, 'shop-files');
+    const dbRun = vi.fn();
+    try {
+      vi.stubEnv('UPLOAD_STORAGE_QUOTA_MB', '1');
+      for (const dir of [uploadsPath, shopPath]) {
+        fs.mkdirSync(dir);
+        fs.writeFileSync(path.join(dir, 'keep'), Buffer.alloc(512 * 1024));
+      }
+      await expect(restoreApplicationBackup({
+        backup: {
+          schemaVersion: 2, includedSections: ['media'], tables: {}, mediaDirectory: 'import-' + 'a'.repeat(32),
+          uploads: [{ path: 'image.png', data: pngBytes().toString('base64') }],
+        },
+        dbRun, uploadsPath,
+      })).rejects.toThrow('Backup media exceeds the configured size limit');
+      expect(dbRun).not.toHaveBeenCalled();
+      expect(fs.readdirSync(uploadsPath)).toEqual(['keep']);
+      expect(fs.readdirSync(shopPath)).toEqual(['keep']);
+    } finally {
+      vi.unstubAllEnvs();
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   it('rolls back only newly imported media and refuses to replace an existing namespace', async () => {
     const uploadsPath = makeTempUploadsDir();
     const mediaDirectory = 'import-' + 'e'.repeat(32);
