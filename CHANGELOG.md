@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.22.15
+
+- Share Profile, Style and Content setup with applications embedding the dashboard, using the same phone preview, themes and block editor.
+- Offer page setup after local administrator creation, preserve open card drafts between steps and open backup selection in an accessible dialog.
+- Expand the Essential theme selection and verify first-page setup through real local APIs and public rendering.
+
 ## 4.22.14 — 2026-12-23
 
 Portable imports keep staging and quota checks rooted in the installation's uploads directory and preserve occupied import names, including broken links. The frontend now uses es-toolkit 1.54.0 for GHSA-mc5p-3gj7-h877.
