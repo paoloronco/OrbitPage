@@ -23,7 +23,7 @@ Use **Page** for profile and browser settings:
 - set the browser title, favicon, search description, and footer;
 - optionally override the profile-card surface, border, colors, shadow, and typography.
 
-The selected profile type changes the labels for the two detail fields; it does not create a separate kind of public page. In the self-hosted edition, choose it in Page; the managed edition uses the type selected during onboarding. The favicon may be different from the profile image. The centered footer sits at the bottom of short pages and follows the content on longer pages, including in both device previews.
+The selected profile type changes the labels for the two detail fields; it does not create a separate kind of public page. Both editions offer the type during page setup; it remains editable in Page. The favicon may be different from the profile image. The centered footer sits at the bottom of short pages and follows the content on longer pages, including in both device previews.
 
 The profile image's border color controls appear only while **Image border** is enabled. Turning the border off preserves the selected color for when it is enabled again.
 

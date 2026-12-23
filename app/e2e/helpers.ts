@@ -37,6 +37,10 @@ export async function openAuthenticatedAdmin(page: Page, initialBackup?: Buffer)
       name: 'welcome.zip', mimeType: 'application/zip', buffer: initialBackup,
     });
     await completeSetupButton.click();
+    if (!initialBackup) {
+      await expect(page.getByRole('heading', { name: 'What should people call you?' })).toBeVisible();
+      await page.getByRole('button', { name: 'Skip setup', exact: true }).click();
+    }
     if (initialBackup) {
       await expect(page.getByText('welcome.zip')).toBeVisible();
       await expect(page.getByRole('button', { name: 'Confirm import' })).toBeEnabled();

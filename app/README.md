@@ -114,6 +114,13 @@ Preserve middleware order: Stripe webhook verification needs the raw request bod
 
 ## Shared packages
 
+`PageOnboarding` is the shared first-page flow: Profile, Style and Content use
+`LivePreview`, `ThemePresetPicker` and `LinkManager` from the dashboard. It keeps
+drafts until its completion callback, including open card edits when moving
+between steps. `LocalPageOnboarding` supplies authenticated local API persistence
+after administrator setup; embedding applications supply their own account and
+persistence adapters using `PageOnboardingOptions` from the page schema package.
+
 `packages/` holds portable code reused across application boundaries. It is not an npm-workspaces monorepo: `app/` and `app/server/` have separate installations, and only `page-schema/` has its own package manifest here. Other shared modules are imported directly by relative path.
 
 | Package or module | What it owns | How it is consumed |

@@ -8,8 +8,10 @@ The sidebar starts directly with **Site editor**. Click the OrbitPage logo or yo
 
 | Edition | First access |
 | --- | --- |
-| **Open Source** | Open `/dashboard/profile` on your installation. On first access, choose the administrator password. |
+| **Open Source** | Open `/dashboard/profile` on your installation. On first access, check the installation and choose the administrator password. Continue with the shared page setup, or skip it and edit in the dashboard. |
 | **SaaS** | Sign up at orbitpage.com with email/password or Google. Verify your email when requested and choose an available username during onboarding. Your public address is `https://orbitpage.net/your-name`. |
+
+Both editions then offer **Profile → Style → Content**, with the dashboard’s phone preview, theme picker and Content editor. Add your name, photo and social profiles, try a theme and create the first cards. Changes remain in the setup draft until you finish; moving back preserves open card edits. **Start from an existing page** opens a dialog for selecting a backup to review in the dashboard before importing it. Local setup keeps administrator credentials and the installation URL; the hosted edition manages account verification and the public username separately.
 
 1. Open **Page** and set your name, description and profile image.
 2. Open **Content** to add links, text, media or other blocks.

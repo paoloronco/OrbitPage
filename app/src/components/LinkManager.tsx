@@ -1295,7 +1295,7 @@ export const LinkManager = ({
 
                     {tr("Add link", "Aggiungi link")}
                   </Button>
-                  <Button onClick={addNativeMenu} variant="outline" className="admin-action" disabled={atBlockLimit || busy}>
+                  <Button onClick={addNativeMenu} variant="outline" className="admin-action" disabled={!nativeMenuEnabled || atBlockLimit || busy}>
 
                     {tr("Add menu", "Aggiungi menu")}
                   </Button>

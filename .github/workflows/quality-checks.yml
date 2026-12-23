@@ -228,6 +228,11 @@ jobs:
         run: npm run test:e2e:${{ matrix.browser }}
         timeout-minutes: 30
 
+      - name: Verify first page setup through the real local API
+        run: node e2e/local-page-setup.mjs
+        env:
+          ONBOARDING_BROWSER: ${{ matrix.browser }}
+
       - name: Upload Playwright test report
         uses: actions/upload-artifact@v4
         if: ${{ failure() }}

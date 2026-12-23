@@ -162,7 +162,11 @@ export const ORBITPAGE_ESSENTIAL_THEME_IDS = new Set([
   "default",
   "midnight-signal",
   "paper-ink",
-  "terracotta-studio"
+  "terracotta-studio",
+  "nordic-moss",
+  "coral-hour",
+  "coastal-glass",
+  "sandstone"
 ]);
 
 export const ORBITPAGE_PREMIUM_THEME_IDS = new Set([

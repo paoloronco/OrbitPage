@@ -22,6 +22,7 @@ import { generateSecurePassword, isPasswordStrong, setupInitialCredentials } fro
 import { withBasePath } from "@/lib/base-path";
 import { useAppI18n } from "@/lib/i18n";
 import { OrbitPageBrand } from "./OrbitPageBrand";
+import { LocalPageOnboarding } from "./LocalPageOnboarding";
 
 interface InitialSetupProps {
   onSetupComplete: (backup?: File) => void | Promise<void>;
@@ -48,6 +49,7 @@ export const InitialSetup = ({ onSetupComplete }: InitialSetupProps) => {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
+  const [pageSetup, setPageSetup] = useState(false);
 
   const requirements = useMemo(() => [
     { label: tr("At least 8 characters", "Almeno 8 caratteri"), test: (value: string) => value.length >= 8 },
@@ -98,7 +100,8 @@ export const InitialSetup = ({ onSetupComplete }: InitialSetupProps) => {
         throw new Error(tr("Please meet all password requirements before continuing.", "Soddisfa tutti i requisiti della password prima di continuare."));
       }
       await setupInitialCredentials(password, setupTokenRequired ? setupToken : undefined);
-      await onSetupComplete(backup);
+      if (backup) await onSetupComplete(backup);
+      else setPageSetup(true);
     } catch (setupError) {
       setError(setupError instanceof Error ? setupError.message : tr("Setup failed. Please try again.", "Configurazione non riuscita. Riprova."));
     } finally {
@@ -116,6 +119,8 @@ export const InitialSetup = ({ onSetupComplete }: InitialSetupProps) => {
       </li>
     );
   };
+
+  if (pageSetup) return <LocalPageOnboarding onComplete={onSetupComplete} />;
 
   return (
     <main className="initial-setup-shell">

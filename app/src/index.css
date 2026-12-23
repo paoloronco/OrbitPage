@@ -12,6 +12,7 @@
 @import './components/theme-fine-tuning.css';
 @import './components/theme-preset-picker.css';
 @import './components/theme-sample.css';
+@import './components/page-onboarding.css';
 @config '../tailwind.config.ts';
 
 html:has(.orbitpage-admin) {
