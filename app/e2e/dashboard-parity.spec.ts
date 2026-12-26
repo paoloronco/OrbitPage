@@ -493,6 +493,43 @@ test('matches the SaaS dashboard shell and keeps hosted-only surfaces explicit',
   await expect(launcher).toBeHidden();
 });
 
+test('keeps dashboard tabs and analytics controls in reach on a narrow phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await openAuthenticatedAdmin(page);
+  const checkControls = async (selector: string) => {
+    const controls = page.locator(selector);
+    await expect(controls.first()).toBeVisible();
+    await expect.poll(() => controls.evaluateAll(items => items.every(item => {
+      const box = item.getBoundingClientRect();
+      const parent = item.parentElement!.getBoundingClientRect();
+      return box.left >= Math.max(0, parent.left) - 1 && box.right <= Math.min(innerWidth, parent.right) + 1
+        && box.height >= 44 && item.scrollWidth <= item.clientWidth + 1;
+    }))).toBe(true);
+  };
+  await checkControls('.visual-site-editor__sections > button');
+  await openAdminSection(page, 'Privacy');
+  await checkControls('.privacy-section-nav > button');
+  await openAdminSection(page, 'Publish');
+  await checkControls('.publish-tools-tab');
+  await openAdminSection(page, 'Analytics');
+  await checkControls('.managed-analytics-actions button');
+  await openAdminSection(page, 'Account');
+  await checkControls('.account-tabs button');
+
+  await page.setViewportSize({ width: 568, height: 320 });
+  await openAdminSection(page, 'Analytics');
+  await page.getByTestId('google-analytics-settings-trigger').click();
+  const dialog = page.getByTestId('google-analytics-settings');
+  await expect(dialog).toBeVisible();
+  await expect(page.locator('.ai-page-agent-launcher')).toBeHidden();
+  await expect.poll(() => dialog.evaluate(element => {
+    const box = element.getBoundingClientRect();
+    return box.top >= 0 && box.bottom <= innerHeight && element.scrollWidth <= element.clientWidth + 1;
+  })).toBe(true);
+  await dialog.getByRole('button', { name: 'Close', exact: true }).click();
+  await expect(dialog).toBeHidden();
+});
+
 test('keeps the parity navigation and AI launcher usable on mobile', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openAuthenticatedAdmin(page);
@@ -500,7 +537,17 @@ test('keeps the parity navigation and AI launcher usable on mobile', async ({ pa
   await expect(page.getByRole('button', { name: 'Open navigation' })).toBeVisible();
   const launcher = page.getByRole('button', { name: 'Edit with AI' });
   await expect(launcher).toBeVisible();
+  await expect(launcher.locator('svg')).toBeVisible();
   await expect(page.locator('.ai-page-agent')).toHaveCSS('position', 'fixed');
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect.poll(() => launcher.evaluate(button => {
+    const rect = button.getBoundingClientRect();
+    const header = document.querySelector('.admin-dashboard-sidebar')!.getBoundingClientRect();
+    const menu = document.querySelector('.admin-dashboard-mobile-nav-button')!.getBoundingClientRect();
+    return rect.left >= menu.right && rect.right <= innerWidth && rect.top >= header.top && rect.bottom <= header.bottom
+      && button.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+  })).toBe(true);
+  await page.evaluate(() => window.scrollTo(0, 0));
   await expect(page.locator('.admin-profile-role-option')).toHaveCount(0);
 
   await page.getByRole('button', { name: 'Open navigation' }).click();

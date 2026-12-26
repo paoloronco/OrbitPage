@@ -1654,6 +1654,9 @@ export default function ShopClient({
         </fieldset>
       </form>}
 
+      {view === "settings" && settingsTab === "email" && !data.shop?.emailSettings && (
+        <p className="shop-provider-muted" role="status">Email settings are unavailable for this shop.</p>
+      )}
       {view === "settings" && settingsTab === "email" && smtpDraft && <form aria-labelledby="shop-email-title" className="shop-provider-panel shop-provider-form" id="shop-email-settings" onSubmit={event => { event.preventDefault(); void saveChanges(); }}>
         <header className="shop-provider-heading">
           <h3 id="shop-email-title">Email</h3>

@@ -1087,22 +1087,28 @@ html:has(.admin-visual-editor-enabled) {
 @container visual-site-editor (max-width: 600px) {
   .visual-site-editor__sections {
     display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
+    flex-wrap: wrap;
+    gap: 3px;
+    padding: 4px;
   }
 
   .visual-site-editor__sections > button {
+    flex: 1 1 auto;
+    flex-direction: column;
     width: auto;
-    min-width: max-content;
+    min-width: 44px;
+    max-width: 100%;
+    height: auto;
+    gap: 4px;
     justify-content: center;
-    padding-inline: 8px;
-    scroll-snap-align: start;
+    padding: 5px 3px;
+    font-size: clamp(.6875rem, 3.4cqi, .8125rem);
+    line-height: 1.2;
   }
 
   .visual-site-editor__sections > button span {
-    overflow: hidden;
-    text-overflow: ellipsis;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .visual-site-editor__section-actions {
@@ -1111,10 +1117,6 @@ html:has(.admin-visual-editor-enabled) {
     flex-basis: auto;
     margin-left: 0;
     padding: 0 2px;
-  }
-
-  .visual-site-editor__sections::-webkit-scrollbar {
-    display: none;
   }
 }
 

@@ -221,6 +221,7 @@ export function SelfHostedAiAgent({ historyKey = "admin", onApplied }: { history
     <div className={`ai-page-agent${open ? " is-open" : ""}`}>
       {panel}
       <button ref={launcherRef} aria-expanded={open} aria-label={labels.launch} className="ai-page-agent-launcher" onClick={() => setOpen((current) => !current)} type="button">
+        <Bot aria-hidden="true" size={21} />
         <span>{labels.launch}</span>
       </button>
     </div>

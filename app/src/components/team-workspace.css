@@ -135,6 +135,15 @@
 
 @container team-workspace (max-width: 900px) {
   .orbitpage-admin .team-workspace .team-panel { padding: 16px; }
+  .orbitpage-admin .team-workspace .team-heading > div { min-width: 0; overflow-wrap: anywhere; }
+  .orbitpage-admin .team-workspace .team-title-row { position: relative; }
+  .orbitpage-admin .team-workspace .team-title-row .team-doc-help { position: static; }
+  .orbitpage-admin .team-workspace .team-title-row .team-doc-help .team-doc-tooltip {
+    inset-inline: 0 auto;
+    transform: none;
+    width: min(100%, 280px);
+    white-space: normal;
+  }
   .orbitpage-admin .team-workspace .team-user-form, .orbitpage-admin .team-workspace .api-token-create-grid, .orbitpage-admin .team-workspace .api-token-reveal, .orbitpage-admin .team-workspace .api-token-row, .orbitpage-admin .team-workspace .team-member-row { grid-template-columns: 1fr; }
   .orbitpage-admin .team-workspace .team-user-form > .team-form-actions, .orbitpage-admin .team-workspace .team-user-form > .team-feedback { grid-column: auto; }
   .orbitpage-admin .team-workspace .team-form-actions .team-button { width: 100%; }

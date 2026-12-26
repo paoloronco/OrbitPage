@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.22.18
+
+- Keep the dashboard menu and AI button accessible while scrolling on phones. Show the editor, publishing, privacy, account and shop tabs without sideways scrolling on narrow screens.
+- Keep analytics filters, the refresh button and Google Analytics dialog actions in reach on small screens. Wrap Team help text and show a message when shop email settings are unavailable.
+
 ## 4.22.17
 
 - Label the optional newsletter as OrbitPage OSS and link directly to the self-hosted subscription option. The signup form sends no page content or analytics.
