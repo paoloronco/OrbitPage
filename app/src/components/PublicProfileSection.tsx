@@ -14,9 +14,9 @@ import { flushSync } from "react-dom";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { AlignCenter, AlignLeft, AlignRight, BriefcaseBusiness, GripVertical, Linkedin, Github, Instagram, Facebook, MapPin, MoveDiagonal2, Twitter, Youtube } from "lucide-react";
+import { AlignCenter, AlignLeft, AlignRight, BriefcaseBusiness, GripVertical, MapPin, MoveDiagonal2 } from "lucide-react";
 import { normalizeProfileSocialHref } from "@orbitpage/page-schema";
-import { TikTokIcon, DiscordIcon, TelegramIcon, WhatsAppIcon, MastodonIcon } from "./SocialIcons";
+import { profileSocialFields, type ProfileSocialPlatform } from "./social-platforms";
 import { internalAssetPath, withRuntimeAssetPath } from "@/lib/base-path";
 import { resolveSafePublicHref, resolveSafePublicMediaUrl } from "@/lib/browser-network-policy";
 import { hasCustomProfileAvatar } from "@/lib/profile-avatar";
@@ -45,19 +45,7 @@ interface ProfileData {
   bio: string;
   avatar: string;
   showAvatar?: boolean;
-  socialLinks?: {
-    linkedin?: string;
-    github?: string;
-    instagram?: string;
-    facebook?: string;
-    twitter?: string;
-    youtube?: string;
-    tiktok?: string;
-    discord?: string;
-    telegram?: string;
-    whatsapp?: string;
-    mastodon?: string;
-  };
+  socialLinks?: Partial<Record<ProfileSocialPlatform, string>>;
   nameFontSize?: string;
   bioFontSize?: string;
   appearance?: ProfileAppearance;
@@ -89,20 +77,6 @@ type LayoutGesture = {
   minimumHeight: number;
   control: HTMLElement;
 };
-
-const SOCIALS = [
-  { id: "linkedin", label: "LinkedIn profile", icon: Linkedin },
-  { id: "github", label: "GitHub profile", icon: Github },
-  { id: "instagram", label: "Instagram profile", icon: Instagram },
-  { id: "facebook", label: "Facebook profile", icon: Facebook },
-  { id: "twitter", label: "X/Twitter profile", icon: Twitter },
-  { id: "youtube", label: "YouTube channel", icon: Youtube },
-  { id: "tiktok", label: "TikTok profile", icon: TikTokIcon },
-  { id: "discord", label: "Discord profile", icon: DiscordIcon },
-  { id: "telegram", label: "Telegram profile", icon: TelegramIcon },
-  { id: "whatsapp", label: "WhatsApp profile", icon: WhatsAppIcon },
-  { id: "mastodon", label: "Mastodon profile", icon: MastodonIcon },
-] as const;
 
 const measureProfileItemHeight = (content?: Element | null) =>
   Math.max(0, ...Array.from(content?.children || []).map(child => child.scrollHeight));
@@ -146,7 +120,7 @@ export const PublicProfileSection = ({
   );
   const hasBio = Boolean(profile.bio && profile.bio.trim() !== "");
   const displayName = profile.name?.trim() || fallbackName || "";
-  const socialLinks = Object.fromEntries(SOCIALS.map(({ id }) => [id, resolveSafePublicHref(normalizeProfileSocialHref(id, profile.socialLinks?.[id] || ""))])) as Record<typeof SOCIALS[number]["id"], string | null>;
+  const socialLinks = Object.fromEntries(profileSocialFields.map(({ id }) => [id, resolveSafePublicHref(normalizeProfileSocialHref(id, profile.socialLinks?.[id] || ""))])) as Record<ProfileSocialPlatform, string | null>;
   const hasSocialLinks = Object.values(socialLinks).some(Boolean);
   const profileDetails = profile.appearance?.profileDetails;
   const cardBackgroundImage = getMediaUrl(profile.appearance?.cardBackgroundImage);
@@ -223,7 +197,7 @@ export const PublicProfileSection = ({
   ) : null;
   const socials = hasSocialLinks ? (
     <div className="profile-card__socials flex flex-wrap justify-center gap-3">
-      {SOCIALS.map(({ id, label, icon: Icon }) => socialLinks[id] ? (
+      {profileSocialFields.map(({ id, publicLabel: label, icon: Icon }) => socialLinks[id] ? (
         <Button asChild variant="ghost" size="icon" className="profile-card__social h-9 w-9" key={id}>
           <a href={socialLinks[id] || undefined} target="_blank" rel="noopener noreferrer" aria-label={label}>
             <Icon className="h-4 w-4" />
@@ -574,7 +548,7 @@ export const PublicProfileSection = ({
                   </button>
                 )}
 
-                <div {...{ inert: layoutEditing ? "" : undefined }} className="profile-card__layout-content">
+                <div inert={layoutEditing} className="profile-card__layout-content">
                   {content || <span className="profile-card__layout-placeholder">{labels[item]}</span>}
                 </div>
 

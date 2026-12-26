@@ -1,4 +1,5 @@
-import { BarChart3, BookOpen, FileText, Github, Mail, PackageCheck, Puzzle, RefreshCw, Server, Users, Wrench } from "lucide-react";
+import { SiGithub } from "react-icons/si";
+import { BarChart3, BookOpen, FileText, Mail, PackageCheck, Puzzle, RefreshCw, Server, Users, Wrench } from "lucide-react";
 import { useAppI18n } from "@/lib/i18n";
 import { adminSubsectionPath } from "@/lib/admin-navigation";
 import { publicLocaleSlug } from "@/lib/public-routing";
@@ -28,7 +29,7 @@ export function OpenSourcePlan({ version, canManageInstance, onInstallUpdate }: 
       <section className="oss-plan-intro" aria-labelledby="oss-plan-title">
         <h2 id="oss-plan-title">OrbitPage Open Source</h2>
         <div className="oss-plan-resources">
-          <a className="oss-plan-resource-link" href={repositoryUrl} target="_blank" rel="noopener noreferrer"><Github aria-hidden="true" size={17} />{tr("Source code", "Codice sorgente")}</a>
+          <a className="oss-plan-resource-link" href={repositoryUrl} target="_blank" rel="noopener noreferrer"><SiGithub aria-hidden="true" size={17} />{tr("Source code", "Codice sorgente")}</a>
           <a className="oss-plan-resource-link" href={`${repositoryUrl}/blob/main/docs/wiki/administration/Deployment.md`} target="_blank" rel="noopener noreferrer"><BookOpen aria-hidden="true" size={17} />{tr("Deployment guide", "Guida all'installazione")}</a>
         </div>
       </section>

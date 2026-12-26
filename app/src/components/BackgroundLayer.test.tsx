@@ -24,10 +24,10 @@ describe("BackgroundLayer", () => {
     );
 
     expect(html).toContain("<video");
-    expect(html).toContain("autoplay=\"\"");
+    expect(html).toMatch(/autoplay=""/i);
     expect(html).toContain("muted=\"\"");
     expect(html).toContain("loop=\"\"");
-    expect(html).toContain("playsinline=\"\"");
+    expect(html).toMatch(/playsinline=""/i);
     expect(html).toContain("preload=\"auto\"");
   });
 

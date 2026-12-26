@@ -930,7 +930,7 @@ export const AdminView = ({
         <Tabs value={activeTab} onValueChange={(value) => selectTab(value as AdminTab)} className="admin-dashboard-tabs flex-1">
           <div
             className={isProspectReadOnly && activeTab !== "analytics" ? "admin-tab-stage admin-readonly-stage" : "admin-tab-stage"}
-            {...(isProspectReadOnly && activeTab !== "analytics" ? { inert: "" } : {})}
+            inert={isProspectReadOnly && activeTab !== "analytics"}
           >
           <TabsContent value="profile" forceMount hidden={activeTab !== 'profile'} className="admin-tab-content">
             <VisualSiteEditor

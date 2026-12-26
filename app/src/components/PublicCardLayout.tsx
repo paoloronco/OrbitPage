@@ -493,7 +493,7 @@ export function PublicCardLayout({
             {layoutEditing && (
               <button aria-label={`${tr("Move card", "Sposta card")} ${link.title || tr("content block", "blocco contenuto")}`} className="page-card-layout__grip" data-page-card-layout-mode="move" onClick={(event) => event.stopPropagation()} title={tr("Drag the card. Nearby cards make room automatically.", "Trascina la card. Le card vicine fanno spazio automaticamente.")} type="button"><GripVertical aria-hidden="true" size={17} /></button>
             )}
-            <div {...{ inert: layoutEditing ? "" : undefined }} className="page-card-layout__surface" data-surface-effect={link.surfaceEffect && link.surfaceEffect !== "inherit" ? link.surfaceEffect : theme.contentCardEffect}>{<PublicBlockRenderer link={link} />}</div>
+            <div inert={layoutEditing} className="page-card-layout__surface" data-surface-effect={link.surfaceEffect && link.surfaceEffect !== "inherit" ? link.surfaceEffect : theme.contentCardEffect}>{<PublicBlockRenderer link={link} />}</div>
             {layoutEditing && (
               <button aria-label={`${tr("Resize card", "Ridimensiona card")} ${link.title || tr("content block", "blocco contenuto")}`} className="page-card-layout__resize" data-page-card-layout-mode="resize" onClick={(event) => event.stopPropagation()} title={tr("Drag to resize freely.", "Trascina per ridimensionare liberamente.")} type="button"><MoveDiagonal2 aria-hidden="true" size={17} /></button>
             )}

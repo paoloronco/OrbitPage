@@ -1,9 +1,9 @@
+import { SiGithub } from "react-icons/si";
 import { useEffect, useState } from "react";
 import {
   BarChart3,
   CheckCircle2,
   Database,
-  Github,
   LockKeyhole,
   Palette,
   Server,
@@ -117,7 +117,7 @@ const About = () => {
               target="_blank"
               rel="noreferrer"
             >
-              <Github className="h-4 w-4" />
+              <SiGithub className="h-4 w-4" />
               GitHub
             </a>
           </nav>

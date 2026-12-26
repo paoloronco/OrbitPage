@@ -97,7 +97,7 @@ describe("PublicProfileSection custom layout", () => {
     expect(editorHtml).not.toContain('aria-label="Move Description"');
     expect(editorHtml).not.toContain('aria-label="Resize Description"');
     expect(editorHtml).not.toContain('aria-label="Align Description"');
-    expect(editorHtml).toContain("lucide-move-diagonal2");
+    expect(editorHtml).toContain("lucide-move-diagonal-2");
   });
 
   it("selects independent responsive layouts without changing their relative coordinates", () => {

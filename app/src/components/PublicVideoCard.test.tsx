@@ -27,7 +27,7 @@ describe('PublicVideoCard', () => {
     );
 
     expect(html).toContain('<video');
-    expect(html).toContain('playsinline=""');
+    expect(html).toMatch(/playsinline=""/i);
     expect(html).toContain('preload="metadata"');
     expect(html).toContain('poster="/uploads/poster.webp"');
     expect(html).toContain('object-fit:contain');

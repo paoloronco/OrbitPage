@@ -1,8 +1,8 @@
 import type { ComponentType } from "react";
-import { Facebook, FileText, Github, Globe2, Instagram, Link2, Linkedin, Mail, Twitter, Youtube } from "lucide-react";
+import { FileText, Globe2, Link2, Mail } from "lucide-react";
 import type { SocialLinkPlatform } from "@/lib/link-blocks";
 import { detectCompactLinkPlatform } from "@/lib/compact-links";
-import { DiscordIcon, TelegramIcon, TikTokIcon, WhatsAppIcon } from "./SocialIcons";
+import { profileSocialFields } from "./social-platforms";
 
 type IconComponent = ComponentType<{ className?: string }>;
 
@@ -10,16 +10,7 @@ const platformIcons: Partial<Record<Exclude<SocialLinkPlatform, "auto">, IconCom
   page: FileText,
   link: Link2,
   website: Globe2,
-  instagram: Instagram,
-  facebook: Facebook,
-  tiktok: TikTokIcon,
-  x: Twitter,
-  youtube: Youtube,
-  linkedin: Linkedin,
-  whatsapp: WhatsAppIcon,
-  telegram: TelegramIcon,
-  discord: DiscordIcon,
-  github: Github,
+  ...Object.fromEntries(profileSocialFields.map(({ id, icon }) => [id === "twitter" ? "x" : id, icon])),
   email: Mail,
 };
 

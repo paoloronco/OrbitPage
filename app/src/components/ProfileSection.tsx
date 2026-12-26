@@ -14,7 +14,6 @@ import {
   EyeOff,
   UserRound,
 } from "@/components/ui/material-icons";
-import { Facebook, Github, Instagram, Linkedin, Twitter, Youtube } from "lucide-react";
 import { profileSocialIdentifier } from "@orbitpage/page-schema";
 import { Button } from "@/components/ui/button";
 import { ColorPicker } from "@/components/ui/color-picker";
@@ -32,7 +31,7 @@ import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
-import { DiscordIcon, MastodonIcon, TelegramIcon, TikTokIcon, WhatsAppIcon } from "./SocialIcons";
+import { profileSocialFields } from "./social-platforms";
 import { resolveSafePublicMediaUrl } from "@/lib/browser-network-policy";
 import { internalAssetPath, withRuntimeAssetPath } from "@/lib/base-path";
 import { hasCustomProfileAvatar } from "@/lib/profile-avatar";
@@ -137,26 +136,6 @@ const PROFILE_PRESETS: Array<{
     secondaryPlaceholder: "Street, city or By appointment",
     icon: BriefcaseBusiness,
   },
-];
-
-const SOCIAL_FIELDS: Array<{
-  id: "linkedin" | "github" | "instagram" | "facebook" | "twitter" | "youtube" | "tiktok" | "discord" | "telegram" | "whatsapp" | "mastodon";
-  label: string;
-  placeholder: string;
-  inputMode?: "tel";
-  icon: ComponentType<{ className?: string }>;
-}> = [
-  { id: "linkedin", label: "LinkedIn", placeholder: "username", icon: Linkedin },
-  { id: "github", label: "GitHub", placeholder: "username", icon: Github },
-  { id: "instagram", label: "Instagram", placeholder: "username", icon: Instagram },
-  { id: "facebook", label: "Facebook", placeholder: "username", icon: Facebook },
-  { id: "twitter", label: "X / Twitter", placeholder: "username", icon: Twitter },
-  { id: "youtube", label: "YouTube", placeholder: "channel", icon: Youtube },
-  { id: "tiktok", label: "TikTok", placeholder: "username", icon: TikTokIcon },
-  { id: "discord", label: "Discord", placeholder: "invite code", icon: DiscordIcon },
-  { id: "telegram", label: "Telegram", placeholder: "username", icon: TelegramIcon },
-  { id: "whatsapp", label: "WhatsApp", placeholder: "+39 123 456 7890", inputMode: "tel", icon: WhatsAppIcon },
-  { id: "mastodon", label: "Mastodon", placeholder: "@username@mastodon.social", icon: MastodonIcon },
 ];
 
 const ProfileColorField = ({
@@ -721,7 +700,7 @@ export const ProfileSection = ({
               <span className="rounded-md bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-600">{tr("Manage", "Gestisci")}</span>
             </summary>
             <div className="grid gap-x-4 gap-y-3 border-t border-slate-200 bg-white/70 p-3 md:grid-cols-2">
-              {SOCIAL_FIELDS.map((social) => {
+              {profileSocialFields.map((social) => {
                 const Icon = social.icon;
                 const value = profileSocialIdentifier(social.id, draft.socialLinks?.[social.id]);
                 return (

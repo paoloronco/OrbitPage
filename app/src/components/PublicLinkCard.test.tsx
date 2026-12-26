@@ -1,3 +1,4 @@
+import { SiInstagram } from "react-icons/si";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
@@ -49,7 +50,7 @@ describe("PublicLinkCard media", () => {
       />
     );
 
-    expect(html).toContain("lucide-instagram");
+    expect(html).toContain(renderToStaticMarkup(<SiInstagram className="h-4 w-4" aria-hidden="true" />));
     expect(html).not.toContain("/uploads/instagram");
     expect(html).not.toContain('<img');
   });

@@ -1,4 +1,5 @@
-import { Github, Settings2 } from "lucide-react";
+import { SiGithub } from "react-icons/si";
+import { Settings2 } from "lucide-react";
 import { OrbitPageBrand } from "./OrbitPageBrand";
 import { withBasePath } from "@/lib/base-path";
 
@@ -29,7 +30,7 @@ export function UnderConstruction() {
             Set up this page
           </a>
           <a href="https://github.com/paoloronco/OrbitPage" rel="noopener noreferrer" target="_blank">
-            <Github aria-hidden="true" size={18} />
+            <SiGithub aria-hidden="true" size={18} />
             Open-source repository
 
           </a>
