@@ -6464,6 +6464,26 @@ body[data-scroll-locked] .ai-page-agent:not(.is-open) { visibility: hidden; }
     inset-inline-end: 11px;
     gap: 0;
   }
+}
+
+/* Wide phones and small tablets use the sidebar. Leave its scrollable
+   navigation above the assistant, including when the sidebar is collapsed. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  body:has(.ai-page-agent) .admin-dashboard-sidebar {
+    height: 100dvh;
+    min-height: 0;
+    padding-bottom: 64px;
+  }
+  body:has(.admin-dashboard-sidebar) .ai-page-agent:not(.is-open) {
+    inset: auto auto 10px;
+    inset-inline-start: calc((var(--orbitpage-dashboard-sidebar-width) - 44px) / 2);
+  }
+  body:has(.admin-dashboard-collapsed) .ai-page-agent:not(.is-open) {
+    inset-inline-start: calc((var(--orbitpage-dashboard-collapsed-width) - 44px) / 2);
+  }
+}
+
+@media (max-width: 1023px) {
   .ai-page-agent .ai-page-agent-launcher {
     width: 44px;
     height: 44px;

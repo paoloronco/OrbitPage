@@ -528,6 +528,22 @@ test('keeps dashboard tabs and analytics controls in reach on a narrow phone', a
   })).toBe(true);
   await dialog.getByRole('button', { name: 'Close', exact: true }).click();
   await expect(dialog).toBeHidden();
+
+  await page.setViewportSize({ width: 844, height: 390 });
+  const launcher = page.locator('.ai-page-agent-launcher');
+  const checkSidebar = async () => {
+    await expect.poll(() => launcher.evaluate(button => {
+      const box = button.getBoundingClientRect();
+      const sidebar = document.querySelector('.admin-dashboard-sidebar')!.getBoundingClientRect();
+      const nav = document.querySelector('.admin-dashboard-nav-stack')!.getBoundingClientRect();
+      return box.left >= sidebar.left && box.right <= sidebar.right && box.top >= nav.bottom
+        && box.bottom <= innerHeight && button.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+    })).toBe(true);
+  };
+  await checkSidebar();
+  await page.locator('.admin-dashboard-collapse').click();
+  await expect(page.locator('.admin-dashboard-shell')).toHaveClass(/admin-dashboard-collapsed/);
+  await checkSidebar();
 });
 
 test('keeps the parity navigation and AI launcher usable on mobile', async ({ page }) => {
