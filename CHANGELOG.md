@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.22.17
+
+- Label the optional newsletter as OrbitPage OSS and link directly to the self-hosted subscription option. The signup form sends no page content or analytics.
+
 ## 4.22.16
 
 - Use the same dashboard navigation, styling, theme tabs and draft comparison in standalone and embedded editors.
