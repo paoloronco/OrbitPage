@@ -45,6 +45,9 @@ test('renders separate interactive analytics charts, responsive layouts and hone
   await expect(dashboard.locator('.analytics-chart-value').first()).toContainText('200');
   for (const width of [1440,390,360,320]) {
     await page.setViewportSize({ width, height: 980 });
+    const integration = dashboard.getByRole('button', { name: 'Google Analytics', exact: true });
+    // Measure after the desktop-to-mobile button transition has finished.
+    if (width < 768) await expect.poll(async () => (await integration.boundingBox())?.height).toBeGreaterThanOrEqual(44);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
     const periods = await dashboard.getByRole('group', { name: 'Analytics range' }).getByRole('button').evaluateAll(buttons => buttons.map(button => { const r = button.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; }));
     expect(periods).toHaveLength(3);
@@ -52,8 +55,20 @@ test('renders separate interactive analytics charts, responsive layouts and hone
       expect(periods[i].x).toBeGreaterThanOrEqual(periods[i - 1].x + periods[i - 1].width);
       expect(Math.abs(periods[i].y - periods[0].y)).toBeLessThan(1);
     }
-    const google = (await dashboard.getByRole('button', { name: 'Google Analytics', exact: true }).boundingBox())!;
-    expect(Math.abs(google.y + google.height / 2 - periods[0].y - periods[0].height / 2)).toBeLessThan(2);
+    const google = (await integration.boundingBox())!;
+    if (width >= 768) {
+      expect(Math.abs(google.y + google.height / 2 - periods[0].y - periods[0].height / 2)).toBeLessThan(2);
+    } else {
+      const refresh = (await dashboard.getByRole('button', { name: 'Refresh analytics', exact: true }).boundingBox())!;
+      expect(periods[0].y).toBeGreaterThanOrEqual(google.y + google.height);
+      expect(refresh.x).toBeGreaterThanOrEqual(periods[2].x + periods[2].width);
+      expect(Math.abs(refresh.y + refresh.height / 2 - periods[0].y - periods[0].height / 2)).toBeLessThan(2);
+      for (const control of [google, ...periods, refresh]) {
+        expect(control.x).toBeGreaterThanOrEqual(0);
+        expect(control.x + control.width).toBeLessThanOrEqual(width);
+        expect(Math.min(control.width, control.height)).toBeGreaterThanOrEqual(44);
+      }
+    }
     await page.screenshot({ path: testInfo.outputPath('analytics-' + width + '.png'), fullPage: true, animations: 'disabled' });
   }
   await dashboard.getByText('View chart data', { exact: true }).click();
