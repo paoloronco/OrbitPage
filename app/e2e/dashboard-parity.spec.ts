@@ -146,7 +146,7 @@ test('keeps account cards in SaaS order with optional marketing signup and no in
   const account = page.locator('.account-workspace');
   await expect(account.locator('.account-panel')).toHaveCount(2);
   await expect(account.locator('.account-instance-card')).toHaveCount(0);
-  await expect(account.getByRole('heading', { level: 2 })).toHaveText(['Account details', 'Marketing emails', 'Support', 'Your public OrbitPage', 'Delete account']);
+  await expect(account.getByRole('heading', { level: 2 })).toHaveText(['Account details', 'OrbitPage OSS newsletter', 'Support', 'Your public OrbitPage', 'Delete account']);
   const grid = (await account.locator('.account-general-info').boundingBox())!;
   const details = (await account.locator('.oss-account-details-card').boundingBox())!;
   expect(Math.abs(details.width * 2 + 18 - grid.width)).toBeLessThanOrEqual(1);
