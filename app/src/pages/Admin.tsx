@@ -21,6 +21,7 @@ import { createDefaultMenu, normalizeMenuCatalog, type MenuCatalog } from "@/lib
 import {
   adminContentSectionFromLocation,
   adminDashboardPath,
+  accountViewForSubsection,
   adminDefaultSubsection,
   adminEditorPath,
   adminEditorSectionFromLocation,
@@ -83,7 +84,6 @@ const Admin = () => {
   const previousPathname = useRef(location.pathname);
   const navigate = useNavigate();
   const embeddedEditor = isEmbeddedEditor();
-  const embeddedSurface = embeddedEditor;
   const locationTab = adminTabFromLocation(location.pathname, location.search);
   const locationContentSection = adminContentSectionFromLocation(location.pathname);
   const locationEditorSection = adminEditorSectionFromLocation(location.pathname);
@@ -117,15 +117,15 @@ const Admin = () => {
   const [workspaceRefreshKey, setWorkspaceRefreshKey] = useState(0);
   const bootstrapRef = useRef<Promise<WorkspaceBootstrapResponse> | null>(null);
 
-  const requestedTab = embeddedSurface ? embeddedTab : locationTab;
-  const requestedContentSection = embeddedSurface
+  const requestedTab = embeddedEditor ? embeddedTab : locationTab;
+  const requestedContentSection = embeddedEditor
     ? getEditorIntegration()?.contentSection || "link"
     : locationContentSection;
-  const requestedEditorSection: AdminEditorSection | null = embeddedSurface ? null
+  const requestedEditorSection: AdminEditorSection | null = embeddedEditor ? null
     : locationEditorSection || (locationTab === "profile" ? "profile" : locationTab === "content" ? locationContentSection : null);
 
   useEffect(() => {
-    if (embeddedSurface) return;
+    if (embeddedEditor) return;
     const pathChanged = previousPathname.current !== location.pathname;
     previousPathname.current = location.pathname;
     const pathLocale = parseLocalizedPublicPath(location.pathname)?.locale;
@@ -135,22 +135,24 @@ const Admin = () => {
     }
     const subsectionScope = locationEditorSection === "menu" || locationEditorSection === "shop" ? locationEditorSection : locationTab as AdminSubsectionScope;
     const defaultSubsection = currentUser ? adminDefaultSubsection(subsectionScope, currentUser.permissions.includes("profile:write")) : null;
-    const selectedSubsection = locationSubsection || defaultSubsection;
+    const selectedSubsection = currentUser && subsectionScope === "account"
+      ? accountViewForSubsection(locationSubsection, currentUser.permissions.includes("users:manage"))
+      : locationSubsection || defaultSubsection;
     const expectedPath = selectedSubsection ? adminSubsectionPath(subsectionScope, selectedSubsection, locale) : locationEditorSection
       ? adminEditorPath(locationEditorSection, locale)
       : adminDashboardPath(locationTab, locationContentSection, locale);
     if (location.pathname !== expectedPath) navigate({ pathname: expectedPath, search: location.search, hash: location.hash }, { replace: true });
-  }, [embeddedSurface, locale, setLocale, location.pathname, location.search, location.hash, locationTab, locationContentSection, locationEditorSection, locationSubsection, currentUser, navigate]);
+  }, [embeddedEditor, locale, setLocale, location.pathname, location.search, location.hash, locationTab, locationContentSection, locationEditorSection, locationSubsection, currentUser, navigate]);
 
   useEffect(() => {
-    if (!embeddedSurface) return;
+    if (!embeddedEditor) return;
     const receiveNavigation = (event: Event) => {
       const section = (event as CustomEvent<{ section?: unknown }>).detail?.section;
       if (isAdminTab(section)) setEmbeddedTab(section);
     };
     window.addEventListener(EDITOR_SECTION_NAVIGATE_EVENT, receiveNavigation);
     return () => window.removeEventListener(EDITOR_SECTION_NAVIGATE_EVENT, receiveNavigation);
-  }, [embeddedSurface]);
+  }, [embeddedEditor]);
 
   useEffect(() => {
     const expireSession = () => {
@@ -164,7 +166,7 @@ const Admin = () => {
   }, [embeddedEditor]);
 
   const handleTabChange = (tab: AdminTab) => {
-    if (embeddedSurface) {
+    if (embeddedEditor) {
       setEmbeddedTab(tab);
       window.dispatchEvent(new CustomEvent(EDITOR_SECTION_CHANGED_EVENT, { detail: { section: tab } }));
       return;
@@ -174,12 +176,12 @@ const Admin = () => {
   };
 
   const handleContentSectionChange = (section: AdminContentSection) => {
-    if (embeddedSurface) return;
+    if (embeddedEditor) return;
     navigate(adminDashboardPath("content", section, locale));
   };
 
   const handleEditorSectionChange = (section: AdminEditorSection) => {
-    if (embeddedSurface) return;
+    if (embeddedEditor) return;
     const subsection = adminDefaultSubsection(section);
     const path = subsection ? adminSubsectionPath(section as AdminSubsectionScope, subsection, locale) : adminEditorPath(section, locale);
     if (location.pathname !== path) navigate(path);

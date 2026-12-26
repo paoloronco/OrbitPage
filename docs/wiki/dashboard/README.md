@@ -109,8 +109,8 @@ Tabs append these slugs to their workspace path:
 | Path | Tab slugs |
 | --- | --- |
 | `/dashboard/editor/menu` | `settings`, `content`, `design` |
-| `/dashboard/editor/shop` | Shared tabs: `products`, `orders`, `customers`, `design`. OSS also has `legal` and `payments` tabs; SaaS opens these settings with the gear button. |
-| `/dashboard/theme` | `page`, `card` |
+| `/dashboard/editor/shop` | `products`, `orders`, `customers`, `design`, `settings`. The gear opens settings. Direct links to `legal` and `payments` open Compliance and Stripe. |
+| `/dashboard/theme` | `page`, `card`, `templates`, `fine-tuning` |
 | `/dashboard/publish` | `QR`, `Sitemap`, `TXT` |
 | `/dashboard/newsletter` | `overview`, `campaigns`, `subscribers`, `settings` |
 | `/dashboard/account` | `general`, `security`, `audit` |

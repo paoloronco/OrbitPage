@@ -1,16 +1,51 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { History, RotateCcw, Search } from 'lucide-react';
 
 export type AuditFilters = { q: string; actor: string; action: string; from: string; to: string };
 const EMPTY_AUDIT_FILTERS: AuditFilters = { q: '', actor: '', action: '', from: '', to: '' };
 type Event = { id: string | number; createdAt: string; actor: string; action: string; description: string };
 
-export default function AuditLogView({ tr, retention, events, loading, error, hasMore, emptyMessage, onApply, onLoadMore }: {
-  tr: (english: string, italian: string) => string; retention: string; events: Event[];
-  loading: boolean; error: boolean; hasMore: boolean; emptyMessage?: string;
-  onApply: (filters: AuditFilters) => void; onLoadMore: () => void;
+export type AuditPage<Cursor> = { events: Event[]; nextCursor: Cursor | null };
+
+export default function AuditLogView<Cursor extends string | number>({ tr, retention, loadPage, olderMessage }: {
+  tr: (english: string, italian: string) => string;
+  retention: string;
+  loadPage: (filters: AuditFilters, cursor: Cursor | null, signal: AbortSignal) => Promise<AuditPage<Cursor>>;
+  olderMessage?: string;
 }) {
   const [draft, setDraft] = useState(EMPTY_AUDIT_FILTERS);
+  const [query, setQuery] = useState<{ filters: AuditFilters; cursor: Cursor | null }>({ filters: EMPTY_AUDIT_FILTERS, cursor: null });
+  const [events, setEvents] = useState<Event[]>([]);
+  const [nextCursor, setNextCursor] = useState<Cursor | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+    setLoading(true);
+    setError(false);
+    if (query.cursor === null) {
+      setEvents([]);
+      setNextCursor(null);
+    }
+    void loadPage(query.filters, query.cursor, signal).then(page => {
+      if (signal.aborted) return;
+      setEvents(current => query.cursor === null ? page.events : [...current, ...page.events]);
+      setNextCursor(page.nextCursor);
+    }).catch(() => {
+      if (!signal.aborted) setError(true);
+    }).finally(() => {
+      if (!signal.aborted) setLoading(false);
+    });
+    return () => controller.abort();
+  }, [loadPage, query]);
+
+  const onApply = (filters: AuditFilters) => setQuery({ filters, cursor: null });
+  const onLoadMore = () => setQuery({ filters: query.filters, cursor: nextCursor });
+  const hasMore = nextCursor !== null;
+  const emptyMessage = hasMore ? olderMessage : undefined;
+
   return <section className="panel account-panel audit-log-panel">
     <div className="account-section-heading"><div><h2><History aria-hidden="true" size={22} />{tr('Audit log', 'Registro attività')}</h2><p className="muted">{retention}</p></div></div>
     <form className="audit-log-filters" onSubmit={(event) => { event.preventDefault(); onApply({ ...draft }); }}>

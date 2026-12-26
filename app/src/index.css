@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 /* One stylesheet owns the cascade in both the self-hosted and embedded editor. */
+@import './components/dashboard-tokens.css';
 @import './components/profile-save-overlay.css';
 @import './components/profile-layout-templates.css';
 @import './components/menu-editor-redesign.css';
@@ -1379,8 +1380,6 @@ html:has(.orbitpage-admin) {
     --gradient-primary: linear-gradient(135deg, #2454d6, #3469df);
     --gradient-card: linear-gradient(180deg, #ffffff, #fcfcfd);
     --card-spacing: 12px;
-    --admin-muted-copy: #405b87;
-    --admin-secondary-copy: #435675;
     --admin-tertiary-copy: #52698f;
     color: rgb(15 23 42);
     font-family: "Aptos", "Avenir Next", "Segoe UI Variable", "Segoe UI", sans-serif;
@@ -1393,9 +1392,6 @@ html:has(.orbitpage-admin) {
   .orbitpage-admin :is(
     .text-slate-500,
     .admin-block-editor-preview > div:first-child small,
-    .admin-dashboard-header > div:first-child > p:last-child,
-    .admin-title span,
-    .admin-subtitle,
     .admin-metric-label,
     .admin-metric-detail,
     .admin-preview-heading > div:first-child > p,
@@ -1590,33 +1586,6 @@ html:has(.orbitpage-admin) {
     }
   }
 
-  .admin-app-shell {
-    width: min(100%, 1640px);
-    min-height: 100vh;
-    margin: 0 auto;
-    padding: clamp(12px, 2vw, 24px);
-  }
-
-  .orbitpage-admin.admin-integrated-surface {
-    min-height: 0;
-    background: transparent;
-  }
-
-  .admin-integrated-surface .admin-app-shell {
-    width: 100%;
-    min-height: 0;
-    margin: 0;
-    padding: 0;
-  }
-
-  .admin-integrated-surface .admin-integrated-tabs {
-    margin-top: 12px;
-  }
-
-  .admin-integrated-surface .admin-tab-stage {
-    padding-bottom: 24px;
-  }
-
   .admin-dashboard-shell {
     display: grid;
     grid-template-columns: 260px minmax(0, 1fr);
@@ -1641,9 +1610,6 @@ html:has(.orbitpage-admin) {
 
   .admin-dashboard-logo-row,
   .admin-dashboard-logo,
-  .admin-dashboard-heading-row,
-  .admin-dashboard-header,
-  .admin-dashboard-header-actions,
   .admin-dashboard-footer-action,
   .admin-dashboard-language {
     display: flex;
@@ -1805,12 +1771,6 @@ html:has(.orbitpage-admin) {
     padding: clamp(18px, 2.3vw, 30px);
   }
 
-  .admin-dashboard-header {
-    min-height: 64px;
-    justify-content: space-between;
-    gap: 22px;
-  }
-
   .admin-dashboard-kicker {
     margin: 0 0 5px;
     color: #1b43b4;
@@ -1818,32 +1778,6 @@ html:has(.orbitpage-admin) {
     font-weight: 850;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-  }
-
-  .admin-dashboard-heading-row {
-    flex-wrap: wrap;
-    gap: 9px;
-  }
-
-  .admin-dashboard-heading-row h1 {
-    margin: 0;
-    color: #0f172a;
-    font-size: clamp(27px, 3vw, 35px);
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: 0;
-  }
-
-  .admin-dashboard-header > div:first-child > p:last-child {
-    margin: 7px 0 0;
-    color: #64748b;
-    font-size: 13px;
-  }
-
-  .admin-dashboard-header-actions {
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 8px;
   }
 
   .admin-dashboard-tabs {
@@ -1996,34 +1930,6 @@ html:has(.orbitpage-admin) {
       padding: 14px 10px calc(80px + env(safe-area-inset-bottom));
     }
 
-    .admin-dashboard-header {
-      align-items: flex-start;
-      flex-direction: column;
-      gap: 12px;
-      min-height: 0;
-    }
-
-    .admin-dashboard-heading-row h1 {
-      font-size: 27px;
-    }
-
-    .admin-dashboard-header > div:first-child > p:last-child {
-      max-width: 36rem;
-      line-height: 1.5;
-    }
-
-    .admin-dashboard-header-actions {
-      display: grid;
-      width: 100%;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .admin-dashboard-header-actions > *,
-    .admin-dashboard-header-actions .admin-action {
-      width: 100%;
-      min-width: 0;
-    }
-
     .admin-dashboard-tabs {
       margin-top: 10px;
     }
@@ -2077,80 +1983,12 @@ html:has(.orbitpage-admin) {
     color: var(--admin-tertiary-copy);
   }
 
-  .admin-topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    min-height: 72px;
-    border: 1px solid rgb(216 225 237);
-    border-radius: 8px;
-    background: rgb(255 255 255 / 0.98);
-    padding: 12px 14px;
-    box-shadow: 0 4px 14px rgb(15 23 42 / 0.04);
-  }
-
-  .admin-heading {
-    align-items: center;
-    display: flex;
-    gap: 12px;
-  }
-
-  .admin-title-row,
-  .admin-header-actions {
-    display: flex;
-    align-items: center;
-  }
-
-  .admin-title-row {
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .admin-header-actions {
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 8px;
-  }
-
-  .admin-kicker,
-  .admin-version {
+  .admin-kicker {
     color: var(--admin-secondary-copy);
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-  }
-
-  .admin-version {
-    border: 1px solid rgb(216 225 237);
-    border-radius: 6px;
-    background: #f7f9fc;
-    padding: 2px 6px;
-    color: var(--admin-tertiary-copy);
-    font-size: 11px;
-    letter-spacing: 0;
-    text-transform: none;
-  }
-
-  .admin-plan-badge {
-    align-items: center;
-    background: #eaf2ff;
-    border: 1px solid #c7dcff;
-    border-radius: 999px;
-    color: #1d5ec3;
-    display: inline-flex;
-    font-size: 10px;
-    font-weight: 800;
-    min-height: 22px;
-    padding: 2px 8px;
-    text-decoration: none;
-    text-transform: uppercase;
-  }
-
-  .admin-plan-badge:hover {
-    background: #dceaff;
-    color: #174b9b;
   }
 
   .admin-inline-plan-lock {
@@ -2222,26 +2060,6 @@ html:has(.orbitpage-admin) {
     text-decoration: none;
   }
 
-  .admin-title {
-    color: rgb(15 23 42);
-    font-size: 19px;
-    font-weight: 800;
-    line-height: 1.15;
-    letter-spacing: 0;
-  }
-
-  .admin-title span {
-    color: var(--admin-tertiary-copy);
-    font-weight: 600;
-  }
-
-  .admin-subtitle {
-    margin-top: 3px;
-    color: var(--admin-tertiary-copy);
-    font-size: 12px;
-    line-height: 1.4;
-  }
-
   .admin-action {
     border-radius: 8px;
     border-color: rgb(203 213 225);
@@ -2278,53 +2096,6 @@ html:has(.orbitpage-admin) {
     border-radius: 7px;
     background: #eff6ff;
     color: #1d4ed8;
-  }
-
-  .admin-nav-shell {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    margin: 0 -1px;
-    padding: 12px 1px 8px;
-    background: rgb(243 246 251 / 0.96);
-  }
-
-  .admin-tabs {
-    display: flex;
-    width: 100%;
-    height: auto;
-    max-width: 100%;
-    justify-content: flex-start;
-    gap: 2px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    border: 1px solid rgb(216 225 237);
-    border-radius: 8px;
-    background: #ffffff;
-    padding: 3px;
-  }
-
-  .admin-tabs::-webkit-scrollbar {
-    display: none;
-  }
-
-  .admin-tab {
-    gap: 6px;
-    min-height: 40px;
-    flex: 0 0 auto;
-    border-radius: 6px;
-    color: rgb(71 85 105);
-    padding: 0 14px;
-    font-weight: 650;
-  }
-
-  .admin-tab[data-state="active"] {
-    background: #eaf2ff;
-    color: #155eef;
-    box-shadow: inset 0 0 0 1px rgb(21 94 239 / 0.12);
   }
 
   .admin-tab-content {
@@ -3977,7 +3748,6 @@ html:has(.orbitpage-admin) {
   }
 
   @media (max-width: 820px) {
-    .admin-topbar,
     .admin-link-toolbar {
       flex-direction: column;
       align-items: stretch;
@@ -3985,15 +3755,6 @@ html:has(.orbitpage-admin) {
 
     .admin-add-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .admin-tabs {
-      width: 100%;
-      justify-content: flex-start;
-    }
-
-    .admin-header-actions {
-      justify-content: flex-start;
     }
 
     .admin-workbench-rail {
@@ -4005,10 +3766,6 @@ html:has(.orbitpage-admin) {
   @media (max-width: 640px) {
     .admin-dashboard-main {
       padding: 10px 8px calc(80px + env(safe-area-inset-bottom));
-    }
-
-    .admin-dashboard-header {
-      gap: 9px;
     }
 
     .admin-compact-link-editor-heading {
@@ -4053,56 +3810,6 @@ html:has(.orbitpage-admin) {
     .admin-dashboard-kicker {
       margin-bottom: 3px;
       font-size: 10px;
-    }
-
-    .admin-dashboard-heading-row h1 {
-      font-size: 25px;
-    }
-
-    .admin-dashboard-header > div:first-child > p:last-child {
-      display: none;
-    }
-
-    .admin-app-shell {
-      padding: 8px;
-    }
-
-    .admin-topbar {
-      min-height: 0;
-      padding: 11px;
-    }
-
-    .admin-subtitle,
-    .admin-version {
-      display: none;
-    }
-
-    .admin-header-actions {
-      display: flex;
-      flex-wrap: nowrap;
-      width: 100%;
-    }
-
-    .admin-header-actions > *,
-    .admin-header-actions .admin-action {
-      flex: 1 1 0;
-      min-width: 0;
-      width: auto;
-    }
-
-    .admin-header-actions .admin-action {
-      min-height: 42px;
-      padding-inline: 8px;
-    }
-
-    .admin-nav-shell {
-      margin-inline: -8px;
-      padding-inline: 8px;
-    }
-
-    .admin-tab {
-      min-height: 44px;
-      padding-inline: 12px;
     }
 
     .admin-add-grid {
@@ -5736,11 +5443,7 @@ button.subpage-page-card:focus-visible { outline: 3px solid #6d94f3; outline-off
   .admin-dashboard-language { width: 38px; height: 38px; min-height: 38px; }
 
   .admin-dashboard-main { padding: 8px 7px calc(76px + env(safe-area-inset-bottom)); }
-  .admin-dashboard-header { gap: 7px; }
   .admin-dashboard-kicker { display: none; }
-  .admin-dashboard-heading-row h1 { font-size: 1.3rem; line-height: 1.15; }
-  .admin-dashboard-header-actions { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
-  .admin-dashboard-header-actions .admin-action { min-height: 40px; font-size: .76rem; padding-inline: .55rem; }
 
   .admin-tab-content { margin-top: 8px; }
   .admin-panel,
@@ -5878,19 +5581,6 @@ button.subpage-page-card:focus-visible { outline: 3px solid #6d94f3; outline-off
 
 /* OrbitPage workbench */
 .orbitpage-admin {
-  --admin-ink: #111b2d;
-  --admin-copy: #26354b;
-  --admin-secondary-copy: #586a84;
-  --admin-muted-copy: #5e6f87;
-  --admin-line: #dbe2ec;
-  --admin-soft-line: #e8edf3;
-  --admin-canvas: #f4f6f9;
-  --admin-surface: #ffffff;
-  --admin-sidebar: #0d1728;
-  --admin-sidebar-soft: #17243a;
-  --admin-accent: #3167ef;
-  --admin-accent-strong: #2456d3;
-  --admin-accent-soft: #edf3ff;
   color: var(--admin-copy);
 }
 
@@ -6012,42 +5702,10 @@ button.subpage-page-card:focus-visible { outline: 3px solid #6d94f3; outline-off
   padding: 24px clamp(20px, 2.8vw, 42px) 52px;
 }
 
-.admin-dashboard-header {
-  align-items: flex-start;
-  margin: -24px calc(clamp(20px, 2.8vw, 42px) * -1) 18px;
-  padding: 25px clamp(20px, 2.8vw, 42px) 19px;
-  border-bottom: 1px solid var(--admin-line);
-  background: rgb(248 250 252 / 92%);
-  backdrop-filter: blur(15px);
-}
-
 .admin-dashboard-kicker {
   color: var(--admin-accent-strong);
   font-size: .64rem;
   letter-spacing: .09em;
-}
-
-.admin-dashboard-heading-row h1 {
-  color: var(--admin-ink);
-  font-size: clamp(1.55rem, 2.4vw, 2rem);
-  letter-spacing: 0;
-}
-
-.admin-dashboard-header > div:first-child > p:last-child {
-  max-width: 42rem;
-  color: var(--admin-secondary-copy);
-  font-size: .84rem;
-  line-height: 1.5;
-}
-
-.admin-dashboard-header-actions .admin-action {
-  min-height: 40px;
-  border-radius: 6px;
-  box-shadow: none;
-}
-
-.admin-dashboard-header-actions .admin-action-primary {
-  background: var(--admin-accent);
 }
 
 .admin-panel-icon {
@@ -6212,29 +5870,6 @@ button.subpage-page-card:focus-visible { outline: 3px solid #6d94f3; outline-off
     padding: 12px 10px calc(76px + env(safe-area-inset-bottom));
   }
 
-  .admin-dashboard-header {
-    position: static;
-    margin: -12px -10px 10px;
-    padding: 14px 11px 12px;
-    background: #fff;
-    backdrop-filter: none;
-  }
-
-  .admin-dashboard-heading-row h1 {
-    font-size: 1.28rem;
-  }
-
-  .admin-dashboard-header > div:first-child > p:last-child {
-    display: block;
-    margin-top: 3px;
-    font-size: .72rem;
-    line-height: 1.35;
-  }
-
-  .admin-dashboard-header-actions {
-    gap: 6px;
-  }
-
   .content-workspace-switcher:not(.with-shop) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0;
@@ -6303,16 +5938,10 @@ button.subpage-page-card:focus-visible { outline: 3px solid #6d94f3; outline-off
   }
 }
 
-/* SaaS/OSS dashboard parity contract. Keep these values aligned with the hosted shell. */
+/* Dashboard layout */
 .admin-dashboard-shell {
-  --orbitpage-dashboard-sidebar-width: 228px;
-  --orbitpage-dashboard-collapsed-width: 72px;
-  --orbitpage-dashboard-sidebar-padding: 16px;
-  --orbitpage-dashboard-brand-size: 32px;
-  --orbitpage-dashboard-nav-height: 38px;
-  --orbitpage-dashboard-header-height: 84px;
   grid-template-columns: var(--orbitpage-dashboard-sidebar-width) minmax(0, 1fr);
-  font-family: "Aptos", "Avenir Next", "Segoe UI Variable", "Segoe UI", sans-serif;
+  font-family: var(--orbitpage-dashboard-font);
   background:
     linear-gradient(90deg, rgb(255 255 255 / 55%) 1px, transparent 1px) 0 0 / 48px 48px,
     var(--admin-canvas);
@@ -6485,27 +6114,6 @@ html[dir="rtl"] .admin-dashboard-language select { padding: 0 0 0 15px; }
   min-width: 0;
   padding: 0 clamp(16px, 2vw, 28px) 32px;
 }
-.admin-dashboard-header {
-  position: sticky;
-  z-index: 30;
-  top: 0;
-  min-height: var(--orbitpage-dashboard-header-height);
-  align-items: flex-start;
-  margin: 0 calc(clamp(16px, 2vw, 28px) * -1) 8px;
-  padding: 10px clamp(16px, 2vw, 28px);
-  border-bottom: 1px solid var(--admin-line);
-  background: rgb(248 250 252 / 92%);
-  backdrop-filter: blur(15px);
-}
-.admin-dashboard-header-copy { min-width: 0; }
-.admin-dashboard-heading-row h1 {
-  margin: 2px 0 0;
-  color: var(--admin-ink);
-  font-size: clamp(22px, 2vw, 26px);
-  line-height: 1.08;
-  letter-spacing: 0;
-  font-weight: 800;
-}
 .admin-dashboard-kicker {
   margin: 0 0 4px;
   color: var(--admin-accent-strong);
@@ -6514,14 +6122,6 @@ html[dir="rtl"] .admin-dashboard-language select { padding: 0 0 0 15px; }
   letter-spacing: .09em;
   text-transform: uppercase;
 }
-.admin-dashboard-section-description {
-  margin: 4px 0 0;
-  color: var(--admin-muted-copy);
-  font-size: 11px;
-  line-height: 1.42;
-}
-.admin-dashboard-header-actions { align-self: center; }
-.admin-dashboard-header-actions .admin-action { min-height: 36px; padding: 7px 12px; border-radius: 6px; font-size: 12px; box-shadow: none; }
 
 .oss-hosted-feature {
   display: grid;
@@ -6551,46 +6151,6 @@ html[dir="rtl"] .admin-dashboard-language select { padding: 0 0 0 15px; }
   max-width: 1040px;
 }
 .orbitpage-admin .oss-account-layout.account-workspace { grid-template-columns: 1fr; }
-.account-tabs {
-  border-bottom: 1px solid #d8e1ee;
-  display: flex;
-  gap: 24px;
-  min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.account-tabs::-webkit-scrollbar { display: none; }
-.account-tabs button {
-  align-items: center;
-  background: transparent;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  color: #5e6f87;
-  cursor: pointer;
-  display: inline-flex;
-  flex: 0 0 auto;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 850;
-  gap: 7px;
-  min-height: 43px;
-  padding: 0 2px;
-}
-.account-tabs button:hover,
-.account-tabs button.active { border-bottom-color: #3158d8; color: #111b2d; }
-.account-tabs button:focus-visible { border-radius: 4px; outline: 2px solid var(--admin-accent-strong); outline-offset: -2px; }
-.account-tabs svg { height: 16px; width: 16px; }
-
-.audit-log-panel { min-width: 0; }
-.audit-log-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
-.audit-log-filters label { display: grid; gap: 5px; min-width: 130px; flex: 1 1 150px; font-size: 13px; }
-.audit-log-filters label:first-child { flex: 2 1 220px; }
-.audit-log-filters .button { flex: 0 0 auto; }
-.audit-log-table-wrap { max-width: 100%; overflow-x: auto; }
-.audit-log-table { width: 100%; min-width: 520px; border-collapse: collapse; text-align: left; }
-.audit-log-table th, .audit-log-table td { padding: 12px; border-bottom: 1px solid var(--admin-border, #dce3ef); vertical-align: top; }
-.audit-log-table th { font-size: 12px; }
-.audit-log-table td small { display: block; opacity: .65; margin-top: 3px; }
 .account-info-stack,
 .account-security-stack { align-self: start; display: grid; gap: 18px; min-width: 0; }
 .account-general-info,
@@ -6853,17 +6413,11 @@ html[dir="rtl"] .admin-dashboard-language select { padding: 0 0 0 15px; }
   .admin-dashboard-nav-stack .admin-dashboard-nav-heading:first-child { margin-top: 5px; }
   .admin-dashboard-nav-workspace { margin-top: 12px !important; }
   .admin-dashboard-main { padding: 0 10px 38px; }
-  .admin-dashboard-header { position: static; min-height: 0; margin: 0 -10px 10px; padding: 13px 11px 12px; background: #fff; backdrop-filter: none; }
-  .admin-dashboard-heading-row h1 { font-size: 22px; }
-  .admin-dashboard-section-description { max-width: 32rem; font-size: 11px; }
-  .admin-dashboard-header-actions { width: auto; align-self: flex-start; }
-  .admin-dashboard-header-actions .admin-action { width: 40px; min-width: 40px; min-height: 40px; padding: 0; font-size: 0; }
   .oss-hosted-feature { grid-template-columns: auto minmax(0, 1fr); padding: 20px 17px; }
   .oss-hosted-feature > a { grid-column: 1 / -1; justify-content: center; }
   .oss-account-layout { grid-template-columns: 1fr; }
   .account-general-info,
   .account-security-stack { grid-template-columns: 1fr; }
-  .account-tabs { gap: 20px; }
   .oss-account-support-card,
   .oss-account-page-action,
   .oss-account-danger-card { align-items: stretch; flex-direction: column; }
@@ -6938,8 +6492,7 @@ html[dir="rtl"] .admin-dashboard-language select { padding: 0 0 0 15px; }
 .admin-dashboard-mobile-nav-button,
 .admin-dashboard-mobile-nav-copy,
 .admin-dashboard-mobile-nav-chevron,
-.admin-dashboard-mobile-nav-backdrop,
-.admin-dashboard-mobile-public-page {
+.admin-dashboard-mobile-nav-backdrop {
   display: none;
 }
 
@@ -7322,32 +6875,6 @@ html[dir="rtl"] .admin-dashboard-language select { padding: 0 0 0 15px; }
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 5%);
   }
 
-  .admin-dashboard-mobile-public-page {
-    display: inline-flex;
-    min-width: 58px;
-    height: 44px;
-    flex: 0 0 auto;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    padding: 0 8px;
-    border: 1px solid rgb(118 150 207 / 32%);
-    border-radius: 7px;
-    background: rgb(255 255 255 / 6%);
-    color: #f7faff;
-    font-size: .67rem;
-    font-weight: 800;
-    text-decoration: none;
-  }
-
-  .admin-dashboard-mobile-public-page:hover,
-  .admin-dashboard-mobile-public-page:focus-visible {
-    border-color: rgb(111 151 255 / 68%);
-    background: #203454;
-    color: #fff;
-    outline: none;
-  }
-
   .admin-dashboard-mobile-nav-button:hover,
   .admin-dashboard-mobile-nav-button:focus-visible,
   .admin-dashboard-mobile-nav-button.open {
@@ -7551,10 +7078,6 @@ html[dir="rtl"] .admin-dashboard-language select { padding: 0 0 0 15px; }
     padding-bottom: 38px;
   }
 
-  .admin-dashboard-header-public-page {
-    display: none;
-  }
-
 }
 
 @media (max-width: 359px) {
@@ -7691,13 +7214,6 @@ html[dir="rtl"] .admin-dashboard-language select { padding: 0 0 0 15px; }
 }
 
 @media (min-width: 1024px) and (max-height: 800px) {
-  .admin-dashboard-shell {
-    --orbitpage-dashboard-sidebar-width: 220px;
-    --orbitpage-dashboard-sidebar-padding: 12px;
-    --orbitpage-dashboard-brand-size: 30px;
-    --orbitpage-dashboard-nav-height: 34px;
-    --orbitpage-dashboard-header-height: 74px;
-  }
   .admin-dashboard-logo-row { min-height: 42px; padding-bottom: 8px; }
   .admin-dashboard-nav-heading,
   .admin-dashboard-nav-heading-workspace { margin: 10px 6px 3px; }
@@ -7706,11 +7222,7 @@ html[dir="rtl"] .admin-dashboard-language select { padding: 0 0 0 15px; }
   .admin-dashboard-language { height: 30px; min-height: 30px; }
   .admin-dashboard-footer-action { height: 32px; min-height: 32px; padding: 6px; font-size: 11px; }
   .admin-dashboard-main { padding-right: 16px; padding-bottom: 24px; padding-left: 16px; }
-  .admin-dashboard-header { margin-right: -16px; margin-left: -16px; padding: 6px 16px; }
-  .admin-dashboard-heading-row h1 { font-size: clamp(21px, 1.8vw, 23px); line-height: 1.03; }
   .admin-dashboard-kicker { margin-bottom: 2px; font-size: 9px; line-height: 1.1; }
-  .admin-dashboard-section-description { margin-top: 2px; font-size: 10px; line-height: 1.2; }
-  .admin-dashboard-header-actions .admin-action { min-height: 34px; }
   .orbitpage-admin .admin-panel,
   .orbitpage-admin .admin-side-panel,
   .orbitpage-admin .admin-preview-copy { padding: 10px; }
@@ -7724,16 +7236,9 @@ html[dir="rtl"] .admin-dashboard-language select { padding: 0 0 0 15px; }
 }
 
 @media (min-width: 1024px) and (max-height: 740px) {
-  .admin-dashboard-shell {
-    --orbitpage-dashboard-header-height: 68px;
-    --orbitpage-dashboard-nav-height: 32px;
-  }
   .admin-dashboard-nav-heading,
   .admin-dashboard-nav-heading-workspace { margin-top: 8px; }
   .admin-dashboard-nav-item { padding-block: 5px; }
-  .admin-dashboard-header { padding-top: 5px; padding-bottom: 5px; }
-  .admin-dashboard-heading-row h1 { font-size: 20px; }
-  .admin-dashboard-header-actions .admin-action { min-height: 32px; }
   .admin-preview-device--mobile { min-height: 374px; }
   .admin-preview-device--mobile .admin-preview-device__hardware { width: 214px; height: 356px; border-radius: 24px; padding: 6px; }
   .admin-preview-device--mobile .admin-preview-device__screen { border-radius: 18px; }
@@ -9122,20 +8627,6 @@ html[dir="rtl"] .admin-dashboard-language select { padding: 0 0 0 15px; }
 
 /* Dashboard balance pass: one readable, space-aware contract across every workbench. */
 .orbitpage-admin {
-  --orbitpage-dashboard-font: "Aptos", "Avenir Next", "Segoe UI Variable", "Segoe UI", sans-serif;
-  --orbitpage-dashboard-ink: #111b2d;
-  --orbitpage-dashboard-copy: #26354b;
-  --orbitpage-dashboard-muted: #5e6f87;
-  --orbitpage-dashboard-accent: #2456d3;
-  --orbitpage-type-page: 1.75rem;
-  --orbitpage-type-section: 1.25rem;
-  --orbitpage-type-panel: 1rem;
-  --orbitpage-type-body: .875rem;
-  --orbitpage-type-small: .8125rem;
-  --orbitpage-type-meta: .75rem;
-  --orbitpage-weight-page: 800;
-  --orbitpage-weight-title: 750;
-  --orbitpage-weight-label: 700;
   --admin-text-meta: var(--orbitpage-type-meta);
   --admin-text-small: var(--orbitpage-type-small);
   --admin-text-body: var(--orbitpage-type-body);
@@ -9148,17 +8639,9 @@ html[dir="rtl"] .admin-dashboard-language select { padding: 0 0 0 15px; }
   --admin-space-5: 20px;
   --admin-space-6: 24px;
   --admin-space-8: 32px;
-  --admin-control-height: 40px;
-  --admin-card-radius: 10px;
   font-family: var(--orbitpage-dashboard-font);
   font-size: var(--admin-text-body);
   line-height: 1.5;
-}
-
-.admin-dashboard-shell {
-  --orbitpage-dashboard-sidebar-width: 228px;
-  --orbitpage-dashboard-nav-height: 38px;
-  --orbitpage-dashboard-header-height: 84px;
 }
 
 .admin-dashboard-main {
@@ -9166,35 +8649,11 @@ html[dir="rtl"] .admin-dashboard-language select { padding: 0 0 0 15px; }
   padding: 16px clamp(16px, 2vw, 28px) 32px;
 }
 
-.admin-dashboard-header {
-  position: sticky;
-  z-index: 30;
-  top: 0;
-  min-height: var(--orbitpage-dashboard-header-height);
-  margin: 0 calc(clamp(16px, 2vw, 28px) * -1) 8px;
-  padding: 10px clamp(16px, 2vw, 28px);
-}
-
-.admin-dashboard-heading-row h1 {
-  margin-top: 2px;
-  font-size: clamp(1.625rem, 2vw, 1.875rem);
-  line-height: 1.12;
-  letter-spacing: -.02em;
-}
-
 .admin-dashboard-kicker {
   margin-bottom: 4px;
   font-size: var(--admin-text-meta);
   line-height: 1.2;
   letter-spacing: .075em;
-}
-
-.admin-dashboard-section-description {
-  max-width: 62ch;
-  margin-top: 5px;
-  color: #52647d;
-  font-size: var(--admin-text-small);
-  line-height: 1.45;
 }
 
 .admin-dashboard-nav-heading,
@@ -9258,20 +8717,6 @@ html[dir="rtl"] .admin-dashboard-language select { padding: 0 0 0 15px; }
   height: 38px;
   padding: 8px;
   font-size: var(--admin-text-meta);
-}
-
-.admin-dashboard-header-actions .admin-action {
-  min-height: var(--admin-control-height);
-  padding: 8px 13px;
-  font-size: var(--admin-text-small);
-}
-
-.admin-integrated-surface .admin-integrated-tabs {
-  margin-top: 0;
-}
-
-.admin-integrated-surface .admin-tab-stage {
-  padding-bottom: 32px;
 }
 
 .orbitpage-admin .admin-panel,
@@ -9922,17 +9367,6 @@ html[dir="rtl"] .admin-dashboard-language select { padding: 0 0 0 15px; }
     padding-left: 12px;
   }
 
-  .admin-dashboard-header {
-    min-height: 0;
-    margin-right: -12px;
-    margin-left: -12px;
-    padding: 15px 13px;
-  }
-
-  .admin-dashboard-section-description {
-    font-size: var(--admin-text-meta);
-  }
-
   .admin-preview-panel {
     min-height: 0;
   }
@@ -10024,44 +9458,17 @@ html[dir="rtl"] .admin-dashboard-language select { padding: 0 0 0 15px; }
 }
 
 @media (min-width: 1024px) and (max-height: 800px) {
-  .admin-dashboard-shell {
-    --orbitpage-dashboard-nav-height: 38px;
-    --orbitpage-dashboard-header-height: 92px;
-  }
 
   .admin-dashboard-nav-item,
   .admin-dashboard-footer-action {
     font-size: .75rem;
   }
-
-  .admin-dashboard-header {
-    padding-top: 11px;
-    padding-bottom: 11px;
-  }
-
-  .admin-dashboard-heading-row h1 {
-    font-size: 1.5rem;
-  }
-
-  .admin-dashboard-section-description {
-    font-size: .75rem;
-    line-height: 1.35;
-  }
 }
 
 @media (min-width: 1024px) and (max-height: 740px) {
-  .admin-dashboard-shell {
-    --orbitpage-dashboard-header-height: 86px;
-  }
 
   .admin-dashboard-kicker {
     font-size: .6875rem;
-  }
-}
-
-@media (pointer: coarse) {
-  .orbitpage-admin {
-    --admin-control-height: 44px;
   }
 }
 
@@ -10302,7 +9709,7 @@ html[dir="rtl"] .admin-dashboard-language select { padding: 0 0 0 15px; }
 }
 
 /* One semantic type scale for every dashboard surface; public previews keep the page theme. */
-.orbitpage-admin :is(.admin-dashboard-main, .admin-app-shell) :is(h1, h2, h3, h4):not(:where(.admin-live-preview *, .public-block-preview *, .admin-preview-device__hardware *, .admin-menu-live-preview *)) {
+.orbitpage-admin .admin-dashboard-main :is(h1, h2, h3, h4):not(:where(.admin-live-preview *, .public-block-preview *, .admin-preview-device__hardware *, .admin-menu-live-preview *)) {
   margin-block-start: 0;
   color: var(--orbitpage-dashboard-ink);
   font-family: var(--orbitpage-dashboard-font);
@@ -10310,25 +9717,25 @@ html[dir="rtl"] .admin-dashboard-language select { padding: 0 0 0 15px; }
   letter-spacing: -.015em;
 }
 
-.orbitpage-admin :is(.admin-dashboard-main, .admin-app-shell) h1:not(:where(.admin-live-preview *, .public-block-preview *, .admin-preview-device__hardware *, .admin-menu-live-preview *)) {
+.orbitpage-admin .admin-dashboard-main h1:not(:where(.admin-live-preview *, .public-block-preview *, .admin-preview-device__hardware *, .admin-menu-live-preview *)) {
   font-size: var(--orbitpage-type-page);
   font-weight: var(--orbitpage-weight-page);
   line-height: 1.12;
 }
 
-.orbitpage-admin :is(.admin-dashboard-main, .admin-app-shell) h2:not(:where(.admin-live-preview *, .public-block-preview *, .admin-preview-device__hardware *, .admin-menu-live-preview *)) {
+.orbitpage-admin .admin-dashboard-main h2:not(:where(.admin-live-preview *, .public-block-preview *, .admin-preview-device__hardware *, .admin-menu-live-preview *)) {
   font-size: var(--orbitpage-type-section);
   font-weight: var(--orbitpage-weight-title);
   line-height: 1.25;
 }
 
-.orbitpage-admin :is(.admin-dashboard-main, .admin-app-shell) h3:not(:where(.admin-live-preview *, .public-block-preview *, .admin-preview-device__hardware *, .admin-menu-live-preview *)) {
+.orbitpage-admin .admin-dashboard-main h3:not(:where(.admin-live-preview *, .public-block-preview *, .admin-preview-device__hardware *, .admin-menu-live-preview *)) {
   font-size: var(--orbitpage-type-panel);
   font-weight: var(--orbitpage-weight-title);
   line-height: 1.3;
 }
 
-.orbitpage-admin :is(.admin-dashboard-main, .admin-app-shell) h4:not(:where(.admin-live-preview *, .public-block-preview *, .admin-preview-device__hardware *, .admin-menu-live-preview *)) {
+.orbitpage-admin .admin-dashboard-main h4:not(:where(.admin-live-preview *, .public-block-preview *, .admin-preview-device__hardware *, .admin-menu-live-preview *)) {
   font-size: var(--orbitpage-type-body);
   font-weight: var(--orbitpage-weight-label);
   line-height: 1.4;
@@ -10345,7 +9752,7 @@ html[dir="rtl"] .admin-dashboard-language select { padding: 0 0 0 15px; }
   text-transform: uppercase;
 }
 
-.orbitpage-admin :is(.admin-dashboard-section-description, .admin-subtitle, .muted) {
+.orbitpage-admin .muted {
   color: var(--orbitpage-dashboard-muted);
   font-size: var(--orbitpage-type-small);
   font-style: normal;

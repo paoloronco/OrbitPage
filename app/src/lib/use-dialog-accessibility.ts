@@ -21,7 +21,9 @@ export function useDialogAccessibility<T extends HTMLElement>(
     const focusable = () => Array.from(dialog.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR))
       .filter((element) => element.getClientRects().length > 0);
     const frame = requestAnimationFrame(() => {
-      (initialFocusRef?.current || focusable()[0] || dialog).focus();
+      if (!dialog.contains(document.activeElement)) {
+        (initialFocusRef?.current || dialog.querySelector<HTMLElement>("[autofocus]") || focusable()[0] || dialog).focus();
+      }
       document.addEventListener("click", onOutsideClick);
     });
     const onKeyDown = (event: KeyboardEvent) => {
@@ -53,7 +55,9 @@ export function useDialogAccessibility<T extends HTMLElement>(
       cancelAnimationFrame(frame);
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("click", onOutsideClick);
-      requestAnimationFrame(() => previousFocus?.isConnected && previousFocus.focus());
+      requestAnimationFrame(() => {
+        if (document.activeElement === document.body && previousFocus?.isConnected) previousFocus.focus();
+      });
     };
   }, [initialFocusRef, open]);
 

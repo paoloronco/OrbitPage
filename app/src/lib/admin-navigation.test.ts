@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
+  accountViewForSubsection,
   adminContentSectionFromLocation,
   adminDashboardPath,
   adminDefaultSubsection,
   adminEditorPath,
   adminEditorSectionFromLocation,
   adminTabFromLocation,
+  isAdminDashboardPath,
   isAdminLocation,
   isAdminTab,
   ADMIN_SUBSECTIONS,
@@ -25,12 +27,20 @@ describe("admin navigation", () => {
     expect(adminDefaultSubsection("account")).toBe("general");
     expect(adminDefaultSubsection("backup")).toBeNull();
   });
+  it("selects only visible account tabs", () => {
+    expect(accountViewForSubsection("audit", false)).toBe("general");
+    expect(accountViewForSubsection("audit", true)).toBe("audit");
+    expect(accountViewForSubsection("security", false)).toBe("security");
+    expect(accountViewForSubsection(null, true)).toBe("general");
+  });
+
   it("round trips every dashboard subsection, locale and publishing alias", () => {
     for (const scope of Object.keys(ADMIN_SUBSECTIONS) as AdminSubsectionScope[]) {
       for (const subsection of ADMIN_SUBSECTIONS[scope]) {
         for (const locale of [undefined, "en", "it"]) {
           const path = adminSubsectionPath(scope, subsection, locale);
           expect(path).toContain(`/dashboard/${scope === "menu" || scope === "shop" ? "editor/" : ""}${scope}/${subsection}`);
+          expect(isAdminDashboardPath(path.replace(/^\/[a-z]{2}-[A-Z]{2}/, ""))).toBe(true);
           expect(adminSubsectionFromLocation(path)).toBe(subsection);
           expect(adminSubsectionFromLocation(path.toLowerCase())).toBe(subsection);
         }
@@ -38,6 +48,7 @@ describe("admin navigation", () => {
     }
     for (const path of ["/dashboard/account", "/dashboard/account/unknown", "/dashboard/account/security/extra", "/dashboard/toString/security", "/dashboard/editor/theme/card", "/dashboard/editor/menu/payments"]) {
       expect(adminSubsectionFromLocation(path)).toBeNull();
+      expect(isAdminDashboardPath(path)).toBe(path === "/dashboard/account");
     }
     expect(() => adminSubsectionPath("account", "unknown")).toThrow();
     expect(adminTabFromLocation("/dashboard/account/security", "?section=theme")).toBe("account");

@@ -1,0 +1,61 @@
+/* Shared by the editor and shells that render dashboard panels independently. */
+.orbitpage-admin,
+.dashboard-shell {
+  --admin-ink: #111b2d;
+  --admin-copy: #26354b;
+  --admin-secondary-copy: #586a84;
+  --admin-muted-copy: #5e6f87;
+  --admin-line: #dbe2ec;
+  --admin-soft-line: #e8edf3;
+  --admin-canvas: #f4f6f9;
+  --admin-surface: #ffffff;
+  --admin-sidebar: #0d1728;
+  --admin-sidebar-soft: #17243a;
+  --admin-accent: #3167ef;
+  --admin-accent-strong: #2456d3;
+  --admin-accent-soft: #edf3ff;
+  --orbitpage-dashboard-sidebar-width: 228px;
+  --orbitpage-dashboard-collapsed-width: 72px;
+  --orbitpage-dashboard-sidebar-padding: 16px;
+  --orbitpage-dashboard-brand-size: 32px;
+  --orbitpage-dashboard-nav-height: 38px;
+  --orbitpage-dashboard-font: "Aptos", "Avenir Next", "Segoe UI Variable", "Segoe UI", sans-serif;
+  --orbitpage-dashboard-ink: var(--admin-ink);
+  --orbitpage-dashboard-copy: var(--admin-copy);
+  --orbitpage-dashboard-muted: var(--admin-muted-copy);
+  --orbitpage-dashboard-accent: var(--admin-accent-strong);
+  --orbitpage-type-page: 1.75rem;
+  --orbitpage-type-section: 1.25rem;
+  --orbitpage-type-panel: 1rem;
+  --orbitpage-type-body: .875rem;
+  --orbitpage-type-small: .8125rem;
+  --orbitpage-type-meta: .75rem;
+  --orbitpage-weight-page: 800;
+  --orbitpage-weight-title: 750;
+  --orbitpage-weight-label: 700;
+  --admin-control-height: 40px;
+  --admin-card-radius: 10px;
+}
+
+@media (min-width: 1024px) and (max-height: 800px) {
+  .admin-dashboard-shell,
+  .dashboard-shell {
+    --orbitpage-dashboard-sidebar-padding: 12px;
+    --orbitpage-dashboard-brand-size: 30px;
+    --orbitpage-dashboard-nav-height: 34px;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 740px) {
+  .admin-dashboard-shell,
+  .dashboard-shell {
+    --orbitpage-dashboard-nav-height: 32px;
+  }
+}
+
+@media (pointer: coarse) {
+  .orbitpage-admin,
+  .dashboard-shell {
+    --admin-control-height: 44px;
+  }
+}

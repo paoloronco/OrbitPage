@@ -836,9 +836,9 @@ export const signInsApi = {
   list: (signal: AbortSignal): Promise<{ events: Array<{ id: number; createdAt: string; method: string; device: string }> }> => apiRequest('/account/sign-ins', { signal }),
 };
 export const auditLogApi = {
-  list: (filters: Record<string, string>): Promise<AuditLogPage> => {
+  list: (filters: Record<string, string>, signal: AbortSignal): Promise<AuditLogPage> => {
     const params = new URLSearchParams(Object.entries(filters).filter(([, value]) => value.trim()));
-    return apiRequest<AuditLogPage>(`/account/audit-log?${params.toString()}`);
+    return apiRequest<AuditLogPage>(`/account/audit-log?${params.toString()}`, { signal });
   },
 };
 

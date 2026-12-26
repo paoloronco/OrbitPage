@@ -7,6 +7,8 @@ between SQLite and managed Analytics Engine reports. It generates conditions
 only from trusted internal column names; it does not collect prompts or infer
 untagged AI visits.
 
+[`dashboard-routes.ts`](./dashboard-routes.ts) defines dashboard destinations, default tabs and valid paths. The browser and the server use the same rules for navigation and direct refreshes.
+
 ## `shop`
 
 [Shared Shop](./shop/README.md) owns portable commerce behavior. Its payment

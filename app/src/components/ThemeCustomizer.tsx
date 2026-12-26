@@ -149,14 +149,14 @@ export const ThemeCustomizer = ({
 }: ThemeCustomizerProps) => {
   const { tr } = useAppI18n();
   const ThemeCatalog = getEditorIntegration()?.themeCatalog;
-  const [localScope, setLocalScope] = useState<PresetScope>(ThemeCatalog ? "templates" : "page");
+  const [localScope, setLocalScope] = useState<PresetScope>("page");
   const scope = selectedScope ?? localScope;
-  const presetScope = (ThemeCatalog && scope === "cards") || (!ThemeCatalog && !library && scope === "templates") ? "page" : scope;
+  const presetScope = !ThemeCatalog && !library && scope === "templates" ? "page" : scope;
   const setPresetScope = (scope: PresetScope) => { setLocalScope(scope); onScopeChange?.(scope); };
   const [pendingTheme, setPendingTheme] = useState<EditableTheme>(theme);
   const selectedPresetId = findMatchingPagePreset(pendingTheme);
   const selectedCardPresetId = findSelectedCardPreset(pendingTheme);
-  const [comparing, setComparing] = useState(false);
+  const [comparing, setComparing] = useState(true);
   const [linkEdits, setLinkEdits] = useState<Record<string, LinkStylePatch>>({});
   const [profileEdits, setProfileEdits] = useState<Partial<ProfileAppearance>>({});
   const [fineDialogOpen, setFineDialogOpen] = useState(false);
@@ -170,9 +170,7 @@ export const ThemeCustomizer = ({
   const [saveError, setSaveError] = useState("");
   const hasDraft = isDirty || linksDirty || profileDirty;
   const [previewDevice, setPreviewDevice] = useState<PreviewDevice>("mobile");
-  const [wide, setWide] = useState(() => typeof window === "undefined" || window.matchMedia("(min-width: 1121px)").matches);
-  const [previewOpen, setPreviewOpen] = useState(wide);
-  const compactDevice = ThemeCatalog && !wide && presetScope !== "fine-tuning";
+  const [previewOpen, setPreviewOpen] = useState(() => typeof window === "undefined" || window.matchMedia("(min-width: 1121px)").matches);
   const [comparisonPosition, setComparisonPosition] = useState(50);
   const advancedCustomizationEnabled = !accessLevel || accessLevel === "advanced";
   const premiumThemesEnabled = !accessLevel || accessLevel === "premium" || accessLevel === "advanced";
@@ -196,7 +194,6 @@ export const ThemeCustomizer = ({
   useEffect(() => {
     const wideWorkspace = window.matchMedia("(min-width: 1121px)");
     const syncPreviewDisclosure = () => {
-      setWide(wideWorkspace.matches);
       setPreviewOpen(wideWorkspace.matches);
     };
     syncPreviewDisclosure();
@@ -207,7 +204,7 @@ export const ThemeCustomizer = ({
   const previewTheme = (nextTheme: EditableTheme) => {
     const changed = themeHasChanges(nextTheme, theme);
     setPendingTheme(nextTheme);
-    if (!ThemeCatalog || wide) setPreviewOpen(true);
+    setPreviewOpen(true);
     setComparisonPosition(50);
     setSaveError("");
     setSaveState("idle");
@@ -288,7 +285,7 @@ export const ThemeCustomizer = ({
     <aside className="admin-theme-preview-rail">
       <details className="admin-theme-preview-disclosure" open={previewOpen} onToggle={({ currentTarget }) => {
         setPreviewOpen(currentTarget.open);
-        if (compactDevice && currentTarget.open && currentTarget.getBoundingClientRect().top < 64) {
+        if (currentTarget.open && window.matchMedia("(max-width: 1120px)").matches && currentTarget.getBoundingClientRect().top < 64) {
           currentTarget.scrollIntoView({ block: "start" });
         }
       }}>
@@ -304,15 +301,14 @@ export const ThemeCustomizer = ({
           </span>
         </summary>
         <div className="admin-theme-preview-body">
-          {compactDevice && <div className="theme-compact-device">{deviceToggle}</div>}
           <div className="admin-theme-live-preview">
-            {hasDraft && ThemeCatalog && <div className="theme-draft-tools">
+            {hasDraft && <div className="theme-draft-tools">
               <strong>{tr("Unsaved draft", "Bozza non salvata")}</strong>
               <button type="button" aria-pressed={comparing} onClick={() => setComparing(value => !value)}>
                 {comparing ? tr("Show draft", "Mostra bozza") : tr("Compare", "Confronta")}
               </button>
             </div>}
-            {hasDraft && (!ThemeCatalog || comparing) ? (
+            {hasDraft && comparing ? (
               <div className="space-y-2" data-theme-comparison="">
                 <div className="flex items-center justify-between gap-3 px-1 text-[11px] font-bold uppercase tracking-[0.12em]">
                   <span className="inline-flex items-center gap-1.5 text-slate-600">
@@ -354,25 +350,21 @@ export const ThemeCustomizer = ({
   );
 
   return (
-    <div className="admin-theme-customizer space-y-6" data-onboarding="theme-customizer" data-catalog={Boolean(ThemeCatalog)}>
+    <div className="admin-theme-customizer space-y-6" data-onboarding="theme-customizer">
       <Tabs value={presetScope} onValueChange={value => setPresetScope(value as PresetScope)}>
         <div className="theme-workspace-header">
         <TabsList className="theme-workspace-tabs" aria-label={tr("Theme sections", "Sezioni del tema")}>
           {(ThemeCatalog || library) && <TabsTrigger value="templates" disabled={saveState === "saving"}><LayoutTemplate size={18} />{tr("Templates", "Template")}</TabsTrigger>}
-          {ThemeCatalog ? <>
-            <TabsTrigger value="page" disabled={saveState === "saving"}><Layers3 size={18} />{tr("Page & cards", "Pagina e card")}</TabsTrigger>
-          </> : <>
-            <TabsTrigger value="page" disabled={saveState === "saving"}><Palette size={16} />{tr("Page themes", "Temi pagina")}</TabsTrigger>
-            <TabsTrigger value="cards" disabled={!premiumThemesEnabled || saveState === "saving"}><Layers3 size={16} />{tr("Card styles", "Stili card")}</TabsTrigger>
-          </>}
+          <TabsTrigger value="page" disabled={saveState === "saving"}><Palette size={16} />{tr("Page themes", "Temi pagina")}</TabsTrigger>
+          <TabsTrigger value="cards" disabled={!premiumThemesEnabled || saveState === "saving"}><Layers3 size={16} />{tr("Card styles", "Stili card")}</TabsTrigger>
           <TabsTrigger value="fine-tuning" disabled={saveState === "saving"}><Sliders size={18} />{tr("Fine tuning", "Avanzate")}</TabsTrigger>
         </TabsList>
-        {showEmbeddedPreview && (!compactDevice || headerAction) && <div className="admin-theme-preview-context admin-section-actions">
-          {!compactDevice && deviceToggle}
+        {showEmbeddedPreview && <div className="admin-theme-preview-context admin-section-actions">
+          {deviceToggle}
           {headerAction}
         </div>}
         </div>
-          {((hasDraft && (!ThemeCatalog || presetScope === "fine-tuning")) || (saveState === "saved" && !onSaveStateChange) || saveState === "error") ? (
+          {(hasDraft || (saveState === "saved" && !onSaveStateChange) || saveState === "error") ? (
             <div className={`mb-5 flex items-center gap-2 rounded-xl border px-4 py-3 text-sm ${saveState === "error" ? "border-red-200 bg-red-50 text-red-700" : saveState === "saved" ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-amber-200 bg-amber-50 text-amber-800"}`} role={saveState === "error" ? "alert" : "status"}>
               {saveState === "error" ? <AlertTriangle className="h-4 w-4 shrink-0" /> : saveState === "saved" ? <CheckCircle className="h-4 w-4 shrink-0" /> : <span className="h-2 w-2 shrink-0 rounded-full bg-amber-500" />}
               <span>{saveState === "error" ? saveError || tr("Theme could not be saved.", "Non è stato possibile salvare il tema.") : saveState === "saved" ? tr("Theme saved successfully.", "Tema salvato correttamente.") : tr("You are previewing unsaved theme changes. Save them to publish the updated design.", "Stai visualizzando un’anteprima delle modifiche non salvate al tema. Salvale per pubblicare il nuovo design.")}</span>
@@ -404,7 +396,7 @@ export const ThemeCustomizer = ({
               <a href={managePlanHref} target="_top">{tr("View plans", "Vedi i piani")}</a>
             </div>}
           </ThemePresetPicker>}
-          {(ThemeCatalog || presetScope === "cards") && premiumThemesEnabled && <ThemePresetPicker
+          {presetScope === "cards" && premiumThemesEnabled && <ThemePresetPicker
             title={tr("Card background & colors", "Sfondo e colori delle card")}
             presets={cardThemePresets} selected={selectedCardPresetId} onApply={applyCardPreset} />}
         </div>}

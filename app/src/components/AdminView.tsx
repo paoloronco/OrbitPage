@@ -9,7 +9,9 @@ import type { ProfileLayoutCommand } from './editor-command';
 import { ProfileSection } from "./ProfileSection";
 import { LinkManager } from "./LinkManager";
 import { LinkData } from "./LinkCard";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { AccountTabs } from "./account-tabs";
+import { pageTabs, workspaceTabs } from "./dashboard-tabs";
+import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -20,27 +22,14 @@ import { CurrentUser } from "@/pages/Admin";
 import { Permission, hasPermission, hasAnyPermission, getLinkEditMode } from "@/lib/permissions";
 import {
   AlertTriangle,
-  BarChart3,
   ChevronDown,
-  CircleUserRound,
-  Cookie,
-  Database,
   Globe2,
-  History,
   Languages,
-  CreditCard,
   LockKeyhole,
   LogOut,
-  Mail,
   Menu as MenuIcon,
-  Palette,
   PanelLeftClose,
   PanelLeftOpen,
-  Share2,
-  Bot,
-  ShieldCheck,
-  UserRound,
-  UsersRound,
   X,
 } from "@/components/ui/material-icons";
 import { logout } from "@/lib/auth";
@@ -70,7 +59,7 @@ import type { ProfileAppearance } from "@/lib/profile-appearance";
 import type { ProfileLayout, ProfileLayoutViewport } from "@/lib/profile-layout";
 import { moveMobileCard, PROFILE_CARD_LAYOUT_ID, type CardLayout, type CardLayoutSource } from "@/lib/card-layout";
 import type { EditorActions, EditorAccess, EditorUsage } from "@/lib/editor-capabilities";
-import { canonicalAdminTab, type AdminContentSection, type AdminEditorSection, type AdminTab, type AdminSubsectionScope } from "@/lib/admin-navigation";
+import { accountViewForSubsection, canonicalAdminTab, type AdminContentSection, type AdminEditorSection, type AdminTab, type AdminSubsectionScope } from "@/lib/admin-navigation";
 import { DEFAULT_CONTENT_ROUTING, createDefaultMenu, type ContentDestination, type ContentRouting, type MenuCatalog } from "@/lib/menu";
 import type { InternalDestinationOption } from "@/lib/link-blocks";
 import { APP_LOCALES, APP_LOCALE_LABELS, useAppI18n, type AppLocale } from "@/lib/i18n";
@@ -159,34 +148,11 @@ interface AdminViewProps {
   onEditorSectionChange?: (section: AdminEditorSection) => void;
 }
 
-const pageTabs: Array<{ value: AdminTab; icon: React.ElementType; iconName: string }> = [
-  { value: "profile", icon: UserRound, iconName: "person-outline" },
-  { value: "ai", icon: Bot, iconName: "smart-toy-outlined" },
-  { value: "theme", icon: Palette, iconName: "palette-outlined" },
-  { value: "publish", icon: Share2, iconName: "share-outlined" },
-  { value: "backup", icon: Database, iconName: "storage-outlined" },
-  { value: "analytics", icon: BarChart3, iconName: "bar-chart-outlined" },
-  { value: "privacy", icon: Cookie, iconName: "cookie-outlined" },
-];
-
-const workspaceTabs: Array<{ value: AdminTab; icon: React.ElementType; iconName: string }> = [
-  { value: "newsletter", icon: Mail, iconName: "mail-outline" },
-  { value: "team", icon: UsersRound, iconName: "group-outlined" },
-  { value: "account", icon: CircleUserRound, iconName: "account-circle-outlined" },
-  { value: "plan", icon: CreditCard, iconName: "credit-card-outlined" },
-];
-
-const tabs = [...pageTabs, ...workspaceTabs];
-
 function contentSectionForTab(tab: AdminTab): ContentDestination | null {
   if (tab === "links") return "link";
   if (tab === "menu") return "menu";
   if (tab === "pages") return "pages";
   return null;
-}
-
-function canonicalViewTab(tab: AdminTab): AdminTab {
-  return canonicalAdminTab(tab);
 }
 
 function visualSectionForContent(section: ContentDestination): VisualSiteEditorSection {
@@ -258,7 +224,7 @@ export const AdminView = ({
     const config = getEditorIntegration();
     if (config?.extensions?.shop?.selected) return "shop";
     if (requestedEditorSection) return requestedEditorSection === "profile" ? "profile" : visualSectionForContent(requestedEditorSection);
-    const requestedContent = canonicalViewTab(config?.section || requestedTab) === "content"
+    const requestedContent = canonicalAdminTab(config?.section || requestedTab) === "content"
       ? config?.contentSection || requestedContentSection || contentSectionForTab(requestedTab) || "link"
       : null;
     return requestedContent ? visualSectionForContent(requestedContent) : "profile";
@@ -293,14 +259,13 @@ export const AdminView = ({
   const [publicPageSlug, setPublicPageSlug] = useState<string | null>(null);
   const entitlements = editorAccess?.entitlements;
   const managePlanHref = editorActions?.manageUrl || "/dashboard/billing";
-  const hasEditorIntegration = isEmbeddedEditor() || Boolean(
+  const embeddedEditor = isEmbeddedEditor();
+  const hasEditorIntegration = embeddedEditor || Boolean(
     editorAccess ||
     editorUsage ||
     editorActions
   );
-  const embeddedEditor = hasEditorIntegration && isEmbeddedEditor();
   const subsection = embeddedEditor ? editorIntegration?.subsection : requestedSubsection;
-  const accountView = subsection === "security" ? "security" : subsection === "audit" ? "audit" : "general";
   const selectSubsection = (scope: AdminSubsectionScope, value: string) => {
     if (embeddedEditor) editorIntegration?.onSubsectionChange?.(scope, value);
     else onSubsectionChange?.(scope, value);
@@ -308,7 +273,6 @@ export const AdminView = ({
   const [selfHostedShopEnabled, setSelfHostedShopEnabled] = useState(false);
   const extensionShop = embeddedEditor ? editorIntegration?.extensions?.shop : undefined;
   const extensionPanelTabs = embeddedEditor ? editorIntegration?.extensions?.panels || [] : [];
-  const usesDashboardShell = !hasEditorIntegration || embeddedEditor;
   const dashboardSlug = editorIntegration?.publicSlug || publicPageSlug || currentUser?.username || "admin";
   const isProspectReadOnly = currentUser?.readOnly === true;
   const orbitPageBadgeEditable = hasEditorIntegration && entitlements?.badgeRequired !== true && !isProspectReadOnly;
@@ -322,7 +286,7 @@ export const AdminView = ({
       setEditorIntegration(nextConfig);
       if (nextConfig?.extensions?.shop?.selected) {
         setVisualSection("shop");
-      } else if (nextConfig && canonicalViewTab(nextConfig.section) === "content" && nextConfig.contentSection) {
+      } else if (nextConfig && canonicalAdminTab(nextConfig.section) === "content" && nextConfig.contentSection) {
         setVisualSection(visualSectionForContent(nextConfig.contentSection));
       } else if (nextConfig?.section === "profile") {
         setVisualSection("profile");
@@ -386,15 +350,13 @@ export const AdminView = ({
   }, [theme]);
 
   useEffect(() => {
-  }, [menu]);
-
-  useEffect(() => {
     if (!visualLinkId || previewLinks.some((link) => String(link.id) === String(visualLinkId))) return;
     setVisualLinkId(null);
   }, [previewLinks, visualLinkId]);
 
   const userPerms = (currentUser?.permissions || []) as Permission[];
   const canManageUsers = hasPermission(userPerms, 'users:manage');
+  const accountView = accountViewForSubsection(subsection, canManageUsers);
   const canReadBackup = canManageUsers || hasPermission(userPerms, 'backup:read');
   const canRestoreBackup = canManageUsers || hasPermission(userPerms, 'backup:write');
   const canPublish = hasPermission(userPerms, 'publish:write');
@@ -450,6 +412,7 @@ export const AdminView = ({
   ];
 
   useEffect(() => {
+    if (hasEditorIntegration) return;
     const loadVersion = async () => {
       try {
         const health = await utilityApi.getHealth();
@@ -460,13 +423,12 @@ export const AdminView = ({
       }
     };
     loadVersion();
-  }, []);
+  }, [hasEditorIntegration]);
 
-  const visibleTabs = tabs.filter(tab => {
+  const canShowTab = (tab: typeof pageTabs[number] | typeof workspaceTabs[number]) => {
     if (isProspectReadOnly && !hasEditorIntegration) return tab.value === "plan";
     switch (tab.value) {
       case 'profile':   return canEditProfile;
-      case 'content':   return canEditLinks || canEditMenu;
       case 'ai':        return extensionPanelTabs.includes('ai') || (!hasEditorIntegration && (canEditProfile || canEditLinks || canEditTheme));
       case 'theme':     return canEditTheme;
       case 'publish':   return canPublish || canEditProfile || canEditCompliance;
@@ -474,16 +436,15 @@ export const AdminView = ({
       case 'newsletter': return extensionPanelTabs.includes('newsletter') || (!hasEditorIntegration && canManageUsers);
       case 'account':   return extensionPanelTabs.includes('account') || !hasEditorIntegration;
       case 'plan':      return extensionPanelTabs.includes('plan') || !hasEditorIntegration;
-      case 'access':    return false;
       case 'backup':    return canReadBackup;
       case 'analytics': return canViewAnalytics;
       case 'privacy':   return canEditCompliance;
       default:          return false;
     }
-  });
-  const visiblePageTabs = visibleTabs.filter((tab) => pageTabs.some((pageTab) => pageTab.value === tab.value));
-  const visibleNavigationTabs = visibleTabs;
-  const visibleWorkspaceTabs = visibleTabs.filter((tab) => workspaceTabs.some((workspaceTab) => workspaceTab.value === tab.value));
+  };
+  const visiblePageTabs = pageTabs.filter(canShowTab);
+  const visibleWorkspaceTabs = workspaceTabs.filter(canShowTab);
+  const visibleTabs = [...visiblePageTabs, ...visibleWorkspaceTabs];
   const displayedTabLabel = (tab: AdminTab) => (
     tab === "profile"
       ? tr("Site editor", "Editor sito")
@@ -491,7 +452,7 @@ export const AdminView = ({
   );
 
   const selectTab = (tab: AdminTab) => {
-    const requestedCanonicalTab = canonicalViewTab(tab);
+    const requestedCanonicalTab = canonicalAdminTab(tab);
     const canonicalTab = requestedCanonicalTab === "content" ? "profile" : requestedCanonicalTab;
     setActiveTab(canonicalTab);
     setMobileNavOpen(false);
@@ -532,7 +493,7 @@ export const AdminView = ({
     if (visibleTabs.length === 0) return;
 
     if (currentUser && !didPickInitialTab) {
-      const rawCanonicalRequestedTab = canonicalViewTab(requestedTab);
+      const rawCanonicalRequestedTab = canonicalAdminTab(requestedTab);
       const canonicalRequestedTab = rawCanonicalRequestedTab === "content" ? "profile" : rawCanonicalRequestedTab;
       const preferred = visibleTabs.find(tab => tab.value === canonicalRequestedTab)
         || visibleTabs.find(tab => tab.value === "profile")
@@ -550,7 +511,7 @@ export const AdminView = ({
   }, [currentUser, didPickInitialTab, requestedTab, requestedContentSection]);
 
   useEffect(() => {
-    const rawCanonicalRequestedTab = canonicalViewTab(requestedTab);
+    const rawCanonicalRequestedTab = canonicalAdminTab(requestedTab);
     const canonicalRequestedTab = rawCanonicalRequestedTab === "content" ? "profile" : rawCanonicalRequestedTab;
     if (!didPickInitialTab || !visibleTabs.some((tab) => tab.value === canonicalRequestedTab)) return;
     setActiveTab((current) => current === canonicalRequestedTab ? current : canonicalRequestedTab);
@@ -559,21 +520,12 @@ export const AdminView = ({
   }, [requestedTab, requestedContentSection, didPickInitialTab, canEditProfile, canEditLinks, canEditTheme, canEditMenu, canManageUsers, canReadBackup, canPublish, canViewAnalytics, canEditCompliance]);
 
   useEffect(() => {
-    if (hasEditorIntegration || !mobileNavOpen) return;
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMobileNavOpen(false);
-    };
-    window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
-  }, [hasEditorIntegration, mobileNavOpen]);
-
-  useEffect(() => {
     setGaId(profile.googleAnalyticsId || "");
   }, [profile.googleAnalyticsId]);
 
   const handleLogout = async () => {
-    if (embeddedEditor && editorIntegration?.onSignOut) {
-      editorIntegration.onSignOut();
+    if (hasEditorIntegration) {
+      editorIntegration?.onSignOut?.();
       return;
     }
     try {
@@ -816,7 +768,7 @@ export const AdminView = ({
     />
   ) : visualSection === "shop" ? (
     !embeddedEditor && canManageUsers
-      ? <Suspense fallback={null}><SelfHostedShop key={workspaceRefreshKey} embedded onBackToContent={() => selectVisualSection("links")} onViewPlans={() => setActiveTab("plan")} onStatusChange={setSelfHostedShopEnabled} selectedView={(subsection || "products") as ShopView | "legal"} onViewChange={view => selectSubsection("shop", view === "settings" ? "legal" : view)} /></Suspense>
+      ? <Suspense fallback={null}><SelfHostedShop key={workspaceRefreshKey} embedded onBackToContent={() => selectVisualSection("links")} onViewPlans={() => setActiveTab("plan")} onStatusChange={setSelfHostedShopEnabled} selectedView={(subsection || "products") as ShopView | "legal"} onViewChange={view => selectSubsection("shop", view)} /></Suspense>
       : embeddedEditor && extensionShop?.entitled
       ? <div className="hosted-shop-slot" data-orbitpage-hosted-shop-slot />
       : <PlanLockedFeature
@@ -836,60 +788,74 @@ export const AdminView = ({
   </>;
 
   return (
-    <div
-      className={`orbitpage-admin min-h-screen${usesDashboardShell ? ` admin-dashboard-shell${sidebarCollapsed ? " admin-dashboard-collapsed" : ""}` : ""} admin-visual-editor-enabled`}
-      data-orbitpage-workspace-ready={embeddedEditor ? "true" : undefined}
-    >
-      {usesDashboardShell && (
-        <aside className="admin-dashboard-sidebar">
-          <div className="admin-dashboard-logo-row">
-            <a className="admin-dashboard-logo" href={publicPageHref} target="_blank" rel="noopener noreferrer" data-onboarding="public-page" aria-label={`${tr("Public page", "Pagina pubblica")}: /${dashboardSlug}`} title={tr("Public page", "Pagina pubblica")}>
-              <OrbitPageBrand className="orbitpage-dashboard-brand" showName={false} size="md" />
-              <div className="admin-dashboard-logo-copy orbitpage-dashboard-brand-copy">
-                <strong>OrbitPage</strong>
-                <small>/{dashboardSlug}</small>
-              </div>
-            </a>
-            <button
-              aria-label={sidebarCollapsed ? tr("Expand navigation", "Espandi navigazione") : tr("Collapse navigation", "Comprimi navigazione")}
-              aria-pressed={sidebarCollapsed}
-              className="admin-dashboard-collapse"
-              onClick={toggleSidebar}
-              title={sidebarCollapsed ? tr("Expand navigation", "Espandi navigazione") : tr("Collapse navigation", "Comprimi navigazione")}
-              type="button"
-            >
-              {sidebarCollapsed ? <PanelLeftOpen className="h-4 w-4" aria-hidden="true" /> : <PanelLeftClose className="h-4 w-4" aria-hidden="true" />}
-            </button>
-            <button
-              aria-controls="admin-dashboard-primary-navigation"
-              aria-expanded={mobileNavOpen}
-              aria-label={mobileNavOpen ? tr("Close navigation", "Chiudi navigazione") : tr("Open navigation", "Apri navigazione")}
-              className={`admin-dashboard-mobile-nav-button${mobileNavOpen ? " open" : ""}`}
-              onClick={() => setMobileNavOpen((current) => !current)}
-              type="button"
-            >
-              {mobileNavOpen ? <X aria-hidden="true" className="h-[19px] w-[19px]" /> : <MenuIcon aria-hidden="true" className="h-[19px] w-[19px]" />}
-              <span className="admin-dashboard-mobile-nav-copy">
-                <span>{tr("Menu", "Menu")}</span>
-                <strong>{displayedTabLabel(activeTab)}</strong>
-              </span>
-              <ChevronDown className="admin-dashboard-mobile-nav-chevron h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
-
+    <div className={`orbitpage-admin min-h-screen admin-dashboard-shell${sidebarCollapsed ? " admin-dashboard-collapsed" : ""} admin-visual-editor-enabled`}>
+      <aside className="admin-dashboard-sidebar">
+        <div className="admin-dashboard-logo-row">
+          <a className="admin-dashboard-logo" href={publicPageHref} target="_blank" rel="noopener noreferrer" data-onboarding="public-page" aria-label={`${tr("Public page", "Pagina pubblica")}: /${dashboardSlug}`} title={tr("Public page", "Pagina pubblica")}>
+            <OrbitPageBrand className="orbitpage-dashboard-brand" showName={false} size="md" />
+            <div className="admin-dashboard-logo-copy orbitpage-dashboard-brand-copy">
+              <strong>OrbitPage</strong>
+              <small>/{dashboardSlug}</small>
+            </div>
+          </a>
           <button
-            aria-hidden="true"
-            aria-label={tr("Close navigation", "Chiudi navigazione")}
-            className={`admin-dashboard-mobile-nav-backdrop${mobileNavOpen ? " open" : ""}`}
-            onClick={() => setMobileNavOpen(false)}
-            tabIndex={-1}
+            aria-label={sidebarCollapsed ? tr("Expand navigation", "Espandi navigazione") : tr("Collapse navigation", "Comprimi navigazione")}
+            aria-pressed={sidebarCollapsed}
+            className="admin-dashboard-collapse"
+            onClick={toggleSidebar}
+            title={sidebarCollapsed ? tr("Expand navigation", "Espandi navigazione") : tr("Collapse navigation", "Comprimi navigazione")}
             type="button"
-          />
+          >
+            {sidebarCollapsed ? <PanelLeftOpen className="h-4 w-4" aria-hidden="true" /> : <PanelLeftClose className="h-4 w-4" aria-hidden="true" />}
+          </button>
+          <button
+            aria-controls="admin-dashboard-primary-navigation"
+            aria-expanded={mobileNavOpen}
+            aria-label={mobileNavOpen ? tr("Close navigation", "Chiudi navigazione") : tr("Open navigation", "Apri navigazione")}
+            className={`admin-dashboard-mobile-nav-button${mobileNavOpen ? " open" : ""}`}
+            onClick={() => setMobileNavOpen((current) => !current)}
+            type="button"
+          >
+            {mobileNavOpen ? <X aria-hidden="true" className="h-[19px] w-[19px]" /> : <MenuIcon aria-hidden="true" className="h-[19px] w-[19px]" />}
+            <span className="admin-dashboard-mobile-nav-copy">
+              <span>{tr("Menu", "Menu")}</span>
+              <strong>{displayedTabLabel(activeTab)}</strong>
+            </span>
+            <ChevronDown className="admin-dashboard-mobile-nav-chevron h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
 
-          <div ref={mobileNavRef} role={mobileNavOpen ? "dialog" : undefined} aria-modal={mobileNavOpen || undefined} aria-label={mobileNavOpen ? tr("Page tools", "Strumenti pagina") : undefined} tabIndex={-1} className={`admin-dashboard-nav-stack${mobileNavOpen ? " open" : ""}`} id="admin-dashboard-primary-navigation">
-            <button className="admin-dashboard-nav-close" aria-label={tr("Close navigation", "Chiudi navigazione")} onClick={() => setMobileNavOpen(false)} type="button"><X aria-hidden="true" size={18} /></button>
-            <nav className="admin-dashboard-nav admin-dashboard-nav-page" aria-label={tr("Page tools", "Strumenti pagina")}>
-              {visiblePageTabs.map(({ value, icon: Icon, iconName }) => (
+        <button
+          aria-hidden="true"
+          aria-label={tr("Close navigation", "Chiudi navigazione")}
+          className={`admin-dashboard-mobile-nav-backdrop${mobileNavOpen ? " open" : ""}`}
+          onClick={() => setMobileNavOpen(false)}
+          tabIndex={-1}
+          type="button"
+        />
+
+        <div ref={mobileNavRef} role={mobileNavOpen ? "dialog" : undefined} aria-modal={mobileNavOpen || undefined} aria-label={mobileNavOpen ? tr("Page tools", "Strumenti pagina") : undefined} tabIndex={-1} className={`admin-dashboard-nav-stack${mobileNavOpen ? " open" : ""}`} id="admin-dashboard-primary-navigation">
+          <button className="admin-dashboard-nav-close" aria-label={tr("Close navigation", "Chiudi navigazione")} onClick={() => setMobileNavOpen(false)} type="button"><X aria-hidden="true" size={18} /></button>
+          <nav className="admin-dashboard-nav admin-dashboard-nav-page" aria-label={tr("Page tools", "Strumenti pagina")}>
+            {visiblePageTabs.map(({ value, icon: Icon, iconName }) => (
+              <button
+                aria-current={activeTab === value ? "page" : undefined}
+                className={activeTab === value ? "admin-dashboard-nav-item active" : "admin-dashboard-nav-item"}
+                data-onboarding={`${value}-tab`}
+                key={value}
+                onClick={() => selectTab(value)}
+                title={displayedTabLabel(value)}
+                type="button"
+              >
+                <Icon className="admin-dashboard-nav-icon h-5 w-5" data-dashboard-icon={iconName} aria-hidden="true" size={20} />
+                <span>{displayedTabLabel(value)}</span>
+              </button>
+            ))}
+          </nav>
+
+          {visibleWorkspaceTabs.length > 0 && (
+            <nav className="admin-dashboard-nav admin-dashboard-nav-workspace" aria-label={tr("Workspace tools", "Strumenti workspace")}>
+              {visibleWorkspaceTabs.map(({ value, icon: Icon, iconName }) => (
                 <button
                   aria-current={activeTab === value ? "page" : undefined}
                   className={activeTab === value ? "admin-dashboard-nav-item active" : "admin-dashboard-nav-item"}
@@ -904,90 +870,36 @@ export const AdminView = ({
                 </button>
               ))}
             </nav>
+          )}
 
-            {visibleWorkspaceTabs.length > 0 && (
-              <nav className="admin-dashboard-nav admin-dashboard-nav-workspace" aria-label={tr("Workspace tools", "Strumenti workspace")}>
-                {visibleWorkspaceTabs.map(({ value, icon: Icon, iconName }) => (
-                  <button
-                    aria-current={activeTab === value ? "page" : undefined}
-                    className={activeTab === value ? "admin-dashboard-nav-item active" : "admin-dashboard-nav-item"}
-                    data-onboarding={`${value}-tab`}
-                    key={value}
-                    onClick={() => selectTab(value)}
-                    title={displayedTabLabel(value)}
-                    type="button"
-                  >
-                    <Icon className="admin-dashboard-nav-icon h-5 w-5" data-dashboard-icon={iconName} aria-hidden="true" size={20} />
-                    <span>{displayedTabLabel(value)}</span>
-                  </button>
-                ))}
-              </nav>
-            )}
-
-            <div className="admin-dashboard-sidebar-footer">
-              <label className="admin-dashboard-language" title={tr("Language", "Lingua")}>
-                <Languages aria-hidden="true" size={15} />
-                <span className="sr-only">{tr("Language", "Lingua")}</span>
-                <select aria-label={tr("Language", "Lingua")} value={locale} onChange={(event) => {
-                  const nextLocale = event.target.value as AppLocale;
-                  setLocale(nextLocale);
-                  editorIntegration?.onLocaleChange?.(nextLocale);
-                }}>
-                  {APP_LOCALES.map((supportedLocale) => <option key={supportedLocale} value={supportedLocale}>{APP_LOCALE_LABELS[supportedLocale]}</option>)}
-                </select>
-              </label>
+          <div className="admin-dashboard-sidebar-footer">
+            <label className="admin-dashboard-language" title={tr("Language", "Lingua")}>
+              <Languages aria-hidden="true" size={15} />
+              <span className="sr-only">{tr("Language", "Lingua")}</span>
+              <select aria-label={tr("Language", "Lingua")} value={locale} onChange={(event) => {
+                const nextLocale = event.target.value as AppLocale;
+                setLocale(nextLocale);
+                editorIntegration?.onLocaleChange?.(nextLocale);
+              }}>
+                {APP_LOCALES.map((supportedLocale) => <option key={supportedLocale} value={supportedLocale}>{APP_LOCALE_LABELS[supportedLocale]}</option>)}
+              </select>
+            </label>
+            {(!hasEditorIntegration || editorIntegration?.onSignOut) && (
               <button className="admin-dashboard-footer-action" onClick={handleLogout} title={tr("Sign out", "Esci")} type="button">
                 <LogOut aria-hidden="true" size={16} />
                 <span>{tr("Sign out", "Esci")}</span>
               </button>
-              {editorIntegration?.siteUrl && <a aria-label={tr("Back to site", "Torna al sito")} className="admin-dashboard-footer-action" href={editorIntegration.siteUrl} title={tr("Back to site", "Torna al sito")}>
-                <Globe2 aria-hidden="true" size={16} />
-                <span>{tr("Back to site", "Torna al sito")}</span>
-              </a>}
-            </div>
-          </div>
-        </aside>
-      )}
-
-      <div className={usesDashboardShell ? "admin-dashboard-main" : "admin-app-shell"}>
-        {hasEditorIntegration && !embeddedEditor ? <header className="admin-topbar">
-          <div className="admin-heading min-w-0">
-            <OrbitPageBrand showName={false} size="md" />
-            <div className="min-w-0">
-              <div className="admin-title-row">
-                <h1 className="admin-title">OrbitPage <span>Admin</span></h1>
-                {appVersion && <span className="admin-version" title={tr("Embedded OrbitPage OSS runtime version", "Versione del runtime OrbitPage OSS incorporato")}>OSS v{appVersion}</span>}
-                {editorAccess && (isProspectReadOnly
-                  ? <span className="admin-plan-badge" title={tr("Demo plan", "Piano demo")}>{editorAccess.name}</span>
-                  : <a className="admin-plan-badge" href={managePlanHref} target="_top" title={tr("Manage plan", "Gestisci piano")}>{editorAccess.name}</a>
-                )}
-              </div>
-              <p className="admin-subtitle">
-                {tr("Your page workspace", "Il workspace della tua pagina")}
-              </p>
-            </div>
-          </div>
-
-          <div className="admin-header-actions">
-            <label className="admin-action flex items-center gap-2 rounded-md border border-slate-200 bg-white px-2 text-xs font-semibold text-slate-700" title={tr("Language", "Lingua")}>
-              <Languages className="h-4 w-4" aria-hidden="true" />
-              <span className="sr-only">{tr("Language", "Lingua")}</span>
-              <select className="bg-transparent py-1 outline-none" aria-label={tr("Language", "Lingua")} value={locale} onChange={(event) => setLocale(event.target.value as AppLocale)}>
-                {APP_LOCALES.map((supportedLocale) => <option key={supportedLocale} value={supportedLocale}>{APP_LOCALE_LABELS[supportedLocale]}</option>)}
-              </select>
-            </label>
-            {!isProspectReadOnly && (
-              <Button
-                className="admin-action"
-                variant="outline"
-                size="sm"
-                asChild
-              >
-                <a href="https://orbitpage.com/en-US/docs" target="_blank" rel="noopener noreferrer">{tr("Guide", "Guida")}</a>
-              </Button>
             )}
+            {editorIntegration?.siteUrl && <a aria-label={tr("Back to site", "Torna al sito")} className="admin-dashboard-footer-action" href={editorIntegration.siteUrl} title={tr("Back to site", "Torna al sito")}>
+              <Globe2 aria-hidden="true" size={16} />
+              <span>{tr("Back to site", "Torna al sito")}</span>
+            </a>}
           </div>
-        </header> : usesDashboardShell ? <h1 className="sr-only">{displayedTabLabel(activeTab)}</h1> : null}
+        </div>
+      </aside>
+
+      <div className="admin-dashboard-main">
+        <h1 className="sr-only">{displayedTabLabel(activeTab)}</h1>
 
         {!hasEditorIntegration && distributionImage === "paueron/orbitpage" && (
           <section className="admin-docker-migration-banner" role="status">
@@ -1015,18 +927,7 @@ export const AdminView = ({
           </section>
         )}
 
-        <Tabs value={activeTab} onValueChange={(value) => selectTab(value as AdminTab)} className={hasEditorIntegration && !embeddedEditor ? "mt-5 flex-1" : "admin-dashboard-tabs flex-1"}>
-          {hasEditorIntegration && !embeddedEditor && <div className="admin-nav-shell">
-            <TabsList className="admin-tabs">
-              {visibleNavigationTabs.map(({ value, icon: Icon }) => (
-                <TabsTrigger key={value} value={value} className="admin-tab" data-onboarding={`${value}-tab`}>
-                  <Icon className="h-4 w-4" />
-                  <span>{displayedTabLabel(value)}</span>
-                </TabsTrigger>
-              ))}
-            </TabsList>
-          </div>}
-
+        <Tabs value={activeTab} onValueChange={(value) => selectTab(value as AdminTab)} className="admin-dashboard-tabs flex-1">
           <div
             className={isProspectReadOnly && activeTab !== "analytics" ? "admin-tab-stage admin-readonly-stage" : "admin-tab-stage"}
             {...(isProspectReadOnly && activeTab !== "analytics" ? { inert: "" } : {})}
@@ -1150,11 +1051,13 @@ export const AdminView = ({
           {!hasEditorIntegration && (
             <TabsContent value="account" className="admin-tab-content">
               <div className="oss-account-layout account-layout account-workspace" data-onboarding="account-section">
-                <nav aria-label={tr("Account sections", "Sezioni account")} className="account-tabs">
-                  <button aria-current={accountView === "general" ? "page" : undefined} className={accountView === "general" ? "active" : ""} onClick={() => selectSubsection("account", "general")} type="button"><CircleUserRound aria-hidden="true" />{tr("General", "Generale")}</button>
-                  <button aria-current={accountView === "security" ? "page" : undefined} className={accountView === "security" ? "active" : ""} onClick={() => selectSubsection("account", "security")} type="button"><ShieldCheck aria-hidden="true" />{tr("Security", "Sicurezza")}</button>
-                  {canManageUsers && <button aria-current={accountView === "audit" ? "page" : undefined} className={accountView === "audit" ? "active" : ""} onClick={() => selectSubsection("account", "audit")} type="button"><History aria-hidden="true" />{tr("Audit log", "Registro attività")}</button>}
-                </nav>
+                <AccountTabs
+                  label={tr("Account sections", "Sezioni account")}
+                  labels={{ general: tr("General", "Generale"), security: tr("Security", "Sicurezza"), audit: tr("Audit log", "Registro attività") }}
+                  selected={accountView}
+                  canReadAudit={canManageUsers}
+                  onSelect={view => selectSubsection("account", view)}
+                />
                 {accountView === "general" ? (
                   <>
                   {canReadBackup && <Button variant="outline" type="button" onClick={() => selectTab("backup")}>

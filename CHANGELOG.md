@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.22.16
+
+- Use the same dashboard navigation, styling, theme tabs and draft comparison in standalone and embedded editors.
+- Serve direct refreshes for Newsletter, account history and Shop settings from the same route definitions as the editor.
+- Share account navigation, accessible dialog focus and audit log pagination. Remove the unused query provider and obsolete dashboard layout.
+
 ## 4.22.15
 
 - Share Profile, Style and Content setup with applications embedding the dashboard, using the same phone preview, themes and block editor.

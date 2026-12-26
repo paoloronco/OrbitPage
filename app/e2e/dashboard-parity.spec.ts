@@ -106,7 +106,7 @@ test('opens dashboard subsections directly and keeps tabs, history and menu draf
     ['account/general', '.oss-account-details-card'],
     ['plan', '.account-instance-card'],
     ['account/security', '.oss-account-mfa-card'],
-    ...['legal', 'payments', 'design', 'products', 'orders', 'customers'].map(view => [`editor/shop/${view}`, '.visual-site-editor__inspector']),
+    ...['settings', 'legal', 'payments', 'design', 'products', 'orders', 'customers'].map(view => [`editor/shop/${view}`, '.visual-site-editor__inspector']),
   ]) {
     await page.goto(`/en-US/dashboard/${path}`);
     const shell = await page.request.get(`/en-US/dashboard/${path}`);
@@ -569,6 +569,10 @@ test('connects the read-only template library only on request and keeps the sele
   await tile.click();
   await expect(tile).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByText(/previewing unsaved theme changes/)).toBeVisible();
+  await page.getByRole('button', { name: 'Show draft', exact: true }).click();
+  await expect(page.locator('[data-theme-comparison]')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Compare', exact: true }).click();
+  await expect(page.locator('[data-theme-comparison]')).toBeVisible();
   await expect(page.locator('.admin-theme-customizer')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
   await page.getByRole('button', { name: 'Disconnect', exact: true }).click();

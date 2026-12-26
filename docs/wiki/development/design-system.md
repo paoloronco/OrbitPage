@@ -14,7 +14,7 @@ Use the checked-in brand SVGs described below. Do not redraw the mark in a compo
 
 ## Semantic tokens
 
-Use the variables defined on `.orbitpage-admin` in `app/src/index.css` rather
+Use the variables defined on `.orbitpage-admin` in [dashboard tokens](../../../app/src/components/dashboard-tokens.css) rather
 than copying colors into each workspace. Current values:
 
 | Role | CSS variable | Current value |

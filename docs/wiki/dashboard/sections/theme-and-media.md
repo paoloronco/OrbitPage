@@ -21,7 +21,7 @@ To browse complete designs, open **Templates**. An administrator can select **Co
 
 Open **Page themes** to choose a background, typeface and profile colors. Open **Card styles** to use one palette across cards or alternate colors.
 
-Choose **Show all** to expand a preset grid. Select a style and drag the comparison handle to check the draft against the saved design. On a phone, expand **Draft preview** to see your changes.
+Choose **Show all** to expand a preset grid. Select a style and drag the comparison handle to check the draft against the saved design. Choose **Show draft** for the full preview and **Compare** to restore the slider. On a phone, expand **Draft preview** to see your changes.
 
 ## Fine tuning
 

@@ -51,7 +51,7 @@ export type EditorIntegration = {
 let integration: EditorIntegration | null = null;
 let themeRoot: HTMLElement | null = null;
 
-export const EDITOR_SECTION_CHANGED_EVENT = "orbitpage:admin-section-changed";
+export { EDITOR_SECTION_CHANGED_EVENT } from "./admin-navigation";
 export const EDITOR_SECTION_NAVIGATE_EVENT = "orbitpage:admin-section-navigate";
 export const EDITOR_CONFIG_CHANGED_EVENT = "orbitpage:editor-config-changed";
 

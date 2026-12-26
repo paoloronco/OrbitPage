@@ -168,7 +168,6 @@
   font-size: 14px;
 }
 .admin-theme-live-preview:has(.theme-draft-tools) { display: grid; gap: 10px; }
-.theme-compact-device { display: flex; justify-content: center; }
 .admin-theme-layout { padding-bottom: 65px; }
 @media (min-width: 1121px) {
   .admin-theme-customizer .admin-theme-layout:not(.admin-theme-layout--without-preview) {
@@ -193,19 +192,7 @@
   .theme-selected-mark { width: 19px; height: 19px; inset-block-start: 5px; inset-inline-end: 5px; }
 }
 @media (max-width: 1120px) {
-  .admin-theme-customizer[data-catalog="true"] .admin-theme-layout { gap: 12px; }
-  .admin-theme-customizer[data-catalog="true"] .admin-theme-preview-rail:has(details:not([open])) {
-    position: sticky;
-    top: 8px;
-    z-index: 10;
-  }
   .admin-theme-preview-disclosure { scroll-margin-block-start: 68px; }
-  .admin-theme-customizer[data-catalog="true"] .theme-style-grid button {
-    scroll-margin-block: 145px;
-  }
-}
-@media (max-width: 767px) {
-  .admin-theme-customizer[data-catalog="true"] .admin-theme-preview-rail:has(details:not([open])) { top: 68px; }
 }
 @media (max-width: 800px) {
   .admin-theme-customizer .theme-workspace-tabs > button {

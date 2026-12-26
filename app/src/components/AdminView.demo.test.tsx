@@ -191,11 +191,13 @@ describe('AdminView demo mode', () => {
     expect(html).not.toContain('Encrypted session token');
     expect(html).not.toContain('PasswordManager');
     expect(html).not.toContain('Everything included in the OSS edition is unlocked.');
-    expect(html).not.toContain('Logout');
+    expect(html).not.toContain('title="Sign out"');
     expect(html).toContain('Backup');
     expect(mockState.backupProps.at(-1)).toMatchObject({ hosted: true });
     expect(html).not.toContain('admin-metrics-saas');
-    expect(html).not.toContain('admin-dashboard-sidebar');
+    expect(html).toContain('admin-dashboard-sidebar');
+    expect(html).not.toContain('admin-topbar');
+    expect(html).not.toContain('admin-nav-shell');
     expect(html).not.toContain('admin-section-public-page');
     expect(html).toContain('data-testid="managed-analytics-loader"');
     expect(html).not.toContain('data-testid="oss-analytics"');

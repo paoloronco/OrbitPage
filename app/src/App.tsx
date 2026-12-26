@@ -1,12 +1,11 @@
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, useLocation, useParams } from "react-router-dom";
 import { lazy, Suspense, useLayoutEffect, useRef, type ReactNode } from "react";
 import { getActiveBasePath } from "@/lib/base-path";
 import { AppI18nProvider } from "@/lib/i18n";
 import { parseLocalizedPublicPath, publicLocaleFromSlug } from "@/lib/public-routing";
-import { adminSubsectionFromLocation, isAdminLocation } from "@/lib/admin-navigation";
+import { isAdminDashboardPath, isAdminLocation } from "@/lib/admin-navigation";
 import { ApplicationErrorBoundary } from "@/components/ApplicationErrorBoundary";
 
 const Index = lazy(() => import("./pages/Index"));
@@ -20,14 +19,10 @@ const ShopPurchase = lazy(() => import("./pages/ShopPurchase"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const routerBaseName = getActiveBasePath();
 
-const queryClient = new QueryClient();
-
 function AdminDashboardRoute() {
   const { pathname } = useLocation();
-  const segments = pathname.split("/").filter(Boolean);
-  const index = segments.findIndex((segment) => segment === "dashboard" || segment === "admin");
-  const nested = segments[index + 1] !== "content" && segments.length === index + (segments[index + 1] === "editor" ? 4 : 3);
-  return !nested || adminSubsectionFromLocation(pathname) ? <Admin /> : <NotFound />;
+  const route = parseLocalizedPublicPath(pathname)?.routePath || pathname;
+  return isAdminDashboardPath(route) ? <Admin /> : <NotFound />;
 }
 
 function RouteLoadingFallback() {
@@ -107,14 +102,12 @@ function LocalizedPublicRoute({ children }: { children: ReactNode }) {
 
 const App = () => (
   <ApplicationErrorBoundary>
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <BrowserRouter basename={routerBaseName || undefined}>
-          <RoutedApplication />
-        </BrowserRouter>
-      </TooltipProvider>
-    </QueryClientProvider>
+    <TooltipProvider>
+      <Toaster />
+      <BrowserRouter basename={routerBaseName || undefined}>
+        <RoutedApplication />
+      </BrowserRouter>
+    </TooltipProvider>
   </ApplicationErrorBoundary>
 );
 

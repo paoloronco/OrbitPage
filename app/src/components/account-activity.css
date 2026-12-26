@@ -1,3 +1,47 @@
+.account-tabs {
+  border-bottom: 1px solid #d8e1ee;
+  display: flex;
+  gap: 24px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.account-tabs::-webkit-scrollbar { display: none; }
+.account-tabs button {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: #5e6f87;
+  cursor: pointer;
+  display: inline-flex;
+  flex: 0 0 auto;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 850;
+  gap: 7px;
+  min-height: 43px;
+  padding: 0 2px;
+}
+.account-tabs button:hover,
+.account-tabs button.active { border-bottom-color: #3158d8; color: #111b2d; }
+.account-tabs button:focus-visible { border-radius: 4px; outline: 2px solid var(--admin-accent-strong); outline-offset: -2px; }
+.account-tabs svg { height: 16px; width: 16px; }
+
+.audit-log-panel { min-width: 0; }
+.audit-log-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+.audit-log-filters label { display: grid; gap: 5px; min-width: 130px; flex: 1 1 150px; font-size: 13px; }
+.audit-log-filters label:first-child { flex: 2 1 220px; }
+.audit-log-filters .button { flex: 0 0 auto; }
+.audit-log-table-wrap { max-width: 100%; overflow-x: auto; }
+.audit-log-table { width: 100%; min-width: 520px; border-collapse: collapse; text-align: start; }
+.audit-log-table th, .audit-log-table td { padding: 12px; border-bottom: 1px solid var(--admin-border, #dce3ef); vertical-align: top; }
+.audit-log-table th { font-size: 12px; }
+.audit-log-table td small { display: block; opacity: .65; margin-top: 3px; }
+@media (max-width: 767px) {
+  .account-tabs { gap: 20px; }
+}
+
 .audit-log-panel { display: grid; gap: 20px; }
 .audit-log-panel h2, .account-sign-ins-panel h2, .account-sign-ins-header h2 { display: flex; align-items: center; gap: 10px; }
 .audit-log-panel .audit-log-filters { display: grid; grid-template-columns: minmax(180px, 2fr) repeat(2, minmax(110px, 1fr)) repeat(2, minmax(135px, 1fr)) auto; align-items: end; gap: 12px; padding: 16px; border: 1px solid var(--admin-border, var(--line, #dce3ef)); border-radius: 10px; background: var(--admin-surface-soft, #f8fafc); }

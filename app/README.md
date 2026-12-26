@@ -140,7 +140,7 @@ The manifests describe supported ranges; their lockfiles pin the installed depen
 
 | Layer | Main dependencies and purpose |
 | --- | --- |
-| Browser application | React/React DOM for UI, React Router for navigation, TanStack Query for query state, Zod for validation. |
+| Browser application | React/React DOM for UI, React Router for navigation, Zod for validation. |
 | Interface and presentation | Radix UI, Material UI/Emotion, Tailwind, Lucide/React Icons, Recharts, `react-colorful`, QR generation and JSZip. |
 | HTTP and security | Express, CORS, Helmet, rate limiting, bcrypt, JWT and OTPAuth. |
 | Persistence and integrations | SQLite, Multer uploads, Nodemailer SMTP and the Stripe SDK. External integrations are optional product features. |

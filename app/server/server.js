@@ -3,6 +3,7 @@ import { sessionSecret } from './services/session-secret.js';
 import { createShopRouter, createShopWebhookRouter, createShopPublicRouter } from "./routes/shop.js";
 import { ThemeSchema } from './schemas/theme.schema.js';
 import { readThemeCatalog, TemplateCursor } from './services/theme-library.js';
+import { isAdminDashboardPath } from '../packages/dashboard-routes.ts';
 import { aiAnalyticsConditions } from '../packages/analytics.js';
 import { resolveMapPreview } from '../packages/map-preview.js';
 import { cleanupShopFiles, dispatchShopEmails, shopFilesPath, persistShopAiDrafts, shopSettings, normalizeShopAppearance } from "./services/shop.js";
@@ -733,37 +734,8 @@ PUBLIC_SPA_ROUTES.add('/newsletter');
 PUBLIC_SPA_ROUTES.add('/newsletter/status');
 const SHOP_PURCHASE_ROUTES = new Set(['/shop/success', '/shop/download', '/shop/customer']);
 SHOP_PURCHASE_ROUTES.forEach(route => PUBLIC_SPA_ROUTES.add(route));
-const ADMIN_SPA_SECTIONS = new Set(['profile', 'content', 'links', 'pages', 'ai', 'theme', 'menu', 'publish', 'qr', 'team', 'account', 'plan', 'access', 'backup', 'analytics', 'privacy', 'txt', 'sitemap']);
-const ADMIN_CONTENT_SECTIONS = new Set(['link', 'menu', 'shop', 'pages']);
-const ADMIN_EDITOR_SECTIONS = new Set(['page', 'content', 'menu', 'shop', 'pages']);
-const ADMIN_SPA_SUBSECTIONS = new Map([
-  ['menu', ['settings', 'content', 'design']],
-  ['shop', ['legal', 'payments', 'design', 'products', 'orders', 'customers']],
-  ['theme', ['page', 'card', 'fine-tuning', 'templates']],
-  ['publish', ['qr', 'sitemap', 'txt']],
-  ['newsletter', ['overview', 'campaigns', 'subscribers', 'settings']],
-  ['account', ['general', 'security']],
-]);
 function isAdminSpaRoute(pathName) {
-  const localizedRoute = parseLocalizedPublicPath(pathName);
-  const segments = String(localizedRoute?.routePath || pathName || '').split('/').filter(Boolean);
-  if (segments.length === 1 && (segments[0] === 'admin' || segments[0] === 'dashboard')) return true;
-  if (segments.length === 2
-    && (segments[0] === 'admin' || segments[0] === 'dashboard')
-    && ADMIN_SPA_SECTIONS.has(segments[1])) return true;
-  if (segments[0] === 'dashboard') {
-    const editor = segments[1] === 'editor';
-    const scope = segments[editor ? 2 : 1];
-    const subsection = segments[editor ? 3 : 2];
-    if (segments.length === (editor ? 4 : 3) && (editor ? scope === 'menu' || scope === 'shop' : scope !== 'menu' && scope !== 'shop')
-      && ADMIN_SPA_SUBSECTIONS.get(scope)?.includes(subsection?.toLowerCase())) return true;
-  }
-  if (segments.length !== 3) return false;
-  if ((segments[0] === 'admin' || segments[0] === 'dashboard')
-    && segments[1] === 'content') return ADMIN_CONTENT_SECTIONS.has(segments[2]);
-  return segments[0] === 'dashboard'
-    && segments[1] === 'editor'
-    && ADMIN_EDITOR_SECTIONS.has(segments[2]);
+  return isAdminDashboardPath(parseLocalizedPublicPath(pathName)?.routePath || pathName);
 }
 if (DEMO_MODE) {
   PUBLIC_SPA_ROUTES.add('/about');
