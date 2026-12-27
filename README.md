@@ -15,11 +15,11 @@
 
 <p align="center">
   <a href="https://github.com/paoloronco/OrbitPage/actions/workflows/quality-checks.yml"><img src="https://github.com/paoloronco/OrbitPage/actions/workflows/quality-checks.yml/badge.svg?branch=main" alt="OrbitPage continuous integration status" /></a>
-  <a href="https://github.com/paoloronco/OrbitPage/releases"><img src="https://img.shields.io/github/v/release/paoloronco/OrbitPage?label=version&amp;color=2563EB" alt="Latest OrbitPage version" /></a>
+  <a href="https://github.com/paoloronco/OrbitPage/releases"><img src="https://badgen.net/github/release/paoloronco/OrbitPage/stable?label=version&amp;color=2563EB" alt="Latest OrbitPage version" /></a>
   <a href="./LICENSE.txt"><img src="https://img.shields.io/badge/license-MIT-111827" alt="MIT License" /></a>
   <a href="https://hub.docker.com/r/paoloronco/orbitpage"><img src="https://img.shields.io/docker/pulls/paoloronco/orbitpage?logo=docker&amp;label=Docker%20pulls" alt="OrbitPage Docker Hub pulls" /></a>
   <a href="https://github.com/paoloronco/OrbitPage/pkgs/container/orbitpage"><img src="https://img.shields.io/badge/GHCR-orbitpage-181717?logo=github&logoColor=white" alt="GitHub Container Registry" /></a>
-  <a href="https://orbitpage.com/newsletter?edition=oss"><img src="https://img.shields.io/badge/OSS%20newsletter-Subscribe-3167EF?logo=maildotru&amp;logoColor=white" alt="Subscribe to OrbitPage OSS release notes and self-hosting tips" /></a>
+  <a href="https://orbitpage.com/newsletter?edition=oss"><img src="./docs/brand/oss-newsletter.svg" alt="Subscribe to OrbitPage OSS release notes and self-hosting tips" /></a>
 </p>
 
 <p align="center">

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="178" height="20" viewBox="0 0 178 20" role="img" aria-labelledby="title">
+  <title id="title">OSS newsletter: Subscribe</title>
+  <defs>
+    <clipPath id="badge"><rect width="178" height="20" rx="3"/></clipPath>
+    <linearGradient id="shade" x2="0" y2="100%">
+      <stop stop-color="#fff" stop-opacity=".1"/>
+      <stop offset="1" stop-opacity=".1"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#badge)">
+    <rect width="114" height="20" fill="#555"/>
+    <rect x="114" width="64" height="20" fill="#3167ef"/>
+    <rect width="178" height="20" fill="url(#shade)"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-linejoin="round">
+    <rect x="6.5" y="5.5" width="13" height="9" rx="1.5"/>
+    <path d="m7 6.5 6 4 6-4"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana, DejaVu Sans, sans-serif" font-size="11">
+    <text x="66" y="14">OSS newsletter</text>
+    <text x="146" y="14">Subscribe</text>
+  </g>
+</svg>
