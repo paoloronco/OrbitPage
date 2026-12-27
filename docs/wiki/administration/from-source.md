@@ -18,14 +18,14 @@ If dependency installation cannot use a prebuilt SQLite module, install the nati
 git clone https://github.com/paoloronco/OrbitPage.git
 cd OrbitPage/app
 npm ci
-npm run install:server
+npm --prefix server ci
 ```
 
-For a reproducible installation, select a reviewed release tag before installing dependencies. Keep local changes separate when updating an existing checkout.
+For a reproducible installation, select a reviewed release tag before installing dependencies. The two commands install the frontend and server from their respective lockfiles.
 
 ## Configure the environment
 
-Create `app/.env` once and generate a private, stable `OSS_JWT_SECRET` before the first start. Choose the commands for your shell; do not repeat them on each restart or overwrite an existing environment file.
+On a new installation, create `app/.env` once and generate a private, stable `OSS_JWT_SECRET` before the first start. Choose the commands for your shell. On an existing installation, keep the original file and secret. If it uses `JWT_SECRET`, follow [Upgrading an existing signing key](./Configuration.md#upgrading-an-existing-signing-key).
 
 ### Linux, macOS or a POSIX shell
 
@@ -34,7 +34,7 @@ Run from `OrbitPage/app`:
 ```bash
 cp .env.example .env
 chmod 600 .env
-printf '\nJWT_SECRET=%s\n' "$(node -p "require('crypto').randomBytes(32).toString('hex')")" >> .env
+printf '\nOSS_JWT_SECRET=%s\n' "$(node -p "require('crypto').randomBytes(32).toString('hex')")" >> .env
 ```
 
 ### Windows PowerShell
@@ -44,7 +44,7 @@ Run from `OrbitPage/app`:
 ```powershell
 Copy-Item .env.example .env
 $orbitpageSecret = node -p "require('crypto').randomBytes(32).toString('hex')"
-Add-Content -LiteralPath .env -Value "`nJWT_SECRET=$orbitpageSecret" -Encoding utf8
+Add-Content -LiteralPath .env -Value "`nOSS_JWT_SECRET=$orbitpageSecret" -Encoding utf8
 Remove-Variable orbitpageSecret
 ```
 
@@ -74,7 +74,9 @@ On the same computer, open:
 | Public page | <http://localhost:8080> |
 | Health check | <http://localhost:8080/health> |
 
-Choose the administrator password before making the instance reachable by other people. Keep the terminal running for this foreground session; Ctrl+C stops it. To run continuously or survive a reboot, configure your operating system's service manager or process supervisor to run the same command from `app/server`, with the same environment file and data directory.
+Choose the administrator password before making the instance reachable by other people. Follow [Sign in and first page](../dashboard/README.md#sign-in-and-first-page) to create a page or import a backup.
+
+Keep the terminal running for this foreground session. Ctrl+C stops it. To run continuously or survive a reboot, configure your operating system's service manager or process supervisor to run the same command from `app/server`, with the same environment file and data directory.
 
 ## Publish safely
 
@@ -87,7 +89,7 @@ Check the public page, dashboard login, uploads and `/health` after changing the
 1. Read the release notes and retain the previous revision.
 2. Stop the application and create a verified backup of its database, uploads, private settings and stable secrets.
 3. Update the source to the reviewed revision, preserving any local changes.
-4. From `app`, run `npm ci`, `npm run install:server` and `npm run build`.
+4. From `app`, run `npm ci`, `npm --prefix server ci` and `npm run build`.
 5. Restart from `app/server` with `node --env-file=../.env server.js`, using the original environment file and data directory.
 6. Verify `/health`, administrator login, the public page and uploaded media before discarding recovery copies.
 

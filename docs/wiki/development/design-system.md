@@ -54,8 +54,17 @@ before introducing a parallel one.
   stylesheet. Every interactive control must work by keyboard.
 - Use semantic landmarks, heading order and accessible names. Pair icons and
   status color with text when the meaning is not otherwise available.
-- Keep controls and preview usable at phone widths and text zoom; avoid
-  horizontal document overflow.
+- Keep navigation and preview usable at phone widths and text zoom. Below
+  768px, keep the navigation button and AI launcher in the sticky top bar.
+  At 768–1023px, reserve space for the launcher below the navigation in both
+  expanded and collapsed sidebars.
+- Fit Site editor, Publish, Privacy, Account and Shop controls within the
+  available width. On phones, keep the analytics period buttons and refresh
+  together below Google Analytics. Give these actions at least 44 × 44px.
+- Check the [dashboard](../../../app/e2e/dashboard-parity.spec.ts) at 320px
+  wide and in landscape. Dialog actions must remain reachable with the AI
+  launcher out of the way. Check [analytics](../../../app/e2e/analytics-dashboard.spec.ts)
+  after resizing as well as on first load.
 - Let translated control labels wrap inside their controls. Compact icon choices
   stack their icon and label on phones so longer languages remain readable.
 - Respect `prefers-reduced-motion`. Motion may clarify a transition but must

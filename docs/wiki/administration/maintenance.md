@@ -15,14 +15,13 @@ Use this guide for a complete data backup, restore, rollback, or removal. For in
 
 Back up the whole `DATA_DIR` (`/app/data` in Docker): SQLite and its sidecars, `uploads/`, private `shop-files/`, the generated `.jwt-secret`, and saved `.instance-env.json` overrides. Include host-managed secrets and configuration separately. Shop credentials and delivery links require the original encryption/signing secrets after restore; see [Shop recovery](../dashboard/sections/shop.md#storage-backup-and-updates).
 
-There are two distinct backup types:
-
 | Backup | Use | Limit |
 | --- | --- | --- |
-| Dashboard JSON export | Move or selectively restore application content | Not an infrastructure disaster-recovery backup |
-| `orbitpage backup` archive | Restore the installed app, database, uploads, Compose definition, and secret file | Contains secrets; protect and encrypt it |
+| [Portable page ZIP](../dashboard/sections/backups-and-demo-mode.md#move-an-orbitpage) | Move a page with referenced images and videos between installations | Leaves accounts, Shop and newsletter records on the source |
+| [Dashboard JSON or image ZIP](../dashboard/sections/backups-and-demo-mode.md#restore-selected-sections) | Restore selected data such as blocks, accounts or Shop | The image ZIP excludes videos. Restoring **Uploaded media** from it replaces the uploads directory. |
+| `orbitpage backup` archive | Recover the installer-managed application, database, uploads, Compose definition and secret file | Contains secrets. Protect and encrypt it. |
 
-The management command stops a running OrbitPage container before creating the archive, then restarts it. This gives SQLite and its sidecars a consistent application-level snapshot.
+For full recovery, use the infrastructure archive or the [manual backup procedure](#manual-docker-compose-or-source-installations). The `orbitpage backup` command stops a running OrbitPage container before creating the archive, then restarts it. This keeps SQLite and its sidecars consistent.
 
 ## Create and verify an infrastructure backup
 

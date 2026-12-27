@@ -18,7 +18,7 @@ Use fewer, more informative blocks rather than filling the page with every avail
 
 ## Main-page blocks
 
-Open **Content > Link**, then select **Add content**. The library groups the available blocks by purpose:
+Open **Site editor → Content**, then select **Add content** to search the block library or browse by category.
 
 Quick-add shortcuts include Instagram, WhatsApp, Facebook and TikTok. Forms & tools includes Calendly, Google Forms, Typeform, Google Calendar, GitHub and Loom; the full library remains available through **Add content**.
 
@@ -40,7 +40,7 @@ Main pages and additional pages have no block count quota. Large pages are still
 
 ## Internal page navigation
 
-Use **Internal page navigation** to connect the current block-based page to any other active destination without copying its public URL. The picker includes enabled Home, Menu and Shop destinations, plus published additional pages. It is available both in Content > Link and inside every additional page. Choose **Horizontal menu** for a single row of page tabs like Home, Shop, About, and Contact.
+Use **Internal page navigation** to connect the current block-based page to any other active destination without copying its public URL. The picker includes enabled Home, Menu and Shop destinations, plus published additional pages. It is available in **Content** and inside every additional page. Choose **Horizontal menu** for a single row of page tabs like Home, Shop, About, and Contact.
 
 Each navigation block can contain up to 12 destinations. Choose a horizontal menu, full-width cards, two or three side-by-side cards, or small wrapping buttons. Labels, supporting descriptions and symbols are editable; descriptions and icons can be hidden, while filled, outline and minimal appearances inherit the active theme and any block-level color overrides.
 
@@ -57,17 +57,17 @@ Each block has its own edit panel. The available fields depend on the block type
 - CTA intent such as booking, contact, download, subscription, or purchase;
 - visibility, availability, status, campaign label, and schedule.
 
-The floating **Save** button in Content saves edits from open cards together with additions and reordering. **Revert** discards the current unsaved content changes. The **Unsaved changes** badge identifies pending work.
+**Save** keeps edits from open cards, additions and reordering together with any pending Page and Theme changes. Check the [shared draft](../README.md#drafts) before using **Revert** to discard unsaved changes.
 
 **Icon** offers three separate choices: bundled preset icons, searchable Google Emoji, and **Upload custom**. Presets are served by OrbitPage; Google's emoji images load from the picker's CDN. **Icon size (px)** sets the displayed size independently of the card size, from 16 to 96 px; the default is 32 px for every source. Custom raster images up to 10 MB are optimized to fit within 256 × 256 pixels, removing transparent outer padding and keeping the artwork's proportions. Animated GIFs keep their animation and full frame, and must already fit the 256 KB icon upload limit. Use **Remove icon** to clear any choice. Cover images remain separate.
 
 Enter a website as `example.com` or `www.example.com/path`; OrbitPage adds `https://` when saving and uses the same destination in the preview. Existing HTTP(S), email, telephone and internal-page links remain supported.
 
-Link cards without a description use compact vertical padding. In **Arrange**, resize them down to their actual content height; adding a description makes enough room for the new text automatically. Cards and profile elements can touch without an enforced gap. Profile elements move in one-pixel steps without a compulsory grid; arrow keys give precise placement and holding Alt while dragging bypasses alignment guides.
+Link cards without a description use compact vertical padding. In **Arrange**, resize them down to their actual content height. Adding a description expands the card and moves overlapping cards below it. See [Arrange the layout](./content-and-design.md#arrange-the-layout) for spacing, device layouts and keyboard controls.
 
 Link cards hide the copy button by default, including existing cards after an update. Enable **Show copy button** next to **Show URL on card** to let visitors copy that card's destination. These controls are independent: hiding the displayed URL keeps the card clickable and does not disable an enabled copy button.
 
-The toolbar can also export only the Link blocks to `links-export.json`. Importing that format validates the file and replaces the current Link block list. Create a full backup before importing if the existing list may be needed later.
+To copy the main-page blocks, use [Backup → Blocks & links](./backups-and-demo-mode.md#export-only-the-main-page-blocks). Save pending changes before exporting.
 
 ## Visibility and scheduling
 

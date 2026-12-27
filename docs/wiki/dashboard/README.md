@@ -2,21 +2,22 @@
 
 The dashboard is where you edit your public page, manage sharing and newsletters, and change account or installation settings.
 
-The sidebar starts directly with **Site editor**. Click the OrbitPage logo or your slug above the menu to open your public page in a new tab.
+Open **Site editor** for **Page**, **Content**, **Menu**, **Shop** and **Pages**. **AI Assistant** and **Theme** have their own entries in the sidebar. Select the OrbitPage logo or slug above the menu to open the main public page in a new tab.
+
+On phones, tap **Open navigation** in the top bar to switch workspaces. The bar stays in view as you scroll. **Edit with AI** opens a conversation from the current workspace when available. On wider screens with a compact sidebar, look for the assistant icon below the navigation.
 
 ## Sign in and first page
 
 | Edition | First access |
 | --- | --- |
-| **Open Source** | Open `/dashboard/profile` on your installation. On first access, check the installation and choose the administrator password. Continue with the shared page setup, or skip it and edit in the dashboard. |
+| **Open Source** | Open `/dashboard/profile` on your installation. Pass **System check**, set the password for `admin` and enter the [setup token](../administration/Deployment.md#optional-setup-token) if required. Check the public URL and select **Complete setup**. |
 | **SaaS** | Sign up at orbitpage.com with email/password or Google. Verify your email when requested and choose an available username during onboarding. Your public address is `https://orbitpage.net/your-name`. |
 
-Both editions then offer **Profile → Style → Content**, with the dashboard’s phone preview, theme picker and Content editor. Add your name, photo and social profiles, try a theme and create the first cards. Changes remain in the setup draft until you finish; moving back preserves open card edits. **Start from an existing page** opens a dialog for selecting a backup to review in the dashboard before importing it. Local setup keeps administrator credentials and the installation URL; the hosted edition manages account verification and the public username separately.
+After creating the local administrator, choose how to start.
 
-1. Open **Page** and set your name, description and profile image.
-2. Open **Content** to add links, text, media or other blocks.
-3. Choose your colors, font and background in **Theme**.
-4. Save each section you changed, then click the OrbitPage logo or slug in the sidebar to check the public result.
+- **Create a page.** Work through **Profile → Style → Content**. Add your name, photo and social profiles, try a theme and create your first cards. **Back** preserves open card edits. Select **Open dashboard** to save the setup draft, then check your public page.
+- **Import a page.** Choose **Start from an existing page → Choose OrbitPage backup** in Profile. You can also select the file at the **Public URL** step before completing administrator setup. Both paths open [an import preview](./sections/backups-and-demo-mode.md#move-an-orbitpage) in the dashboard. Review the sections and media before confirming. The local administrator and installation URL stay in place.
+- **Edit later.** Choose **Skip setup** to go straight to the dashboard without saving the page draft. Use **Page**, **Content** and **Theme** when ready.
 
 In SaaS, check the selected workspace before editing. Each workspace has its own page, membership, plan and connected services. Available actions depend on your permissions; hosted plans also determine feature availability and quotas.
 
@@ -33,14 +34,12 @@ In SaaS, check the selected workspace before editing. Each workspace has its own
 | **Menu** | Menu settings, sections, items, prices, and appearance | `/dashboard/editor/menu/content` |
 | **Shop** | Digital products, services, payments, and orders | `/dashboard/editor/shop/products` |
 | **Pages** | Additional pages, their URLs, publication state, and blocks | `/dashboard/editor/pages` |
-| **Theme** | Colors, fonts, cards, background, and responsive preview | `/dashboard/theme/page` |
-| **AI Assistant** | Suggested page changes to review and confirm | `/dashboard/ai` |
+| **AI Assistant** | Review proposed edits or create a preview from a screenshot with Launch Kit | `/dashboard/ai` |
+| **Theme** | Page themes, card styles, optional templates and fine tuning | `/dashboard/theme/page` |
 
 The **Shop** section sells digital products and services through the owner's Stripe account. See [Shop](./sections/shop.md) for the payment, email and publication setup for your edition.
 
 See [Content and design](./sections/content-and-design.md) for editing controls, [External modules](../integrations/external-modules.md) for connected services and [AI Assistant](../ai-assistant.md) for provider setup.
-
-The logo and slug always open the main public address, including while editing Shop.
 
 ### Share and manage content options
 
@@ -49,7 +48,7 @@ The logo and slug always open the main public address, including while editing S
 | Workspace | Tools | URL |
 | --- | --- | --- |
 | **Publish** | QR codes, scheduled campaign links, sitemap, and text files | `/dashboard/publish/QR` |
-| **Backup** | JSON/image ZIP export, selective restore, version history, and media cleanup | `/dashboard/backup` |
+| **Backup** | Portable page ZIP, selective JSON or image ZIP, restore, version history and media cleanup | `/dashboard/backup` |
 | **Analytics** | Visit and click reports, QR traffic, and optional GA4 | `/dashboard/analytics` |
 | **Privacy** | Consent banner, policies, and external consent providers | `/dashboard/privacy` |
 | **Newsletter** | Sender settings, subscribers, campaigns, schedules and reports | `/dashboard/newsletter/overview` |
@@ -65,14 +64,14 @@ Team and Account share the navigation below. The illustration shows the self-hos
 | Workspace | Tools | URL |
 | --- | --- | --- |
 | **Team** | Users, roles, permissions, and personal API tokens | `/dashboard/team` |
-| **Account → General** | Account details, support, and public page controls | `/dashboard/account/general` |
-| **Account → Security** | Your password, authenticator, and recovery codes | `/dashboard/account/security` |
+| **Account → General** | Account details, support and public page controls | `/dashboard/account/general` |
+| **Account → Security** | Password, authenticator, recovery codes and recent sign-ins | `/dashboard/account/security` |
 | **Account → Audit log** | Successful changes, with user, action, date, and text filters; permission required | `/dashboard/account/audit` |
 
 | Area | Open Source | SaaS |
 | --- | --- | --- |
 | Team | Local users and credentials belong to the installation. | Invite collaborators with their own accounts and grant access to the selected workspace. |
-| Account → General | Account details, support and page controls. The second column stays empty. | Account details and page controls. OrbitPage manages the infrastructure. |
+| Account → General | Includes the optional [OrbitPage OSS newsletter](./sections/account-and-team.md#optional-orbitpage-oss-newsletter) and a shortcut to Backup for administrators. | Account details and page controls. OrbitPage manages the infrastructure. |
 | Account → Audit log | Administrators can review successful changes. | Owners, administrators and custom members with member-visibility permission can review workspace events. |
 | Edition / Plan | **Edition**, `/dashboard/plan`, contains instance diagnostics, updates, environment overrides, self-hosted features and server responsibilities. | **Plan**, `/dashboard/billing`, manages the subscription, usage, billing and custom domains; owner controls require ownership. |
 
@@ -84,11 +83,11 @@ See [Account and team](./sections/account-and-team.md) for access controls. Self
 
 1. Edit Page, Content or Theme, then select **Save** to save their pending main-page changes together, including desktop and mobile arrangements.
 2. Save Menu, additional pages and other workspaces with their own save controls.
-3. Open **Public page** to check the saved result.
+3. Select the OrbitPage logo or slug to check the saved result in a new tab.
 
 ### Preview and publication
 
-The preview can show unsaved changes. Saving a dashboard section updates its public content without a separate site-wide publish step. Additional pages must also be marked **Published**; Menu and Shop have their own publication controls. Open **Public page** after saving to verify the result.
+The preview can show unsaved changes. Saving a dashboard section updates its public content without a separate site-wide publish step. Additional pages must also be marked **Published**. Menu and Shop have their own publication controls.
 
 SaaS publication can report a failure while the previous valid public version remains online. Resolve the displayed error and check the public result again. API and ChatGPT workflows can explicitly create private drafts; those require their own publication step.
 

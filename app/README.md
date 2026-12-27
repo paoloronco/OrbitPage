@@ -52,7 +52,7 @@ app/
       translations/        Additional dashboard language catalogs
     hooks/                 Shared React hooks
     config/                Frontend configuration such as legal defaults
-    index.css              Global styles and dashboard design tokens
+    index.css              Global styles and responsive dashboard layout
   server/
     server.js              Express startup, middleware and main routes
     auth.js                Authentication and role permissions
@@ -64,6 +64,8 @@ app/
     page-schema/           Local TypeScript content-schema package
     shop/                  Shared JavaScript commerce modules and types
     analytics.js           Shared attribution rules
+    dashboard-routes.ts    Dashboard sections, subsections and route aliases
+    sign-in-device.js      Coarse browser and OS labels for recent sign-ins
     map-location.js        Shared map location and URL parsing
     map-preview.js         Map previews and bounded short-link resolution
   public/                  Static assets, including brand files
@@ -78,19 +80,21 @@ app/
 
 ## Frontend code
 
-The frontend uses React and TypeScript, built by Vite with the SWC React plugin. The `@/` import alias resolves to `src/`.
+The frontend uses React 19 and TypeScript, built by Vite with the SWC React plugin. The `@/` import alias resolves to `src/`.
 
 | Area | Start here | Responsibility |
 | --- | --- | --- |
-| Bootstrap and routing | [main.tsx](./src/main.tsx), [App.tsx](./src/App.tsx) | Mount React, install query/i18n/UI providers, load route components and handle routing errors. |
+| Bootstrap and routing | [main.tsx](./src/main.tsx), [App.tsx](./src/App.tsx) | Mount React, set up localization and tooltips, load route components and handle routing errors. |
 | Public page | [pages/Index.tsx](./src/pages/Index.tsx), [PublicView.tsx](./src/components/PublicView.tsx), [PublicBlockRenderer.tsx](./src/components/PublicBlockRenderer.tsx) | Load and render the profile, content blocks and public layout. `Public*Card` components implement individual block presentations. |
 | Dashboard | [pages/Admin.tsx](./src/pages/Admin.tsx), [AdminView.tsx](./src/components/AdminView.tsx) | Coordinate authentication, editor state, sections and allowed actions. |
+| First setup | [InitialSetup.tsx](./src/components/InitialSetup.tsx), [LocalPageOnboarding.tsx](./src/components/LocalPageOnboarding.tsx), [PageOnboarding.tsx](./src/components/PageOnboarding.tsx) | Check the installation, create the administrator and offer the shared page editor or hand a backup to the dashboard for review. |
 | Editing and preview | [VisualSiteEditor.tsx](./src/components/VisualSiteEditor.tsx), [LivePreview.tsx](./src/components/LivePreview.tsx), [LinkManager.tsx](./src/components/LinkManager.tsx) | Edit content and layout and show the resulting page before saving. |
 | Menu, pages and theme | [MenuEditor.tsx](./src/components/MenuEditor.tsx), [SubpageManager.tsx](./src/components/SubpageManager.tsx), [ThemeCustomizer.tsx](./src/components/ThemeCustomizer.tsx) | Domain-specific editing controls; public output uses the matching renderer and theme model. |
 | Shop and newsletter | [SelfHostedShop.tsx](./src/components/SelfHostedShop.tsx), [NewsletterWorkspace.tsx](./src/components/NewsletterWorkspace.tsx) | Connect reusable workspaces to self-hosted API operations. Shared Shop controls and customer screens live beside them. |
 | API and session | [api-client.ts](./src/lib/api-client.ts) | Typed requests, session-token handling, same-origin credential checks and embedded-editor request integration. |
+| Page transfer | [BackupManager.tsx](./src/components/BackupManager.tsx), [portable-backup.ts](./src/lib/portable-backup.ts), [backup-preview.ts](./src/lib/backup-preview.ts) | Assemble and inspect archives, check the selected sections and remap media references for page imports. |
 | URLs and navigation | [admin-navigation.ts](./src/lib/admin-navigation.ts), [public-routing.ts](./src/lib/public-routing.ts), [base-path.ts](./src/lib/base-path.ts) | Dashboard tabs and aliases, public paths and deployment mount prefixes. |
-| Appearance and language | [theme.ts](./src/lib/theme.ts), [index.css](./src/index.css), [i18n.tsx](./src/lib/i18n.tsx) | Public theme application, dashboard tokens and localization. English/Italian copy is supplied in code; additional catalogs load from `lib/translations/`. |
+| Appearance and language | [theme.ts](./src/lib/theme.ts), [dashboard-tokens.css](./src/components/dashboard-tokens.css), [i18n.tsx](./src/lib/i18n.tsx) | Public theme application, dashboard tokens and localization. English/Italian copy is supplied in code. Additional catalogs load from `lib/translations/`. |
 
 Use [components/ui](./src/components/ui) for existing buttons, fields, dialogs, tabs, colors and feedback. The codebase combines Radix-based primitives, Material UI and its own components. Follow the [design system](../docs/wiki/development/design-system.md), including keyboard interaction, focus, responsive layouts and reduced motion. Dashboard language changes must not rewrite saved content or add language prefixes to public URLs.
 
@@ -128,6 +132,8 @@ persistence adapters using `PageOnboardingOptions` from the page schema package.
 | [page-schema/](./packages/page-schema) | Canonical profile, block, theme, menu, consent, subpage and discovery types, parsers, normalization and defaults. | `@orbitpage/page-schema` is a private local `file:packages/page-schema` dependency. Its export points to TypeScript source, which the frontend toolchain consumes. |
 | [shop/](./packages/shop/README.md) | Product/appearance validation, Checkout payment binding, order labels, descriptions, policies, public rendering, file rules, email templates and Stripe helper operations. | Plain ESM `.js` modules with `.d.ts` declarations; used by UI and server adapters as appropriate. The consuming server supplies credentials, authorization and persistence. |
 | [analytics.js](./packages/analytics.js) | Consistent AI referrer and UTM attribution conditions. | Shared reporting helper; it does not collect prompts or infer untagged AI visits. |
+| [dashboard-routes.ts](./packages/dashboard-routes.ts) | Valid dashboard paths, tab defaults and legacy aliases. | React navigation and Express use the same path checks for direct visits and reloads. |
+| [sign-in-device.js](./packages/sign-in-device.js) | Browser and OS labels for recent sign-ins. | [sign-ins.js](./server/services/sign-ins.js) records a short label when a device is recognized. |
 | [map-location.js](./packages/map-location.js), [map-preview.js](./packages/map-preview.js) | Location parsing, preview URLs and bounded resolution of supported map short links. | Shared renderer/server helpers with type declarations; server requests use provider allowlisting, redirect checks and timeouts. |
 
 The page-schema package uses its own Zod dependency. The frontend application and backend currently also declare Zod separately; their installed versions are not interchangeable by assumption. In particular, shared Shop schema factories accept the consuming adapter's Zod. The Express server keeps its request validators in `server/schemas/`; do not assume it imports every TypeScript page parser directly.
@@ -203,11 +209,13 @@ Run these from `app/`. The authoritative definitions are in [package.json](./pac
 | `npm test` | Run the frontend Vitest watcher. |
 | `npm run test:unit` | Run frontend and backend Vitest suites once. |
 | `npm run test:security:mocker` | Check both installed mocker dependency graphs through isolated local HTTP/WebSocket fixtures, including native Windows traversal. |
+| `npm run test:security:tar` / `npm run test:security:spawn` | Run the [repository checks](../scripts/README.md) for the SQLite build adapter and cross-spawn. |
 | `npm run clean:e2e` | Reset the isolated browser-test data directory. |
 | `npm run test:e2e` / `npm run test:e2e:chromium` | Reset test data and run Chromium browser tests. |
 | `npm run test:e2e:firefox` / `npm run test:e2e:webkit` | Reset test data and run the selected browser suite. |
 | `npm run test:e2e:ci` | Run Chromium, Firefox and WebKit sequentially. |
 | `npm run test:e2e:ui` | Reset test data and open Playwright UI for Chromium. |
+| `node e2e/local-page-setup.mjs` | After a build, check first-page setup, persistence and public rendering against a temporary local installation. Defaults to Chromium. |
 | `npm run test:all` | Run lint, both unit suites and Chromium E2E. Typechecking and the other browsers remain separate checks. |
 
 From `app/server/`, `npm test -- --run` runs only backend tests; `npm run start` and `npm run serve` both start `server.js`.
@@ -248,12 +256,13 @@ Database migrations run at startup and must preserve existing installations. Kee
 
 Install the needed browser before the first local E2E run, for example `npx playwright install chromium`. Playwright manages the application test server and a local AI-response fixture. Its configuration supplies isolated `e2e-data/`, test-only settings and local ports. Never point browser tests at a real installation or production database. Failure reports and traces are generated output.
 
-Both scripts in this directory are active:
+The application scripts live under [scripts/](./scripts).
 
+- [scripts/check-mocker-security.mjs](./scripts/check-mocker-security.mjs) runs the local fixtures for `test:security:mocker`.
 - [scripts/clean-e2e.js](./scripts/clean-e2e.js) resets `app/e2e-data/` and creates an empty SQLite file before browser tests. The empty file also prevents legacy developer data from being imported during server startup.
 - [scripts/install-hooks.js](./scripts/install-hooks.js) sets Git's `core.hooksPath` to the tracked `.githooks/` directory. The optional pre-push hook runs the tracked-data guard, lint, both unit suites and a frontend build.
 
-The repository-level `../scripts/` contains the updater and repository/installer checks. These two script directories have different callers and are not copies of one another.
+The [repository scripts](../scripts/README.md) cover updates, installers, dependencies and repository checks.
 
 ## Builds and Docker
 
@@ -270,7 +279,7 @@ Main-branch CI checks code and builds images for verification. Publishing images
 | Change | Read/change first | Verify |
 | --- | --- | --- |
 | Content block or page field | `packages/page-schema`, its frontend editor/renderer, server validators and persistence | Old saved shapes, new validation and public/preview rendering. |
-| Dashboard section or URL | `pages/Admin.tsx`, `AdminView.tsx`, `lib/admin-navigation.ts` | Direct links, refresh, Back/Forward, language changes and permissions. |
+| Dashboard section or URL | `packages/dashboard-routes.ts`, `src/lib/admin-navigation.ts`, `src/components/AdminView.tsx` | Direct links and reloads through Express, Back/Forward, language changes and permissions. |
 | Theme or reusable UI | `components/ui`, `src/index.css`, `lib/theme.ts` and the design system | Preview/public parity, keyboard use, narrow screens and reduced motion. |
 | API or stored data | Existing `server/routes`, `server/services`, `server/schemas` and `database.js` | Unauthorized requests, invalid input, transactions and migration compatibility. |
 | Shop behavior | `packages/shop`, `SelfHostedShop.tsx`, Shop routers/services | Payment binding, webhook verification, private delivery and server-owned credentials. |

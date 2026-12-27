@@ -19,7 +19,7 @@
   <a href="./LICENSE.txt"><img src="https://img.shields.io/badge/license-MIT-111827" alt="MIT License" /></a>
   <a href="https://hub.docker.com/r/paoloronco/orbitpage"><img src="https://img.shields.io/docker/pulls/paoloronco/orbitpage?logo=docker&amp;label=Docker%20pulls" alt="OrbitPage Docker Hub pulls" /></a>
   <a href="https://github.com/paoloronco/OrbitPage/pkgs/container/orbitpage"><img src="https://img.shields.io/badge/GHCR-orbitpage-181717?logo=github&logoColor=white" alt="GitHub Container Registry" /></a>
-  <a href="https://orbitpage.com/newsletter"><img src="https://img.shields.io/badge/Newsletter-Subscribe-3167EF?logo=maildotru&amp;logoColor=white" alt="Subscribe to the OrbitPage newsletter — no account required" /></a>
+  <a href="https://orbitpage.com/newsletter?edition=oss"><img src="https://img.shields.io/badge/OSS%20newsletter-Subscribe-3167EF?logo=maildotru&amp;logoColor=white" alt="Subscribe to OrbitPage OSS release notes and self-hosting tips" /></a>
 </p>
 
 <p align="center">
@@ -34,7 +34,7 @@
 
 **OrbitPage is an open-source visual page builder for anyone who wants a public page on their own server.** Create portfolios, service pages, venue menus, or event pages. Add images, video, links, contact details, maps, and calls to action. Edit the layout, colors, and typography with a live preview.
 
-Your page adapts to phones and desktops, with SEO, QR codes, analytics, and newsletters built in. The self-hosted edition is free, MIT-licensed, and runs in one Docker container, keeping your content and data on your own server.
+Your page adapts to phones and desktops, with SEO, QR codes, analytics and newsletters built in. The self-hosted edition is free and MIT-licensed. One application container serves the page and dashboard, with SQLite and uploads on your server. The Docker examples include a separate update agent.
 
 Prefer managed hosting? Explore [orbitpage.com](https://orbitpage.com). This repository contains the self-hosted application.
 
@@ -61,9 +61,9 @@ Prefer managed hosting? Explore [orbitpage.com](https://orbitpage.com). This rep
 
 ## Why OrbitPage
 
-- **Self-hosted.** Run one Docker container with SQLite and local storage on your server or homelab.
-- **Visual editing.** Manage content, design, menus, subpages, and publishing from the dashboard.
-- **Flexible content.** Add images, video, links, contact details, events, maps, and venue menus.
+- **Self-hosted.** Run OrbitPage on your server or homelab without a hosted account.
+- **Visual editing.** Preview desktop and mobile layouts, try built-in themes or connect the optional [template library](./docs/wiki/dashboard/sections/theme-and-media.md#choose-and-preview-a-style).
+- **Flexible content.** Add images, video, links, contact details, events, maps and venue menus. Sell digital products and services through [Shop](./docs/wiki/dashboard/sections/shop.md).
 - **Sharing and discovery.** Generate QR codes, set search and social metadata, and track visits with consent-aware analytics.
 
 ## Public repositories and packages
@@ -84,9 +84,9 @@ See their READMEs for account and access requirements.
 
 ## Docker
 
-Docker is the recommended deployment method.
+Docker is the recommended deployment method. The examples start `orbitpage` and `orbitpage-updater`. Only the updater mounts the Docker socket. See [Web updates](./docs/wiki/administration/Deployment.md#web-updates) for the available update methods.
 
-Docker Run and Compose publish port 8080 on all host interfaces. Replace `device_ip` with the Docker host's LAN address.
+Docker Run and Compose publish port 8080 on all host interfaces. Replace `device_ip` with the Docker host's LAN address. Complete [first setup](./docs/wiki/dashboard/README.md#sign-in-and-first-page) before exposing the instance publicly. You can also [require a setup token](./docs/wiki/administration/Deployment.md#optional-setup-token).
 
 | **Registry** | **Image** |
 | --- | --- |
@@ -298,13 +298,15 @@ shop-files/ (private Shop delivery files, when used)
 .instance-env.json (dashboard environment overrides, when saved)
 ~~~
 
-Back up the whole data directory before upgrades or restores: <code>/app/data</code> in Docker, or your source installation's <code>DATA_DIR</code>. Keep any host-managed secrets backed up separately and private.
+For disaster recovery, [back up the entire data directory](./docs/wiki/administration/maintenance.md#create-and-verify-an-infrastructure-backup) before upgrades or restores. Keep the host configuration and signing or encryption keys with the protected backup. Docker uses <code>/app/data</code>. Source installations use <code>DATA_DIR</code>.
 
-To move a page between OrbitPage Cloud and a self-hosted installation, choose **Backup → Download selected** with the default selection. Open the file during setup or through **Backup → Open backup file**. [Review what transfers](./docs/wiki/dashboard/sections/backups-and-demo-mode.md#move-an-orbitpage) before confirming.
+To [move a page](./docs/wiki/dashboard/sections/backups-and-demo-mode.md#move-an-orbitpage) between installations, choose **Backup → Download selected** with the default selection. The portable ZIP includes referenced images and videos. Open it during setup or under **Backup → Restore → Open backup file**. Review the sections and media before confirming. Accounts, Shop and newsletter records stay on the original installation.
 
-Uncheck the media option to export JSON. Partial backups can include uploaded images in a ZIP. This is separate from a complete infrastructure backup, which must also preserve private Shop files, signing/encryption secrets, newsletter records and provider settings. Follow the [backup and restore guide](./docs/wiki/administration/maintenance.md#create-and-verify-an-infrastructure-backup) for a consistent copy of the whole data directory and protected host configuration.
+For a [selective restore](./docs/wiki/dashboard/sections/backups-and-demo-mode.md#restore-selected-sections), check the format first. JSON omits public uploads. Restoring **Uploaded media** from an image ZIP replaces the uploads directory and can remove existing videos.
 
 ## Dashboard workspaces
+
+After creating the administrator, [set up your first page](./docs/wiki/dashboard/README.md#sign-in-and-first-page) in **Profile → Style → Content**, import an existing page or skip straight to the dashboard. One **Save** keeps pending changes across Page, Content and Theme.
 
 | Workspace | Purpose | URL path |
 | --- | --- | --- |
@@ -313,10 +315,10 @@ Uncheck the media option to export JSON. Partial backups can include uploaded im
 | **Menu** | Venue menu settings, sections, products, and design | <code>/dashboard/editor/menu/content</code> |
 | **Shop** | Digital products, services, orders and owner Stripe payments; [setup guide](./docs/wiki/dashboard/sections/shop.md) | <code>/dashboard/editor/shop/products</code> |
 | **Pages** | Additional public pages and their blocks | <code>/dashboard/editor/pages</code> |
-| **AI Assistant** | Propose profile, content, and theme changes to review and confirm | <code>/dashboard/ai</code> |
-| **Theme** | Colors, typography, cards, background, and live preview | <code>/dashboard/theme/page</code> |
+| **AI Assistant** | Review proposed edits or create a preview from a screenshot with [Launch Kit](./docs/wiki/ai-assistant.md#launch-kit) | <code>/dashboard/ai</code> |
+| **Theme** | Page themes, card styles, templates, fine tuning and draft comparison | <code>/dashboard/theme/page</code> |
 | **Publish** | Static and scheduled QR links, sitemap, and discovery text files | <code>/dashboard/publish/QR</code> |
-| **Backup** | JSON or image ZIP export, selective restore, and unused-media cleanup | <code>/dashboard/backup</code> |
+| **Backup** | Portable page ZIP, selective exports and restore, version history and media cleanup | <code>/dashboard/backup</code> |
 | **Analytics** | Visit and content reports, plus optional GA4 | <code>/dashboard/analytics</code> |
 | **Privacy** | Consent banner, legal policies, and external CMP settings | <code>/dashboard/privacy</code> |
 | **Newsletter** | SMTP settings, subscribers, campaigns, scheduling, and reports | <code>/dashboard/newsletter/overview</code> |
@@ -354,9 +356,9 @@ Common runtime settings:
 | <code>ORBITPAGE_TRUST_PROXY</code> | Disabled | Trusted proxy IPs or CIDRs; see the configuration reference before enabling |
 | <code>BASE_PATH</code> | Empty | Mount path when serving under a subdirectory |
 
-Administrators can change instance settings under **Edition → Instance details → Environment variables**.
+Administrators can change [supported settings](./docs/wiki/administration/Configuration.md#dashboard-environment-overrides) under **Edition → Instance details → Environment variables**. Restart the instance to apply saved changes.
 
-Newsletters require SMTP configuration. See the [newsletter guide](./docs/wiki/dashboard/sections/newsletters.md) for setup and the [Configuration reference](./docs/wiki/administration/Configuration.md) for all variables, defaults, and examples.
+To email your own subscribers, configure [Newsletter SMTP](./docs/wiki/dashboard/sections/newsletters.md). The optional [OrbitPage OSS newsletter](./docs/wiki/dashboard/sections/account-and-team.md#optional-orbitpage-oss-newsletter) sends release notes and self-hosting tips to you.
 
 ## Documentation
 

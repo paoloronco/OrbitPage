@@ -7,10 +7,13 @@ This directory contains the Express backend used by the bundled self-hosted dash
 - `server.js`: application bootstrap, middleware, public routes, and internal dashboard API routes.
 - `database.js`: SQLite connection, additive migrations, and database helpers.
 - `auth.js`: password hashing, JWT creation, and permission checks.
+- [dashboard-routes.ts](../packages/dashboard-routes.ts) defines the dashboard paths that Express serves on direct visits and reloads. The frontend shares the same definitions.
 - `schemas/`: request validation schemas.
 - `routes/consent-config.js` and `services/consent-config.js`: consent endpoints,
   legal-policy projection and executable-CMP permission checks.
-- `services/`: AI planning, backup, media, upload, and two-factor services.
+- [backup-service.js](./services/backup-service.js) handles section selection, media staging and rollback for [page imports and selective restore](../../docs/wiki/dashboard/sections/backups-and-demo-mode.md).
+- [theme-library.js](./services/theme-library.js) reads and validates the optional public template catalog for the editor and AI assistant.
+- `services/` also contains AI planning, uploads, media cleanup, two-factor authentication, sign-in history and audit logging.
 - `*.test.js` and `services/*.test.js`: Vitest backend coverage.
 - `tar-build-compat/`: extraction adapter for SQLite/node-gyp installation,
   backed by patched registry tar 8; see [Dependency maintenance](../../SECURITY.md#dependency-maintenance).
@@ -19,7 +22,7 @@ The server is one Express application. Add domain logic to an existing schema or
 
 ## Runtime data
 
-`DATA_DIR` contains everything that must survive a restart:
+Keep these files in the persistent `DATA_DIR` alongside any installation-specific files. Back up host-managed configuration and secrets separately.
 
 ```text
 orbitpage.db
@@ -38,7 +41,8 @@ Never commit SQLite databases, backups, WAL/SHM sidecars, uploaded files, logs, 
 From `app/`:
 
 ```bash
-npm run install:server
+npm ci
+npm --prefix server ci
 npm run test:unit
 ```
 

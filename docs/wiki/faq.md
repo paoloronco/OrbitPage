@@ -8,7 +8,7 @@ No. The MIT-licensed self-hosted application runs with local accounts on your ow
 
 ## When do my edits become public?
 
-Save each changed dashboard section, then open the public address to check it. The preview may contain unsaved changes. Additional pages must be published; Menu and Shop have their own publication controls. See [Save and preview](./dashboard/README.md#save-and-preview) and [Publishing](./dashboard/sections/publishing.md).
+Select **Save** to make pending changes across Page, Content and Theme public, including both device layouts. The preview may contain unsaved changes. Additional pages must be marked **Published**. Menu and Shop have their own publication controls. See [Save and preview](./dashboard/README.md#save-and-preview) and [Publishing](./dashboard/sections/publishing.md).
 
 ## What do I need for a complete backup?
 
@@ -16,7 +16,9 @@ Keep the whole persistent data directory together with the original signing/encr
 
 ## Where can I check whether my instance is working?
 
-Open **Shop settings → INFO** as the installation administrator. Refresh checks SQLite
+As an administrator, open **Edition → Instance details** for the installed version, data paths and storage use. **System check** shows whether the API, SQLite, data directory and uploads are available.
+
+For detailed checks, open **Site editor → Shop → Shop settings → INFO**. **Refresh** checks SQLite
 integrity, data/upload access, free disk space, application build, runtime support, server
 dependencies, private-data permissions, HTTPS, session-secret configuration and
 security headers. Failed or unavailable checks are shown explicitly.

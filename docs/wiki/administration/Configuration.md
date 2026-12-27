@@ -17,7 +17,7 @@ Existing values are hidden. Enter a replacement, or select **Use host** to remov
 
 Dashboard overrides take precedence over values supplied by `.env`, Docker, or the host. Removing an override restores the host value after restart.
 
-Use manual configuration for listener, storage, authentication, proxy, and encryption settings.
+The dashboard can override `PUBLIC_SITE_URL`, `PUBLIC_SITE_NAME`, `SEO_INDEXING`, `UPLOAD_STORAGE_QUOTA_MB`, `VIDEO_UPLOAD_LIMIT_MB`, `MEDIA_CLEANUP_ENABLED`, `TZ` and `OPENAI_API_KEY`. Configure other variables on the host, including `DATA_DIR`, listener ports, proxy settings and signing or encryption keys.
 
 ### Where dashboard overrides are stored
 
@@ -27,20 +27,7 @@ Overrides are saved in `DATA_DIR/.instance-env.json` with owner-only permissions
 
 ### Source installation
 
-From the repository root, copy the example environment file:
-
-```bash
-cp app/.env.example app/.env
-chmod 600 app/.env
-```
-
-Then edit:
-
-```text
-app/.env
-```
-
-Keep environment files containing secrets private and out of Git.
+For a fresh installation, follow [Configure the environment](./from-source.md#configure-the-environment) to create `app/.env` and generate `OSS_JWT_SECRET`. For an existing installation, edit the original file in place. Keep it private and out of Git.
 
 Shop's optional server settings are `SHOP_STRIPE_SECRET_KEY`,
 `SHOP_STRIPE_WEBHOOK_SECRET` and `SHOP_DELIVERY_SECRET` (defaults to stable
@@ -48,8 +35,6 @@ Shop's optional server settings are `SHOP_STRIPE_SECRET_KEY`,
 overrides are read-only there. Set canonical `PUBLIC_SITE_URL` before publishing.
 See [Shop](../dashboard/sections/shop.md#connect-stripe) for verification,
 webhook events, SMTP and storage.
-
-See [Run from source](./from-source.md) for the complete installation procedure, including the required source `OSS_JWT_SECRET`.
 
 ### Upgrading an existing signing key
 

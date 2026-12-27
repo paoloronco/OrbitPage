@@ -5,10 +5,10 @@
 Edit your public identity, content blocks, menu, additional pages and appearance in **Page**, **Content**, **Menu**, **Pages**, and **Theme**:
 
 1. Set the public identity in **Page**.
-2. Add and arrange the main-page blocks in **Content > Link**.
+2. Open **Site editor → Content** to add and arrange main-page blocks.
 3. Add a menu or additional pages if needed.
 4. Set colors, fonts, and background in **Theme**.
-5. Select **Save** to keep pending Page, Content and Theme changes together, then open **Public page** and check the result at mobile and desktop widths.
+5. Select **Save** to keep pending Page, Content and Theme changes together. Open the public page from the OrbitPage logo and check the result at mobile and desktop widths.
 
 The dashboard preview uses the public renderer, but the public URL is the final check for browser metadata, external embeds, consent behavior, and public navigation.
 
@@ -76,14 +76,14 @@ Escape or a cancelled touch restores the entire arrangement. A gesture can conti
 | Device toggle | Mobile and desktop have independent layouts; edit each separately |
 | Profile and content cards | Use the top handle to move the whole card; profile elements have separate handles, while content-block text uses automatic layout |
 | Card placement | Snap to nearby rows and edges; intersecting cards make room automatically |
-| Mobile cards | Cards start full-width and can be resized side by side, down to 44% width |
+| Mobile cards | Cards start full-width. The minimum width is 44% for the profile card and 24% for content cards. |
 | **Move up / Move down** | With mobile preview selected in Content, save that card's mobile order immediately |
 | Resize controls | Drag the lower corner continuously or use arrow keys; text sets the minimum visible height |
 | **Reset** while arranging | Restore the standard layout as an unsaved change |
 
 Horizontal coordinates scale with the available page width. On touchscreens, drag the handles; swipe elsewhere to scroll. The preview scrolls when a dragged handle reaches its upper or lower edge.
 
-Select **Done**, then **Save page** to keep both layouts.
+Select **Done**, then **Save** to keep both layouts.
 
 ## Main-page blocks
 

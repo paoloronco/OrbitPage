@@ -21,11 +21,12 @@ See [Dashboard guides](./dashboard/README.md) for section instructions and previ
 | --- | --- |
 | Choose the purpose and content order of a page | [Plan your page](./page-planning.md) |
 | Choose who operates the software and plan a migration | [Hosting and ownership](./hosting-and-ownership.md) |
-| Find dashboard sections, URLs, and save controls | [Dashboard](./dashboard/README.md) |
+| Create your first page or start from an existing backup | [First setup](./dashboard/README.md#sign-in-and-first-page) |
+| Find dashboard sections, mobile navigation, URLs and save controls | [Dashboard](./dashboard/README.md) |
 | Edit profiles, blocks, menus, pages, and themes | [Content and design](./dashboard/sections/content-and-design.md) |
 | Add, arrange and schedule blocks | [Content blocks](./dashboard/sections/content-blocks.md) |
 | Build and publish a venue menu | [Menu](./dashboard/sections/menu.md) |
-| Style the page and manage uploads | [Theme and media](./dashboard/sections/theme-and-media.md) |
+| Preview themes, connect the optional template library and manage uploads | [Theme and media](./dashboard/sections/theme-and-media.md) |
 | Share a page or print a QR code | [Publishing and QR](./dashboard/sections/publishing.md) |
 | Configure search metadata and discovery files | [SEO and indexing](./SEO-and-indexing.md) |
 | View analytics and configure consent | [Analytics and privacy](./dashboard/sections/analytics-and-privacy.md) |
@@ -34,9 +35,10 @@ See [Dashboard guides](./dashboard/README.md) for section instructions and previ
 | Configure Shop, Stripe, delivery, signed customer access and SMTP | [Shop](./dashboard/sections/shop.md) |
 | Create products, files and service packages | [Shop catalog](./dashboard/sections/shop-catalog.md) |
 | Manage purchases, delivery, refunds and customer access | [Shop orders and customers](./dashboard/sections/shop-customers.md) |
-| Configure AI and review suggested edits | [AI assistant](./ai-assistant.md) |
+| Review AI edits or create a preview from a screenshot | [AI assistant](./ai-assistant.md), [Launch Kit](./ai-assistant.md#launch-kit) |
+| Move a page with its images and videos between installations | [Portable page ZIP](./dashboard/sections/backups-and-demo-mode.md#move-an-orbitpage) |
 | Export, restore, use version history, or clean media | [Backups and demo mode](./dashboard/sections/backups-and-demo-mode.md) |
-| Manage users, passwords, TOTP, and API tokens | [Account and team](./dashboard/sections/account-and-team.md) |
+| Manage users, passwords, TOTP, sign-ins, API tokens and the audit log | [Account and team](./dashboard/sections/account-and-team.md) |
 | Check instance status or find frequently asked questions | [INFO and FAQ](./faq.md) |
 
 ## Examples and use cases

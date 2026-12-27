@@ -49,26 +49,28 @@ and are removed with that account. Personal API tokens cannot read this history.
 
 ## Personal API tokens
 
-Open **Team → Personal API tokens**, give the token a recognizable name, choose
-Full, Read-only or Links-only access and an expiry (30, 90, 365 days or never),
-then confirm with the current password. Copy the token immediately: the secret
-is shown only once. Keep it in a secret store and send it only as an HTTPS bearer
-credential. There can be at most ten active tokens per local account.
+1. As an administrator, open **Team → Personal API tokens** and give the token a recognizable name.
+2. Choose **Full workspace API access**, **Read-only workspace access** or **Links only**, and select an expiry (30, 90, 365 days or never).
+3. Enter your current password and choose **Create token**. Copy the secret immediately, as OrbitPage displays it once.
+
+Keep the token in a secret store and send it only as an HTTPS bearer credential. Each local account can have up to ten active tokens.
 
 Full access remains bounded by the account's current role and never permits
-user management. Read-only and Links-only further narrow it. Revoke a token
+user management. **Links only** includes permission to change blocks. Revoke a token
 from the same panel when it is no longer needed or might be exposed; deleting
 the account also deletes its tokens. See [the API guide](../../development/api.md) for the
 request example and supported automation boundaries.
 
 ## Audit and instance operations
 
-Administrators can filter **Account → Audit log** by text, actor, action and
-date. It records successful authenticated changes as metadata, not a copy of
-page contents. Records stay in SQLite and are included in infrastructure backups;
-recording starts when the feature is installed.
+Administrators can open **Account → Audit log**, enter search text, a user, an action or a date range and choose **Apply filters**. **Load more** retrieves older matching events. **Reset filters** returns to the full list. The log stores the time, user and action for successful changes in SQLite. Infrastructure backups include these records.
 
-**Account → General** contains account details, optional OrbitPage marketing email signup, support, public page controls, and account deletion. **Edition → Instance details** exposes version, instance checks, environment variables, and update actions.
+Under **Account → General**, administrators can open **Import or export your page** to go to [Backup](./backups-and-demo-mode.md). Make a verified [infrastructure backup](../../administration/maintenance.md#create-and-verify-an-infrastructure-backup) before using either removal control.
+
+- **Remove personal page** deletes public content, page versions and uploaded media. The administrator login and two-factor settings remain active.
+- **Delete account** resets the installation, including administrator accounts, content, uploads and settings. To remove an individual team member, use **Team**.
+
+**Edition → Instance details** exposes version, instance checks, environment variables and update actions.
 See [Deployment](../../administration/Deployment.md#update-safely) for updates and [Maintenance](../../administration/maintenance.md) for backup, rollback, and removal,
 and [Configuration](../../administration/Configuration.md#dashboard-environment-overrides) before
 changing runtime environment overrides. Restart after saving environment overrides.

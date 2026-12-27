@@ -11,6 +11,8 @@ Choose Docker Run, Docker Compose, an installer-managed service or a source inst
 | Proxmox VE community script | [Use the Heretek integration](#heretek-community-script) |
 | From source | [Build and run with Node.js](./from-source.md) |
 
+Complete administrator setup before exposing a new installation to other people. You can [require a setup token](#optional-setup-token) to verify host access. After installation, follow [Sign in and first page](../dashboard/README.md#sign-in-and-first-page) to create a page or review a backup for import.
+
 ---
 
 <a id="docker-image-recommended"></a>

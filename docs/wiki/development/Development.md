@@ -9,7 +9,7 @@ Requirements: Node.js `^22.23.4`, `^24.22.1` or `^26.12.1`, npm, and Git.
 ```bash
 cd OrbitPage/app
 npm ci
-npm run install:server
+npm --prefix server ci
 ```
 
 ## Run with live reload
@@ -56,10 +56,12 @@ npm run test:e2e:chromium
 - From `app/server/`, `npm test -- --run` runs server tests only.
 - `test:e2e` is the Chromium suite; `test:e2e:firefox` and `test:e2e:webkit` select other engines.
 - `test:e2e:ci` runs all three engines. Browser tests use isolated data, not the developer database.
+- After `npm run build`, run `node e2e/local-page-setup.mjs` to check first-page setup, draft retention, SQLite persistence and public rendering. It uses a temporary installation and defaults to Chromium. Set `ONBOARDING_BROWSER` to `firefox` or `webkit` to select another installed engine.
 
 Repository checks run from the repository root:
 
 ```bash
+node --test scripts/check-markdown-links.test.mjs
 node scripts/check-markdown-links.mjs
 node scripts/check-tracked-runtime-data.mjs
 ```

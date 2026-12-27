@@ -17,7 +17,9 @@ Use a page preset as the starting point, then refine only what the page needs. T
 
 ## Choose and preview a style
 
-To browse complete designs, open **Templates**. An administrator can select **Connect library** to let this installation read the public [template catalog](https://orbitpage.com/en-US/templates/json) from orbitpage.com. The connection is off by default. The editor and AI assistant can request public designs while connected. The catalog receives only a pagination cursor when needed. It receives no page content, account credentials or AI prompts. Choose **Disconnect** to stop future requests. Imported designs stay editable locally. Self-hosted installations cannot publish templates.
+The built-in **Page themes** and **Card styles** work offline. To browse additional designs, an administrator can open **Theme → Templates** and choose **Connect library**. The connection is off by default and gives the editor and [AI assistant](../../ai-assistant.md#describe-the-change) read-only access to the public [template catalog](https://orbitpage.com/en-US/templates/json). The server sends only a pagination cursor when needed. Page content, credentials and AI prompts stay out of catalog requests.
+
+Select a template to preview its styling with your own text. Choose **Load more** for another set of designs or **Retry** if the library is unavailable. **Disconnect** stops further catalog requests and leaves the current draft and saved design intact. Choose **Save** to publish your changes. Self-hosted installations cannot publish templates to the catalog.
 
 Open **Page themes** to choose a background, typeface and profile colors. Open **Card styles** to use one palette across cards or alternate colors.
 

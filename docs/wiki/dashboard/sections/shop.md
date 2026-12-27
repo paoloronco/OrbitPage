@@ -82,7 +82,7 @@ Follow the self-hosted payment procedure in [Stripe](../../integrations/stripe.m
 
 ## Transactional email
 
-Configure and test your sender with [SMTP email setup](../../integrations/smtp.md#shop). OSS uses custom SMTP; it does not provide managed OrbitPage delivery. Keep the instance running for retries and scheduled reminders.
+Open **Shop settings → Email** and [configure and test your SMTP sender](../../integrations/smtp.md#shop). Shop uses credentials separate from Newsletter. If you see **Email settings are unavailable for this shop**, reload the dashboard and check **Shop settings → INFO** before retrying. Keep the instance running for retries and scheduled reminders.
 
 ![The OrbitPage Shop email settings with empty SMTP credential fields](https://github.com/paoloronco/OrbitPage/releases/download/v4.21.99/shop-guide-email-4.21.99.jpg)
 

@@ -2,7 +2,7 @@
 
 ![Newsletter campaign editor with a fictional message and its preview](https://github.com/paoloronco/OrbitPage/releases/download/v4.21.74/orbitpage-feature-newsletters-4.21.75.png)
 
-Send newsletters through your own SMTP server. Open **Newsletter** for the selected page with permission to manage its sender, subscribers and campaigns.
+As an installation administrator, open **Newsletter** to manage your site's subscribers and send campaigns through your own SMTP server. To receive release notes and self-hosting tips yourself, use the separate [OrbitPage OSS newsletter](./account-and-team.md#optional-orbitpage-oss-newsletter) in **Account → General**.
 
 Use [SMTP email setup](../../integrations/smtp.md) to choose a provider that allows marketing email. Shop has separate credentials. Before inviting readers, send a test and try the public signup link with an address you control.
 
